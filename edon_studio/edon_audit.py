@@ -6,7 +6,8 @@ Rules this module enforces (each one comes from a defect found in the first evid
   2. Budget totals count each distinct model ONCE (SHA-256 of the model bytes), because the same
      file appears in many archive versions. The raw with-duplicates number is reported separately
      and never used for the budget.
-  3. `certified` is True only when every distinct model was measured AND the total fits the ceiling.
+  3. `certified` is True only when every distinct model was measured, no file failed to read,
+     AND the total fits the ceiling.
   4. Key / secret files and key-named archives are never opened, hashed or listed.
 """
 from __future__ import annotations
@@ -185,7 +186,7 @@ def _entries_of_model_bytes(raw: bytes, name: str):
         zf = zipfile.ZipFile(io.BytesIO(raw))
         for info in zf.infolist():
             if (info.is_dir() or not info.filename.lower().endswith(SUPPORTED_3D_EXTS)
-                    or is_sensitive_name(info.filename) or info.file_size > MAX_ENTRY_BYTES):
+                    or info.file_size > MAX_ENTRY_BYTES):
                 continue
             yield info.filename, zf.read(info), True
     else:
@@ -197,10 +198,9 @@ def _scan_zip(full_path: str, assets: list, skipped: list) -> None:
     stem = os.path.splitext(fname)[0]
     with zipfile.ZipFile(full_path) as zf:
         for info in zf.infolist():
+            # Only model-extension entries are read, and those are judged by content, not by name:
+            # "token_coin.glb" is a model. Key-looking names are filtered for archives and other files.
             if info.is_dir() or not info.filename.lower().endswith(SUPPORTED_3D_EXTS):
-                continue
-            if is_sensitive_name(info.filename):
-                skipped.append({"kind": "entry"})
                 continue
             if info.file_size > MAX_ENTRY_BYTES:
                 assets.append(make_asset(label=f"{stem} -> {os.path.basename(info.filename)}", archive=fname,
@@ -257,8 +257,8 @@ def scan_dirs(search_dirs, skipped=None, errors=None):
                     if is_sensitive_name(fname):
                         skipped.append({"kind": "file"})
                     continue
-                if is_sensitive_name(fname):
-                    skipped.append({"kind": "archive" if is_zip else "file"})
+                if is_zip and is_sensitive_name(fname):
+                    skipped.append({"kind": "archive"})
                     continue
                 try:
                     if is_zip:
@@ -303,7 +303,9 @@ def unique_assets(assets: list) -> list:
     return out
 
 
-def budget_from_assets(assets: list, ceiling: int = STUDIO_TRI_CEILING) -> dict:
+def budget_from_assets(assets: list, ceiling: int = STUDIO_TRI_CEILING, scan_errors: int = 0) -> dict:
+    """Budget over distinct models. `scan_errors` = files/archives that could not be read: their
+    models are missing from `assets`, so the total is unknown and nothing is certified."""
     uniq = unique_assets(assets)
     measured = [a for a in uniq if a.get("triangles") is not None]
     unmeasured = [a for a in uniq if a.get("triangles") is None]
@@ -314,9 +316,12 @@ def budget_from_assets(assets: list, ceiling: int = STUDIO_TRI_CEILING) -> dict:
         counts[_key(a)] = counts.get(_key(a), 0) + 1
     dup_files = len(assets) - len(uniq)
     dup_tris = raw_total - total
-    certified = bool(uniq) and not unmeasured and total <= ceiling
+    certified = bool(uniq) and not unmeasured and not scan_errors and total <= ceiling
     if not uniq:
         note = "NOT certified: no models were found, so there is nothing to certify."
+    elif scan_errors:
+        note = (f"NOT certified: {scan_errors} file(s) or archive(s) could not be read, so their models are "
+                f"missing and the true total is unknown (it is at least {total:,}).")
     elif unmeasured:
         note = (f"NOT certified: {len(unmeasured)} distinct model(s) could not be measured, so the true "
                 f"total is unknown (it is at least {total:,}).")
@@ -328,7 +333,7 @@ def budget_from_assets(assets: list, ceiling: int = STUDIO_TRI_CEILING) -> dict:
             "over_ceiling": total > ceiling, "unique_models": len(uniq), "unique_measured": len(measured),
             "unmeasured_assets": len(unmeasured), "duplicate_files": dup_files,
             "duplicate_triangles": dup_tris, "raw_total_with_duplicates": raw_total,
-            "certified": certified, "certification_note": note}
+            "scan_errors": scan_errors, "certified": certified, "certification_note": note}
 
 
 # ----------------------------------------------------------------------------- report
@@ -367,7 +372,7 @@ def build_audit_report(assets: list, zip_count: int, errors: list, skipped: list
                           "triangles_instanced = per model use (viewer count)"},
         "zip_archives_scanned": zip_count,
         "model_entries_seen": len(assets),
-        "budget": budget_from_assets(assets, ceiling),
+        "budget": budget_from_assets(assets, ceiling, scan_errors=len(errors)),
         "by_format": by_fmt,
         "rig_candidates": {"distinct_models_with_a_skin": len(skinned),
                            "distinct_models_with_exactly_65_joints": sum(1 for a in skinned if a["joints"] == 65)},

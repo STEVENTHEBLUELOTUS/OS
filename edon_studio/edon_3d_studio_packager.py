@@ -137,10 +137,10 @@ def scene_layout(assets: list) -> dict:
                            for i, a in enumerate(assets)]}
 
 
-def budget_summary(assets: list, converted: list) -> dict:
+def budget_summary(assets: list, converted: list, scan_errors: int = 0) -> dict:
     """Budget over DISTINCT models (SHA-256). `converted` is accepted for compatibility: 3MF files are
     measured directly now, so their conversions are not added a second time."""
-    return budget_from_assets(assets, STUDIO_TRI_CEILING)
+    return budget_from_assets(assets, STUDIO_TRI_CEILING, scan_errors=scan_errors)
 
 
 # ============================================================================ HUD
@@ -368,7 +368,7 @@ def build_pack(search_dirs=None, out_dir: str = ".", include_originals: bool = F
     manifest = {
         "studio": "Edon 3-D Labs & Studio", "version": VERSION, "build": ts,
         "zip_archives_scanned": zip_count, "models_found": len(assets), "scan_errors": scan_errors,
-        "budget": budget_summary(assets, converted), "converted_3mf": converted,
+        "budget": budget_summary(assets, converted, len(scan_errors)), "converted_3mf": converted,
         "models": public, "scene": scene_layout(assets),
     }
     files = {
