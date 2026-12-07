@@ -1,0 +1,17 @@
+{
+ "note": "union of the on-device audit report (re-audited) and the files uploaded to this session, deduplicated by SHA-256 of the file as stored",
+ "budget": {
+  "ceiling": 200000000,
+  "measured_total": 24393338,
+  "headroom": 175606662,
+  "over_ceiling": false,
+  "unique_models": 1011,
+  "unique_measured": 553,
+  "unmeasured_assets": 458,
+  "duplicate_files": 637,
+  "duplicate_triangles": 53527011,
+  "raw_total_with_duplicates": 77920349,
+  "certified": false,
+  "certification_note": "NOT certified: 458 distinct model(s) could not be measured, so the true total is unknown (it is at least 24,393,338)."
+ }
+}

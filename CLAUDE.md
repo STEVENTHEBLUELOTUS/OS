@@ -1,23 +1,32 @@
 # Edon 3-D Labs & Studios — notes for Claude Code (and Ezra / Mifrenzi)
 
-Read `docs/REPORT_V9_1_1.md` first, then `docs/handoffs/` for history. If the
+Read `docs/REPORT_V9_1_2.md` first (current state), then `docs/REPORT_V9_1_1_EZRA_EVIDENCE.md` and
+`docs/handoffs/` for history. If the
 `edon-3d-studio-engineer` skill is available, use it.
 
 ## Rules
 - Measure before claiming. Counts come from file bytes or a loader; if you cannot measure, store `None`.
   Handoffs routinely contain typed-in vertex/joint/clip/test counts: check them before repeating them.
 - Reproduce a bug (failing test) before fixing it. Every fix gets a test that fails on the old code.
-- Budget: 20,000,000 triangles. It is certified only when every model has a measured count.
+- Studio budget: **200,000,000 triangles** (Steven raised it from 20M on 2026-12-07). One setting:
+  `STUDIO_TRI_CEILING` in `edon_audit.py`; override with `--ceiling N` or `EDON_TRI_CEILING`.
+  Totals are de-duplicated by SHA-256. Certified only when every distinct model has a measured count
+  (unmeasured = `None`, never 0) and at least one model was found.
+- Per-character role budgets are unchanged: standard characters/NPCs 1,200–2,400 triangles.
 - Skeleton: UAL65 (65 bones, `root` .. `twist_calf_r`). Look: PS2/RenderWare, samplers NEAREST (9728/9984).
 - Never open, print, commit or package key files (`*Meshy_API*`, `.env`). No paid API jobs without a cost cap.
 - Keep shell commands short: use `./run_edon.sh`, not long inline scripts.
 
 ## Commands (run from `edon_studio/`)
 ```
-./run_edon.sh test -q                                  # pytest; summary in build/test_report/
-./run_edon.sh audit --scan DIR --out build/audit.json  # measure models; exit 3 if over budget
-./run_edon.sh convert model.3mf --target-height 1.75   # 3MF -> OBJ/GLB/FBX in build/converted/
-./run_edon.sh package --scan DIR --out build           # workspace, HUD, release zip, MANIFEST.json
+./run_edon.sh test -q                                    # pytest; summary in build/test_report/
+./run_edon.sh audit --scan DIR --out build/audit.json    # measure + dedupe; exit 3 if over ceiling
+./run_edon.sh audit --scan DIR --strict                  # exit 3 unless certified
+./run_edon.sh reaudit OLD_audit_report.json --fresh build/audit.json   # fix an old v1 report
+./run_edon.sh fbx FILE.fbx                               # offline FBX counts (binary/ASCII/Meshy bundle)
+./run_edon.sh fixture                                    # 65-joint UAL65 test rig GLB
+./run_edon.sh convert model.3mf --target-height 1.75     # 3MF -> OBJ/GLB/FBX in build/converted/
+./run_edon.sh package --scan DIR --out build             # workspace, HUD, release zip, MANIFEST.json
 ```
 Independent validators (the two Node tests run automatically once installed):
 ```
@@ -27,15 +36,20 @@ node tools/node/fbx_probe.mjs out.fbx # three.js FBXLoader: meshes/triangles/bon
 ```
 
 ## Layout
+- `edon_studio/edon_audit.py` — measuring (GLB, glTF, OBJ, 3MF, FBX), SHA-256 dedupe, key-file skip, budget, reaudit.
+- `edon_studio/edon_fbx_reader.py` — stdlib FBX reader (binary 7.x 32/64-bit, ASCII, Meshy ZIP bundles).
+- `edon_studio/edon_fixtures.py` — 65-joint UAL65 skinned test fixture.
 - `edon_studio/edon_mesh_convert.py` — 3MF parser (mm, Z-up -> m, Y-up) and OBJ/GLB/FBX writers.
-- `edon_studio/edon_3d_studio_packager.py` — discovery (unwraps Meshy ZIP bundles), manifest, budget, HUD, pack.
+- `edon_studio/edon_3d_studio_packager.py` — manifest, plans (plan_only), HUD + streaming server, pack.
 - `edon_studio/edon_studio_runner.py` + `run_edon.sh` — the short-command CLI.
 - `edon_studio/tests/` — pytest suite. `edon_studio/tools/node/` — validator scripts.
+- Never commit the on-device `audit_report.json` / `AUDIT_SUMMARY.md` v1 files: they list key-file names.
 
 ## Next work, in order
-1. `edon_fbx_probe.py`: stdlib binary-FBX reader (vertices, polygons, deformers, anim stacks) so the
-   budget can be certified offline. Check it against `tools/node/fbx_probe.mjs` on real Orion files.
-2. FaceCore-protected decimation of the 14 static characters (235k-1.27M tris) to role budgets.
-3. UAL65 rigging (Blender or template weight transfer) with a pose-deformation gate.
+1. On-device audit of the 458 unmeasured FBX files (`docs/evidence/v911/unmeasured_fbx_manifest.csv`):
+   `audit --scan <folder>`, then `reaudit OLD.json --fresh <new>.json`; certify with `--strict`.
+2. FaceCore-protected decimation of the static characters (235k-1.27M tris) to role budgets.
+3. UAL65 rigging (Blender or template weight transfer) with a pose-deformation gate. 157 distinct
+   files on the device already have exactly 65 joints: compare their bone names with `UAL65_BONES`.
 4. Real keyframed clips; cutscene plans wired to rigs; Godot 4.4.1 / 4.7.2 import tests.
 5. Zx-Ea-OS / Ip-Man_Sensei: sandboxed change -> tests + benchmarks -> keep or roll back.

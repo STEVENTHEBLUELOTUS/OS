@@ -1,0 +1,17 @@
+errors [{'path': '/mnt/user-data/uploads/Edon_3D_Labs_Orion_Complete_Pack_20261207_015422.zip', 'error': 'BadZipFile: File is not a zip file'}]
+1,499,452 GLB   x2   (standalone file)                            untitled.glb
+1,272,992 FBX   x1   timewilltell.zip                             export_Meshy_AI_2026-12-06_c5c880.fbx
+1,174,188 3MF   x5   Meshy_UNO.zip                                export_Meshy_AI_2026-12-04_9b7c07.3mf
+1,144,917 GLTF  x1   models_of_people_x_10_00_gltf.zip            scene.gltf
+  983,826 FBX   x5   Meshy_SIETE.zip                              export_Meshy_AI_2026-12-04_78de4b.fbx
+  975,722 GLB   x5   Meshy_TRES.zip                               export_Meshy_AI_2026-12-04_1fab24.glb
+  948,240 FBX   x1   2weeksish.zip                                export_Meshy_AI_2026-12-06_a89458.fbx
+  936,228 OBJ   x5   Meshy_DOS.zip                                export_Meshy_AI_2026-12-04_990a9a.obj
+  904,614 GLB   x1   Meshy_UN.zip                                 export_Meshy_AI_2026-12-06_4a28d8.glb
+  889,004 GLB   x1   Meshy_UN.zip                                 export_Meshy_AI_2026-12-06_762cb3.glb
+  850,420 FBX   x1   zinc.zip                                     export_Meshy_AI_2026-12-06_837471.fbx
+  772,966 OBJ   x5   Meshy_SIETE.zip                              export_Meshy_AI_2026-12-04_ea6034.obj
+  765,276 FBX   x1   near.zip                                     export_Meshy_AI_2026-12-06_fd2df8.fbx
+  725,364 3MF   x5   Meshy_UNO.zip                                export_Meshy_AI_2026-12-04_5e87c5.3mf
+sum top14 13843209
+trimesh agree 14 disagree 0 skipped 2

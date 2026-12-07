@@ -1,0 +1,9 @@
+Run on the v9.1.0 packager BEFORE the fixes (4 new regression tests, all failed):
+
+tests/test_packager_regressions_v911.py:65: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_packager_regressions_v911.py::test_duplicate_models_are_counted_once_in_the_budget
+FAILED tests/test_packager_regressions_v911.py::test_valid_binary_fbx_is_measured_not_left_at_none
+FAILED tests/test_packager_regressions_v911.py::test_corrupt_fbx_stays_unmeasured_and_blocks_certification
+FAILED tests/test_packager_regressions_v911.py::test_key_files_and_key_zips_are_never_opened
+4 failed in 0.06s

@@ -216,7 +216,7 @@ def test_build_pack_converts_3mf_and_excludes_originals_by_default(device_dir, t
     assert not any("Original_Archives" in n for n in names)
     man = res["manifest"]
     assert man["converted_3mf"][0]["triangles"] == 4
-    assert man["budget"]["measured_total"] == 4 + 4 + 4  # two GLBs + converted 3MF, 3MF counted once
+    assert man["budget"]["measured_total"] == 4 + 4  # identical prop.glb copies count once (SHA-256) + 3MF
     assert next(m for m in man["models"] if m["format"] == "3MF")["triangles"] == 4
     assert man["budget"]["certified"] is False and man["budget"]["unmeasured_assets"] == 1  # the FBX
     plans = json.loads(zipfile.ZipFile(res["zip"]).read(

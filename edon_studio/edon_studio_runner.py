@@ -1,34 +1,28 @@
 #!/usr/bin/env python3
-"""Edon 3-D Labs & Studio — short-command runner (v9.1.1, stdlib only, Pydroid-safe).
-
-One entry point for the four routine jobs, so every shell command stays short:
+"""Edon 3-D Labs & Studio — short-command runner (v9.1.2, stdlib only, Pydroid-safe).
 
     ./run_edon.sh test                                   # pytest + JSON/Markdown summary
-    ./run_edon.sh audit --scan ~/Downloads               # measure models, check the budget
+    ./run_edon.sh audit --scan DIR [--scan DIR] [--strict] [--ceiling N]
+    ./run_edon.sh reaudit OLD_audit_report.json [--fresh audit_v2.json]
+    ./run_edon.sh fbx FILE.fbx [...]                     # offline binary/ASCII FBX counts
+    ./run_edon.sh fixture [--out FILE.glb]               # 65-joint UAL65 test rig
     ./run_edon.sh convert model.3mf --target-height 1.75 # 3MF -> OBJ / GLB / FBX
-    ./run_edon.sh package --scan ~/Downloads --out build # workspace + release zip + MANIFEST
+    ./run_edon.sh package --scan DIR --out build         # workspace + release zip + MANIFEST
 
-All measurement goes through the tested v9.1 code (edon_3d_studio_packager.discover_models,
-edon_mesh_convert.convert_3mf). Nothing here types in a count: a model whose triangles cannot be
-measured offline (binary FBX today) is reported as unmeasured and the budget is NOT certified.
+Measurement goes through edon_audit (GLB, glTF, OBJ, 3MF, and FBX via edon_fbx_reader). Totals
+are de-duplicated by SHA-256; a model that cannot be measured has triangles=None, never 0; the
+budget is certified only when every distinct model is measured and the total fits the ceiling.
 
-Fixes over the draft runner pasted on 2026-12-07 (each reproduced in tests/test_runner.py):
-  * GLB header: struct.unpack("<4I", data[:16]) read the b"glTF" magic as the version and the
-    JSON chunk length as the chunk type, so the JSON branch never ran and every GLB measured
-    0 triangles. Measurement now uses the packager's probe_glb (12-byte header, then chunk).
-  * Meshy bundles (.fbx/.obj that are really ZIPs) were listed but never unwrapped or measured.
-  * `package` passed --input / --source-units / --source-up, which the v9.1 packager does not
-    accept (argparse exit 2). 3MF unit and axis come from the file itself; the runner now calls
-    build_pack() directly with the packager's real options.
-  * The audit's within_budget was True even when most models were unmeasured. It now reports
-    `certified` only when every non-3MF model has a measured count.
+History: v9.1.1 (Claude Code) replaced a draft runner whose GLB header parse read the b"glTF"
+magic as the version (every GLB measured 0) and whose `package` passed flags the packager does
+not accept. v9.1.1-evidence (Ezra) added edon_audit, the FBX reader, reaudit and the fixture.
+v9.1.2 merges both: Ezra's commands plus the test summaries, MANIFEST/RELEASE and safe names.
 """
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
-import os
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
@@ -38,9 +32,12 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import edon_3d_studio_packager as pk  # noqa: E402
+import edon_audit as au  # noqa: E402
+import edon_fbx_reader as fbxr  # noqa: E402
+import edon_fixtures as fx  # noqa: E402
 import edon_mesh_convert as conv  # noqa: E402
 
-RUNNER_VERSION = "9.1.1"
+RUNNER_VERSION = "9.1.2"
 
 
 # ---------------------------------------------------------------------------- helpers
@@ -62,80 +59,104 @@ def _fmt(n) -> str:
 
 
 # ---------------------------------------------------------------------------- audit
-def audit(scan_dirs: list[str], budget: int = pk.STUDIO_TRI_CEILING, convert_3mf: bool = True) -> dict:
-    """Measure every model under scan_dirs. 3MF files are parsed (counts are exact)."""
-    assets, zip_count, errors = pk.discover_models(scan_dirs)
-    for a in assets:
-        if a["format"] != "3MF" or not convert_3mf:
-            continue
-        try:
-            mesh = conv.parse_3mf(pk.read_asset_bytes(a), a["label"])
-            a.update(vertices=mesh.vertex_count, triangles=mesh.triangle_count, joints=0,
-                     animations=0, measured=True, unit=mesh.unit, up_axis=mesh.up_axis)
-        except conv.Mesh3MFError as exc:
-            errors.append({"path": a["disk_path"], "error": f"Mesh3MFError: {exc}"})
-    measured = [a for a in assets if a.get("triangles") is not None]
-    unmeasured = [a for a in assets if a.get("triangles") is None]
-    total = sum(a["triangles"] for a in measured)
-    return {
-        "runner": RUNNER_VERSION,
-        "generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "scan_dirs": [str(Path(d).expanduser()) for d in scan_dirs],
-        "zip_archives_scanned": zip_count,
-        "models_found": len(assets),
-        "budget": {
-            "ceiling": budget,
-            "measured_triangles": total,
-            "headroom": budget - total,
-            "over_ceiling": total > budget,
-            "measured_models": len(measured),
-            "unmeasured_models": len(unmeasured),
-            "certified": bool(assets) and not unmeasured and total <= budget,
-        },
-        "unmeasured": [{"label": a["label"], "format": a["format"]} for a in unmeasured],
-        "models": [{k: v for k, v in a.items() if k != "disk_path"} for a in assets],
-        "scan_errors": errors,
-    }
+def audit(scan_dirs: list[str], ceiling: int = au.STUDIO_TRI_CEILING) -> dict:
+    """Measure every model under scan_dirs (key/secret files are never opened)."""
+    skipped: list = []
+    assets, zips, errors = au.scan_dirs(scan_dirs, skipped, [])
+    rep = au.build_audit_report(assets, zips, errors, skipped, ceiling=ceiling)
+    rep["runner"] = RUNNER_VERSION
+    rep["scan_dirs"] = list(scan_dirs)
+    return rep
 
 
 def audit_markdown(rep: dict) -> str:
     b = rep["budget"]
-    lines = [f"# Edon audit ({rep['generated_utc']})", "",
-             f"- Scanned: {', '.join(rep['scan_dirs'])}",
-             f"- Zip archives: {rep['zip_archives_scanned']}, models: {rep['models_found']}",
-             f"- Measured triangles: **{b['measured_triangles']:,} / {b['ceiling']:,}** "
-             f"(headroom {b['headroom']:,})",
-             f"- Unmeasured models: {b['unmeasured_models']} — budget certified: **{b['certified']}**",
-             "", "| # | Model | Format | Vertices | Triangles | Joints | Anims |",
-             "|---:|---|---|---:|---:|---:|---:|"]
+    lines = [f"# Edon audit ({rep['generated_at_utc']})", "",
+             f"- Scanned: {', '.join(rep.get('scan_dirs', []))}",
+             f"- Zip archives: {rep['zip_archives_scanned']}; model entries: {rep['model_entries_seen']}; "
+             f"distinct (SHA-256): {b['unique_models']}",
+             f"- Measured triangles (distinct): **{b['measured_total']:,} / {b['ceiling']:,}**",
+             f"- Unmeasured distinct models: {b['unmeasured_assets']}; duplicates removed: {b['duplicate_files']}",
+             f"- Key/secret items skipped unopened: {rep['skipped_key_or_secret_items']}",
+             f"- **{b['certification_note']}**", "",
+             "| # | First seen in | Path | Format | Vertices | Triangles | Joints | Anims | Copies |",
+             "|---:|---|---|---|---:|---:|---:|---:|---:|"]
     for i, m in enumerate(rep["models"], 1):
-        lines.append(f"| {i} | {m['label']} | {m['format']} | {_fmt(m.get('vertices'))} | "
-                     f"{_fmt(m.get('triangles'))} | {_fmt(m.get('joints'))} | {_fmt(m.get('animations'))} |")
+        path = m.get("nested_path") or m["first_seen_path"]
+        lines.append(f"| {i} | {m['first_seen_archive']} | {path} | {m['format']} | {_fmt(m.get('vertices'))} | "
+                     f"{_fmt(m.get('triangles'))} | {_fmt(m.get('joints'))} | {_fmt(m.get('animations'))} | "
+                     f"{m['seen_in_n_places']} |")
     if rep["scan_errors"]:
         lines += ["", "## Scan errors", ""] + [f"- `{e['path']}`: {e['error']}" for e in rep["scan_errors"]]
     return "\n".join(lines) + "\n"
 
 
+def _scan_args(a) -> list[str] | None:
+    dirs = a.scan or ([a.input_dir] if getattr(a, "input_dir", None) else None)
+    return [str(Path(d).expanduser()) for d in dirs] if dirs else None
+
+
 def cmd_audit(a: argparse.Namespace) -> int:
-    dirs = a.scan or ([a.input_dir] if a.input_dir else None)
+    dirs = _scan_args(a)
     if not dirs:
         print("audit: give --scan DIR (repeatable)", file=sys.stderr)
         return 2
-    missing = [d for d in dirs if not Path(d).expanduser().is_dir()]
+    missing = [d for d in dirs if not Path(d).is_dir()]
     if missing:
         print(f"audit: not a folder: {', '.join(missing)}", file=sys.stderr)
         return 1
-    rep = audit([str(Path(d).expanduser()) for d in dirs], a.budget)
+    rep = audit(dirs, a.ceiling)
     out = Path(a.out)
     _write_json(out, rep)
     out.with_suffix(".md").write_text(audit_markdown(rep), encoding="utf-8")
     b = rep["budget"]
-    print(f"Audited {rep['models_found']} models in {rep['zip_archives_scanned']} zips -> {out}")
-    print(f"Measured triangles {b['measured_triangles']:,} / {b['ceiling']:,}; "
-          f"unmeasured {b['unmeasured_models']}; certified {b['certified']}")
+    print(f"{rep['model_entries_seen']} model entries ({b['unique_models']} distinct) in "
+          f"{rep['zip_archives_scanned']} zips | measured {b['measured_total']:,} / {b['ceiling']:,} tris | "
+          f"unmeasured {b['unmeasured_assets']} | skipped key files {rep['skipped_key_or_secret_items']} | "
+          f"certified {b['certified']} -> {out}")
+    print(b["certification_note"])
     if rep["scan_errors"]:
         print(f"{len(rep['scan_errors'])} scan error(s); see the report")
-    return 3 if b["over_ceiling"] else 0
+    return 3 if (b["over_ceiling"] or (a.strict and not b["certified"])) else 0
+
+
+def cmd_reaudit(a: argparse.Namespace) -> int:
+    legacy = json.loads(Path(a.legacy).read_text(encoding="utf-8"))
+    fresh: dict = {}
+    if a.fresh:
+        for m in json.loads(Path(a.fresh).read_text(encoding="utf-8"))["models"]:
+            if m.get("triangles") is not None:
+                for k in (m.get("sha256"), m.get("model_sha256")):
+                    if k:
+                        fresh.setdefault(k, {"triangles": m["triangles"], "vertices": m.get("vertices")})
+    rep = au.reaudit_legacy_report(legacy, fresh, ceiling=a.ceiling)
+    _write_json(Path(a.out), rep)
+    b = rep["budget"]
+    print(f"{b['unique_models']} distinct models | measured {b['measured_total']:,} | unmeasured "
+          f"{b['unmeasured_assets']} | duplicates removed {b['duplicate_files']} -> {a.out}")
+    print(b["certification_note"])
+    return 0
+
+
+# ---------------------------------------------------------------------------- fbx / fixture
+def cmd_fbx(a: argparse.Namespace) -> int:
+    rc = 0
+    for f in a.files:
+        try:
+            print(f, json.dumps(fbxr.measure_fbx(Path(f).read_bytes())))
+        except (fbxr.FBXError, OSError) as exc:
+            print(f, json.dumps({"measured": False, "error": str(exc)}))
+            rc = 2
+    return rc
+
+
+def cmd_fixture(a: argparse.Namespace) -> int:
+    data = fx.ual65_skinned_fixture_glb()
+    out = Path(a.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_bytes(data)
+    print(f"{out}: {len(data):,} bytes, 65-joint UAL65 skin, no animation")
+    return 0
 
 
 # ---------------------------------------------------------------------------- test
@@ -226,11 +247,10 @@ def write_manifest(root: Path, out_file: Path) -> list[dict]:
 
 
 def cmd_package(a: argparse.Namespace) -> int:
-    dirs = a.scan or ([a.input_dir] if a.input_dir else None)
+    dirs = _scan_args(a)
     if not dirs:
         print("package: give --scan DIR (repeatable)", file=sys.stderr)
         return 2
-    dirs = [str(Path(d).expanduser()) for d in dirs]
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     res = pk.build_pack(dirs, str(out), include_originals=a.include_originals,
@@ -254,6 +274,7 @@ def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="edon_studio_runner", description="Edon 3-D Labs & Studio runner")
     p.add_argument("--version", action="version", version=f"%(prog)s {RUNNER_VERSION} (packager {pk.VERSION})")
     sub = p.add_subparsers(dest="command", required=True)
+    ceiling_help = f"triangle ceiling (default {au.STUDIO_TRI_CEILING:,}; env EDON_TRI_CEILING)"
 
     s = sub.add_parser("test", help="run pytest; write JSON + Markdown summary")
     s.add_argument("--tests-dir", default="tests")
@@ -261,12 +282,28 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("-q", "--quiet", action="store_true")
     s.set_defaults(func=cmd_test)
 
-    s = sub.add_parser("audit", help="measure models (zips, Meshy bundles, GLB, 3MF) and check the budget")
+    s = sub.add_parser("audit", help="measure models, de-duplicate, check the budget")
     s.add_argument("--scan", action="append", help="folder to scan (repeatable)")
     s.add_argument("--input-dir", help="alias for a single --scan")
-    s.add_argument("--out", default="build/audit_report.json")
-    s.add_argument("--budget", type=int, default=pk.STUDIO_TRI_CEILING)
+    s.add_argument("--out", default="build/audit_report_v2.json")
+    s.add_argument("--ceiling", "--budget", dest="ceiling", type=int, default=au.STUDIO_TRI_CEILING, help=ceiling_help)
+    s.add_argument("--strict", action="store_true", help="exit 3 unless the budget is certified")
     s.set_defaults(func=cmd_audit)
+
+    s = sub.add_parser("reaudit", help="recompute an old v1 audit_report.json (dedupe, FBX=unmeasured)")
+    s.add_argument("legacy")
+    s.add_argument("--fresh", default=None, help="a v2 audit whose measurements override the old rows")
+    s.add_argument("--out", default="build/audit_report_v2_from_legacy.json")
+    s.add_argument("--ceiling", type=int, default=au.STUDIO_TRI_CEILING, help=ceiling_help)
+    s.set_defaults(func=cmd_reaudit)
+
+    s = sub.add_parser("fbx", help="measure FBX files offline (binary, ASCII, Meshy ZIP bundles)")
+    s.add_argument("files", nargs="+")
+    s.set_defaults(func=cmd_fbx)
+
+    s = sub.add_parser("fixture", help="write the 65-joint UAL65 skinned test fixture GLB")
+    s.add_argument("--out", default="build/edon_ual65_skinned_fixture.glb")
+    s.set_defaults(func=cmd_fixture)
 
     s = sub.add_parser("convert", help="convert one .3mf to .obj / .glb / .fbx (metres, Y-up)")
     s.add_argument("input")

@@ -1,0 +1,8 @@
+{
+ "distinct_files": 172,
+ "distinct_file_triangles": 23731325,
+ "families": 160,
+ "multi_format_families": 4,
+ "triangles_one_member_per_family": 23691094,
+ "family_key": "file name without extension"
+}

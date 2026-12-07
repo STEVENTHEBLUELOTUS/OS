@@ -1,0 +1,8 @@
+file                       reader tris reader inst  three.js  match
+ascii_converter.fbx                  8           8         8  True
+bin7400_grid40.fbx                3200        3200      3200  True
+bin7400_instanced.fbx              288         864       864  True
+bin7400_zlib.fbx                     3           3         3  True
+bin7500_raw.fbx                      3           3         3  True
+bin7500_two_meshes.fbx            1450        1450      1450  True
+6/6 match (reader triangles_instanced vs three.js FBXLoader triangles)

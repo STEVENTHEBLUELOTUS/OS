@@ -35,11 +35,10 @@ from datetime import datetime
 
 import edon_mesh_convert as conv
 
-VERSION = "9.1.1"
+VERSION = "9.1.2"
 SUPPORTED_3D_EXTS = (".glb", ".gltf", ".fbx", ".obj", ".3mf")
 OUTPUT_PREFIX = "Edon_3D_Labs_Studio_Pack_"
 WORKSPACE_NAME = "Edon_3D_Labs_Studio_Workspace"
-STUDIO_TRI_CEILING = 20_000_000
 
 DEFAULT_SEARCH_DIRS = [
     ".",
@@ -64,148 +63,33 @@ UAL65_BONES = [
 assert len(UAL65_BONES) == 65 and len(set(UAL65_BONES)) == 65
 
 
-# ============================================================================ probes
-def sniff_format(name: str, head: bytes) -> str:
-    """Format from content first, extension second. 'BUNDLE' = a ZIP posing as a model file."""
-    low = name.lower()
-    if head[:4] == b"glTF":
-        return "GLB"
-    if head[:18] == b"Kaydara FBX Binary":
-        return "FBX"
-    if head[:4] == b"PK\x03\x04":
-        return "3MF" if low.endswith(".3mf") else "BUNDLE"
-    ext = os.path.splitext(low)[1].lstrip(".").upper()
-    return ext or "UNKNOWN"
+# ============================================================================ probes + discovery
+# Measuring, de-duplication and the key-file rules live in edon_audit; re-exported here so older
+# imports (pk.sniff_format, pk.probe_glb, pk.UNMEASURED) keep working.
+from edon_audit import (STUDIO_TRI_CEILING, UNMEASURED, budget_from_assets, probe_glb,  # noqa: E402,F401
+                        scan_dirs, sniff_format)
 
 
-def probe_glb(raw_head: bytes) -> dict:
-    """Read counts from a GLB's JSON chunk. raw_head must contain the 20-byte header + JSON."""
-    clen = struct.unpack_from("<I", raw_head, 12)[0]
-    j = json.loads(raw_head[20:20 + clen])
-    acc = j.get("accessors", [])
-    verts = tris = 0
-    for m in j.get("meshes", []):
-        for p in m.get("primitives", []):
-            pos = p.get("attributes", {}).get("POSITION")
-            if pos is not None:
-                verts += acc[pos]["count"]
-            if "indices" in p:
-                tris += acc[p["indices"]]["count"] // 3
-            elif pos is not None:
-                tris += acc[pos]["count"] // 3
-    skins = j.get("skins", [])
-    return {"vertices": verts, "triangles": tris,
-            "joints": max((len(s.get("joints", [])) for s in skins), default=0),
-            "animations": len(j.get("animations", [])), "measured": True}
-
-
-def _read_glb_head(fh) -> bytes:
-    head = fh.read(20)
-    if len(head) < 20:
-        return head
-    clen = struct.unpack_from("<I", head, 12)[0]
-    return head + fh.read(clen)
-
-
-UNMEASURED = {"vertices": None, "triangles": None, "joints": None, "animations": None, "measured": False}
-
-
-# ============================================================================ discovery
-def _asset(**kw) -> dict:
-    base = {"label": "", "archive": "", "inner_path": "", "nested_path": "", "source_type": "",
-            "disk_path": "", "format": "", "on_device": True}
-    base.update(UNMEASURED)
-    base.update(kw)
-    return base
-
-
-def _scan_zip(full_path: str, assets: list) -> None:
-    fname = os.path.basename(full_path)
-    with zipfile.ZipFile(full_path) as zf:
-        for info in zf.infolist():
-            if info.is_dir() or not info.filename.lower().endswith(SUPPORTED_3D_EXTS):
-                continue
-            with zf.open(info) as fh:
-                head = fh.read(32)
-            fmt = sniff_format(info.filename, head)
-            if fmt == "BUNDLE":
-                # Meshy-style bundle: open it and expose the real model inside
-                with zf.open(info) as fh:
-                    inner_zip = zipfile.ZipFile(io.BytesIO(fh.read()))
-                for inner in inner_zip.infolist():
-                    if inner.is_dir() or not inner.filename.lower().endswith(SUPPORTED_3D_EXTS):
-                        continue
-                    with inner_zip.open(inner) as ih:
-                        ihead = _read_glb_head(ih) if inner.filename.lower().endswith(".glb") else ih.read(32)
-                    ifmt = sniff_format(inner.filename, ihead)
-                    a = _asset(label=f"{os.path.splitext(fname)[0]} -> {os.path.basename(inner.filename)}",
-                               archive=fname, inner_path=info.filename, nested_path=inner.filename,
-                               source_type="zip_nested", disk_path=full_path, format=ifmt,
-                               bytes=inner.file_size)
-                    if ifmt == "GLB":
-                        a.update(probe_glb(ihead))
-                    assets.append(a)
-                continue
-            a = _asset(label=f"{os.path.splitext(fname)[0]} -> {os.path.basename(info.filename)}",
-                       archive=fname, inner_path=info.filename, source_type="zip",
-                       disk_path=full_path, format=fmt, bytes=info.file_size)
-            if fmt == "GLB":
-                with zf.open(info) as fh:
-                    a.update(probe_glb(_read_glb_head(fh)))
-            assets.append(a)
-
-
-def discover_models(search_dirs=None):
+def discover_models(search_dirs=None, skipped=None):
     """Walk the folders; open every .zip (including Meshy bundles inside it) and every model file.
 
-    Returns (assets, zip_count, errors). Counts are measured from file bytes (GLB) or left None."""
+    Returns (assets, zip_count, errors). Every asset carries sha256 + model_sha256; counts are
+    measured from file bytes (GLB, glTF, OBJ, 3MF, FBX) or are None with an `error`. Key/secret
+    files and key-named archives are never opened; pass a list as `skipped` to receive one
+    {"kind": ...} per item left unopened (names are never recorded)."""
     search_dirs = DEFAULT_SEARCH_DIRS if search_dirs is None else search_dirs
-    assets, errors, seen, visited = [], [], set(), set()
-    zip_count = 0
-    for folder in search_dirs:
-        if not os.path.isdir(folder):
-            continue
-        real = os.path.realpath(folder)
-        if real in visited:
-            continue
-        visited.add(real)
-        for root, dirs, files in os.walk(real):
-            dirs[:] = [d for d in dirs if d != WORKSPACE_NAME and not d.startswith(".")]
-            for fname in sorted(files):
-                full = os.path.realpath(os.path.join(root, fname))
-                if full in seen:
-                    continue
-                seen.add(full)
-                low = fname.lower()
-                try:
-                    if low.endswith(".zip") and not fname.startswith(OUTPUT_PREFIX):
-                        zip_count += 1
-                        _scan_zip(full, assets)
-                    elif low.endswith(SUPPORTED_3D_EXTS):
-                        with open(full, "rb") as fh:
-                            head = _read_glb_head(fh) if low.endswith(".glb") else fh.read(32)
-                        fmt = sniff_format(fname, head)
-                        a = _asset(label=os.path.splitext(fname)[0], archive="(standalone file)",
-                                   inner_path=fname, source_type="file", disk_path=full, format=fmt,
-                                   bytes=os.path.getsize(full))
-                        if fmt == "GLB":
-                            a.update(probe_glb(head))
-                        assets.append(a)
-                except (zipfile.BadZipFile, OSError, ValueError, KeyError, struct.error) as exc:
-                    errors.append({"path": full, "error": f"{type(exc).__name__}: {exc}"})
-    for i, a in enumerate(assets):
-        a["id"] = i
-    return assets, zip_count, errors
+    return scan_dirs(search_dirs, skipped=skipped)
 
 
 def read_asset_bytes(asset: dict) -> bytes:
     st = asset["source_type"]
-    if st == "file":
+    if st in ("file", "file_nested"):
         with open(asset["disk_path"], "rb") as fh:
-            return fh.read()
-    with zipfile.ZipFile(asset["disk_path"]) as zf:
-        data = zf.read(asset["inner_path"])
-    if st == "zip_nested":
+            data = fh.read()
+    else:
+        with zipfile.ZipFile(asset["disk_path"]) as zf:
+            data = zf.read(asset["inner_path"])
+    if st in ("zip_nested", "file_nested"):
         with zipfile.ZipFile(io.BytesIO(data)) as inner:
             data = inner.read(asset["nested_path"])
     return data
@@ -254,14 +138,9 @@ def scene_layout(assets: list) -> dict:
 
 
 def budget_summary(assets: list, converted: list) -> dict:
-    # 3MF counts come from `converted` (one entry per conversion), so skip them here
-    measured = [a["triangles"] for a in assets if a.get("triangles") is not None and a["format"] != "3MF"]
-    measured += [c["triangles"] for c in converted if "triangles" in c]
-    unmeasured = sum(1 for a in assets if a.get("triangles") is None and a["format"] != "3MF")
-    total = sum(measured)
-    return {"ceiling": STUDIO_TRI_CEILING, "measured_total": total, "headroom": STUDIO_TRI_CEILING - total,
-            "over_ceiling": total > STUDIO_TRI_CEILING, "unmeasured_assets": unmeasured,
-            "certified": unmeasured == 0 and total <= STUDIO_TRI_CEILING}
+    """Budget over DISTINCT models (SHA-256). `converted` is accepted for compatibility: 3MF files are
+    measured directly now, so their conversions are not added a second time."""
+    return budget_from_assets(assets, STUDIO_TRI_CEILING)
 
 
 # ============================================================================ HUD
@@ -480,8 +359,6 @@ def build_pack(search_dirs=None, out_dir: str = ".", include_originals: bool = F
             fh.write(res["fbx"])
         with open(os.path.join(sub, base + ".glb"), "wb") as fh:
             fh.write(res["glb"])
-        a.update(vertices=res["report"]["vertices"], triangles=res["report"]["triangles"],
-                 joints=0, animations=0, measured=True)
         rep = dict(res["report"], source=a["label"])
         with open(os.path.join(sub, "report.json"), "w", encoding="utf-8") as fh:
             json.dump(rep, fh, indent=2)

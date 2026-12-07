@@ -1,0 +1,9 @@
+{
+ "note": "ROUGH ESTIMATE ONLY, not a measurement and not a certification. Triangles for the 458 unmeasured FBX files from file size divided by the bytes-per-triangle seen in 36 measured FBX files. Entry sizes may include textures (bundles), which overstates the estimate.",
+ "unmeasured_fbx_files": 458,
+ "unmeasured_bytes": 315306546,
+ "bytes_per_triangle_min_seen": 29.87,
+ "bytes_per_triangle_median_seen": 92.76,
+ "conservative_max_tris_at_min_ratio": 10556649,
+ "typical_tris_at_median_ratio": 3399028
+}

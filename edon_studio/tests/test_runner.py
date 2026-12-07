@@ -37,18 +37,20 @@ def test_draft_glb_header_bug_reproduced_and_runner_measures_real_counts(tmp_pat
 
 def test_audit_unwraps_bundles_and_does_not_certify_unmeasured_fbx(device_dir):
     rep = runner.audit([str(device_dir)])
-    labels = {m["label"]: m for m in rep["models"]}
-    assert labels["orion_pack -> Character.fbx"]["triangles"] is None
-    assert labels["print -> statue.3mf"]["triangles"] == 4          # 3MF measured by parsing
-    assert rep["budget"]["unmeasured_models"] == 1
-    assert rep["budget"]["certified"] is False                      # draft said within_budget=True
-    assert rep["budget"]["measured_triangles"] == 4 + 4 + 4         # 2 GLBs + 1 3MF
+    by_path = {(m.get("nested_path") or m["first_seen_path"]): m for m in rep["models"]}
+    fbx = by_path["bundle/Character.fbx"]                            # unwrapped from the Meshy bundle
+    assert fbx["format"] == "FBX" and fbx["triangles"] is None       # header-only stub: unmeasured, never 0
+    assert by_path["statue.3mf"]["triangles"] == 4                   # 3MF measured by parsing
+    b = rep["budget"]
+    assert b["unmeasured_assets"] == 1 and b["certified"] is False   # draft said within_budget=True
+    assert b["measured_total"] == 4 + 4                              # identical prop.glb copies count once
+    assert b["duplicate_files"] == 1
     assert any("broken.zip" in e["path"] for e in rep["scan_errors"])
 
 
 def test_empty_scan_is_not_certified(tmp_path):
     rep = runner.audit([str(tmp_path)])
-    assert rep["models_found"] == 0 and rep["budget"]["certified"] is False
+    assert rep["model_entries_seen"] == 0 and rep["budget"]["certified"] is False
 
 
 def test_audit_budget_over_ceiling_exits_3(tmp_path):
@@ -105,4 +107,4 @@ def test_parse_junit_counts():
 
 def test_shell_wrapper_forwards_arguments():
     out = subprocess.run([str(ROOT / "run_edon.sh"), "--version"], capture_output=True, text=True, timeout=60)
-    assert out.returncode == 0 and "9.1.1" in out.stdout
+    assert out.returncode == 0 and "9.1.2" in out.stdout
