@@ -1,0 +1,4 @@
+fixture_statue.3mf: 4 v / 4 tris, 1.75 x 1.75 x 1.75 m (Y-up) -> build/converted/fixture_statue
+fixture_statue.glb errors 0 warnings 0
+{"fixture_statue.fbx":{"meshes":1,"triangles":4,"bones":0,"animations":0,"height":1.75}}
+draft reads version= 0x46546c67 chunk_type= 0x2d0 JSON branch taken: False

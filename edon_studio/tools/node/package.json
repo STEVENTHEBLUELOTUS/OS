@@ -1,0 +1,10 @@
+{
+  "name": "edon-node-validators",
+  "private": true,
+  "type": "module",
+  "description": "Independent checks for Edon outputs: Khronos glTF validator and three.js FBXLoader.",
+  "dependencies": {
+    "gltf-validator": "2.0.0-dev.3.10",
+    "three": "0.160.0"
+  }
+}

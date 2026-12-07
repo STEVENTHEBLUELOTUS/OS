@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+build/
+node_modules/
+Edon_3D_Labs_Studio_Workspace/
+Edon_3D_Labs_Studio_Pack_*.zip
+# never commit keys
+*Meshy_API*
+*.env
+.env*
+*.pem
+id_rsa*
