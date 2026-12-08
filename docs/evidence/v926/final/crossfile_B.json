@@ -198,8 +198,8 @@
   }
  },
  "b": {
-  "path": "/tmp/claude-0/s/803713629754/scratchpad/neural/fight/final/LEO_V926.glb",
-  "sha256": "3aab9d085ef2e470676331870a1dc69fa418f05b27b324a6b423ddf280b4dece",
+  "path": "/tmp/claude-0/s/803713629754/scratchpad/neural/fight/final3/LEO_V926.glb",
+  "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
   "armatures": 1,
   "meshes": {
    "CapBrim": 72,
@@ -442,6 +442,26 @@
     "frame_start": 0.0,
     "frame_end": 12.0
    },
+   "Sport_Baseball_Pitch_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 71.5999984741211
+   },
+   "Sport_Baseball_Swing_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 59.599998474121094
+   },
+   "Sport_Basketball_Dribble_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 72.0
+   },
+   "Sport_Basketball_Shot_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 83.5999984741211
+   },
+   "Sport_Soccer_Kick_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 59.599998474121094
+   },
    "Sprint_Loop_Armature": {
     "frame_start": 0.0,
     "frame_end": 16.0
@@ -494,7 +514,12 @@
   "Mixamo_Punching_Armature",
   "Mixamo_Stand_To_Cover_Armature",
   "Mixamo_Start_Walking_Armature",
-  "Mixamo_Talking_On_Phone_Armature"
+  "Mixamo_Talking_On_Phone_Armature",
+  "Sport_Baseball_Pitch_Armature",
+  "Sport_Baseball_Swing_Armature",
+  "Sport_Basketball_Dribble_Armature",
+  "Sport_Basketball_Shot_Armature",
+  "Sport_Soccer_Kick_Armature"
  ],
  "allow_extra_clips_in_b": true,
  "max_vertex_error_m": 0.0,

@@ -1,6 +1,6 @@
 {
   "schema": "edon.v92.deformation_screen.1",
-  "sha256": "17acb46369cf54f92bec5e44d079aed55cbee1107bdbb58bdb5452de4ea0f991",
+  "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
   "joint_count": 65,
   "motion_reference_joint": "pelvis",
   "mesh_vertices_total": 11047,
@@ -15,7 +15,7 @@
   "bind_error_max_source_units": 5.582037842059227e-07,
   "bind_error_mean_source_units": 2.2403632885867415e-07,
   "counts": {
-    "SCREEN_PASS": 37,
+    "SCREEN_PASS": 42,
     "FLAGGED": 2,
     "ERROR": 0
   },
@@ -6107,6 +6107,786 @@
           "edge_stretch_max": 1.8108719179605701,
           "edge_compression_p01": 0.780822177616959,
           "edge_compression_min": 0.4544636265965697
+        }
+      ]
+    },
+    {
+      "clip_index": 39,
+      "name": "Sport_Soccer_Kick",
+      "status": "SCREEN_PASS",
+      "visual_accepted": false,
+      "flags": [],
+      "duration_s": 2.4833333492279053,
+      "expected_static": false,
+      "requested_pose_samples": 17,
+      "actual_pose_samples": 17,
+      "sample_cap_reached": false,
+      "body_local_temporal_motion": 1.0387949401317431,
+      "raw_temporal_motion": 2.4544821416759066,
+      "peak_local_vertex_speed": 6.996831711285922,
+      "peak_edge_stretch_p99": 1.6365423028867891,
+      "min_edge_compression_p01": 0.3590345866839624,
+      "legacy_max_displacement": 1.040298539864609,
+      "samples": [
+        {
+          "time_s": 0.0,
+          "local_max_m_assuming_meter_units": 0.26000734251610635,
+          "edge_stretch_p99": 1.4049527330862623,
+          "edge_stretch_max": 2.8640733636523183,
+          "edge_compression_p01": 0.6926845994008846,
+          "edge_compression_min": 0.09973549963688001
+        },
+        {
+          "time_s": 0.15520833432674408,
+          "local_max_m_assuming_meter_units": 0.2881244388593208,
+          "edge_stretch_p99": 1.2965832154423043,
+          "edge_stretch_max": 2.928699531171836,
+          "edge_compression_p01": 0.7198466135098758,
+          "edge_compression_min": 0.10167856328014971
+        },
+        {
+          "time_s": 0.31041666865348816,
+          "local_max_m_assuming_meter_units": 0.39704402816051915,
+          "edge_stretch_p99": 1.34750314794333,
+          "edge_stretch_max": 2.8662162805216003,
+          "edge_compression_p01": 0.6862643352668096,
+          "edge_compression_min": 0.0786869367713637
+        },
+        {
+          "time_s": 0.46562500298023224,
+          "local_max_m_assuming_meter_units": 0.25459018590948185,
+          "edge_stretch_p99": 1.2904363350645334,
+          "edge_stretch_max": 2.69887511930907,
+          "edge_compression_p01": 0.7035969535463628,
+          "edge_compression_min": 0.20840925191374637
+        },
+        {
+          "time_s": 0.6208333373069763,
+          "local_max_m_assuming_meter_units": 0.4493644592182765,
+          "edge_stretch_p99": 1.3217486050564844,
+          "edge_stretch_max": 2.8973903019988416,
+          "edge_compression_p01": 0.6783289125313492,
+          "edge_compression_min": 0.12585239568281403
+        },
+        {
+          "time_s": 0.7760416716337204,
+          "local_max_m_assuming_meter_units": 0.3565401280380726,
+          "edge_stretch_p99": 1.3314759388523667,
+          "edge_stretch_max": 2.948905056730305,
+          "edge_compression_p01": 0.6884536821532562,
+          "edge_compression_min": 0.09719286362751055
+        },
+        {
+          "time_s": 0.9312500059604645,
+          "local_max_m_assuming_meter_units": 0.44480814663051904,
+          "edge_stretch_p99": 1.277829291415984,
+          "edge_stretch_max": 2.9053815066788857,
+          "edge_compression_p01": 0.7108694324440372,
+          "edge_compression_min": 0.08791858491010875
+        },
+        {
+          "time_s": 1.0864583402872086,
+          "local_max_m_assuming_meter_units": 0.3319406801413163,
+          "edge_stretch_p99": 1.4622194383496094,
+          "edge_stretch_max": 2.9692510251518773,
+          "edge_compression_p01": 0.6238721648280533,
+          "edge_compression_min": 0.07004530170427399
+        },
+        {
+          "time_s": 1.2416666746139526,
+          "local_max_m_assuming_meter_units": 0.6371712381261753,
+          "edge_stretch_p99": 1.440838134823898,
+          "edge_stretch_max": 2.9059335202764793,
+          "edge_compression_p01": 0.6295157404212439,
+          "edge_compression_min": 0.11971606239358844
+        },
+        {
+          "time_s": 1.3968750089406967,
+          "local_max_m_assuming_meter_units": 0.6680700925147179,
+          "edge_stretch_p99": 1.4388647998516555,
+          "edge_stretch_max": 2.996226488512267,
+          "edge_compression_p01": 0.671237880834603,
+          "edge_compression_min": 0.08911927428899256
+        },
+        {
+          "time_s": 1.5520833432674408,
+          "local_max_m_assuming_meter_units": 1.040298539864609,
+          "edge_stretch_p99": 1.6365423028867891,
+          "edge_stretch_max": 2.858882350105215,
+          "edge_compression_p01": 0.3590345866839624,
+          "edge_compression_min": 0.04270439105695536
+        },
+        {
+          "time_s": 1.7072916775941849,
+          "local_max_m_assuming_meter_units": 0.6384217143069362,
+          "edge_stretch_p99": 1.3981510194952333,
+          "edge_stretch_max": 2.6012414049790946,
+          "edge_compression_p01": 0.6037192297860647,
+          "edge_compression_min": 0.17789110967573474
+        },
+        {
+          "time_s": 1.862500011920929,
+          "local_max_m_assuming_meter_units": 0.318981151133338,
+          "edge_stretch_p99": 1.259006741111458,
+          "edge_stretch_max": 1.9145675620262943,
+          "edge_compression_p01": 0.7217840508209057,
+          "edge_compression_min": 0.27355502598411263
+        },
+        {
+          "time_s": 2.017708346247673,
+          "local_max_m_assuming_meter_units": 0.2695470071222133,
+          "edge_stretch_p99": 1.3787118028228529,
+          "edge_stretch_max": 2.949483669990745,
+          "edge_compression_p01": 0.6684810979037731,
+          "edge_compression_min": 0.16273130978143757
+        },
+        {
+          "time_s": 2.172916680574417,
+          "local_max_m_assuming_meter_units": 0.2974756482567356,
+          "edge_stretch_p99": 1.4024551670997532,
+          "edge_stretch_max": 2.9306026823837725,
+          "edge_compression_p01": 0.680741226707852,
+          "edge_compression_min": 0.07053026792172848
+        },
+        {
+          "time_s": 2.328125014901161,
+          "local_max_m_assuming_meter_units": 0.27676836163165197,
+          "edge_stretch_p99": 1.3966465865997233,
+          "edge_stretch_max": 2.9022412944472302,
+          "edge_compression_p01": 0.6857857494795125,
+          "edge_compression_min": 0.07752256829493977
+        },
+        {
+          "time_s": 2.4833333492279053,
+          "local_max_m_assuming_meter_units": 0.26000766619052534,
+          "edge_stretch_p99": 1.3925309170189546,
+          "edge_stretch_max": 2.8640730312680986,
+          "edge_compression_p01": 0.6921661381214848,
+          "edge_compression_min": 0.09973537972862455
+        }
+      ]
+    },
+    {
+      "clip_index": 40,
+      "name": "Sport_Basketball_Dribble",
+      "status": "SCREEN_PASS",
+      "visual_accepted": false,
+      "flags": [],
+      "duration_s": 3.0,
+      "expected_static": false,
+      "requested_pose_samples": 17,
+      "actual_pose_samples": 17,
+      "sample_cap_reached": false,
+      "body_local_temporal_motion": 0.20578873881182702,
+      "raw_temporal_motion": 0.20578873881182683,
+      "peak_local_vertex_speed": 1.520096202449385,
+      "peak_edge_stretch_p99": 1.2992965540488135,
+      "min_edge_compression_p01": 0.6414796630247221,
+      "legacy_max_displacement": 0.6885595871328615,
+      "samples": [
+        {
+          "time_s": 0.0,
+          "local_max_m_assuming_meter_units": 0.6885595871328614,
+          "edge_stretch_p99": 1.2967698883479934,
+          "edge_stretch_max": 2.6185067459127898,
+          "edge_compression_p01": 0.6464048784759268,
+          "edge_compression_min": 0.17200664048136613
+        },
+        {
+          "time_s": 0.1875,
+          "local_max_m_assuming_meter_units": 0.6885595871328614,
+          "edge_stretch_p99": 1.2953586525712404,
+          "edge_stretch_max": 2.6185067459127898,
+          "edge_compression_p01": 0.6416645816723734,
+          "edge_compression_min": 0.17236930762295033
+        },
+        {
+          "time_s": 0.375,
+          "local_max_m_assuming_meter_units": 0.6885595871328614,
+          "edge_stretch_p99": 1.2992965540488135,
+          "edge_stretch_max": 2.6185067459127898,
+          "edge_compression_p01": 0.6581125956803249,
+          "edge_compression_min": 0.1507925346172108
+        },
+        {
+          "time_s": 0.5625,
+          "local_max_m_assuming_meter_units": 0.6885595871328614,
+          "edge_stretch_p99": 1.2982803526947753,
+          "edge_stretch_max": 2.6185067459127898,
+          "edge_compression_p01": 0.6414796630247221,
+          "edge_compression_min": 0.2358292132525193
+        },
+        {
+          "time_s": 0.75,
+          "local_max_m_assuming_meter_units": 0.6885595871328614,
+          "edge_stretch_p99": 1.2967698883479934,
+          "edge_stretch_max": 2.6185067459127898,
+          "edge_compression_p01": 0.6464048784759268,
+          "edge_compression_min": 0.17200664048136613
+        },
+        {
+          "time_s": 0.9375,
+          "local_max_m_assuming_meter_units": 0.6885595871328614,
+          "edge_stretch_p99": 1.2953586525712404,
+          "edge_stretch_max": 2.6185067459127898,
+          "edge_compression_p01": 0.6416645816723734,
+          "edge_compression_min": 0.17236930576835982
+        },
+        {
+          "time_s": 1.125,
+          "local_max_m_assuming_meter_units": 0.6885595871328614,
+          "edge_stretch_p99": 1.2992965540488135,
+          "edge_stretch_max": 2.6185067459127898,
+          "edge_compression_p01": 0.6581125956803249,
+          "edge_compression_min": 0.15079260003378217
+        },
+        {
+          "time_s": 1.3125,
+          "local_max_m_assuming_meter_units": 0.6885595871328614,
+          "edge_stretch_p99": 1.2982803526947753,
+          "edge_stretch_max": 2.6185067459127898,
+          "edge_compression_p01": 0.6414796630247221,
+          "edge_compression_min": 0.2358292163987967
+        },
+        {
+          "time_s": 1.5,
+          "local_max_m_assuming_meter_units": 0.6885595871328614,
+          "edge_stretch_p99": 1.2967698883479934,
+          "edge_stretch_max": 2.6185067459127898,
+          "edge_compression_p01": 0.6464048784759268,
+          "edge_compression_min": 0.17200664048136613
+        },
+        {
+          "time_s": 1.6875,
+          "local_max_m_assuming_meter_units": 0.6885595871328615,
+          "edge_stretch_p99": 1.2953586525712393,
+          "edge_stretch_max": 2.6185067459127898,
+          "edge_compression_p01": 0.6416645816723733,
+          "edge_compression_min": 0.17236929093172157
+        },
+        {
+          "time_s": 1.875,
+          "local_max_m_assuming_meter_units": 0.6885595871328614,
+          "edge_stretch_p99": 1.2992965540488135,
+          "edge_stretch_max": 2.6185067459127898,
+          "edge_compression_p01": 0.6581125956803249,
+          "edge_compression_min": 0.15079260003378217
+        },
+        {
+          "time_s": 2.0625,
+          "local_max_m_assuming_meter_units": 0.6885595871328614,
+          "edge_stretch_p99": 1.2982803526947753,
+          "edge_stretch_max": 2.6185067459127898,
+          "edge_compression_p01": 0.6414796630247221,
+          "edge_compression_min": 0.23582920695992876
+        },
+        {
+          "time_s": 2.25,
+          "local_max_m_assuming_meter_units": 0.6885595871328614,
+          "edge_stretch_p99": 1.2967698883479934,
+          "edge_stretch_max": 2.6185067459127898,
+          "edge_compression_p01": 0.6464048784759268,
+          "edge_compression_min": 0.17200664048136613
+        },
+        {
+          "time_s": 2.4375,
+          "local_max_m_assuming_meter_units": 0.6885595871328614,
+          "edge_stretch_p99": 1.2953586525712404,
+          "edge_stretch_max": 2.6185067459127898,
+          "edge_compression_p01": 0.6416645816723734,
+          "edge_compression_min": 0.17236933544189423
+        },
+        {
+          "time_s": 2.625,
+          "local_max_m_assuming_meter_units": 0.6885595871328614,
+          "edge_stretch_p99": 1.2992965540488135,
+          "edge_stretch_max": 2.6185067459127898,
+          "edge_compression_p01": 0.6581125956803249,
+          "edge_compression_min": 0.1507924715112194
+        },
+        {
+          "time_s": 2.8125,
+          "local_max_m_assuming_meter_units": 0.6885595871328614,
+          "edge_stretch_p99": 1.2982803526947753,
+          "edge_stretch_max": 2.6185067459127898,
+          "edge_compression_p01": 0.6414796630247221,
+          "edge_compression_min": 0.23582920695992876
+        },
+        {
+          "time_s": 3.0,
+          "local_max_m_assuming_meter_units": 0.6885595871328614,
+          "edge_stretch_p99": 1.2967698883479934,
+          "edge_stretch_max": 2.6185067459127898,
+          "edge_compression_p01": 0.6464048784759268,
+          "edge_compression_min": 0.17200664048136613
+        }
+      ]
+    },
+    {
+      "clip_index": 41,
+      "name": "Sport_Basketball_Shot",
+      "status": "SCREEN_PASS",
+      "visual_accepted": false,
+      "flags": [],
+      "duration_s": 3.4833333492279053,
+      "expected_static": false,
+      "requested_pose_samples": 17,
+      "actual_pose_samples": 17,
+      "sample_cap_reached": false,
+      "body_local_temporal_motion": 0.7673337043176727,
+      "raw_temporal_motion": 0.7512695145335656,
+      "peak_local_vertex_speed": 2.7362179398310236,
+      "peak_edge_stretch_p99": 1.4170951192666759,
+      "min_edge_compression_p01": 0.627259440027463,
+      "legacy_max_displacement": 1.1888424807636278,
+      "samples": [
+        {
+          "time_s": 0.0,
+          "local_max_m_assuming_meter_units": 0.8193152427916894,
+          "edge_stretch_p99": 1.211610102051157,
+          "edge_stretch_max": 1.9801480756596372,
+          "edge_compression_p01": 0.7197160330893861,
+          "edge_compression_min": 0.19724708500626117
+        },
+        {
+          "time_s": 0.21770833432674408,
+          "local_max_m_assuming_meter_units": 0.8244348757120703,
+          "edge_stretch_p99": 1.2116554275191365,
+          "edge_stretch_max": 1.9801480756596372,
+          "edge_compression_p01": 0.7177473405782474,
+          "edge_compression_min": 0.19277328196375393
+        },
+        {
+          "time_s": 0.43541666865348816,
+          "local_max_m_assuming_meter_units": 0.8300536967137851,
+          "edge_stretch_p99": 1.212090247021721,
+          "edge_stretch_max": 1.9801480756596372,
+          "edge_compression_p01": 0.7184799052305145,
+          "edge_compression_min": 0.18905873985432772
+        },
+        {
+          "time_s": 0.6531250029802322,
+          "local_max_m_assuming_meter_units": 0.8219582939036242,
+          "edge_stretch_p99": 1.212682617738745,
+          "edge_stretch_max": 1.9801480756596372,
+          "edge_compression_p01": 0.7193610407588834,
+          "edge_compression_min": 0.19595173457880755
+        },
+        {
+          "time_s": 0.8708333373069763,
+          "local_max_m_assuming_meter_units": 0.7971414625043083,
+          "edge_stretch_p99": 1.221663887178117,
+          "edge_stretch_max": 2.1678743834773537,
+          "edge_compression_p01": 0.6999119080426734,
+          "edge_compression_min": 0.20558887725326622
+        },
+        {
+          "time_s": 1.0885416716337204,
+          "local_max_m_assuming_meter_units": 0.7725798850557735,
+          "edge_stretch_p99": 1.2852233534790813,
+          "edge_stretch_max": 2.3352381784992033,
+          "edge_compression_p01": 0.6752686300446017,
+          "edge_compression_min": 0.0384032503465565
+        },
+        {
+          "time_s": 1.3062500059604645,
+          "local_max_m_assuming_meter_units": 0.756776801395083,
+          "edge_stretch_p99": 1.2980832135396667,
+          "edge_stretch_max": 2.3842354266159496,
+          "edge_compression_p01": 0.6669384520077376,
+          "edge_compression_min": 0.03965241914064915
+        },
+        {
+          "time_s": 1.5239583402872086,
+          "local_max_m_assuming_meter_units": 0.7957376567459197,
+          "edge_stretch_p99": 1.2813277674694177,
+          "edge_stretch_max": 2.3721323466804067,
+          "edge_compression_p01": 0.6528696078604003,
+          "edge_compression_min": 0.18624281271628504
+        },
+        {
+          "time_s": 1.7416666746139526,
+          "local_max_m_assuming_meter_units": 1.0154245549202108,
+          "edge_stretch_p99": 1.2945985170021168,
+          "edge_stretch_max": 2.3058946837280785,
+          "edge_compression_p01": 0.647663511941468,
+          "edge_compression_min": 0.21494149594437906
+        },
+        {
+          "time_s": 1.9593750089406967,
+          "local_max_m_assuming_meter_units": 1.1305733170307875,
+          "edge_stretch_p99": 1.4170951192666759,
+          "edge_stretch_max": 2.9484028385012735,
+          "edge_compression_p01": 0.627259440027463,
+          "edge_compression_min": 0.15981919775841807
+        },
+        {
+          "time_s": 2.177083343267441,
+          "local_max_m_assuming_meter_units": 1.1885422900403617,
+          "edge_stretch_p99": 1.3803187605390195,
+          "edge_stretch_max": 2.512198517173212,
+          "edge_compression_p01": 0.6941331030341916,
+          "edge_compression_min": 0.10601018144132662
+        },
+        {
+          "time_s": 2.394791677594185,
+          "local_max_m_assuming_meter_units": 1.1888424807636278,
+          "edge_stretch_p99": 1.3662705301837288,
+          "edge_stretch_max": 2.5123849726763505,
+          "edge_compression_p01": 0.6954106295969738,
+          "edge_compression_min": 0.11162416259040424
+        },
+        {
+          "time_s": 2.612500011920929,
+          "local_max_m_assuming_meter_units": 1.1888424807636278,
+          "edge_stretch_p99": 1.3427308914230838,
+          "edge_stretch_max": 2.5123849726763505,
+          "edge_compression_p01": 0.696174534379237,
+          "edge_compression_min": 0.13409497797130318
+        },
+        {
+          "time_s": 2.830208346247673,
+          "local_max_m_assuming_meter_units": 1.0760926764441694,
+          "edge_stretch_p99": 1.3573077944519552,
+          "edge_stretch_max": 2.2965699855829067,
+          "edge_compression_p01": 0.696789586859515,
+          "edge_compression_min": 0.10668759056345081
+        },
+        {
+          "time_s": 3.047916680574417,
+          "local_max_m_assuming_meter_units": 0.6492480907068258,
+          "edge_stretch_p99": 1.24797147702719,
+          "edge_stretch_max": 1.9801480756596372,
+          "edge_compression_p01": 0.7026900197154614,
+          "edge_compression_min": 0.18511658462727906
+        },
+        {
+          "time_s": 3.265625014901161,
+          "local_max_m_assuming_meter_units": 0.4171674238600561,
+          "edge_stretch_p99": 1.2931657632347038,
+          "edge_stretch_max": 1.9865853376746374,
+          "edge_compression_p01": 0.7240023591146882,
+          "edge_compression_min": 0.4337595618660365
+        },
+        {
+          "time_s": 3.4833333492279053,
+          "local_max_m_assuming_meter_units": 0.4073381156631152,
+          "edge_stretch_p99": 1.276866275600521,
+          "edge_stretch_max": 2.023679655747465,
+          "edge_compression_p01": 0.727598094262419,
+          "edge_compression_min": 0.44718692597401394
+        }
+      ]
+    },
+    {
+      "clip_index": 42,
+      "name": "Sport_Baseball_Pitch",
+      "status": "SCREEN_PASS",
+      "visual_accepted": false,
+      "flags": [],
+      "duration_s": 2.9833333492279053,
+      "expected_static": false,
+      "requested_pose_samples": 17,
+      "actual_pose_samples": 17,
+      "sample_cap_reached": false,
+      "body_local_temporal_motion": 0.844437210834926,
+      "raw_temporal_motion": 0.9313423550912204,
+      "peak_local_vertex_speed": 6.442880123248756,
+      "peak_edge_stretch_p99": 1.4708902998609106,
+      "min_edge_compression_p01": 0.6097488368476355,
+      "legacy_max_displacement": 0.9486816943673617,
+      "samples": [
+        {
+          "time_s": 0.0,
+          "local_max_m_assuming_meter_units": 0.8341629993913323,
+          "edge_stretch_p99": 1.2213997833879773,
+          "edge_stretch_max": 1.8778991003481964,
+          "edge_compression_p01": 0.7111112741284281,
+          "edge_compression_min": 0.22309257555861772
+        },
+        {
+          "time_s": 0.18645833432674408,
+          "local_max_m_assuming_meter_units": 0.8325510220851845,
+          "edge_stretch_p99": 1.2213456700976493,
+          "edge_stretch_max": 1.877965263362132,
+          "edge_compression_p01": 0.7110533423458293,
+          "edge_compression_min": 0.2213462483942741
+        },
+        {
+          "time_s": 0.37291666865348816,
+          "local_max_m_assuming_meter_units": 0.8279248197992262,
+          "edge_stretch_p99": 1.221959135983623,
+          "edge_stretch_max": 1.8784067409082565,
+          "edge_compression_p01": 0.711274217929509,
+          "edge_compression_min": 0.22018623037821441
+        },
+        {
+          "time_s": 0.5593750029802322,
+          "local_max_m_assuming_meter_units": 0.8235740386429244,
+          "edge_stretch_p99": 1.2310028599732123,
+          "edge_stretch_max": 1.9529259369950138,
+          "edge_compression_p01": 0.7034436017331841,
+          "edge_compression_min": 0.2341486479569024
+        },
+        {
+          "time_s": 0.7458333373069763,
+          "local_max_m_assuming_meter_units": 0.8403306858758464,
+          "edge_stretch_p99": 1.3504152511968828,
+          "edge_stretch_max": 2.6651567776253136,
+          "edge_compression_p01": 0.6305741652423087,
+          "edge_compression_min": 0.10843562647772574
+        },
+        {
+          "time_s": 0.9322916716337204,
+          "local_max_m_assuming_meter_units": 0.8361641957600127,
+          "edge_stretch_p99": 1.3550015379946208,
+          "edge_stretch_max": 2.7200473053007843,
+          "edge_compression_p01": 0.6208392376538424,
+          "edge_compression_min": 0.1421747967019171
+        },
+        {
+          "time_s": 1.1187500059604645,
+          "local_max_m_assuming_meter_units": 0.7304907319901874,
+          "edge_stretch_p99": 1.3278955171303872,
+          "edge_stretch_max": 2.5589757090692045,
+          "edge_compression_p01": 0.6472520718493335,
+          "edge_compression_min": 0.028468608063165715
+        },
+        {
+          "time_s": 1.3052083402872086,
+          "local_max_m_assuming_meter_units": 0.9486816943673617,
+          "edge_stretch_p99": 1.4708902998609106,
+          "edge_stretch_max": 2.994341650484998,
+          "edge_compression_p01": 0.6334324311639014,
+          "edge_compression_min": 0.03282806074291035
+        },
+        {
+          "time_s": 1.4916666746139526,
+          "local_max_m_assuming_meter_units": 0.9271502718904511,
+          "edge_stretch_p99": 1.377860628735891,
+          "edge_stretch_max": 2.564217696099307,
+          "edge_compression_p01": 0.617670695891234,
+          "edge_compression_min": 0.14859604891977124
+        },
+        {
+          "time_s": 1.6781250089406967,
+          "local_max_m_assuming_meter_units": 0.8452574173883755,
+          "edge_stretch_p99": 1.4155996699890006,
+          "edge_stretch_max": 2.6577900321773074,
+          "edge_compression_p01": 0.6097488368476355,
+          "edge_compression_min": 0.0940645518936982
+        },
+        {
+          "time_s": 1.8645833432674408,
+          "local_max_m_assuming_meter_units": 0.7966661244459421,
+          "edge_stretch_p99": 1.3752096761471877,
+          "edge_stretch_max": 2.5658244623839352,
+          "edge_compression_p01": 0.6463323464515673,
+          "edge_compression_min": 0.16117680694925943
+        },
+        {
+          "time_s": 2.051041677594185,
+          "local_max_m_assuming_meter_units": 0.6562558639359413,
+          "edge_stretch_p99": 1.323552061311449,
+          "edge_stretch_max": 2.743422816789949,
+          "edge_compression_p01": 0.6731236073096996,
+          "edge_compression_min": 0.18002648892438278
+        },
+        {
+          "time_s": 2.237500011920929,
+          "local_max_m_assuming_meter_units": 0.49621057883109204,
+          "edge_stretch_p99": 1.3025144845135956,
+          "edge_stretch_max": 2.7648360496300888,
+          "edge_compression_p01": 0.6923020446919469,
+          "edge_compression_min": 0.1613961779839732
+        },
+        {
+          "time_s": 2.423958346247673,
+          "local_max_m_assuming_meter_units": 0.3399968746196369,
+          "edge_stretch_p99": 1.289023533587748,
+          "edge_stretch_max": 2.732980825796873,
+          "edge_compression_p01": 0.6991107207103693,
+          "edge_compression_min": 0.17964048383113962
+        },
+        {
+          "time_s": 2.610416680574417,
+          "local_max_m_assuming_meter_units": 0.2834638212831718,
+          "edge_stretch_p99": 1.2830217868943612,
+          "edge_stretch_max": 2.695507425512923,
+          "edge_compression_p01": 0.7137724660343119,
+          "edge_compression_min": 0.2068062600348379
+        },
+        {
+          "time_s": 2.796875014901161,
+          "local_max_m_assuming_meter_units": 0.25451413575302384,
+          "edge_stretch_p99": 1.3546582760471622,
+          "edge_stretch_max": 2.6728137805482315,
+          "edge_compression_p01": 0.7152535546133862,
+          "edge_compression_min": 0.20278610396663982
+        },
+        {
+          "time_s": 2.9833333492279053,
+          "local_max_m_assuming_meter_units": 0.24946494998863822,
+          "edge_stretch_p99": 1.4005970470820623,
+          "edge_stretch_max": 2.666971251444994,
+          "edge_compression_p01": 0.6896714145488215,
+          "edge_compression_min": 0.20069150029199725
+        }
+      ]
+    },
+    {
+      "clip_index": 43,
+      "name": "Sport_Baseball_Swing",
+      "status": "SCREEN_PASS",
+      "visual_accepted": false,
+      "flags": [],
+      "duration_s": 2.4833333492279053,
+      "expected_static": false,
+      "requested_pose_samples": 17,
+      "actual_pose_samples": 17,
+      "sample_cap_reached": false,
+      "body_local_temporal_motion": 0.7116725515067658,
+      "raw_temporal_motion": 0.733761205846365,
+      "peak_local_vertex_speed": 6.140010289622667,
+      "peak_edge_stretch_p99": 1.485330961987175,
+      "min_edge_compression_p01": 0.6363657066640122,
+      "legacy_max_displacement": 1.2425929104254938,
+      "samples": [
+        {
+          "time_s": 0.0,
+          "local_max_m_assuming_meter_units": 1.0152385788378429,
+          "edge_stretch_p99": 1.2839210836019344,
+          "edge_stretch_max": 2.8111651370691404,
+          "edge_compression_p01": 0.6485478787581499,
+          "edge_compression_min": 0.18683565892354398
+        },
+        {
+          "time_s": 0.15520833432674408,
+          "local_max_m_assuming_meter_units": 1.016007594946278,
+          "edge_stretch_p99": 1.2842374755110237,
+          "edge_stretch_max": 2.811166236365435,
+          "edge_compression_p01": 0.6485465601605706,
+          "edge_compression_min": 0.18724456625586586
+        },
+        {
+          "time_s": 0.31041666865348816,
+          "local_max_m_assuming_meter_units": 1.017665548293505,
+          "edge_stretch_p99": 1.2846564490575494,
+          "edge_stretch_max": 2.8111712344326105,
+          "edge_compression_p01": 0.6485421034150612,
+          "edge_compression_min": 0.18816410932049696
+        },
+        {
+          "time_s": 0.46562500298023224,
+          "local_max_m_assuming_meter_units": 1.0191960262886606,
+          "edge_stretch_p99": 1.285263052220981,
+          "edge_stretch_max": 2.811183746291917,
+          "edge_compression_p01": 0.6472573466549527,
+          "edge_compression_min": 0.18900277221758446
+        },
+        {
+          "time_s": 0.6208333373069763,
+          "local_max_m_assuming_meter_units": 1.0197152321772776,
+          "edge_stretch_p99": 1.2864050437875796,
+          "edge_stretch_max": 2.81120067383518,
+          "edge_compression_p01": 0.6472024112996041,
+          "edge_compression_min": 0.1889297108973058
+        },
+        {
+          "time_s": 0.7760416716337204,
+          "local_max_m_assuming_meter_units": 1.0205989943323233,
+          "edge_stretch_p99": 1.2873308229880962,
+          "edge_stretch_max": 2.811207951141336,
+          "edge_compression_p01": 0.6488847879779824,
+          "edge_compression_min": 0.18729205409250432
+        },
+        {
+          "time_s": 0.9312500059604645,
+          "local_max_m_assuming_meter_units": 1.019330052498913,
+          "edge_stretch_p99": 1.287022552034462,
+          "edge_stretch_max": 2.8404126684088404,
+          "edge_compression_p01": 0.6449841048678026,
+          "edge_compression_min": 0.18375500114904808
+        },
+        {
+          "time_s": 1.0864583402872086,
+          "local_max_m_assuming_meter_units": 0.9620640718816416,
+          "edge_stretch_p99": 1.290829768817051,
+          "edge_stretch_max": 3.0044501881693817,
+          "edge_compression_p01": 0.6563563809565505,
+          "edge_compression_min": 0.22921360886836617
+        },
+        {
+          "time_s": 1.2416666746139526,
+          "local_max_m_assuming_meter_units": 0.773819569726192,
+          "edge_stretch_p99": 1.2891657591001369,
+          "edge_stretch_max": 3.0223627587773922,
+          "edge_compression_p01": 0.6723199873618321,
+          "edge_compression_min": 0.407041092817477
+        },
+        {
+          "time_s": 1.3968750089406967,
+          "local_max_m_assuming_meter_units": 1.1654659962657845,
+          "edge_stretch_p99": 1.4074782751287715,
+          "edge_stretch_max": 2.981600309324808,
+          "edge_compression_p01": 0.6405778057866602,
+          "edge_compression_min": 0.0815717698959611
+        },
+        {
+          "time_s": 1.5520833432674408,
+          "local_max_m_assuming_meter_units": 1.2245103296385693,
+          "edge_stretch_p99": 1.4751244715701102,
+          "edge_stretch_max": 2.924775689799698,
+          "edge_compression_p01": 0.6363657066640122,
+          "edge_compression_min": 0.10767103786997313
+        },
+        {
+          "time_s": 1.7072916775941849,
+          "local_max_m_assuming_meter_units": 1.2348407593080297,
+          "edge_stretch_p99": 1.4811212772016369,
+          "edge_stretch_max": 2.8820704041297787,
+          "edge_compression_p01": 0.6414335156228607,
+          "edge_compression_min": 0.11319606400529476
+        },
+        {
+          "time_s": 1.862500011920929,
+          "local_max_m_assuming_meter_units": 1.236775805690218,
+          "edge_stretch_p99": 1.485330961987175,
+          "edge_stretch_max": 2.851015010253612,
+          "edge_compression_p01": 0.6434518997651633,
+          "edge_compression_min": 0.11696319363354633
+        },
+        {
+          "time_s": 2.017708346247673,
+          "local_max_m_assuming_meter_units": 1.2406361048732937,
+          "edge_stretch_p99": 1.4820607563311308,
+          "edge_stretch_max": 2.8499732852340918,
+          "edge_compression_p01": 0.6453961970748083,
+          "edge_compression_min": 0.11708206850806822
+        },
+        {
+          "time_s": 2.172916680574417,
+          "local_max_m_assuming_meter_units": 1.2425929104254938,
+          "edge_stretch_p99": 1.475180227052052,
+          "edge_stretch_max": 2.850220917927108,
+          "edge_compression_p01": 0.6463025419886727,
+          "edge_compression_min": 0.11501015436350323
+        },
+        {
+          "time_s": 2.328125014901161,
+          "local_max_m_assuming_meter_units": 1.2351553511805893,
+          "edge_stretch_p99": 1.4789175311766445,
+          "edge_stretch_max": 2.850941691177247,
+          "edge_compression_p01": 0.6466465969921937,
+          "edge_compression_min": 0.11279544353419395
+        },
+        {
+          "time_s": 2.4833333492279053,
+          "local_max_m_assuming_meter_units": 1.2328308566323603,
+          "edge_stretch_p99": 1.4792513420612263,
+          "edge_stretch_max": 2.8513557815866237,
+          "edge_compression_p01": 0.6467449538218292,
+          "edge_compression_min": 0.1118395617000663
         }
       ]
     }

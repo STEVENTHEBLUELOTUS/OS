@@ -4,9 +4,9 @@
  "samples_per_clip": 17,
  "files": [
   {
-   "path": "/tmp/claude-0/s/803713629754/scratchpad/neural/fight/final/PR_FLAG_V926.glb",
-   "bytes": 46853256,
-   "sha256": "17acb46369cf54f92bec5e44d079aed55cbee1107bdbb58bdb5452de4ea0f991",
+   "path": "/tmp/claude-0/s/803713629754/scratchpad/neural/fight/final3/PR_FLAG_V926.glb",
+   "bytes": 47849264,
+   "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
    "imported": true,
    "error": null,
    "triangles": 10000,
@@ -357,6 +357,51 @@
      "error": null
     },
     {
+     "name": "Sport_Baseball_Pitch_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 71.5999984741211,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.9313425260346668,
+     "error": null
+    },
+    {
+     "name": "Sport_Baseball_Swing_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 59.599998474121094,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.7337608600421984,
+     "error": null
+    },
+    {
+     "name": "Sport_Basketball_Dribble_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 72.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.2057885722202539,
+     "error": null
+    },
+    {
+     "name": "Sport_Basketball_Shot_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 83.5999984741211,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.7512693897475063,
+     "error": null
+    },
+    {
+     "name": "Sport_Soccer_Kick_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 59.599998474121094,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 2.4544532684656635,
+     "error": null
+    },
+    {
      "name": "Walking_SmartRigArmature",
      "frame_start": 0.0,
      "frame_end": 24.799999237060547,
@@ -388,9 +433,9 @@
    ]
   },
   {
-   "path": "/tmp/claude-0/s/803713629754/scratchpad/neural/fight/final/LEO_V926.glb",
-   "bytes": 10529704,
-   "sha256": "3aab9d085ef2e470676331870a1dc69fa418f05b27b324a6b423ddf280b4dece",
+   "path": "/tmp/claude-0/s/803713629754/scratchpad/neural/fight/final3/LEO_V926.glb",
+   "bytes": 11525376,
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
    "imported": true,
    "error": null,
    "triangles": 4286,
@@ -900,6 +945,51 @@
      "frames_sampled": 17,
      "nan_vertices": 0,
      "max_displacement_m": 0.09669026778790389,
+     "error": null
+    },
+    {
+     "name": "Sport_Baseball_Pitch_Armature",
+     "frame_start": 0.0,
+     "frame_end": 71.5999984741211,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.0812345256628446,
+     "error": null
+    },
+    {
+     "name": "Sport_Baseball_Swing_Armature",
+     "frame_start": 0.0,
+     "frame_end": 59.599998474121094,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.7473618024272441,
+     "error": null
+    },
+    {
+     "name": "Sport_Basketball_Dribble_Armature",
+     "frame_start": 0.0,
+     "frame_end": 72.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.20077824030760144,
+     "error": null
+    },
+    {
+     "name": "Sport_Basketball_Shot_Armature",
+     "frame_start": 0.0,
+     "frame_end": 83.5999984741211,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.7850990589186814,
+     "error": null
+    },
+    {
+     "name": "Sport_Soccer_Kick_Armature",
+     "frame_start": 0.0,
+     "frame_end": 59.599998474121094,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 2.533714958721219,
      "error": null
     },
     {

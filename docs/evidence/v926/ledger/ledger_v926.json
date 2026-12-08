@@ -1,0 +1,1807 @@
+{
+ "schema": "edon.cert_ledger.1",
+ "target": 4000,
+ "clips_listed": 112,
+ "tier1": 65,
+ "tier2": 0,
+ "tier3": 0,
+ "tier1_progress_pct": 1.62,
+ "per_source": {
+  "original": {
+   "clips": 62,
+   "tier1": 42
+  },
+  "fight": {
+   "clips": 10,
+   "tier1": 5
+  },
+  "mixamo": {
+   "clips": 30,
+   "tier1": 14
+  },
+  "sport": {
+   "clips": 10,
+   "tier1": 4
+  }
+ },
+ "definition": "Tier 1 = Blender acceptance (file) + 0 Khronos errors (file) + V9.2 SCREEN_PASS (clip); lab clips also need their lab gates and the export round trip",
+ "rows": [
+  {
+   "file": "PR_FLAG_V926",
+   "glb": "PR_FLAG_V926.glb",
+   "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
+   "clip": "Running",
+   "source": "original",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "PR_FLAG_V926",
+   "glb": "PR_FLAG_V926.glb",
+   "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
+   "clip": "Walking",
+   "source": "original",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "PR_FLAG_V926",
+   "glb": "PR_FLAG_V926.glb",
+   "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
+   "clip": "_360_Power_Spin_Jump",
+   "source": "original",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "PR_FLAG_V926",
+   "glb": "PR_FLAG_V926.glb",
+   "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
+   "clip": "Alert",
+   "source": "original",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "PR_FLAG_V926",
+   "glb": "PR_FLAG_V926.glb",
+   "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
+   "clip": "Alert_Quick_Turn_Right",
+   "source": "original",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "PR_FLAG_V926",
+   "glb": "PR_FLAG_V926.glb",
+   "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
+   "clip": "Arise",
+   "source": "original",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "PR_FLAG_V926",
+   "glb": "PR_FLAG_V926.glb",
+   "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
+   "clip": "Arm_Circle_Shuffle",
+   "source": "original",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "PR_FLAG_V926",
+   "glb": "PR_FLAG_V926.glb",
+   "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
+   "clip": "BackLeft_run_inplace",
+   "source": "original",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "PR_FLAG_V926",
+   "glb": "PR_FLAG_V926.glb",
+   "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
+   "clip": "Back_Jump",
+   "source": "original",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "PR_FLAG_V926",
+   "glb": "PR_FLAG_V926.glb",
+   "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
+   "clip": "Back_Jump_inplace",
+   "source": "original",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "PR_FLAG_V926",
+   "glb": "PR_FLAG_V926.glb",
+   "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
+   "clip": "Backflip",
+   "source": "original",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "PR_FLAG_V926",
+   "glb": "PR_FLAG_V926.glb",
+   "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
+   "clip": "Backflip_Jump",
+   "source": "original",
+   "tier1": false,
+   "tier1_reasons": [
+    "deformation screen FLAGGED (edge_compression_p01_below_0.35x)"
+   ],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "PR_FLAG_V926",
+   "glb": "PR_FLAG_V926.glb",
+   "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
+   "clip": "Backflip_Sweep_Kick",
+   "source": "original",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "PR_FLAG_V926",
+   "glb": "PR_FLAG_V926.glb",
+   "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
+   "clip": "Backflip_Sweep_Kick_inplace",
+   "source": "original",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "PR_FLAG_V926",
+   "glb": "PR_FLAG_V926.glb",
+   "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
+   "clip": "Backflip_and_Hooks",
+   "source": "original",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "PR_FLAG_V926",
+   "glb": "PR_FLAG_V926.glb",
+   "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
+   "clip": "Backflip_and_Rise",
+   "source": "original",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "PR_FLAG_V926",
+   "glb": "PR_FLAG_V926.glb",
+   "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
+   "clip": "Backflip_inplace",
+   "source": "original",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "PR_FLAG_V926",
+   "glb": "PR_FLAG_V926.glb",
+   "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
+   "clip": "air_squat",
+   "source": "original",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "PR_FLAG_V926",
+   "glb": "PR_FLAG_V926.glb",
+   "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
+   "clip": "baseball_pitching",
+   "source": "original",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "PR_FLAG_V926",
+   "glb": "PR_FLAG_V926.glb",
+   "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
+   "clip": "Fight_Wing_Chun",
+   "source": "fight",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "PR_FLAG_V926",
+   "glb": "PR_FLAG_V926.glb",
+   "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
+   "clip": "Fight_Boxing",
+   "source": "fight",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "PR_FLAG_V926",
+   "glb": "PR_FLAG_V926.glb",
+   "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
+   "clip": "Fight_Muay_Thai",
+   "source": "fight",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "PR_FLAG_V926",
+   "glb": "PR_FLAG_V926.glb",
+   "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
+   "clip": "Fight_Karate",
+   "source": "fight",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "PR_FLAG_V926",
+   "glb": "PR_FLAG_V926.glb",
+   "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
+   "clip": "Fight_Kickboxing_Taekwondo",
+   "source": "fight",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "PR_FLAG_V926",
+   "glb": "PR_FLAG_V926.glb",
+   "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
+   "clip": "Mixamo_Body_Block",
+   "source": "mixamo",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "PR_FLAG_V926",
+   "glb": "PR_FLAG_V926.glb",
+   "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
+   "clip": "Mixamo_Center_Block",
+   "source": "mixamo",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "PR_FLAG_V926",
+   "glb": "PR_FLAG_V926.glb",
+   "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
+   "clip": "Mixamo_Drop_Kick",
+   "source": "mixamo",
+   "tier1": false,
+   "tier1_reasons": [
+    "deformation screen FLAGGED (edge_compression_p01_below_0.35x)"
+   ],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "PR_FLAG_V926",
+   "glb": "PR_FLAG_V926.glb",
+   "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
+   "clip": "Mixamo_Excited",
+   "source": "mixamo",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "PR_FLAG_V926",
+   "glb": "PR_FLAG_V926.glb",
+   "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
+   "clip": "Mixamo_Flying_Knee_Punch_Combo",
+   "source": "mixamo",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "PR_FLAG_V926",
+   "glb": "PR_FLAG_V926.glb",
+   "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
+   "clip": "Mixamo_Goalkeeper_Catch",
+   "source": "mixamo",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "PR_FLAG_V926",
+   "glb": "PR_FLAG_V926.glb",
+   "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
+   "clip": "Mixamo_Goalkeeper_Catch_1",
+   "source": "mixamo",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "PR_FLAG_V926",
+   "glb": "PR_FLAG_V926.glb",
+   "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
+   "clip": "Mixamo_Golf_Pre_Putt",
+   "source": "mixamo",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "PR_FLAG_V926",
+   "glb": "PR_FLAG_V926.glb",
+   "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
+   "clip": "Mixamo_Illegal_Elbow_Punch",
+   "source": "mixamo",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "PR_FLAG_V926",
+   "glb": "PR_FLAG_V926.glb",
+   "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
+   "clip": "Mixamo_Jump",
+   "source": "mixamo",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "PR_FLAG_V926",
+   "glb": "PR_FLAG_V926.glb",
+   "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
+   "clip": "Mixamo_Opening_Door_Inwards",
+   "source": "mixamo",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "PR_FLAG_V926",
+   "glb": "PR_FLAG_V926.glb",
+   "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
+   "clip": "Mixamo_Punching",
+   "source": "mixamo",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "PR_FLAG_V926",
+   "glb": "PR_FLAG_V926.glb",
+   "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
+   "clip": "Mixamo_Stand_To_Cover",
+   "source": "mixamo",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "PR_FLAG_V926",
+   "glb": "PR_FLAG_V926.glb",
+   "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
+   "clip": "Mixamo_Start_Walking",
+   "source": "mixamo",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "PR_FLAG_V926",
+   "glb": "PR_FLAG_V926.glb",
+   "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
+   "clip": "Mixamo_Talking_On_Phone",
+   "source": "mixamo",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "PR_FLAG_V926",
+   "glb": "PR_FLAG_V926.glb",
+   "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
+   "clip": "Sport_Soccer_Kick",
+   "source": "sport",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "PR_FLAG_V926",
+   "glb": "PR_FLAG_V926.glb",
+   "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
+   "clip": "Sport_Basketball_Dribble",
+   "source": "sport",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "PR_FLAG_V926",
+   "glb": "PR_FLAG_V926.glb",
+   "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
+   "clip": "Sport_Basketball_Shot",
+   "source": "sport",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "PR_FLAG_V926",
+   "glb": "PR_FLAG_V926.glb",
+   "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
+   "clip": "Sport_Baseball_Pitch",
+   "source": "sport",
+   "tier1": false,
+   "tier1_reasons": [
+    "lab gates failed: S2_hold, S4_launch_consistency"
+   ],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "PR_FLAG_V926",
+   "glb": "PR_FLAG_V926.glb",
+   "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
+   "clip": "Sport_Baseball_Swing",
+   "source": "sport",
+   "tier1": false,
+   "tier1_reasons": [
+    "lab gates failed: S2_hold"
+   ],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "A_TPose",
+   "source": "original",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Crouch_Fwd_Loop",
+   "source": "original",
+   "tier1": false,
+   "tier1_reasons": [
+    "deformation screen FLAGGED (edge_compression_p01_below_0.35x)"
+   ],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Crouch_Idle_Loop",
+   "source": "original",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Dance_Loop",
+   "source": "original",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Death01",
+   "source": "original",
+   "tier1": false,
+   "tier1_reasons": [
+    "deformation screen FLAGGED (edge_stretch_p99_above_2x)"
+   ],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Driving_Loop",
+   "source": "original",
+   "tier1": false,
+   "tier1_reasons": [
+    "deformation screen FLAGGED (edge_stretch_p99_above_2x)"
+   ],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Fixing_Kneeling",
+   "source": "original",
+   "tier1": false,
+   "tier1_reasons": [
+    "deformation screen FLAGGED (edge_stretch_p99_above_2x)"
+   ],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Hit_Chest",
+   "source": "original",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Hit_Head",
+   "source": "original",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Idle_Loop",
+   "source": "original",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Idle_Talking_Loop",
+   "source": "original",
+   "tier1": false,
+   "tier1_reasons": [
+    "deformation screen FLAGGED (edge_stretch_p99_above_2x)"
+   ],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Idle_Torch_Loop",
+   "source": "original",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Interact",
+   "source": "original",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Jog_Fwd_Loop",
+   "source": "original",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Jump_Land",
+   "source": "original",
+   "tier1": false,
+   "tier1_reasons": [
+    "deformation screen FLAGGED (edge_compression_p01_below_0.35x, edge_stretch_p99_above_2x)"
+   ],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Jump_Loop",
+   "source": "original",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Jump_Start",
+   "source": "original",
+   "tier1": false,
+   "tier1_reasons": [
+    "deformation screen FLAGGED (edge_compression_p01_below_0.35x)"
+   ],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "PickUp_Table",
+   "source": "original",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Pistol_Aim_Down",
+   "source": "original",
+   "tier1": false,
+   "tier1_reasons": [
+    "deformation screen FLAGGED (edge_stretch_p99_above_2x, no_detected_body_local_temporal_motion)"
+   ],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Pistol_Aim_Neutral",
+   "source": "original",
+   "tier1": false,
+   "tier1_reasons": [
+    "deformation screen FLAGGED (edge_stretch_p99_above_2x, no_detected_body_local_temporal_motion)"
+   ],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Pistol_Aim_Up",
+   "source": "original",
+   "tier1": false,
+   "tier1_reasons": [
+    "deformation screen FLAGGED (edge_stretch_p99_above_2x, no_detected_body_local_temporal_motion)"
+   ],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Pistol_Idle_Loop",
+   "source": "original",
+   "tier1": false,
+   "tier1_reasons": [
+    "deformation screen FLAGGED (edge_stretch_p99_above_2x)"
+   ],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Pistol_Reload",
+   "source": "original",
+   "tier1": false,
+   "tier1_reasons": [
+    "deformation screen FLAGGED (edge_stretch_p99_above_2x)"
+   ],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Pistol_Shoot",
+   "source": "original",
+   "tier1": false,
+   "tier1_reasons": [
+    "deformation screen FLAGGED (edge_stretch_p99_above_2x)"
+   ],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Punch_Cross",
+   "source": "original",
+   "tier1": false,
+   "tier1_reasons": [
+    "deformation screen FLAGGED (edge_stretch_p99_above_2x)"
+   ],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Punch_Jab",
+   "source": "original",
+   "tier1": false,
+   "tier1_reasons": [
+    "deformation screen FLAGGED (edge_stretch_p99_above_2x)"
+   ],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Push_Loop",
+   "source": "original",
+   "tier1": false,
+   "tier1_reasons": [
+    "deformation screen FLAGGED (edge_stretch_p99_above_2x)"
+   ],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Roll",
+   "source": "original",
+   "tier1": false,
+   "tier1_reasons": [
+    "deformation screen FLAGGED (edge_compression_p01_below_0.35x, edge_stretch_p99_above_2x)"
+   ],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Sitting_Enter",
+   "source": "original",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Sitting_Exit",
+   "source": "original",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Sitting_Idle_Loop",
+   "source": "original",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Sitting_Talking_Loop",
+   "source": "original",
+   "tier1": false,
+   "tier1_reasons": [
+    "deformation screen FLAGGED (edge_stretch_p99_above_2x)"
+   ],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Spell_Simple_Enter",
+   "source": "original",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Spell_Simple_Exit",
+   "source": "original",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Spell_Simple_Idle_Loop",
+   "source": "original",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Spell_Simple_Shoot",
+   "source": "original",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Sprint_Loop",
+   "source": "original",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Swim_Fwd_Loop",
+   "source": "original",
+   "tier1": false,
+   "tier1_reasons": [
+    "deformation screen FLAGGED (edge_compression_p01_below_0.35x, edge_stretch_p99_above_2x)"
+   ],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Swim_Idle_Loop",
+   "source": "original",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Sword_Attack",
+   "source": "original",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Sword_Idle",
+   "source": "original",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Walk_Formal_Loop",
+   "source": "original",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Walk_Loop",
+   "source": "original",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Fight_Wing_Chun",
+   "source": "fight",
+   "tier1": false,
+   "tier1_reasons": [
+    "deformation screen FLAGGED (edge_compression_p01_below_0.35x, edge_stretch_p99_above_2x)"
+   ],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Fight_Boxing",
+   "source": "fight",
+   "tier1": false,
+   "tier1_reasons": [
+    "deformation screen FLAGGED (edge_stretch_p99_above_2x)"
+   ],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Fight_Muay_Thai",
+   "source": "fight",
+   "tier1": false,
+   "tier1_reasons": [
+    "deformation screen FLAGGED (edge_stretch_p99_above_2x)"
+   ],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Fight_Karate",
+   "source": "fight",
+   "tier1": false,
+   "tier1_reasons": [
+    "deformation screen FLAGGED (edge_stretch_p99_above_2x)"
+   ],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Fight_Kickboxing_Taekwondo",
+   "source": "fight",
+   "tier1": false,
+   "tier1_reasons": [
+    "deformation screen FLAGGED (edge_compression_p01_below_0.35x, edge_stretch_p99_above_2x)"
+   ],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Mixamo_Body_Block",
+   "source": "mixamo",
+   "tier1": false,
+   "tier1_reasons": [
+    "deformation screen FLAGGED (edge_stretch_p99_above_2x)"
+   ],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Mixamo_Center_Block",
+   "source": "mixamo",
+   "tier1": false,
+   "tier1_reasons": [
+    "deformation screen FLAGGED (edge_stretch_p99_above_2x)"
+   ],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Mixamo_Drop_Kick",
+   "source": "mixamo",
+   "tier1": false,
+   "tier1_reasons": [
+    "deformation screen FLAGGED (edge_compression_p01_below_0.35x, edge_stretch_p99_above_2x)"
+   ],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Mixamo_Excited",
+   "source": "mixamo",
+   "tier1": false,
+   "tier1_reasons": [
+    "deformation screen FLAGGED (edge_stretch_p99_above_2x)"
+   ],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Mixamo_Flying_Knee_Punch_Combo",
+   "source": "mixamo",
+   "tier1": false,
+   "tier1_reasons": [
+    "deformation screen FLAGGED (edge_compression_p01_below_0.35x, edge_stretch_p99_above_2x)"
+   ],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Mixamo_Goalkeeper_Catch",
+   "source": "mixamo",
+   "tier1": false,
+   "tier1_reasons": [
+    "deformation screen FLAGGED (edge_stretch_p99_above_2x)"
+   ],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Mixamo_Goalkeeper_Catch_1",
+   "source": "mixamo",
+   "tier1": false,
+   "tier1_reasons": [
+    "deformation screen FLAGGED (edge_stretch_p99_above_2x)"
+   ],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Mixamo_Golf_Pre_Putt",
+   "source": "mixamo",
+   "tier1": false,
+   "tier1_reasons": [
+    "deformation screen FLAGGED (edge_compression_p01_below_0.35x, edge_stretch_p99_above_2x)"
+   ],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Mixamo_Illegal_Elbow_Punch",
+   "source": "mixamo",
+   "tier1": false,
+   "tier1_reasons": [
+    "deformation screen FLAGGED (edge_stretch_p99_above_2x)"
+   ],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Mixamo_Jump",
+   "source": "mixamo",
+   "tier1": false,
+   "tier1_reasons": [
+    "deformation screen FLAGGED (edge_compression_p01_below_0.35x, edge_stretch_p99_above_2x)"
+   ],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Mixamo_Opening_Door_Inwards",
+   "source": "mixamo",
+   "tier1": false,
+   "tier1_reasons": [
+    "deformation screen FLAGGED (edge_stretch_p99_above_2x)"
+   ],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Mixamo_Punching",
+   "source": "mixamo",
+   "tier1": false,
+   "tier1_reasons": [
+    "deformation screen FLAGGED (edge_stretch_p99_above_2x)"
+   ],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Mixamo_Stand_To_Cover",
+   "source": "mixamo",
+   "tier1": false,
+   "tier1_reasons": [
+    "deformation screen FLAGGED (edge_stretch_p99_above_2x)"
+   ],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Mixamo_Start_Walking",
+   "source": "mixamo",
+   "tier1": false,
+   "tier1_reasons": [
+    "deformation screen FLAGGED (edge_stretch_p99_above_2x)"
+   ],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Mixamo_Talking_On_Phone",
+   "source": "mixamo",
+   "tier1": false,
+   "tier1_reasons": [
+    "deformation screen FLAGGED (edge_stretch_p99_above_2x)"
+   ],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Sport_Soccer_Kick",
+   "source": "sport",
+   "tier1": false,
+   "tier1_reasons": [
+    "deformation screen FLAGGED (edge_compression_p01_below_0.35x, edge_stretch_p99_above_2x)"
+   ],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Sport_Basketball_Dribble",
+   "source": "sport",
+   "tier1": true,
+   "tier1_reasons": [],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Sport_Basketball_Shot",
+   "source": "sport",
+   "tier1": false,
+   "tier1_reasons": [
+    "deformation screen FLAGGED (edge_stretch_p99_above_2x)",
+    "lab gates failed: S4_launch_consistency"
+   ],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Sport_Baseball_Pitch",
+   "source": "sport",
+   "tier1": false,
+   "tier1_reasons": [
+    "deformation screen FLAGGED (edge_stretch_p99_above_2x)",
+    "lab gates failed: S2_hold, S4_launch_consistency"
+   ],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "LEO_V926",
+   "glb": "LEO_V926.glb",
+   "sha256": "270a9da22cd85c7f8f7df986735b181207374c2297fa984d16b19466d24ba07c",
+   "clip": "Sport_Baseball_Swing",
+   "source": "sport",
+   "tier1": false,
+   "tier1_reasons": [
+    "deformation screen FLAGGED (edge_stretch_p99_above_2x)",
+    "lab gates failed: S2_hold, S3_prop_body_overlap_max_m"
+   ],
+   "tier2": null,
+   "tier3": null,
+   "khronos": {
+    "errors": 0,
+    "warnings": 0
+   }
+  }
+ ]
+}

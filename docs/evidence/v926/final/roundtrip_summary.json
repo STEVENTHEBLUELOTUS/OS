@@ -1,8 +1,8 @@
 {
  "schema": "edon.fight_lab.roundtrip_summary.1",
- "clips": 40,
- "passed": 40,
- "worst_m": 8.082566761046628e-06,
+ "clips": 50,
+ "passed": 50,
+ "worst_m": 1.0449853643581687e-05,
  "rows": [
   {
    "file": "PR_FLAG_V926.glb",
@@ -141,6 +141,42 @@
   },
   {
    "file": "PR_FLAG_V926.glb",
+   "clip": "Sport_Baseball_Pitch_SmartRigArmature",
+   "frames_compared": 6,
+   "max_vertex_error_m": 9.935398812104405e-06,
+   "tolerance_m": 0.0001,
+   "mesh_names_match": true,
+   "passed": true
+  },
+  {
+   "file": "PR_FLAG_V926.glb",
+   "clip": "Sport_Baseball_Swing_SmartRigArmature",
+   "frames_compared": 6,
+   "max_vertex_error_m": 1.0449853643581687e-05,
+   "tolerance_m": 0.0001,
+   "mesh_names_match": true,
+   "passed": true
+  },
+  {
+   "file": "PR_FLAG_V926.glb",
+   "clip": "Sport_Basketball_Dribble_SmartRigArmature",
+   "frames_compared": 6,
+   "max_vertex_error_m": 8.15919881283112e-06,
+   "tolerance_m": 0.0001,
+   "mesh_names_match": true,
+   "passed": true
+  },
+  {
+   "file": "PR_FLAG_V926.glb",
+   "clip": "Sport_Basketball_Shot_SmartRigArmature",
+   "frames_compared": 6,
+   "max_vertex_error_m": 6.848280299518376e-06,
+   "tolerance_m": 0.0001,
+   "mesh_names_match": true,
+   "passed": true
+  },
+  {
+   "file": "PR_FLAG_V926.glb",
    "clip": "Fight_Boxing_SmartRigArmature",
    "frames_compared": 8,
    "max_vertex_error_m": 6.512115388197453e-06,
@@ -171,6 +207,15 @@
    "clip": "Fight_Muay_Thai_SmartRigArmature",
    "frames_compared": 8,
    "max_vertex_error_m": 6.687849649778357e-06,
+   "tolerance_m": 0.0001,
+   "mesh_names_match": true,
+   "passed": true
+  },
+  {
+   "file": "PR_FLAG_V926.glb",
+   "clip": "Sport_Soccer_Kick_SmartRigArmature",
+   "frames_compared": 6,
+   "max_vertex_error_m": 5.73154526231062e-06,
    "tolerance_m": 0.0001,
    "mesh_names_match": true,
    "passed": true
@@ -321,6 +366,42 @@
   },
   {
    "file": "LEO_V926.glb",
+   "clip": "Sport_Baseball_Pitch_Armature",
+   "frames_compared": 6,
+   "max_vertex_error_m": 6.990852427827589e-07,
+   "tolerance_m": 0.0001,
+   "mesh_names_match": true,
+   "passed": true
+  },
+  {
+   "file": "LEO_V926.glb",
+   "clip": "Sport_Baseball_Swing_Armature",
+   "frames_compared": 6,
+   "max_vertex_error_m": 6.440767291992278e-07,
+   "tolerance_m": 0.0001,
+   "mesh_names_match": true,
+   "passed": true
+  },
+  {
+   "file": "LEO_V926.glb",
+   "clip": "Sport_Basketball_Dribble_Armature",
+   "frames_compared": 6,
+   "max_vertex_error_m": 7.183534383701255e-07,
+   "tolerance_m": 0.0001,
+   "mesh_names_match": true,
+   "passed": true
+  },
+  {
+   "file": "LEO_V926.glb",
+   "clip": "Sport_Basketball_Shot_Armature",
+   "frames_compared": 6,
+   "max_vertex_error_m": 8.365910561636995e-07,
+   "tolerance_m": 0.0001,
+   "mesh_names_match": true,
+   "passed": true
+  },
+  {
+   "file": "LEO_V926.glb",
    "clip": "Fight_Boxing_Armature",
    "frames_compared": 8,
    "max_vertex_error_m": 8.107108180900058e-07,
@@ -351,6 +432,15 @@
    "clip": "Fight_Muay_Thai_Armature",
    "frames_compared": 8,
    "max_vertex_error_m": 6.951036326893291e-07,
+   "tolerance_m": 0.0001,
+   "mesh_names_match": true,
+   "passed": true
+  },
+  {
+   "file": "LEO_V926.glb",
+   "clip": "Sport_Soccer_Kick_Armature",
+   "frames_compared": 6,
+   "max_vertex_error_m": 1.217281006259934e-06,
    "tolerance_m": 0.0001,
    "mesh_names_match": true,
    "passed": true

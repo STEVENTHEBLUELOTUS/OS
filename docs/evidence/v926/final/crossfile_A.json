@@ -93,8 +93,8 @@
   }
  },
  "b": {
-  "path": "/tmp/claude-0/s/803713629754/scratchpad/neural/fight/final/PR_FLAG_V926.glb",
-  "sha256": "17acb46369cf54f92bec5e44d079aed55cbee1107bdbb58bdb5452de4ea0f991",
+  "path": "/tmp/claude-0/s/803713629754/scratchpad/neural/fight/final3/PR_FLAG_V926.glb",
+  "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
   "armatures": 1,
   "meshes": {
    "Mesh_0": 11047
@@ -256,6 +256,26 @@
     "frame_start": 0.0,
     "frame_end": 15.199999809265137
    },
+   "Sport_Baseball_Pitch_SmartRigArmature": {
+    "frame_start": 0.0,
+    "frame_end": 71.5999984741211
+   },
+   "Sport_Baseball_Swing_SmartRigArmature": {
+    "frame_start": 0.0,
+    "frame_end": 59.599998474121094
+   },
+   "Sport_Basketball_Dribble_SmartRigArmature": {
+    "frame_start": 0.0,
+    "frame_end": 72.0
+   },
+   "Sport_Basketball_Shot_SmartRigArmature": {
+    "frame_start": 0.0,
+    "frame_end": 83.5999984741211
+   },
+   "Sport_Soccer_Kick_SmartRigArmature": {
+    "frame_start": 0.0,
+    "frame_end": 59.599998474121094
+   },
    "Walking_SmartRigArmature": {
     "frame_start": 0.0,
     "frame_end": 24.799999237060547
@@ -284,7 +304,12 @@
   "Mixamo_Punching_SmartRigArmature",
   "Mixamo_Stand_To_Cover_SmartRigArmature",
   "Mixamo_Start_Walking_SmartRigArmature",
-  "Mixamo_Talking_On_Phone_SmartRigArmature"
+  "Mixamo_Talking_On_Phone_SmartRigArmature",
+  "Sport_Baseball_Pitch_SmartRigArmature",
+  "Sport_Baseball_Swing_SmartRigArmature",
+  "Sport_Basketball_Dribble_SmartRigArmature",
+  "Sport_Basketball_Shot_SmartRigArmature",
+  "Sport_Soccer_Kick_SmartRigArmature"
  ],
  "allow_extra_clips_in_b": true,
  "max_vertex_error_m": 0.0,

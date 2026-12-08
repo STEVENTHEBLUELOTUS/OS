@@ -1252,6 +1252,108 @@
      "min_compression": 0.5258879257459207
     }
    }
+  },
+  "Sport_Soccer_Kick": {
+   "status": "FLAGGED",
+   "flagged_parts": [
+    "LeoV16#4"
+   ],
+   "error_parts": [],
+   "flags": [
+    "edge_compression_p01_below_0.35x",
+    "edge_stretch_p99_above_2x"
+   ],
+   "parts_seen": 15,
+   "peak_edge_stretch_p99": 2.2272965740974406,
+   "min_edge_compression_p01": 0.09786394657282575,
+   "worst_samples": {
+    "LeoV16#4": {
+     "max_stretch_time_s": 1.5520833432674408,
+     "max_stretch": 2.2272965740974406,
+     "min_compression_time_s": 1.5520833432674408,
+     "min_compression": 0.09786394657282575
+    }
+   }
+  },
+  "Sport_Basketball_Dribble": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 15,
+   "peak_edge_stretch_p99": 1.738980009725371,
+   "min_edge_compression_p01": 0.5836519711634077,
+   "worst_samples": {}
+  },
+  "Sport_Basketball_Shot": {
+   "status": "FLAGGED",
+   "flagged_parts": [
+    "LeoV16#2"
+   ],
+   "error_parts": [],
+   "flags": [
+    "edge_stretch_p99_above_2x"
+   ],
+   "parts_seen": 15,
+   "peak_edge_stretch_p99": 2.5895802893859563,
+   "min_edge_compression_p01": 0.3801507054368581,
+   "worst_samples": {
+    "LeoV16#2": {
+     "max_stretch_time_s": 2.394791677594185,
+     "max_stretch": 2.5895802893859563,
+     "min_compression_time_s": 1.9593750089406967,
+     "min_compression": 0.3801507054368581
+    }
+   }
+  },
+  "Sport_Baseball_Pitch": {
+   "status": "FLAGGED",
+   "flagged_parts": [
+    "LeoV16#2",
+    "LeoV16#4"
+   ],
+   "error_parts": [],
+   "flags": [
+    "edge_stretch_p99_above_2x"
+   ],
+   "parts_seen": 15,
+   "peak_edge_stretch_p99": 2.1509682041460683,
+   "min_edge_compression_p01": 0.3827334998471418,
+   "worst_samples": {
+    "LeoV16#2": {
+     "max_stretch_time_s": 1.8645833432674408,
+     "max_stretch": 2.1509682041460683,
+     "min_compression_time_s": 2.796875014901161,
+     "min_compression": 0.3827334998471418
+    },
+    "LeoV16#4": {
+     "max_stretch_time_s": 1.3052083402872086,
+     "max_stretch": 2.0581274881888283,
+     "min_compression_time_s": 1.3052083402872086,
+     "min_compression": 0.7113813604528327
+    }
+   }
+  },
+  "Sport_Baseball_Swing": {
+   "status": "FLAGGED",
+   "flagged_parts": [
+    "LeoV16#2"
+   ],
+   "error_parts": [],
+   "flags": [
+    "edge_stretch_p99_above_2x"
+   ],
+   "parts_seen": 15,
+   "peak_edge_stretch_p99": 2.4681482141683824,
+   "min_edge_compression_p01": 0.36755406698389465,
+   "worst_samples": {
+    "LeoV16#2": {
+     "max_stretch_time_s": 1.7072916775941849,
+     "max_stretch": 2.4681482141683824,
+     "min_compression_time_s": 2.4833333492279053,
+     "min_compression": 0.36755406698389465
+    }
+   }
   }
  },
  "parts": [
@@ -1272,8 +1374,8 @@
   "Pendant#0"
  ],
  "counts": {
-  "SCREEN_PASS": 24,
-  "FLAGGED": 39,
+  "SCREEN_PASS": 25,
+  "FLAGGED": 43,
   "ERROR": 0
  },
  "schema": "edon.deformation_screen.multipart.1",

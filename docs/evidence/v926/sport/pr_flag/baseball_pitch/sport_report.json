@@ -1,0 +1,1316 @@
+{
+ "schema": "edon.sport_lab.1",
+ "clip": "baseball_pitch",
+ "clip_name": "Sport_Baseball_Pitch",
+ "synthetic": true,
+ "fps": 60,
+ "frames": 180,
+ "athlete": {
+  "file": "EDON_V9_2_4_PR_FLAG_TANGENTS_65J_19CLIPS.glb",
+  "sha256": "1db193e6fef5c9f061938fd8898e2480c951c5be925c5f90359af2e269cd1258",
+  "reach_m": {
+   "l": 0.46654443774618604,
+   "r": 0.4664873848280343
+  },
+  "leg_m": {
+   "l": 0.690121207650546,
+   "r": 0.6896562934971823
+  }
+ },
+ "props": {
+  "ball": {
+   "kind": "ball",
+   "ball": "baseball",
+   "radius": 0.0366,
+   "restitution": 0.5
+  }
+ },
+ "physics": {
+  "g_m_s2": 9.81,
+  "drag": null,
+  "spin": null,
+  "bat_collision_efficiency_q": 0.2
+ },
+ "events": [
+  {
+   "type": "hold",
+   "limb": "hand_r",
+   "prop": "ball",
+   "lo": 0,
+   "hi": 77
+  },
+  {
+   "type": "hold",
+   "limb": "hand_r",
+   "prop": "ball",
+   "lo": 78,
+   "hi": 86
+  },
+  {
+   "type": "hold",
+   "limb": "hand_l",
+   "prop": "ball",
+   "lo": 0,
+   "hi": 62
+  },
+  {
+   "type": "release",
+   "limb": "hand_r",
+   "prop": "ball",
+   "frame": 86,
+   "ball_speed_m_s": 19.1634760110982,
+   "limb_speed_m_s": 14.326123923400045,
+   "ratio": 1.3376595172262127,
+   "angle_deg": 16.420673451580733,
+   "ratio_limits": [
+    0.85,
+    1.15
+   ],
+   "pass": false,
+   "flight_time_to_plate_s": 0.95,
+   "acceleration_frames": 8,
+   "limb_speed_3cm_patch_m_s": 14.34296921291191,
+   "ratio_3cm_patch": 1.3360884853497939
+  }
+ ],
+ "flights": [
+  {
+   "prop": "ball",
+   "frame": 86,
+   "p0": [
+    0.7856448042392731,
+    -0.18647574722766877,
+    1.2845703315734864
+   ],
+   "v0": [
+    18.70776502772382,
+    0.19629026023965135,
+    4.149675966764751
+   ],
+   "speed_m_s": 19.1634760110982,
+   "bounces": [
+    {
+     "t": 1.081306414613374,
+     "frame": 150.87838487680244,
+     "v_in": [
+      18.70776502772382,
+      0.19629026023965135,
+      -6.457939960592449
+     ],
+     "v_out": [
+      18.70776502772382,
+      0.19629026023965135,
+      3.2289699802962244
+     ]
+    }
+   ],
+   "restitution": 0.5
+  }
+ ],
+ "gates": {
+  "S1_contact": {
+   "value": [],
+   "pass": true
+  },
+  "S2_hold": {
+   "value": [
+    {
+     "limb": "hand_r",
+     "prop": "ball",
+     "frames": [
+      0,
+      77
+     ],
+     "max_gap_m": 0.007,
+     "max_penetration_m": 0.0,
+     "pass": true
+    },
+    {
+     "limb": "hand_r",
+     "prop": "ball",
+     "frames": [
+      78,
+      86
+     ],
+     "max_gap_m": -0.0218,
+     "max_penetration_m": 0.0258,
+     "pass": false
+    },
+    {
+     "limb": "hand_l",
+     "prop": "ball",
+     "frames": [
+      0,
+      62
+     ],
+     "max_gap_m": 0.0048,
+     "max_penetration_m": 0.0,
+     "pass": true
+    }
+   ],
+   "pass": false
+  },
+  "S3_prop_body_overlap_max_m": {
+   "value": 0.0,
+   "worst_frame": 0,
+   "limit": 0.01,
+   "pass": true
+  },
+  "S4_launch_consistency": {
+   "value": [
+    {
+     "type": "release",
+     "limb": "hand_r",
+     "prop": "ball",
+     "frame": 86,
+     "ball_speed_m_s": 19.1635,
+     "limb_speed_m_s": 14.3261,
+     "ratio": 1.3377,
+     "angle_deg": 16.4207,
+     "ratio_limits": [
+      0.85,
+      1.15
+     ],
+     "pass": false,
+     "flight_time_to_plate_s": 0.95,
+     "acceleration_frames": 8,
+     "limb_speed_3cm_patch_m_s": 14.343,
+     "ratio_3cm_patch": 1.3361
+    }
+   ],
+   "pass": false
+  },
+  "S5_ballistics_export": {
+   "value": [
+    {
+     "prop": "ball",
+     "gravity": {
+      "max_error_m": 1.9074540229827473e-06,
+      "worst_index": 153,
+      "triples_checked": 89,
+      "tolerance_m": 0.001,
+      "pass": true
+     },
+     "bounces": {
+      "bounces": 1,
+      "worst_relative_error": 0.0,
+      "tolerance": 0.01,
+      "pass": true
+     },
+     "floor": {
+      "lowest_clearance_m": 0.0065247092783451074,
+      "tolerance_m": 0.002,
+      "pass": true
+     },
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  "S6_outcome": {
+   "plate_front_x_m": 18.5580215805769,
+   "crossing_point": [
+    18.558021580576895,
+    -2.7755575615628914e-17,
+    0.8000000000000016
+   ],
+   "zone": {
+    "half_width_m": 0.2526,
+    "height_m": [
+     0.45,
+     1.1
+    ]
+   },
+   "pass": true,
+   "note": "plate distance 18.44 m from the toe of the pivot foot, as pre-registered"
+  },
+  "S7_planted_foot_slide_max_m": {
+   "value": {
+    "l": 0.0008,
+    "r": 0.0008
+   },
+   "limit": 0.02,
+   "pass": true
+  },
+  "S8_floor_penetration_m": {
+   "value": 0.0008,
+   "lowest_point": {
+    "frame": 82,
+    "bone": "foot_l"
+   },
+   "limit": 0.01,
+   "pass": true
+  },
+  "S9_com_over_support_ratio": {
+   "value": 0.6389,
+   "report_only": true
+  }
+ },
+ "closed_loop_anchor_gap_m": {
+  "hand_r->ball": {
+   "0": 0.003,
+   "1": 0.003,
+   "2": 0.003,
+   "3": 0.003,
+   "4": 0.003,
+   "5": 0.003,
+   "6": 0.003,
+   "7": 0.003,
+   "8": 0.003,
+   "9": 0.003,
+   "10": 0.003,
+   "11": 0.003,
+   "12": 0.003,
+   "13": 0.003,
+   "14": 0.003,
+   "15": 0.003,
+   "16": 0.003,
+   "17": 0.003,
+   "18": 0.003,
+   "19": 0.003,
+   "20": 0.003,
+   "21": 0.003,
+   "22": 0.003,
+   "23": 0.003,
+   "24": 0.003,
+   "25": 0.003,
+   "26": 0.003,
+   "27": 0.003,
+   "28": 0.003,
+   "29": 0.003,
+   "30": 0.003,
+   "31": 0.003,
+   "32": 0.0031,
+   "33": 0.0031,
+   "34": 0.0031,
+   "35": 0.0031,
+   "36": 0.0069,
+   "37": 0.0068,
+   "38": 0.0066,
+   "39": 0.0065,
+   "40": 0.0063,
+   "41": 0.0062,
+   "42": 0.0061,
+   "43": 0.0059,
+   "44": 0.0059,
+   "45": 0.0058,
+   "46": 0.0056,
+   "47": 0.0056,
+   "48": 0.0055,
+   "49": 0.0055,
+   "50": 0.0055,
+   "51": 0.0055,
+   "52": 0.0056,
+   "53": 0.0057,
+   "54": 0.0058,
+   "55": 0.0059,
+   "56": 0.006,
+   "57": 0.0062,
+   "58": 0.0064,
+   "59": 0.0066,
+   "60": 0.0069,
+   "61": 0.0031,
+   "62": 0.003,
+   "63": 0.003,
+   "64": 0.007,
+   "65": 0.0058,
+   "66": 0.0053,
+   "67": 0.0024,
+   "68": 0.0025,
+   "69": 0.0024,
+   "70": 0.0023,
+   "71": 0.0052,
+   "72": 0.0055,
+   "73": 0.0062,
+   "74": 0.0068,
+   "75": 0.0031,
+   "76": 0.0069,
+   "77": 0.0065,
+   "78": 0.0076,
+   "79": 0.0078,
+   "80": 0.008,
+   "81": 0.0072,
+   "82": 0.0079,
+   "83": 0.0115,
+   "84": 0.0088,
+   "85": 0.0094,
+   "86": 0.0078
+  },
+  "hand_l->ball": {
+   "0": 0.0035,
+   "1": 0.0035,
+   "2": 0.0035,
+   "3": 0.0035,
+   "4": 0.0035,
+   "5": 0.0035,
+   "6": 0.0035,
+   "7": 0.0035,
+   "8": 0.0035,
+   "9": 0.0035,
+   "10": 0.0034,
+   "11": 0.0034,
+   "12": 0.0034,
+   "13": 0.0034,
+   "14": 0.0034,
+   "15": 0.0034,
+   "16": 0.0034,
+   "17": 0.0033,
+   "18": 0.0033,
+   "19": 0.0033,
+   "20": 0.0033,
+   "21": 0.0023,
+   "22": 0.0023,
+   "23": 0.0023,
+   "24": 0.0023,
+   "25": 0.0023,
+   "26": 0.0023,
+   "27": 0.0023,
+   "28": 0.0023,
+   "29": 0.0023,
+   "30": 0.0024,
+   "31": 0.0024,
+   "32": 0.0025,
+   "33": 0.0026,
+   "34": 0.0026,
+   "35": 0.0027,
+   "36": 0.0028,
+   "37": 0.0029,
+   "38": 0.003,
+   "39": 0.003,
+   "40": 0.0031,
+   "41": 0.0032,
+   "42": 0.0032,
+   "43": 0.0032,
+   "44": 0.0033,
+   "45": 0.0033,
+   "46": 0.0033,
+   "47": 0.0034,
+   "48": 0.0034,
+   "49": 0.0034,
+   "50": 0.0034,
+   "51": 0.0034,
+   "52": 0.0034,
+   "53": 0.0034,
+   "54": 0.0034,
+   "55": 0.0033,
+   "56": 0.0031,
+   "57": 0.0028,
+   "58": 0.0024,
+   "59": 0.0027,
+   "60": 0.0048,
+   "61": 0.0045,
+   "62": 0.0043
+  }
+ },
+ "all_gates_pass": false,
+ "check_frames": [
+  0,
+  36,
+  72,
+  108,
+  144,
+  179
+ ],
+ "per_frame_overlap": [
+  {
+   "frame": 0,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 1,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 2,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 3,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 4,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 5,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 6,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 7,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 8,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 9,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 10,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 11,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 12,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 13,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 14,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 15,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 16,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 17,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 18,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 19,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 20,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 21,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 22,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 23,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 24,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 25,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 26,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 27,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 28,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 29,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 30,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 31,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 32,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 33,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 34,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 35,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 36,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 37,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 38,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 39,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 40,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 41,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 42,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 43,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 44,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 45,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 46,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 47,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 48,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 49,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 50,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 51,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 52,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 53,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 54,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 55,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 56,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 57,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 58,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 59,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 60,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 61,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 62,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 63,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 64,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 65,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 66,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 67,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 68,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 69,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 70,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 71,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 72,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 73,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 74,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 75,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 76,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 77,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 78,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 79,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 80,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 81,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 82,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 83,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 84,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 85,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 86,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 87,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 88,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 89,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 90,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 91,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 92,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 93,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 94,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 95,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 96,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 97,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 98,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 99,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 100,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 101,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 102,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 103,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 104,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 105,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 106,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 107,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 108,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 109,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 110,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 111,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 112,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 113,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 114,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 115,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 116,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 117,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 118,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 119,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 120,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 121,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 122,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 123,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 124,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 125,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 126,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 127,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 128,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 129,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 130,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 131,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 132,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 133,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 134,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 135,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 136,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 137,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 138,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 139,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 140,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 141,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 142,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 143,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 144,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 145,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 146,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 147,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 148,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 149,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 150,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 151,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 152,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 153,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 154,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 155,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 156,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 157,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 158,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 159,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 160,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 161,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 162,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 163,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 164,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 165,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 166,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 167,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 168,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 169,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 170,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 171,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 172,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 173,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 174,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 175,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 176,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 177,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 178,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  },
+  {
+   "frame": 179,
+   "ball_body_into_prop_m": 0.0,
+   "ball_prop_into_body_m": 0.0
+  }
+ ]
+}

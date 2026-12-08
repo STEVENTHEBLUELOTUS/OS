@@ -2,8 +2,8 @@
 
 Everything below was measured in this session from files on disk; nothing here was typed in by hand.
 Scope: ENMD deep training and the held-out salsa check three ways, the fight lab (five styles), the
-15 uploaded Mixamo clips retargeted onto PR Flag and Leo, final export validation, and the sport lab
-pre-registration. Tooling: Blender 4.0.2 (Cycles CPU), Khronos glTF-Validator, Python 3.13, NumPy 2.5.
+15 uploaded Mixamo clips retargeted onto PR Flag and Leo, the sport lab (soccer, basketball, baseball),
+final export validation, and the first certification ledger. Tooling: Blender 4.0.2 (Cycles CPU), Khronos glTF-Validator, Python 3.13, NumPy 2.5.
 
 ## 1. ENMD: 50,000-step deep training (`neural/`)
 Pre-registered in `neural/PREREGISTRATION_V926.md` before training. Two seeds (926001, 926002), warm
@@ -88,28 +88,29 @@ The 15 uploaded FBX clips (60 fps, 5,359 frames in total) were mapped onto the c
 themselves are not committed, for size and redistribution reasons.
 
 ## 4. Final export validation (`final/`)
-`PR_FLAG_V926.glb` = V9.2.4 (19 clips) + 5 fight clips (A side) + 15 Mixamo = 39 clips.
-`LEO_V926.glb` = Leo (43 clips) + 5 fight clips (B side) + 15 Mixamo = 63 clips.
+`PR_FLAG_V926.glb` (sha256 b6f70c03fba2...) = V9.2.4 (19 clips) + 5 fight clips (A side) + 15 Mixamo + 5 sport = 44 clips.
+`LEO_V926.glb` (sha256 270a9da22cd8...) = Leo (43 clips) + 5 fight clips (B side) + 15 Mixamo + 5 sport = 68 clips.
 Existing bytes are kept; each clip is appended (`fight_lab/export_clips.py`).
 
 | check | PR Flag | Leo |
 |---|---|---|
 | Khronos validator | 0 errors, 0 warnings | 0 errors, 0 warnings |
-| Blender acceptance (17 samples per clip) | pass | pass |
+| Blender acceptance (17 samples per clip) | pass, 44 clips, 0 NaN | pass, 68 clips, 0 NaN |
 | cross-file: rest pose + existing clips unchanged | rest + 19/19 clips, max 0.0 m | rest + 43/43 clips, max 0.0 m |
-| round trip, authored vs re-imported (<= 1e-4 m) | 20/20 | 20/20 |
-| V9.2 deformation screen, all clips | 37/39 pass | 24/63 pass |
-| ... of which new clips | 19/20 (Mixamo_Drop_Kick: compression 0.328) | 0/20 |
+| round trip, authored vs re-imported (<= 1e-4 m) | 25/25 | 25/25 |
+| V9.2 deformation screen, all clips | 42/44 pass | 25/68 pass |
+| ... of which new clips | 24/25 (Mixamo_Drop_Kick: compression 0.328) | 1/25 (the dribble) |
+| props GLBs (10, one per sport clip and character) | Khronos 0/0 | Khronos 0/0 |
 
-Round-trip worst case over all 40: 8.1e-6 m (`roundtrip_summary.json`).
+Round-trip worst case over all 50: 1.0e-5 m (`roundtrip_summary.json`).
 
 **Leo and the deformation screen.** Leo's own template clips already fail the screen 19 of 43 times, all on
-mesh part `LeoV16#2`, including `Punch_Jab` (stretch 2.18) and `Punch_Cross` (2.27). All 20 new clips fail on the same
-part (stretch 2.2-3.7). Leo's skeleton rests in a T-pose: the upper-arm rest swing to Mixamo is 0.98
-degrees, against 52.5 for PR Flag. `Mixamo_Start_Walking` already stretches 2.99 on frame 0, a plain
-arms-down pose. The likely cause is that part #2's skin weights don't hold up when the arms come down from
-a T-pose bind. That needs weight work on the asset, or an arm-angle limit in the retarget. Clips in that state
-are not certified (section 6).
+mesh part `LeoV16#2`, including `Punch_Jab` (stretch 2.18) and `Punch_Cross` (2.27). The new clips fail on the same part
+(stretch 2.2-3.7), and the soccer kick and the pitch also fail on the leg part `LeoV16#4`. Leo's skeleton rests in a T-pose:
+the upper-arm rest swing to Mixamo is 0.98 degrees, against 52.5 for PR Flag. `Mixamo_Start_Walking` already stretches 2.99
+on frame 0, a plain arms-down pose. The likely cause is that part #2's skin weights don't hold up when the arms come
+down from a T-pose bind. That needs weight work on the asset, or an arm-angle limit in the retarget. Clips in that state
+are not certified (section 7).
 
 `Backflip_Jump` (an original V9.2.4 clip) was already flagged before this release (compression 0.314).
 
@@ -124,13 +125,37 @@ are not certified (section 6).
   (`tests/test_split_parts_v926.py`).
 - `edon_gltf_fix.append_animation` validates its inputs and keeps the existing bytes (`tests/test_gltf_animation_v926.py`).
 
-## 6. Sport lab
+## 6. Sport lab (`sport/`)
 Pre-registered in `sport/PREREGISTRATION_SPORT_V926.md` (sha256 f38936b9...a1120) before any sport clip existed.
-Results are added in `sport/README.md` when they exist.
+There are five synthetic clips per character (soccer kick, basketball dribble, free throw, baseball pitch, baseball
+swing) with props on analytic tracks: projectile flight, floor bounces, no drag or spin. **5 of 10 pass every lab
+gate:** the kick and dribble on both characters, and the free throw on PR Flag. The baseball clips fail hand-contact
+gates, because the fingers cannot curl (PR Flag's finger joints carry no skin weights) and the wrist is not keyed.
+Full table, limits and the four disclosed post-result changes: `sport/README.md`.
 
-## 7. Still open
+## 7. Certification ledger (`ledger/`)
+Tier 1 as pre-registered (`neural/PREREGISTRATION_V926.md` section 4): Blender acceptance and 0 Khronos errors for
+the file, and V9.2 `SCREEN_PASS` for the clip. Lab clips (fight, sport) also need their lab gates and the round
+trip; Mixamo retargets also need the round trip. Clips are keyed by file SHA-256 + clip name
+(`edon_studio/acceptance/cert_ledger.py`, tests in `tests/test_cert_ledger_v926.py`).
+
+| file | clips | Tier 1 | inherited | fight | Mixamo | sport |
+|---|---|---|---|---|---|---|
+| PR_FLAG_V926.glb | 44 | **40** | 18/19 | 5/5 | 14/15 | 3/5 |
+| LEO_V926.glb | 68 | **25** | 24/43 | 0/5 | 0/15 | 1/5 |
+| total | 112 | **65** | 42/62 | 5/10 | 14/30 | 4/10 |
+
+**65 clips are Tier 1: 1.62 % of the 4,000 target.** Tier 2 (human visual sign-off) and Tier 3 (engine or
+device playback) are 0: not done yet. Every Leo failure outside the sport gates is the deformation screen
+on his mesh parts (section 4). The per-clip reasons are in `ledger/ledger_v926.csv`.
+
+## 8. Still open
 - The final batch-2 salsa GLB (37 clips, MD5 beginning d7a6f698) is still missing. Policy (c) stays
   preliminary until it is found.
 - The Ip-Man_Sensei corpus is still not supplied.
 - Leo part `LeoV16#2` skin weights (section 4).
 - Muay Thai's narrow-exclusion F1 value (3.84 cm, section 2).
+- Fight lab IK poles are fixed in root space (fixed in the sport lab). The fighters move at most about 0.4 m,
+  so the poles stay in front and all five fight clips pass the screen on PR Flag. Long travel would need the
+  sport lab's fix.
+- Baseball pitch and swing need wrist rotation keys and finger curl on a rig whose fingers carry weights.
