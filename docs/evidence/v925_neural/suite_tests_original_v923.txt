@@ -1,0 +1,422 @@
+............................s.............FFF..F........................ [ 30%]
+..FF...FFssssssssssssssssssss........FF..............F.....F......F..... [ 61%]
+.............FF.......F...........FFF................................... [ 92%]
+............F...s                                                        [100%]
+=================================== FAILURES ===================================
+________________ test_v4_fastapi_health_and_acceptance_contract ________________
+
+    def test_v4_fastapi_health_and_acceptance_contract():
+>       from fastapi.testclient import TestClient
+E       ModuleNotFoundError: No module named 'fastapi'
+
+tests/test_suite_contracts.py:320: ModuleNotFoundError
+________ test_v4_fastapi_submits_workspace_job_and_returns_real_result _________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-42/test_v4_fastapi_submits_worksp0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f568411ecf0>
+
+    def test_v4_fastapi_submits_workspace_job_and_returns_real_result(tmp_path, monkeypatch):
+>       from fastapi.testclient import TestClient
+E       ModuleNotFoundError: No module named 'fastapi'
+
+tests/test_suite_contracts.py:333: ModuleNotFoundError
+_______________ test_v4_fastapi_rejects_paths_outside_workspace ________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-42/test_v4_fastapi_rejects_paths_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f568411d9d0>
+
+    def test_v4_fastapi_rejects_paths_outside_workspace(tmp_path, monkeypatch):
+>       from fastapi.testclient import TestClient
+E       ModuleNotFoundError: No module named 'fastapi'
+
+tests/test_suite_contracts.py:356: ModuleNotFoundError
+________________ test_v4_fastapi_optional_bearer_authentication ________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f56841ccc50>
+
+    def test_v4_fastapi_optional_bearer_authentication(monkeypatch):
+>       from fastapi.testclient import TestClient
+E       ModuleNotFoundError: No module named 'fastapi'
+
+tests/test_suite_contracts.py:446: ModuleNotFoundError
+_____ test_v6_fastapi_generation_route_requires_explicit_cost_confirmation _____
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f56840e7a70>
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-42/test_v6_fastapi_generation_rou0')
+
+    def test_v6_fastapi_generation_route_requires_explicit_cost_confirmation(monkeypatch, tmp_path):
+>       from fastapi.testclient import TestClient
+E       ModuleNotFoundError: No module named 'fastapi'
+
+tests/test_v6_generation_and_exports.py:363: ModuleNotFoundError
+__ test_v6_includes_original_acceptance_meshes_and_ual65_production_template ___
+
+    def test_v6_includes_original_acceptance_meshes_and_ual65_production_template():
+        assets = ROOT / "fixtures" / "acceptance"
+        for name in ("mpfb_male_game_engine.glb", "police-officer.glb"):
+>           assert (assets / name).is_file()
+E           AssertionError: assert False
+E            +  where False = is_file()
+E            +    where is_file = (PosixPath('SCRATCH/applytest/suite/fixtures/acceptance') / 'mpfb_male_game_engine.glb').is_file
+
+tests/test_v6_generation_and_exports.py:395: AssertionError
+____ test_v6_fastapi_hf_endpoint_route_validates_secure_deployment_contract ____
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5684045150>
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-42/test_v6_fastapi_hf_endpoint_ro0')
+
+    def test_v6_fastapi_hf_endpoint_route_validates_secure_deployment_contract(monkeypatch, tmp_path):
+>       from fastapi.testclient import TestClient
+E       ModuleNotFoundError: No module named 'fastapi'
+
+tests/test_v6_generation_and_exports.py:447: ModuleNotFoundError
+__________ test_v6_api_does_not_accept_remote_image_for_gradio_spaces __________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f56841ead50>
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-42/test_v6_api_does_not_accept_re0')
+
+    def test_v6_api_does_not_accept_remote_image_for_gradio_spaces(monkeypatch, tmp_path):
+>       from fastapi.testclient import TestClient
+E       ModuleNotFoundError: No module named 'fastapi'
+
+tests/test_v6_generation_and_exports.py:464: ModuleNotFoundError
+________ test_native_acceptance_harness_never_claims_missing_tools_pass ________
+
+    def test_native_acceptance_harness_never_claims_missing_tools_pass():
+>       from native_acceptance import run_native_acceptance
+E       ModuleNotFoundError: No module named 'native_acceptance'
+
+tests/test_v82_living_factory.py:75: ModuleNotFoundError
+_______ test_blender_and_godot_scripts_compile_as_python_or_are_present ________
+
+    def test_blender_and_godot_scripts_compile_as_python_or_are_present():
+        import py_compile
+        for path in [ROOT/'blender_pipeline/build_body_morphs.py',ROOT/'blender_pipeline/build_face_shape_keys.py',ROOT/'blender_pipeline/modular_asset_validator.py',ROOT/'native_acceptance/blender_acceptance.py',ROOT/'native_acceptance/run_native_acceptance.py']:
+>           py_compile.compile(str(path),doraise=True)
+
+tests/test_v82_living_factory.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.13/py_compile.py:142: in compile
+    source_bytes = loader.get_data(file)
+                   ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7f56840fa630>
+path = 'SCRATCH/applytest/suite/native_acceptance/blender_acceptance.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: 'SCRATCH/applytest/suite/native_acceptance/blender_acceptance.py'
+
+<frozen importlib._bootstrap_external>:1218: FileNotFoundError
+__________ V84ReleaseContract.test_v84_runner_and_native_script_exist __________
+
+self = <test_v84_release_contract.V84ReleaseContract testMethod=test_v84_runner_and_native_script_exist>
+
+    def test_v84_runner_and_native_script_exist(self):
+>       self.assertTrue((ROOT/'native_acceptance/run_v84_acceptance.py').exists())
+E       AssertionError: False is not true
+
+tests/test_v84_release_contract.py:20: AssertionError
+________________ test_v86_runner_has_hard_manual_signoff_gates _________________
+
+    def test_v86_runner_has_hard_manual_signoff_gates():
+>       s=(ROOT/'native_acceptance/run_v86_certification.py').read_text()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_v86_contract.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.13/pathlib/_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/pathlib/_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('SCRATCH/applytest/suite/native_acceptance/run_v86_certification.py')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'SCRATCH/applytest/suite/native_acceptance/run_v86_certification.py'
+
+/usr/local/lib/python3.13/pathlib/_local.py:537: FileNotFoundError
+________________ test_native_acceptance_wrapper_is_fail_closed _________________
+
+    def test_native_acceptance_wrapper_is_fail_closed():
+>       s=(ROOT/'native_acceptance/run_v872_native_acceptance.py').read_text()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_v872_encd.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.13/pathlib/_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/pathlib/_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('SCRATCH/applytest/suite/native_acceptance/run_v872_native_acceptance.py')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'SCRATCH/applytest/suite/native_acceptance/run_v872_native_acceptance.py'
+
+/usr/local/lib/python3.13/pathlib/_local.py:537: FileNotFoundError
+____________ test_v876_character_glbs_pass_expanded_59_clip_roster _____________
+
+    def test_v876_character_glbs_pass_expanded_59_clip_roster():
+        from edon_core.v878.animation_roster import validate_animation_roster
+        root=Path(__file__).resolve().parents[1]
+        for name in ('Boricua_Male_V876.glb','Boricua_Female_V876.glb'):
+            p=root/'examples'/'generated'/name
+>           result=validate_animation_roster(p,mode='expanded')
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_v878_offline_studio.py:62: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+edon_core/v878/animation_roster.py:13: in validate_animation_roster
+    doc,binary=read_glb(glb_path); digest=hashlib.sha256(Path(glb_path).read_bytes()).hexdigest(); errors=[]; warnings=[]
+               ^^^^^^^^^^^^^^^^^^
+edon_core/glb_io.py:25: in read_glb
+    data = Path(path).read_bytes()
+           ^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/pathlib/_abc.py:625: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('SCRATCH/applytest/suite/examples/generated/Boricua_Male_V876.glb')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'SCRATCH/applytest/suite/examples/generated/Boricua_Male_V876.glb'
+
+/usr/local/lib/python3.13/pathlib/_local.py:537: FileNotFoundError
+____________ test_v876_character_glbs_pass_standard_53_clip_roster _____________
+
+    def test_v876_character_glbs_pass_standard_53_clip_roster():
+        from edon_core.v878.animation_roster import validate_animation_roster
+        root=Path(__file__).resolve().parents[1]
+>       result=validate_animation_roster(root/'examples'/'generated'/'Boricua_Male_V876.glb',mode='standard')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_v878_offline_studio.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+edon_core/v878/animation_roster.py:13: in validate_animation_roster
+    doc,binary=read_glb(glb_path); digest=hashlib.sha256(Path(glb_path).read_bytes()).hexdigest(); errors=[]; warnings=[]
+               ^^^^^^^^^^^^^^^^^^
+edon_core/glb_io.py:25: in read_glb
+    data = Path(path).read_bytes()
+           ^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/pathlib/_abc.py:625: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('SCRATCH/applytest/suite/examples/generated/Boricua_Male_V876.glb')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'SCRATCH/applytest/suite/examples/generated/Boricua_Male_V876.glb'
+
+/usr/local/lib/python3.13/pathlib/_local.py:537: FileNotFoundError
+__________________ test_cutscene_and_scene_manifest_contracts __________________
+
+    def test_cutscene_and_scene_manifest_contracts():
+>       cut=json.loads((ROOT/'examples/v879/sample_cutscene_v879.json').read_text())
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_v879_animation_workbench.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.13/pathlib/_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/pathlib/_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('SCRATCH/applytest/suite/examples/v879/sample_cutscene_v879.json')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'SCRATCH/applytest/suite/examples/v879/sample_cutscene_v879.json'
+
+/usr/local/lib/python3.13/pathlib/_local.py:537: FileNotFoundError
+_____________________ test_sample_scene_manifest_validates _____________________
+
+    def test_sample_scene_manifest_validates():
+>       doc=json.loads(Path('examples/v879/sample_environment_v879.json').read_text())
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_v879_studio_examples.py:12: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.13/pathlib/_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/pathlib/_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('examples/v879/sample_environment_v879.json'), mode = 'r'
+buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'examples/v879/sample_environment_v879.json'
+
+/usr/local/lib/python3.13/pathlib/_local.py:537: FileNotFoundError
+_____________ test_cutscene_sample_validates_three_shots_and_cues ______________
+
+    def test_cutscene_sample_validates_three_shots_and_cues():
+>       doc=load_cutscene('examples/v879/sample_cutscene_v879.json')
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_v879_studio_examples.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+edon_core/v879/cutscene.py:61: in load_cutscene
+    doc=json.loads(Path(path).read_text(encoding="utf-8")); report=validate_cutscene(doc)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/pathlib/_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/pathlib/_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('examples/v879/sample_cutscene_v879.json'), mode = 'r'
+buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'examples/v879/sample_cutscene_v879.json'
+
+/usr/local/lib/python3.13/pathlib/_local.py:537: FileNotFoundError
+_____________________ test_prop_specs_generate_valid_glbs ______________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-42/test_prop_specs_generate_valid0')
+
+    def test_prop_specs_generate_valid_glbs(tmp_path):
+        for stem in ('prop_crate','prop_planter'):
+>           spec=json.loads(Path(f'examples/v879/{stem}.json').read_text())
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_v879_studio_examples.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.13/pathlib/_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/pathlib/_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('examples/v879/prop_crate.json'), mode = 'r', buffering = -1
+encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'examples/v879/prop_crate.json'
+
+/usr/local/lib/python3.13/pathlib/_local.py:537: FileNotFoundError
+___________________ test_de_sitter_matches_rk45_integration ____________________
+
+    def test_de_sitter_matches_rk45_integration():
+>       from scipy.integrate import solve_ivp
+E       ModuleNotFoundError: No module named 'scipy'
+
+optional_systems/almanac_core/tests/test_almanac_core.py:40: ModuleNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_suite_contracts.py::test_v4_fastapi_health_and_acceptance_contract
+FAILED tests/test_suite_contracts.py::test_v4_fastapi_submits_workspace_job_and_returns_real_result
+FAILED tests/test_suite_contracts.py::test_v4_fastapi_rejects_paths_outside_workspace
+FAILED tests/test_suite_contracts.py::test_v4_fastapi_optional_bearer_authentication
+FAILED tests/test_v6_generation_and_exports.py::test_v6_fastapi_generation_route_requires_explicit_cost_confirmation
+FAILED tests/test_v6_generation_and_exports.py::test_v6_includes_original_acceptance_meshes_and_ual65_production_template
+FAILED tests/test_v6_generation_and_exports.py::test_v6_fastapi_hf_endpoint_route_validates_secure_deployment_contract
+FAILED tests/test_v6_generation_and_exports.py::test_v6_api_does_not_accept_remote_image_for_gradio_spaces
+FAILED tests/test_v82_living_factory.py::test_native_acceptance_harness_never_claims_missing_tools_pass
+FAILED tests/test_v82_living_factory.py::test_blender_and_godot_scripts_compile_as_python_or_are_present
+FAILED tests/test_v84_release_contract.py::V84ReleaseContract::test_v84_runner_and_native_script_exist
+FAILED tests/test_v86_contract.py::test_v86_runner_has_hard_manual_signoff_gates
+FAILED tests/test_v872_encd.py::test_native_acceptance_wrapper_is_fail_closed
+FAILED tests/test_v878_offline_studio.py::test_v876_character_glbs_pass_expanded_59_clip_roster
+FAILED tests/test_v878_offline_studio.py::test_v876_character_glbs_pass_standard_53_clip_roster
+FAILED tests/test_v879_animation_workbench.py::test_cutscene_and_scene_manifest_contracts
+FAILED tests/test_v879_studio_examples.py::test_sample_scene_manifest_validates
+FAILED tests/test_v879_studio_examples.py::test_cutscene_sample_validates_three_shots_and_cues
+FAILED tests/test_v879_studio_examples.py::test_prop_specs_generate_valid_glbs
+FAILED optional_systems/almanac_core/tests/test_almanac_core.py::test_de_sitter_matches_rk45_integration
+20 failed, 191 passed, 22 skipped in 2.89s

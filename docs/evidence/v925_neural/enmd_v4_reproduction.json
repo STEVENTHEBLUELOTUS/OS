@@ -1,0 +1,19 @@
+{
+ "what": "ENMD v4 retrained from scratch with its recorded settings (seed 876001, 100 epochs, lr 0.002, 700 rows/action, 2700 salsa rows)",
+ "original": {
+  "best_validation_mse": 0.0008490703767165542,
+  "held_out_fk_rms_m": 0.1511410774067391,
+  "checkpoint_sha256": "913dcaf95525b60ca8843448acea3e680de0a742a6b12049b5ffaac26ecc2484"
+ },
+ "reproduced": {
+  "best_validation_mse": 0.0008490702603012323,
+  "held_out_fk_rms_m": 0.15114107561563725,
+  "checkpoint_sha256": "bb32c36293687a426a94c07d0b34e6699ee3cf821d4c0fefb3d1abdec9204afb",
+  "seconds": 97.6,
+  "python": "3.13.18",
+  "numpy": "2.5.3"
+ },
+ "relative_difference_best_validation": 1.3710915492909468e-07,
+ "max_abs_weight_difference": 1.669e-06,
+ "conclusion": "reproduced within float32 rounding (not byte-identical; weights differ by <= 1.7e-6)"
+}

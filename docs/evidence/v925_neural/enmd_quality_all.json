@@ -1,0 +1,960 @@
+{
+ "ground_band_y_m": -0.01479994552403778,
+ "bind_foot_y_m": 0.015200054475962219,
+ "salsa_cycle_s": 1.6,
+ "teacher_physical": {
+  "idle": {
+   "penetration_m": 0.0,
+   "frames_below_band": 0.0,
+   "foot_skate_m_per_s": 0.018029699054521238,
+   "jerk_rms_rad_s3": 491.5743055111702,
+   "rail_fraction": 0.0
+  },
+  "walk": {
+   "penetration_m": 0.0,
+   "frames_below_band": 0.0,
+   "foot_skate_m_per_s": 1.307120498607368,
+   "jerk_rms_rad_s3": 4323.9520881610915,
+   "rail_fraction": 0.0
+  },
+  "run": {
+   "penetration_m": 0.0,
+   "frames_below_band": 0.0,
+   "foot_skate_m_per_s": 2.9449636368173473,
+   "jerk_rms_rad_s3": 10380.869272937285,
+   "rail_fraction": 0.0
+  },
+  "sprint": {
+   "penetration_m": 0.0,
+   "frames_below_band": 0.0,
+   "foot_skate_m_per_s": 5.157429845593503,
+   "jerk_rms_rad_s3": 23154.523440263074,
+   "rail_fraction": 0.0
+  },
+  "talk": {
+   "penetration_m": 0.0,
+   "frames_below_band": 0.0,
+   "foot_skate_m_per_s": 0.0,
+   "jerk_rms_rad_s3": 142.16017489837512,
+   "rail_fraction": 0.0
+  },
+  "wave": {
+   "penetration_m": 0.0,
+   "frames_below_band": 0.0,
+   "foot_skate_m_per_s": 0.0,
+   "jerk_rms_rad_s3": 12.735085664719849,
+   "rail_fraction": 0.0
+  },
+  "interact": {
+   "penetration_m": 0.0,
+   "frames_below_band": 0.0,
+   "foot_skate_m_per_s": 0.0,
+   "jerk_rms_rad_s3": 0.8289113143749306,
+   "rail_fraction": 0.0
+  },
+  "pickup": {
+   "penetration_m": 0.0,
+   "frames_below_band": 0.0,
+   "foot_skate_m_per_s": 0.3315871308578067,
+   "jerk_rms_rad_s3": 1.1299724876338675,
+   "rail_fraction": 0.0
+  },
+  "jump": {
+   "penetration_m": 0.0,
+   "frames_below_band": 0.0,
+   "foot_skate_m_per_s": 0.18242454247976064,
+   "jerk_rms_rad_s3": 8835.454428263994,
+   "rail_fraction": 0.0
+  },
+  "salsa": {
+   "penetration_m": 0.0,
+   "frames_below_band": 0.0,
+   "foot_skate_m_per_s": 0.8335106347868778,
+   "jerk_rms_rad_s3": 989.420140334907,
+   "rail_fraction": 0.0
+  },
+  "_max_penetration_m": 0.0,
+  "_max_foot_skate_m_per_s": 5.157429845593503,
+  "_max_jerk_rms_rad_s3": 23154.523440263074,
+  "_mean_foot_skate_m_per_s": 1.0775065988197183,
+  "_mean_jerk_rms_rad_s3": 4833.264781983663
+ },
+ "checkpoints": {
+  "edon_core/models/enmd_v4.npz": {
+   "sha256": "913dcaf95525b60ca8843448acea3e680de0a742a6b12049b5ffaac26ecc2484",
+   "hidden_units": 96,
+   "v92_gate": {
+    "teacher_rows": 2560,
+    "teacher_euler_mse": 0.0006974422722123563,
+    "held_out_performer_fk_rms_m": 0.15114107777859617
+   },
+   "salsa_decomposition": {
+    "fit_to_train_teacher_fk_rms_m": 0.016930235965684333,
+    "held_out_performer_fk_rms_m": 0.15114107777859617,
+    "teacher_gap_fk_rms_m": 0.15200539398174842
+   },
+   "per_action": {
+    "idle": {
+     "fk_rms_m": 0.010748730199336632,
+     "axisangle_rms_rad": 0.009673983789980412
+    },
+    "walk": {
+     "fk_rms_m": 0.04945785955184511,
+     "axisangle_rms_rad": 0.023175109177827835
+    },
+    "run": {
+     "fk_rms_m": 0.051371879958048185,
+     "axisangle_rms_rad": 0.024007629603147507
+    },
+    "sprint": {
+     "fk_rms_m": 0.059866565621631604,
+     "axisangle_rms_rad": 0.03075493685901165
+    },
+    "talk": {
+     "fk_rms_m": 0.012534952489006554,
+     "axisangle_rms_rad": 0.011536537669599056
+    },
+    "wave": {
+     "fk_rms_m": 0.01610651435642435,
+     "axisangle_rms_rad": 0.021977359429001808
+    },
+    "interact": {
+     "fk_rms_m": 0.014413991539329324,
+     "axisangle_rms_rad": 0.012592451646924019
+    },
+    "pickup": {
+     "fk_rms_m": 0.014208555658396599,
+     "axisangle_rms_rad": 0.011335542425513268
+    },
+    "jump": {
+     "fk_rms_m": 0.01829833615009909,
+     "axisangle_rms_rad": 0.017949342727661133
+    },
+    "salsa": {
+     "fk_rms_m": 0.019397568630683787,
+     "axisangle_rms_rad": 0.02261139266192913
+    },
+    "_mean_fk_rms_m": 0.026640495415480126
+   },
+   "physical": {
+    "idle": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 0.13875825642209447,
+     "jerk_rms_rad_s3": 17.010484030767756,
+     "rail_fraction": 0.0
+    },
+    "walk": {
+     "penetration_m": 0.01579342995044082,
+     "frames_below_band": 0.15,
+     "foot_skate_m_per_s": 0.4108832805592388,
+     "jerk_rms_rad_s3": 258.4745192854197,
+     "rail_fraction": 0.0
+    },
+    "run": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 1.3151110668621382,
+     "jerk_rms_rad_s3": 446.8120071098422,
+     "rail_fraction": 0.0
+    },
+    "sprint": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 2.7062568716021866,
+     "jerk_rms_rad_s3": 807.7920132101902,
+     "rail_fraction": 0.0
+    },
+    "talk": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 0.16127511531994004,
+     "jerk_rms_rad_s3": 13.443136855614817,
+     "rail_fraction": 0.0
+    },
+    "wave": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 0.1539580986731776,
+     "jerk_rms_rad_s3": 32.769786993570115,
+     "rail_fraction": 0.0
+    },
+    "interact": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 0.26187113239055554,
+     "jerk_rms_rad_s3": 54.09234055150208,
+     "rail_fraction": 0.0
+    },
+    "pickup": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 0.30849174243911776,
+     "jerk_rms_rad_s3": 31.690510977446827,
+     "rail_fraction": 0.0
+    },
+    "jump": {
+     "penetration_m": 0.0010449129264087503,
+     "frames_below_band": 0.008333333333333333,
+     "foot_skate_m_per_s": 0.3805595306384395,
+     "jerk_rms_rad_s3": 145.29350768136536,
+     "rail_fraction": 0.0
+    },
+    "salsa": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 0.15518926711862824,
+     "jerk_rms_rad_s3": 2142.058864452474,
+     "rail_fraction": 0.0
+    },
+    "_max_penetration_m": 0.01579342995044082,
+    "_max_foot_skate_m_per_s": 2.7062568716021866,
+    "_max_jerk_rms_rad_s3": 2142.058864452474,
+    "_mean_foot_skate_m_per_s": 0.5992354362025517,
+    "_mean_jerk_rms_rad_s3": 394.9437171148194
+   },
+   "stress": {
+    "suite": "EDON_ENMD_STAGED_STRESS_BATTERY",
+    "version": "8.7.6",
+    "checkpoint": "edon_core/models/enmd_v4.npz",
+    "motion_model": "ENMD-4.0",
+    "seed": 873073,
+    "total_cases": 22207,
+    "passed_cases": 22207,
+    "failed_cases": 0,
+    "status": "PASS",
+    "interpretation": "These are deterministic numerical motion-network robustness cases. They do not prove 3D visual quality, correct skin deformation, human-natural motion, or engine playback."
+   }
+  },
+  "experiments/v92/enmd_v92_candidate.npz": {
+   "sha256": "4813710fcf06155efc4a4c7d83c67c04c8debdafe4089024a807fbd03422ee9f",
+   "hidden_units": 96,
+   "v92_gate": {
+    "teacher_rows": 2560,
+    "teacher_euler_mse": 0.0006658343481831253,
+    "held_out_performer_fk_rms_m": 0.1514751484901779
+   },
+   "salsa_decomposition": {
+    "fit_to_train_teacher_fk_rms_m": 0.016562802460041538,
+    "held_out_performer_fk_rms_m": 0.1514751484901779,
+    "teacher_gap_fk_rms_m": 0.15200539398174842
+   },
+   "per_action": {
+    "idle": {
+     "fk_rms_m": 0.009531778881818942,
+     "axisangle_rms_rad": 0.008930932730436325
+    },
+    "walk": {
+     "fk_rms_m": 0.04771738634771043,
+     "axisangle_rms_rad": 0.022301672026515007
+    },
+    "run": {
+     "fk_rms_m": 0.048999626482602525,
+     "axisangle_rms_rad": 0.023307321593165398
+    },
+    "sprint": {
+     "fk_rms_m": 0.05698135728162752,
+     "axisangle_rms_rad": 0.03103659115731716
+    },
+    "talk": {
+     "fk_rms_m": 0.01234589663948307,
+     "axisangle_rms_rad": 0.01123923622071743
+    },
+    "wave": {
+     "fk_rms_m": 0.015384323262309214,
+     "axisangle_rms_rad": 0.021322019398212433
+    },
+    "interact": {
+     "fk_rms_m": 0.013167661521347882,
+     "axisangle_rms_rad": 0.01167373638600111
+    },
+    "pickup": {
+     "fk_rms_m": 0.013260259700900369,
+     "axisangle_rms_rad": 0.01064690388739109
+    },
+    "jump": {
+     "fk_rms_m": 0.018030913158380204,
+     "axisangle_rms_rad": 0.017364434897899628
+    },
+    "salsa": {
+     "fk_rms_m": 0.01913055727041527,
+     "axisangle_rms_rad": 0.022045163437724113
+    },
+    "_mean_fk_rms_m": 0.025454976054659545
+   },
+   "physical": {
+    "idle": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 0.13586194258864792,
+     "jerk_rms_rad_s3": 17.078030350253805,
+     "rail_fraction": 0.0
+    },
+    "walk": {
+     "penetration_m": 0.0163324509821184,
+     "frames_below_band": 0.14375,
+     "foot_skate_m_per_s": 0.43060403210637627,
+     "jerk_rms_rad_s3": 257.24097529857465,
+     "rail_fraction": 0.0
+    },
+    "run": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 1.3508542120453295,
+     "jerk_rms_rad_s3": 448.0205002641061,
+     "rail_fraction": 0.0
+    },
+    "sprint": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 2.7640107179000473,
+     "jerk_rms_rad_s3": 817.3318852603163,
+     "rail_fraction": 0.0
+    },
+    "talk": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 0.16328401109049592,
+     "jerk_rms_rad_s3": 13.520352561275445,
+     "rail_fraction": 0.0
+    },
+    "wave": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 0.15291145480204266,
+     "jerk_rms_rad_s3": 32.98836886254503,
+     "rail_fraction": 0.0
+    },
+    "interact": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 0.25872418619464155,
+     "jerk_rms_rad_s3": 53.92180577434907,
+     "rail_fraction": 0.0
+    },
+    "pickup": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 0.30896311695866063,
+     "jerk_rms_rad_s3": 31.773680165510036,
+     "rail_fraction": 0.0
+    },
+    "jump": {
+     "penetration_m": 0.00040215888845297754,
+     "frames_below_band": 0.005208333333333333,
+     "foot_skate_m_per_s": 0.37539287764617923,
+     "jerk_rms_rad_s3": 145.22148740866106,
+     "rail_fraction": 0.0
+    },
+    "salsa": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 0.14066159257158692,
+     "jerk_rms_rad_s3": 2128.609762913344,
+     "rail_fraction": 0.0
+    },
+    "_max_penetration_m": 0.0163324509821184,
+    "_max_foot_skate_m_per_s": 2.7640107179000473,
+    "_max_jerk_rms_rad_s3": 2128.609762913344,
+    "_mean_foot_skate_m_per_s": 0.6081268143904008,
+    "_mean_jerk_rms_rad_s3": 394.57068488589357
+   },
+   "stress": {
+    "suite": "EDON_ENMD_STAGED_STRESS_BATTERY",
+    "version": "8.7.6",
+    "checkpoint": "experiments/v92/enmd_v92_candidate.npz",
+    "motion_model": "ENMD-4.0",
+    "seed": 873073,
+    "total_cases": 22207,
+    "passed_cases": 22207,
+    "failed_cases": 0,
+    "status": "PASS",
+    "interpretation": "These are deterministic numerical motion-network robustness cases. They do not prove 3D visual quality, correct skin deformation, human-natural motion, or engine playback."
+   }
+  },
+  "SCRATCH/runs/E1_s876001/checkpoint.npz": {
+   "sha256": "d7eec59c8981f7ce0453346d7da2c10cc67e0f1a1c94cb7c4e68bde769c7f6f1",
+   "hidden_units": 96,
+   "v92_gate": {
+    "teacher_rows": 2560,
+    "teacher_euler_mse": 0.0004460868949536234,
+    "held_out_performer_fk_rms_m": 0.15067877679542763
+   },
+   "salsa_decomposition": {
+    "fit_to_train_teacher_fk_rms_m": 0.013149073162275681,
+    "held_out_performer_fk_rms_m": 0.15067877679542763,
+    "teacher_gap_fk_rms_m": 0.15200539398174842
+   },
+   "per_action": {
+    "idle": {
+     "fk_rms_m": 0.00906798029102082,
+     "axisangle_rms_rad": 0.00831578392535448
+    },
+    "walk": {
+     "fk_rms_m": 0.04744178265932918,
+     "axisangle_rms_rad": 0.02165125496685505
+    },
+    "run": {
+     "fk_rms_m": 0.05305583567403134,
+     "axisangle_rms_rad": 0.023665595799684525
+    },
+    "sprint": {
+     "fk_rms_m": 0.05864121985686058,
+     "axisangle_rms_rad": 0.027280135080218315
+    },
+    "talk": {
+     "fk_rms_m": 0.009496843116850204,
+     "axisangle_rms_rad": 0.009543152526021004
+    },
+    "wave": {
+     "fk_rms_m": 0.011433188954323138,
+     "axisangle_rms_rad": 0.01892225816845894
+    },
+    "interact": {
+     "fk_rms_m": 0.009764702805547192,
+     "axisangle_rms_rad": 0.008694251999258995
+    },
+    "pickup": {
+     "fk_rms_m": 0.01157964635272555,
+     "axisangle_rms_rad": 0.009295258671045303
+    },
+    "jump": {
+     "fk_rms_m": 0.014252736437364353,
+     "axisangle_rms_rad": 0.013629849068820477
+    },
+    "salsa": {
+     "fk_rms_m": 0.015111025313842601,
+     "axisangle_rms_rad": 0.01583697274327278
+    },
+    "_mean_fk_rms_m": 0.023984496146189496
+   },
+   "physical": {
+    "idle": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 0.10420117208055586,
+     "jerk_rms_rad_s3": 18.104865211736698,
+     "rail_fraction": 0.0
+    },
+    "walk": {
+     "penetration_m": 0.010301194431309349,
+     "frames_below_band": 0.15208333333333332,
+     "foot_skate_m_per_s": 0.44521139257126996,
+     "jerk_rms_rad_s3": 253.004756152613,
+     "rail_fraction": 0.0
+    },
+    "run": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 1.2611138121751033,
+     "jerk_rms_rad_s3": 464.4342417419529,
+     "rail_fraction": 0.0
+    },
+    "sprint": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 2.5760764734275905,
+     "jerk_rms_rad_s3": 941.4593083184143,
+     "rail_fraction": 0.0
+    },
+    "talk": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 0.13262485344155087,
+     "jerk_rms_rad_s3": 14.736384508129742,
+     "rail_fraction": 0.0
+    },
+    "wave": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 0.13662451254805455,
+     "jerk_rms_rad_s3": 37.559636590964786,
+     "rail_fraction": 0.0
+    },
+    "interact": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 0.15221351029500857,
+     "jerk_rms_rad_s3": 52.0595500969531,
+     "rail_fraction": 0.0
+    },
+    "pickup": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 0.34883981786537505,
+     "jerk_rms_rad_s3": 36.87004902456228,
+     "rail_fraction": 0.0
+    },
+    "jump": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 0.36561596896000476,
+     "jerk_rms_rad_s3": 142.24588546069427,
+     "rail_fraction": 0.0
+    },
+    "salsa": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 0.0738309152591804,
+     "jerk_rms_rad_s3": 1983.1748024073556,
+     "rail_fraction": 0.0
+    },
+    "_max_penetration_m": 0.010301194431309349,
+    "_max_foot_skate_m_per_s": 2.5760764734275905,
+    "_max_jerk_rms_rad_s3": 1983.1748024073556,
+    "_mean_foot_skate_m_per_s": 0.5596352428623694,
+    "_mean_jerk_rms_rad_s3": 394.3649479513377
+   },
+   "stress": {
+    "suite": "EDON_ENMD_STAGED_STRESS_BATTERY",
+    "version": "8.7.6",
+    "checkpoint": "SCRATCH/runs/E1_s876001/checkpoint.npz",
+    "motion_model": "ENMD-4.0",
+    "seed": 873073,
+    "total_cases": 22207,
+    "passed_cases": 22207,
+    "failed_cases": 0,
+    "status": "PASS",
+    "interpretation": "These are deterministic numerical motion-network robustness cases. They do not prove 3D visual quality, correct skin deformation, human-natural motion, or engine playback."
+   }
+  },
+  "SCRATCH/runs/E1_s924001/checkpoint.npz": {
+   "sha256": "472787619cb98d3f2bbdd4cafbd2362af2aa83481dc0ad2d5df3fa520f701286",
+   "hidden_units": 96,
+   "v92_gate": {
+    "teacher_rows": 2560,
+    "teacher_euler_mse": 0.0004652584029827267,
+    "held_out_performer_fk_rms_m": 0.15241827238907238
+   },
+   "salsa_decomposition": {
+    "fit_to_train_teacher_fk_rms_m": 0.012686535374308047,
+    "held_out_performer_fk_rms_m": 0.15241827238907238,
+    "teacher_gap_fk_rms_m": 0.15200539398174842
+   },
+   "per_action": {
+    "idle": {
+     "fk_rms_m": 0.008543135080162013,
+     "axisangle_rms_rad": 0.008110002614557743
+    },
+    "walk": {
+     "fk_rms_m": 0.0499733797018154,
+     "axisangle_rms_rad": 0.022244945168495178
+    },
+    "run": {
+     "fk_rms_m": 0.05929719485035567,
+     "axisangle_rms_rad": 0.025846384465694427
+    },
+    "sprint": {
+     "fk_rms_m": 0.06236021665636431,
+     "axisangle_rms_rad": 0.02849302627146244
+    },
+    "talk": {
+     "fk_rms_m": 0.009271613263261376,
+     "axisangle_rms_rad": 0.00968843512237072
+    },
+    "wave": {
+     "fk_rms_m": 0.011304525787134355,
+     "axisangle_rms_rad": 0.018517186865210533
+    },
+    "interact": {
+     "fk_rms_m": 0.009039038352918739,
+     "axisangle_rms_rad": 0.008295358158648014
+    },
+    "pickup": {
+     "fk_rms_m": 0.011775071946559013,
+     "axisangle_rms_rad": 0.009270372800529003
+    },
+    "jump": {
+     "fk_rms_m": 0.013865082893241218,
+     "axisangle_rms_rad": 0.013702712953090668
+    },
+    "salsa": {
+     "fk_rms_m": 0.014870023756510102,
+     "axisangle_rms_rad": 0.015402591787278652
+    },
+    "_mean_fk_rms_m": 0.02502992822883222
+   },
+   "physical": {
+    "idle": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 0.0928830141628516,
+     "jerk_rms_rad_s3": 18.92534752393412,
+     "rail_fraction": 0.0
+    },
+    "walk": {
+     "penetration_m": 0.013633595213985175,
+     "frames_below_band": 0.15520833333333334,
+     "foot_skate_m_per_s": 0.43743596315923683,
+     "jerk_rms_rad_s3": 262.77088195333647,
+     "rail_fraction": 0.0
+    },
+    "run": {
+     "penetration_m": 0.0019588703439370886,
+     "frames_below_band": 0.011458333333333333,
+     "foot_skate_m_per_s": 1.2270191534832948,
+     "jerk_rms_rad_s3": 486.7256228796209,
+     "rail_fraction": 0.0
+    },
+    "sprint": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 2.4364318957158027,
+     "jerk_rms_rad_s3": 992.7455102879545,
+     "rail_fraction": 0.0
+    },
+    "talk": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 0.12652859078993087,
+     "jerk_rms_rad_s3": 15.295222500070297,
+     "rail_fraction": 0.0
+    },
+    "wave": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 0.13001247889666037,
+     "jerk_rms_rad_s3": 35.60279503152612,
+     "rail_fraction": 0.0
+    },
+    "interact": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 0.14435736283713624,
+     "jerk_rms_rad_s3": 54.550121205062645,
+     "rail_fraction": 0.0
+    },
+    "pickup": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 0.34558686066421956,
+     "jerk_rms_rad_s3": 37.65455038388414,
+     "rail_fraction": 0.0
+    },
+    "jump": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 0.34959909455245913,
+     "jerk_rms_rad_s3": 137.66159994450342,
+     "rail_fraction": 0.0
+    },
+    "salsa": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 0.07190835571997947,
+     "jerk_rms_rad_s3": 1962.7082871071777,
+     "rail_fraction": 0.0
+    },
+    "_max_penetration_m": 0.013633595213985175,
+    "_max_foot_skate_m_per_s": 2.4364318957158027,
+    "_max_jerk_rms_rad_s3": 1962.7082871071777,
+    "_mean_foot_skate_m_per_s": 0.5361762769981571,
+    "_mean_jerk_rms_rad_s3": 400.46399388170704
+   },
+   "stress": {
+    "suite": "EDON_ENMD_STAGED_STRESS_BATTERY",
+    "version": "8.7.6",
+    "checkpoint": "SCRATCH/runs/E1_s924001/checkpoint.npz",
+    "motion_model": "ENMD-4.0",
+    "seed": 873073,
+    "total_cases": 22207,
+    "passed_cases": 22207,
+    "failed_cases": 0,
+    "status": "PASS",
+    "interpretation": "These are deterministic numerical motion-network robustness cases. They do not prove 3D visual quality, correct skin deformation, human-natural motion, or engine playback."
+   }
+  },
+  "SCRATCH/runs/E2_s876001/checkpoint.npz": {
+   "sha256": "634f40662361f3776c8ab432e8cd0b40bf39b28e66fc970074a207495cb1aea1",
+   "hidden_units": 96,
+   "v92_gate": {
+    "teacher_rows": 2560,
+    "teacher_euler_mse": 0.00026880312361754477,
+    "held_out_performer_fk_rms_m": 0.15178558026260097
+   },
+   "salsa_decomposition": {
+    "fit_to_train_teacher_fk_rms_m": 0.011775207248301623,
+    "held_out_performer_fk_rms_m": 0.15178558026260097,
+    "teacher_gap_fk_rms_m": 0.15200539398174842
+   },
+   "per_action": {
+    "idle": {
+     "fk_rms_m": 0.0058551700998077105,
+     "axisangle_rms_rad": 0.007281159516423941
+    },
+    "walk": {
+     "fk_rms_m": 0.01045428341210302,
+     "axisangle_rms_rad": 0.011227207258343697
+    },
+    "run": {
+     "fk_rms_m": 0.01007250932070144,
+     "axisangle_rms_rad": 0.009766051545739174
+    },
+    "sprint": {
+     "fk_rms_m": 0.013572702298656472,
+     "axisangle_rms_rad": 0.012384212575852871
+    },
+    "talk": {
+     "fk_rms_m": 0.006017975370968187,
+     "axisangle_rms_rad": 0.008452734909951687
+    },
+    "wave": {
+     "fk_rms_m": 0.010111215864370911,
+     "axisangle_rms_rad": 0.018584148958325386
+    },
+    "interact": {
+     "fk_rms_m": 0.005706148272586524,
+     "axisangle_rms_rad": 0.007379508577287197
+    },
+    "pickup": {
+     "fk_rms_m": 0.008467693278467038,
+     "axisangle_rms_rad": 0.008241579867899418
+    },
+    "jump": {
+     "fk_rms_m": 0.010459673475628891,
+     "axisangle_rms_rad": 0.012305396609008312
+    },
+    "salsa": {
+     "fk_rms_m": 0.01409783265259223,
+     "axisangle_rms_rad": 0.01533436682075262
+    },
+    "_mean_fk_rms_m": 0.009481520404588242
+   },
+   "physical": {
+    "idle": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 0.04768400391501199,
+     "jerk_rms_rad_s3": 15.08379010004503,
+     "rail_fraction": 0.0
+    },
+    "walk": {
+     "penetration_m": 0.002271716889718875,
+     "frames_below_band": 0.035416666666666666,
+     "foot_skate_m_per_s": 1.2159525474278807,
+     "jerk_rms_rad_s3": 260.55415415154243,
+     "rail_fraction": 0.0
+    },
+    "run": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 2.8252256707661396,
+     "jerk_rms_rad_s3": 486.4985649158588,
+     "rail_fraction": 0.0
+    },
+    "sprint": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 5.020480742411156,
+     "jerk_rms_rad_s3": 922.5784371336792,
+     "rail_fraction": 0.0
+    },
+    "talk": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 0.03302636894427917,
+     "jerk_rms_rad_s3": 11.959961684947205,
+     "rail_fraction": 0.0
+    },
+    "wave": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 0.06052660048129978,
+     "jerk_rms_rad_s3": 32.25310406135986,
+     "rail_fraction": 0.0
+    },
+    "interact": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 0.0538457156995761,
+     "jerk_rms_rad_s3": 44.46452077173116,
+     "rail_fraction": 0.0
+    },
+    "pickup": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 0.33986455981140096,
+     "jerk_rms_rad_s3": 29.661453739783386,
+     "rail_fraction": 0.0
+    },
+    "jump": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 0.22262787424321312,
+     "jerk_rms_rad_s3": 123.82456563243403,
+     "rail_fraction": 0.0
+    },
+    "salsa": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 0.8445803564093681,
+     "jerk_rms_rad_s3": 1991.1036474815405,
+     "rail_fraction": 0.0
+    },
+    "_max_penetration_m": 0.002271716889718875,
+    "_max_foot_skate_m_per_s": 5.020480742411156,
+    "_max_jerk_rms_rad_s3": 1991.1036474815405,
+    "_mean_foot_skate_m_per_s": 1.0663814440109327,
+    "_mean_jerk_rms_rad_s3": 391.79821996729214
+   },
+   "stress": {
+    "suite": "EDON_ENMD_STAGED_STRESS_BATTERY",
+    "version": "8.7.6",
+    "checkpoint": "SCRATCH/runs/E2_s876001/checkpoint.npz",
+    "motion_model": "ENMD-4.0",
+    "seed": 873073,
+    "total_cases": 22207,
+    "passed_cases": 22207,
+    "failed_cases": 0,
+    "status": "PASS",
+    "interpretation": "These are deterministic numerical motion-network robustness cases. They do not prove 3D visual quality, correct skin deformation, human-natural motion, or engine playback."
+   }
+  },
+  "SCRATCH/runs/E2_s924001/checkpoint.npz": {
+   "sha256": "7909485a145499277a4a36469bd8950e8691ae67faf508bf43bee982c87ecb55",
+   "hidden_units": 96,
+   "v92_gate": {
+    "teacher_rows": 2560,
+    "teacher_euler_mse": 0.000261819688603282,
+    "held_out_performer_fk_rms_m": 0.15163423681570642
+   },
+   "salsa_decomposition": {
+    "fit_to_train_teacher_fk_rms_m": 0.011602672674570545,
+    "held_out_performer_fk_rms_m": 0.15163423681570642,
+    "teacher_gap_fk_rms_m": 0.15200539398174842
+   },
+   "per_action": {
+    "idle": {
+     "fk_rms_m": 0.005788731693670691,
+     "axisangle_rms_rad": 0.007758874911814928
+    },
+    "walk": {
+     "fk_rms_m": 0.009003244239739727,
+     "axisangle_rms_rad": 0.01028469204902649
+    },
+    "run": {
+     "fk_rms_m": 0.009217187193338684,
+     "axisangle_rms_rad": 0.009418913163244724
+    },
+    "sprint": {
+     "fk_rms_m": 0.01267730759178296,
+     "axisangle_rms_rad": 0.01271493174135685
+    },
+    "talk": {
+     "fk_rms_m": 0.005791127704468409,
+     "axisangle_rms_rad": 0.008751075714826584
+    },
+    "wave": {
+     "fk_rms_m": 0.00939126789103102,
+     "axisangle_rms_rad": 0.018339863047003746
+    },
+    "interact": {
+     "fk_rms_m": 0.005903286520944041,
+     "axisangle_rms_rad": 0.007430261466652155
+    },
+    "pickup": {
+     "fk_rms_m": 0.008352611286766728,
+     "axisangle_rms_rad": 0.008386636152863503
+    },
+    "jump": {
+     "fk_rms_m": 0.01039912551193849,
+     "axisangle_rms_rad": 0.012218264862895012
+    },
+    "salsa": {
+     "fk_rms_m": 0.014036959772267868,
+     "axisangle_rms_rad": 0.014905033633112907
+    },
+    "_mean_fk_rms_m": 0.009056084940594861
+   },
+   "physical": {
+    "idle": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 0.04103270396256211,
+     "jerk_rms_rad_s3": 15.309796317701593,
+     "rail_fraction": 0.0
+    },
+    "walk": {
+     "penetration_m": 0.0017302535107478062,
+     "frames_below_band": 0.023958333333333335,
+     "foot_skate_m_per_s": 1.2660377174809527,
+     "jerk_rms_rad_s3": 261.26692034308024,
+     "rail_fraction": 0.0
+    },
+    "run": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 2.848930088442428,
+     "jerk_rms_rad_s3": 483.8601074573607,
+     "rail_fraction": 0.0
+    },
+    "sprint": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 5.075605258399835,
+     "jerk_rms_rad_s3": 933.2982964750139,
+     "rail_fraction": 0.0
+    },
+    "talk": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 0.03629476407098213,
+     "jerk_rms_rad_s3": 12.53372422194745,
+     "rail_fraction": 0.0
+    },
+    "wave": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 0.062193318208564996,
+     "jerk_rms_rad_s3": 30.264156614711858,
+     "rail_fraction": 0.0
+    },
+    "interact": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 0.04645980351983533,
+     "jerk_rms_rad_s3": 44.99661013423523,
+     "rail_fraction": 0.0
+    },
+    "pickup": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 0.33335349582310203,
+     "jerk_rms_rad_s3": 29.70583045535444,
+     "rail_fraction": 0.0
+    },
+    "jump": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 0.21339337770113811,
+     "jerk_rms_rad_s3": 118.87499527598585,
+     "rail_fraction": 0.0
+    },
+    "salsa": {
+     "penetration_m": 0.0,
+     "frames_below_band": 0.0,
+     "foot_skate_m_per_s": 0.7560774175776751,
+     "jerk_rms_rad_s3": 1953.6401365618992,
+     "rail_fraction": 0.0
+    },
+    "_max_penetration_m": 0.0017302535107478062,
+    "_max_foot_skate_m_per_s": 5.075605258399835,
+    "_max_jerk_rms_rad_s3": 1953.6401365618992,
+    "_mean_foot_skate_m_per_s": 1.0679377945187076,
+    "_mean_jerk_rms_rad_s3": 388.37505738572906
+   },
+   "stress": {
+    "suite": "EDON_ENMD_STAGED_STRESS_BATTERY",
+    "version": "8.7.6",
+    "checkpoint": "SCRATCH/runs/E2_s924001/checkpoint.npz",
+    "motion_model": "ENMD-4.0",
+    "seed": 873073,
+    "total_cases": 22207,
+    "passed_cases": 22207,
+    "failed_cases": 0,
+    "status": "PASS",
+    "interpretation": "These are deterministic numerical motion-network robustness cases. They do not prove 3D visual quality, correct skin deformation, human-natural motion, or engine playback."
+   }
+  }
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "argv": [
+  "SCRATCH/tools/train_enmd.py",
+  "--suite",
+  "SCRATCH/work_e2/suite",
+  "--out",
+  "SCRATCH/runs/E2_s924001",
+  "--seed",
+  "924001",
+  "--rows-per-action",
+  "700",
+  "--salsa-rows",
+  "2700",
+  "--epochs",
+  "100",
+  "--hidden",
+  "96",
+  "--lr",
+  "0.001",
+  "--warm-start",
+  "SCRATCH/work/suite/edon_core/models/enmd_v4.npz",
+  "--extra",
+  "{\"skate_mode\": \"teacher_velocity\", \"skate_actions\": [\"idle\",\"walk\",\"run\",\"sprint\",\"talk\",\"wave\",\"interact\",\"pickup\",\"jump\",\"salsa\"]}"
+ ],
+ "seconds": 550.1,
+ "python": "3.13.18",
+ "numpy": "2.5.3",
+ "checkpoint_sha256": "7909485a145499277a4a36469bd8950e8691ae67faf508bf43bee982c87ecb55",
+ "teacher_sha256": "444981ec289eca1fd9ecf3043b30244f28dc3146ba35f479282f3bac66acb92b",
+ "template_sha256": "04397c302e328791c4a6adfbf00cc442cfad25311945fd66606f55a6e65530c8"
+}

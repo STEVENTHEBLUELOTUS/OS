@@ -1,0 +1,20 @@
+{
+ "original.glb": {
+  "proxy_target": 0.6689,
+  "joints": 36,
+  "animations": 19,
+  "triangles": 10000
+ },
+ "EDON_V9_2_2_PR_FLAG_SOURCE_MOTION_65J_19CLIPS.glb": {
+  "proxy_target": 0.767,
+  "joints": 65,
+  "animations": 19,
+  "triangles": 10000
+ },
+ "EDON_V9_2_4_PR_FLAG_TANGENTS_65J_19CLIPS.glb": {
+  "proxy_target": 0.767,
+  "joints": 65,
+  "animations": 19,
+  "triangles": 10000
+ }
+}

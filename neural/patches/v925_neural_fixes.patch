@@ -1,0 +1,266 @@
+diff -ruN '--exclude=__pycache__' '--exclude=.pytest_cache' pkg/suite/edon_core/motion_brain.py work_e2/suite/edon_core/motion_brain.py
+--- pkg/suite/edon_core/motion_brain.py	2026-12-08 07:14:57.787483423 +0000
++++ work_e2/suite/edon_core/motion_brain.py	2026-12-08 07:20:51.563114324 +0000
+@@ -446,9 +446,40 @@
+     return out
+ 
+ 
++
++def skate_terms(pos1: np.ndarray, pos2: np.ndarray, dt_row: np.ndarray, foot_idx, contact: np.ndarray,
++                w_skate: float, ref_vel_xz: np.ndarray | None = None):
++    """Foot-skate loss on phase pairs and its gradients w.r.t. the two position batches.
++
++    L = w_skate * sum_{rows, feet} contact * || v - v_ref || / (rows * feet), v = horizontal (x, z)
++    foot velocity between phase p and p + dphase (pos2 - pos1) / dt. ref_vel_xz None means v_ref = 0
++    (legacy ENMD v4 behaviour); otherwise ref_vel_xz[row, k] is the target velocity of foot k
++    (the teacher's own planted-foot velocity). contact[row, k] is a stop-gradient weight.
++    Returns (loss, dpos1, dpos2) with dpos shaped like pos.
++    """
++    rows = pos1.shape[0]
++    norm = max(rows * len(foot_idx), 1)
++    dpos1 = np.zeros_like(pos1)
++    dpos2 = np.zeros_like(pos2)
++    loss = 0.0
++    for k, fi in enumerate(foot_idx):
++        vel = (pos2[:, fi][:, [0, 2]] - pos1[:, fi][:, [0, 2]]) / dt_row[:, None]
++        err = vel if ref_vel_xz is None else vel - ref_vel_xz[:, k]
++        mag = np.linalg.norm(err, axis=1)
++        loss += float(w_skate * np.sum(contact[:, k] * mag) / norm)
++        coef = w_skate * contact[:, k] / norm
++        unit = err / np.maximum(mag[:, None], 1e-9)
++        dpos2[:, fi, 0] += coef * unit[:, 0] / dt_row
++        dpos2[:, fi, 2] += coef * unit[:, 1] / dt_row
++        dpos1[:, fi, 0] -= coef * unit[:, 0] / dt_row
++        dpos1[:, fi, 2] -= coef * unit[:, 1] / dt_row
++    return loss, dpos1, dpos2
++
++
+ def train_model(output: str | Path = DEFAULT_MODEL, report_path: str | Path = DEFAULT_REPORT,
+                 seed: int = 876001, rows_per_action: int = 700, salsa_rows: int = 2700,
+-                epochs: int = 100, hidden: int = 96, warm_start: str | Path | None = None, learning_rate: float = 0.002) -> dict:
++                epochs: int = 100, hidden: int = 96, warm_start: str | Path | None = None, learning_rate: float = 0.002,
++                skate_mode: str = 'legacy', skate_actions: tuple | None = None) -> dict:
+     """Train ENMD v4 with world-space FK loss (MiFrenzi #1/#2/#3/#5/#6).
+ 
+     Targets are axis-angle residuals. Loss = rotation MSE (regularizer)
+@@ -471,7 +502,9 @@
+     foot_idx = [BONES.index(b) for b in ('foot_l', 'ball_l', 'foot_r', 'ball_r')]
+     ground_y = float(min(bind_pos[i, 1] for i in foot_idx)) - 0.03
+     W_POS, W_ROT, W_PEN, W_SKATE, W_SMOOTH = 50.0, 1.0, 20.0, 2.0, 0.05
+-    SKATE_ACTIONS = ('walk', 'run', 'sprint', 'salsa')
++    if skate_mode not in ('legacy', 'teacher_velocity'):
++        raise ValueError(f'unknown skate_mode {skate_mode!r}')
++    SKATE_ACTIONS = tuple(skate_actions) if skate_actions else ('walk', 'run', 'sprint', 'salsa')
+     DPHASE = 2 * np.pi / 48.0
+ 
+     rng = np.random.default_rng(seed)
+@@ -509,6 +542,13 @@
+         _chunk = y_train[_s:_s + 512].astype(np.float64)
+         teacher_pos_train[_s:_s + 512] = skel.forward(_chunk.reshape(-1, len(BONES), 3))
+ 
++    teacher_pos_next = None
++    if skate_mode == 'teacher_velocity':
++        y_next = teacher_batch_axisangle(a_train.tolist(), ph_train + DPHASE, e_train, s_train, t_train)
++        teacher_pos_next = np.empty_like(teacher_pos_train)
++        for _s in range(0, len(train_idx), 512):
++            teacher_pos_next[_s:_s + 512] = skel.forward(
++                y_next[_s:_s + 512].astype(np.float64).reshape(-1, len(BONES), 3))
+     scale = np.maximum(np.std(y_train, axis=0), 0.07).astype(np.float32)
+     y_train_n, y_val_n = y_train / scale, y_val / scale
+     w1 = rng.normal(0, math.sqrt(2 / (INPUTS + hidden)), (INPUTS, hidden)).astype(np.float32)
+@@ -587,20 +627,20 @@
+                 pos2 = skel_b.forward(pred2.reshape(len(six), len(BONES), 3))
+                 pos1 = pred_pos[six]
+                 dt_row = (DPHASE / (2 * np.pi)) * t_train[ix][six].astype(np.float64)
+-                dpos2 = np.zeros_like(pos2)
+-                dpos1_skate = np.zeros_like(pos1)
+-                for fi in foot_idx:
+-                    hgt = pos1[:, fi, 1] - (ground_y + 0.03)
+-                    contact = np.clip((0.04 - hgt) / 0.04, 0.0, 1.0)  # stop-grad weight
+-                    vel_xz = (pos2[:, fi][:, [0, 2]] - pos1[:, fi][:, [0, 2]]) / dt_row[:, None]
+-                    speed = np.linalg.norm(vel_xz, axis=1)
+-                    # L += W_SKATE * mean(contact * speed); d speed/d vel = vel/speed
+-                    coef = W_SKATE * contact / max(len(six) * len(foot_idx), 1)
+-                    unit = vel_xz / np.maximum(speed[:, None], 1e-9)
+-                    dpos2[:, fi, 0] += coef * unit[:, 0] / dt_row
+-                    dpos2[:, fi, 2] += coef * unit[:, 1] / dt_row
+-                    dpos1_skate[:, fi, 0] -= coef * unit[:, 0] / dt_row
+-                    dpos1_skate[:, fi, 2] -= coef * unit[:, 1] / dt_row
++                if skate_mode == 'legacy':
++                    # contact from the PREDICTED foot height, target velocity 0 (ENMD v4)
++                    hgt = pos1[:, foot_idx, 1] - (ground_y + 0.03)
++                    contact = np.clip((0.04 - hgt) / 0.04, 0.0, 1.0)
++                    ref_v = None
++                else:
++                    # contact from the TEACHER's foot height, target = teacher planted-foot velocity
++                    tp1 = teacher_pos_train[ix][six]
++                    tp2 = teacher_pos_next[ix][six]
++                    hgt = tp1[:, foot_idx, 1] - (ground_y + 0.03)
++                    contact = np.clip((0.04 - hgt) / 0.04, 0.0, 1.0)
++                    ref_v = np.stack([(tp2[:, fi][:, [0, 2]] - tp1[:, fi][:, [0, 2]]) / dt_row[:, None]
++                                      for fi in foot_idx], axis=1)
++                _, dpos1_skate, dpos2 = skate_terms(pos1, pos2, dt_row, foot_idx, contact, W_SKATE, ref_v)
+                 dpred2 = skel_b.backward(dpos2).reshape(len(six), OUTPUTS)
+                 # smoothness: ||omega2 - omega1||^2
+                 dsm = W_SMOOTH * (2.0 / len(six)) * (pred2 - pred[six])
+@@ -668,6 +708,7 @@
+         'fk_loss': {'weights': {'position': W_POS, 'rotation': W_ROT, 'penetration': W_PEN,
+                                 'skate': W_SKATE, 'smoothness': W_SMOOTH},
+                     'ground_y_m': ground_y,
++                    'skate_mode': skate_mode, 'skate_actions': list(SKATE_ACTIONS),
+                     'jacobian': 'analytic (edon_core.fk), finite-difference verified by probes/fk_gradient_check.py'},
+         'seed': seed, 'synthetic_rows': int(rows_per_action * (len(ACTIONS) - 1)),
+         'mocap_rows': int(salsa_rows), 'total_rows': int(len(x)),
+diff -ruN '--exclude=__pycache__' '--exclude=.pytest_cache' pkg/suite/optional_systems/almanac_core/neural_mind.py work_e2/suite/optional_systems/almanac_core/neural_mind.py
+--- pkg/suite/optional_systems/almanac_core/neural_mind.py	2026-12-08 07:14:57.806548462 +0000
++++ work_e2/suite/optional_systems/almanac_core/neural_mind.py	2026-12-08 07:23:43.170184835 +0000
+@@ -26,8 +26,16 @@
+             L["B"] += self.rng.standard_normal(L["B"].shape) * rate
+ 
+     def clone(self):
+-        import copy
+-        return copy.deepcopy(self)
++        """Copy the weights; SHARE the random generator.
++
++        V9.2.5 fix: copy.deepcopy also copied the generator, so every clone drew the same
++        mutation and an evolve() pool of N candidates was one candidate repeated N times.
++        Sharing the parent's generator gives each candidate different noise while a run
++        stays deterministic for a given seed."""
++        other = NeuralMind.__new__(NeuralMind)
++        other.rng = self.rng
++        other.layers = [{"W": L["W"].copy(), "B": L["B"].copy()} for L in self.layers]
++        return other
+ 
+ 
+ def evolve(X, Y, sizes, generations=40, pool=6, seed=0, rate0=0.3):
+diff -ruN '--exclude=__pycache__' '--exclude=.pytest_cache' pkg/suite/optional_systems/almanac_core/tests/test_v925_neural_mind_pool.py work_e2/suite/optional_systems/almanac_core/tests/test_v925_neural_mind_pool.py
+--- pkg/suite/optional_systems/almanac_core/tests/test_v925_neural_mind_pool.py	1970-01-01 00:00:00.000000000 +0000
++++ work_e2/suite/optional_systems/almanac_core/tests/test_v925_neural_mind_pool.py	2026-12-08 07:23:25.302647524 +0000
+@@ -0,0 +1,50 @@
++"""V9.2.5: NeuralMind.clone() deep-copied the network's random generator, so every candidate in an
++evolve() generation drew the SAME mutation: the pool of `pool` candidates was one candidate repeated.
++After the fix the candidates share the parent's generator, so each draws different noise, and runs
++stay deterministic for a given seed."""
++import sys
++from pathlib import Path
++
++import numpy as np
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++from neural_mind import NeuralMind, evolve  # noqa: E402
++
++
++def _flat(mind):
++    return np.concatenate([np.concatenate([L["W"].ravel(), L["B"].ravel()]) for L in mind.layers])
++
++
++def test_pool_candidates_receive_different_mutations():
++    best = NeuralMind([2, 8, 1], np.random.default_rng(0))
++    cands = []
++    for _ in range(6):
++        c = best.clone()
++        c.mutate(0.3)
++        cands.append(_flat(c))
++    assert len({c.tobytes() for c in cands}) == 6
++
++
++def test_clone_does_not_share_weights_with_parent():
++    best = NeuralMind([2, 8, 1], np.random.default_rng(1))
++    before = _flat(best).copy()
++    c = best.clone()
++    c.mutate(0.5)
++    assert np.array_equal(_flat(best), before)
++
++
++def test_evolve_is_deterministic_for_a_seed():
++    rng = np.random.default_rng(3)
++    X = rng.uniform(-1, 1, (64, 2))
++    Y = np.sin(X[:, :1]) + 0.5 * X[:, 1:]
++    a, ha = evolve(X, Y, [2, 8, 1], generations=20, pool=6, seed=7)
++    b, hb = evolve(X, Y, [2, 8, 1], generations=20, pool=6, seed=7)
++    assert ha == hb and np.array_equal(_flat(a), _flat(b))
++
++
++def test_loss_history_never_increases():
++    rng = np.random.default_rng(4)
++    X = rng.uniform(-1, 1, (64, 2))
++    Y = np.sin(X[:, :1]) + 0.5 * X[:, 1:]
++    _, h = evolve(X, Y, [2, 8, 1], generations=30, pool=6, seed=2)
++    assert all(b <= a for a, b in zip(h, h[1:]))
+diff -ruN '--exclude=__pycache__' '--exclude=.pytest_cache' pkg/suite/tests/test_v925_enmd_skate.py work_e2/suite/tests/test_v925_enmd_skate.py
+--- pkg/suite/tests/test_v925_enmd_skate.py	1970-01-01 00:00:00.000000000 +0000
++++ work_e2/suite/tests/test_v925_enmd_skate.py	2026-12-08 07:21:24.032476782 +0000
+@@ -0,0 +1,73 @@
++"""V9.2.5: ENMD skate term (edon_core.motion_brain.skate_terms).
++
++The v4 trainer penalised planted-foot speed toward ZERO and only for walk/run/sprint/salsa. For
++in-place cycles the teacher's planted feet move (walk ~1.3 m/s), so that term fought the teacher,
++and idle/talk/wave/interact had no foot-slide term at all. skate_mode='teacher_velocity' targets
++the teacher's own planted-foot velocity instead. These tests pin the gradient and both modes."""
++import sys
++from pathlib import Path
++
++import numpy as np
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++from edon_core.motion_brain import skate_terms  # noqa: E402
++
++FEET = [3, 7]
++
++
++def _setup(seed=0, rows=5, joints=10):
++    rng = np.random.default_rng(seed)
++    pos1 = rng.normal(size=(rows, joints, 3))
++    pos2 = pos1 + rng.normal(scale=0.05, size=(rows, joints, 3))
++    dt = rng.uniform(0.01, 0.05, rows)
++    contact = rng.uniform(0.1, 1.0, (rows, len(FEET)))
++    ref = rng.normal(size=(rows, len(FEET), 2))
++    return pos1, pos2, dt, contact, ref
++
++
++def _fd_check(ref):
++    pos1, pos2, dt, contact, _ = _setup()
++    loss, d1, d2 = skate_terms(pos1, pos2, dt, FEET, contact, 2.0, ref)
++    eps = 1e-6
++    for which, arr, grad in (("pos1", pos1, d1), ("pos2", pos2, d2)):
++        for (r, j, c) in [(0, 3, 0), (2, 7, 2), (4, 3, 2), (1, 7, 0), (3, 5, 1)]:
++            plus, minus = arr.copy(), arr.copy()
++            plus[r, j, c] += eps
++            minus[r, j, c] -= eps
++            args_p = (plus, pos2) if which == "pos1" else (pos1, plus)
++            args_m = (minus, pos2) if which == "pos1" else (pos1, minus)
++            num = (skate_terms(*args_p, dt, FEET, contact, 2.0, ref)[0]
++                   - skate_terms(*args_m, dt, FEET, contact, 2.0, ref)[0]) / (2 * eps)
++            assert abs(num - grad[r, j, c]) < 1e-5 * max(1.0, abs(num)), (which, r, j, c, num, grad[r, j, c])
++
++
++def test_gradient_matches_finite_differences_legacy():
++    _fd_check(None)
++
++
++def test_gradient_matches_finite_differences_teacher_velocity():
++    _fd_check(_setup()[4])
++
++
++def test_teacher_velocity_loss_is_zero_when_prediction_moves_like_the_teacher():
++    pos1, pos2, dt, contact, _ = _setup()
++    vel = np.stack([(pos2[:, f][:, [0, 2]] - pos1[:, f][:, [0, 2]]) / dt[:, None] for f in FEET], axis=1)
++    loss, d1, d2 = skate_terms(pos1, pos2, dt, FEET, contact, 2.0, vel)
++    assert loss < 1e-12
++    assert np.abs(d1).max() < 1e-6 and np.abs(d2).max() < 1e-6
++
++
++def test_legacy_mode_penalises_any_planted_motion():
++    pos1, pos2, dt, contact, _ = _setup()
++    loss, _, _ = skate_terms(pos1, pos2, dt, FEET, contact, 2.0, None)
++    assert loss > 0
++    still, _, _ = skate_terms(pos1, pos1.copy(), dt, FEET, contact, 2.0, None)
++    assert still == 0.0
++
++
++def test_only_feet_get_gradient():
++    pos1, pos2, dt, contact, ref = _setup()
++    _, d1, d2 = skate_terms(pos1, pos2, dt, FEET, contact, 2.0, ref)
++    other = [j for j in range(pos1.shape[1]) if j not in FEET]
++    assert np.abs(d1[:, other]).max() == 0 and np.abs(d2[:, other]).max() == 0
++    assert np.abs(d1[:, FEET, 1]).max() == 0  # height is not part of the skate term

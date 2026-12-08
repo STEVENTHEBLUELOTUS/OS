@@ -1,0 +1,600 @@
+{
+  "model": "EDON Neural Motion Director",
+  "model_version": "4.0-v92-warmstart",
+  "warm_start": "SCRATCH/work/suite/edon_core/models/enmd_v4.npz",
+  "learning_rate": 0.001,
+  "bones": [
+    "pelvis",
+    "spine_01",
+    "spine_02",
+    "spine_03",
+    "neck_01",
+    "Head",
+    "clavicle_l",
+    "upperarm_l",
+    "lowerarm_l",
+    "hand_l",
+    "clavicle_r",
+    "upperarm_r",
+    "lowerarm_r",
+    "hand_r",
+    "thigh_l",
+    "calf_l",
+    "foot_l",
+    "ball_l",
+    "thigh_r",
+    "calf_r",
+    "foot_r",
+    "ball_r"
+  ],
+  "joint_rail_rad": 1.7,
+  "base_pose": "natural standing pose (Idle_Loop frame 0 arm chains + rest legs/spine); offsets are deltas from that pose, not T-pose",
+  "output_representation": "axis-angle rotation residuals vs base pose (Euler XYZ at predict_batch boundary)",
+  "input_features_detail": "one-hot action (10), sin/cos phase, energy, stride, sin/cos beat phase, tempo (cycle_s/1.6)",
+  "beats_per_cycle": {
+    "idle": 1,
+    "walk": 2,
+    "run": 2,
+    "sprint": 2,
+    "talk": 1,
+    "wave": 1,
+    "interact": 1,
+    "pickup": 1,
+    "jump": 1,
+    "salsa": 8
+  },
+  "fk_loss": {
+    "weights": {
+      "position": 50.0,
+      "rotation": 1.0,
+      "penetration": 20.0,
+      "skate": 2.0,
+      "smoothness": 0.05
+    },
+    "ground_y_m": -0.01479994552403778,
+    "jacobian": "analytic (edon_core.fk), finite-difference verified by probes/fk_gradient_check.py"
+  },
+  "seed": 876001,
+  "synthetic_rows": 6300,
+  "mocap_rows": 2700,
+  "total_rows": 9000,
+  "train_rows": 7650,
+  "validation_rows": 1350,
+  "epochs": 100,
+  "hidden_units": 96,
+  "input_features": 17,
+  "output_channels": 66,
+  "training_source": "Synthetic analytic kinematic targets for 9 legacy actions; salsa action trained on real-mocap mean step cycles (teacher v2: 24 included retargeted salsa clips of 37, quality tiers A/B/C, performer-split holdout). No synthetic labels for any dance action. No human-rated quality labels.",
+  "mocap_provenance": {
+    "teacher_file": "salsa_mocap_teacher_v2.npz",
+    "source": "phone-video pose extraction (RTMPose) -> 3D lift -> UAL65 retarget, batch2 2026-12-02 (37 clips)",
+    "method": "One-Euro filtered delta quats, foot-contact root correction, phase-binned quaternion mean cycles per quality tier (robust two-pass means), quaternion-space Fourier K=10, exact axis-angle tables; 13 clips excluded (facing-flipped retargets / too few usable frames), named in evidence/mocap_teacher_v2_build.json",
+    "performer_split": "4 holdout clips (Salsa_jpIJMKjxkQ0_P2, Salsa_CQalua51A8M_P2, Salsa_4Yl8rDUqW0Y_P3, Salsa_sZdtybCPGqo_P2) excluded from all training teachers"
+  },
+  "holdout_eval": {
+    "axisangle_rms_rad": 0.46078750491142273,
+    "fk_position_rms_m": 0.15067877679542763,
+    "train_teacher_fk_position_rms_m": 0.013149073162275681,
+    "holdout_vs_train_teacher_fk_rms_m": 0.15200539398174842,
+    "note": "performer-split: holdout teacher built from 4 clips never used in training; fk_position_rms_m includes the train/holdout teacher gap itself"
+  },
+  "tempo_conditioning": "salsa training rows sample cycle 1.2-2.2 s with amplitude heuristic amp=clamp(sqrt(1.6/cycle),0.75,1.30) (modeling choice, not measured)",
+  "best_validation_mse": 0.0004954573232680559,
+  "final_epoch_validation_mse": 0.0004986125859431922,
+  "best_epoch": 99,
+  "history": [
+    {
+      "epoch": 0,
+      "train_mse": null,
+      "validation_mse": 0.0008490702603012323
+    },
+    {
+      "epoch": 1,
+      "train_mse": 0.0007402565097436309,
+      "validation_mse": 0.0008424417464993894
+    },
+    {
+      "epoch": 2,
+      "train_mse": 0.0007358116563409567,
+      "validation_mse": 0.0008451679022982717
+    },
+    {
+      "epoch": 3,
+      "train_mse": 0.0007337659480981529,
+      "validation_mse": 0.0008382052765227854
+    },
+    {
+      "epoch": 4,
+      "train_mse": 0.0007312904926948249,
+      "validation_mse": 0.0008336951723322272
+    },
+    {
+      "epoch": 5,
+      "train_mse": 0.0007181973778642714,
+      "validation_mse": 0.0008174729300662875
+    },
+    {
+      "epoch": 6,
+      "train_mse": 0.000712358858436346,
+      "validation_mse": 0.0008143741870298982
+    },
+    {
+      "epoch": 7,
+      "train_mse": 0.0007045023958198726,
+      "validation_mse": 0.0008038472151383758
+    },
+    {
+      "epoch": 8,
+      "train_mse": 0.0006954545387998223,
+      "validation_mse": 0.0007925863610580564
+    },
+    {
+      "epoch": 9,
+      "train_mse": 0.0006870223442092538,
+      "validation_mse": 0.0007832724950276315
+    },
+    {
+      "epoch": 10,
+      "train_mse": 0.0006870609358884394,
+      "validation_mse": 0.0007834191783331335
+    },
+    {
+      "epoch": 11,
+      "train_mse": 0.0006807813188061118,
+      "validation_mse": 0.0007732289377599955
+    },
+    {
+      "epoch": 12,
+      "train_mse": 0.0006840626010671258,
+      "validation_mse": 0.0007781640160828829
+    },
+    {
+      "epoch": 13,
+      "train_mse": 0.000673572241794318,
+      "validation_mse": 0.0007664796430617571
+    },
+    {
+      "epoch": 14,
+      "train_mse": 0.0006725716521032155,
+      "validation_mse": 0.000762515002861619
+    },
+    {
+      "epoch": 15,
+      "train_mse": 0.0006652830052189529,
+      "validation_mse": 0.0007495227619074285
+    },
+    {
+      "epoch": 16,
+      "train_mse": 0.000672844413202256,
+      "validation_mse": 0.0007634606445208192
+    },
+    {
+      "epoch": 17,
+      "train_mse": 0.0006685175467282534,
+      "validation_mse": 0.0007580188103020191
+    },
+    {
+      "epoch": 18,
+      "train_mse": 0.0006663777166977525,
+      "validation_mse": 0.0007527417619712651
+    },
+    {
+      "epoch": 19,
+      "train_mse": 0.0006551335100084543,
+      "validation_mse": 0.00073823775164783
+    },
+    {
+      "epoch": 20,
+      "train_mse": 0.0006463445606641471,
+      "validation_mse": 0.0007255764794535935
+    },
+    {
+      "epoch": 21,
+      "train_mse": 0.0006456919945776463,
+      "validation_mse": 0.0007302823942154646
+    },
+    {
+      "epoch": 22,
+      "train_mse": 0.0006425719475373626,
+      "validation_mse": 0.0007213343633338809
+    },
+    {
+      "epoch": 23,
+      "train_mse": 0.0006365981535054743,
+      "validation_mse": 0.0007189867901615798
+    },
+    {
+      "epoch": 24,
+      "train_mse": 0.0006291038007475436,
+      "validation_mse": 0.0007067144615575671
+    },
+    {
+      "epoch": 25,
+      "train_mse": 0.0006417789263650775,
+      "validation_mse": 0.0007214429206214845
+    },
+    {
+      "epoch": 26,
+      "train_mse": 0.0006293592159636319,
+      "validation_mse": 0.0007090931758284569
+    },
+    {
+      "epoch": 27,
+      "train_mse": 0.0006251604063436389,
+      "validation_mse": 0.0007018613396212459
+    },
+    {
+      "epoch": 28,
+      "train_mse": 0.0006272851023823023,
+      "validation_mse": 0.0007091705338098109
+    },
+    {
+      "epoch": 29,
+      "train_mse": 0.0006230494473129511,
+      "validation_mse": 0.0006994523573666811
+    },
+    {
+      "epoch": 30,
+      "train_mse": 0.0006145013030618429,
+      "validation_mse": 0.000685260514728725
+    },
+    {
+      "epoch": 31,
+      "train_mse": 0.0006121565820649266,
+      "validation_mse": 0.0006825842428952456
+    },
+    {
+      "epoch": 32,
+      "train_mse": 0.000608726404607296,
+      "validation_mse": 0.0006782120326533914
+    },
+    {
+      "epoch": 33,
+      "train_mse": 0.0006025501061230898,
+      "validation_mse": 0.0006783780409023166
+    },
+    {
+      "epoch": 34,
+      "train_mse": 0.0006041879532858729,
+      "validation_mse": 0.0006782334530726075
+    },
+    {
+      "epoch": 35,
+      "train_mse": 0.0005906067090108991,
+      "validation_mse": 0.0006532963598147035
+    },
+    {
+      "epoch": 36,
+      "train_mse": 0.0005921245901845396,
+      "validation_mse": 0.00065828044898808
+    },
+    {
+      "epoch": 37,
+      "train_mse": 0.0005890732863917947,
+      "validation_mse": 0.0006557849701493979
+    },
+    {
+      "epoch": 38,
+      "train_mse": 0.0005849611479789019,
+      "validation_mse": 0.0006490498781204224
+    },
+    {
+      "epoch": 39,
+      "train_mse": 0.0005818242789246142,
+      "validation_mse": 0.0006477887509390712
+    },
+    {
+      "epoch": 40,
+      "train_mse": 0.0005767373950220644,
+      "validation_mse": 0.000640631711576134
+    },
+    {
+      "epoch": 41,
+      "train_mse": 0.0005789668648503721,
+      "validation_mse": 0.000641832419205457
+    },
+    {
+      "epoch": 42,
+      "train_mse": 0.0005779516650363803,
+      "validation_mse": 0.000646570639219135
+    },
+    {
+      "epoch": 43,
+      "train_mse": 0.0005833745235577226,
+      "validation_mse": 0.0006478128489106894
+    },
+    {
+      "epoch": 44,
+      "train_mse": 0.0005735128652304411,
+      "validation_mse": 0.0006360255065374076
+    },
+    {
+      "epoch": 45,
+      "train_mse": 0.0005688585224561393,
+      "validation_mse": 0.0006265248521231115
+    },
+    {
+      "epoch": 46,
+      "train_mse": 0.000560737622436136,
+      "validation_mse": 0.0006220884388312697
+    },
+    {
+      "epoch": 47,
+      "train_mse": 0.0005734260776080191,
+      "validation_mse": 0.0006349313189275563
+    },
+    {
+      "epoch": 48,
+      "train_mse": 0.0005625812336802483,
+      "validation_mse": 0.0006210557767190039
+    },
+    {
+      "epoch": 49,
+      "train_mse": 0.0005761045031249523,
+      "validation_mse": 0.0006319087697193027
+    },
+    {
+      "epoch": 50,
+      "train_mse": 0.000556231418158859,
+      "validation_mse": 0.0006169401458464563
+    },
+    {
+      "epoch": 51,
+      "train_mse": 0.0005540185375139117,
+      "validation_mse": 0.0006087032961659133
+    },
+    {
+      "epoch": 52,
+      "train_mse": 0.0005461075343191624,
+      "validation_mse": 0.000599830353166908
+    },
+    {
+      "epoch": 53,
+      "train_mse": 0.0005449243471957743,
+      "validation_mse": 0.0005957558751106262
+    },
+    {
+      "epoch": 54,
+      "train_mse": 0.0005473231431096792,
+      "validation_mse": 0.0005983993760310113
+    },
+    {
+      "epoch": 55,
+      "train_mse": 0.0005480411346070468,
+      "validation_mse": 0.0005992130027152598
+    },
+    {
+      "epoch": 56,
+      "train_mse": 0.0005408116849139333,
+      "validation_mse": 0.0005979293491691351
+    },
+    {
+      "epoch": 57,
+      "train_mse": 0.0005337143084034324,
+      "validation_mse": 0.0005877076764591038
+    },
+    {
+      "epoch": 58,
+      "train_mse": 0.0005326836835592985,
+      "validation_mse": 0.0005820640362799168
+    },
+    {
+      "epoch": 59,
+      "train_mse": 0.0005292590358294547,
+      "validation_mse": 0.0005769227282144129
+    },
+    {
+      "epoch": 60,
+      "train_mse": 0.0005314232548698783,
+      "validation_mse": 0.0005792939336970448
+    },
+    {
+      "epoch": 61,
+      "train_mse": 0.0005328850238583982,
+      "validation_mse": 0.0005807919078506529
+    },
+    {
+      "epoch": 62,
+      "train_mse": 0.0005323293153196573,
+      "validation_mse": 0.0005758391926065087
+    },
+    {
+      "epoch": 63,
+      "train_mse": 0.0005295945447869599,
+      "validation_mse": 0.0005798598285764456
+    },
+    {
+      "epoch": 64,
+      "train_mse": 0.0005278287571854889,
+      "validation_mse": 0.0005731500568799675
+    },
+    {
+      "epoch": 65,
+      "train_mse": 0.0005271969712339342,
+      "validation_mse": 0.0005767176044173539
+    },
+    {
+      "epoch": 66,
+      "train_mse": 0.000517039792612195,
+      "validation_mse": 0.0005620583542622626
+    },
+    {
+      "epoch": 67,
+      "train_mse": 0.000512866594363004,
+      "validation_mse": 0.0005596945411525667
+    },
+    {
+      "epoch": 68,
+      "train_mse": 0.0005168028874322772,
+      "validation_mse": 0.0005589225329458714
+    },
+    {
+      "epoch": 69,
+      "train_mse": 0.0005080390837974846,
+      "validation_mse": 0.0005518412217497826
+    },
+    {
+      "epoch": 70,
+      "train_mse": 0.0005078557878732681,
+      "validation_mse": 0.0005514543154276907
+    },
+    {
+      "epoch": 71,
+      "train_mse": 0.0005091186612844467,
+      "validation_mse": 0.0005547615583054721
+    },
+    {
+      "epoch": 72,
+      "train_mse": 0.000510968326125294,
+      "validation_mse": 0.0005514090298675001
+    },
+    {
+      "epoch": 73,
+      "train_mse": 0.000502944749314338,
+      "validation_mse": 0.0005458011291921139
+    },
+    {
+      "epoch": 74,
+      "train_mse": 0.0005062042619101703,
+      "validation_mse": 0.0005470856558531523
+    },
+    {
+      "epoch": 75,
+      "train_mse": 0.0005030195461586118,
+      "validation_mse": 0.0005415180930867791
+    },
+    {
+      "epoch": 76,
+      "train_mse": 0.0005027250153943896,
+      "validation_mse": 0.0005416034255176783
+    },
+    {
+      "epoch": 77,
+      "train_mse": 0.0004903550143353641,
+      "validation_mse": 0.0005276212468743324
+    },
+    {
+      "epoch": 78,
+      "train_mse": 0.0005003185942769051,
+      "validation_mse": 0.0005400526570156217
+    },
+    {
+      "epoch": 79,
+      "train_mse": 0.000501231465023011,
+      "validation_mse": 0.0005396076012402773
+    },
+    {
+      "epoch": 80,
+      "train_mse": 0.0005076131201349199,
+      "validation_mse": 0.0005475262878462672
+    },
+    {
+      "epoch": 81,
+      "train_mse": 0.0004980622907169163,
+      "validation_mse": 0.0005362013471312821
+    },
+    {
+      "epoch": 82,
+      "train_mse": 0.0004896734026260674,
+      "validation_mse": 0.0005262395716272295
+    },
+    {
+      "epoch": 83,
+      "train_mse": 0.0004922773805446923,
+      "validation_mse": 0.0005284017533995211
+    },
+    {
+      "epoch": 84,
+      "train_mse": 0.0004953750176355243,
+      "validation_mse": 0.0005305248778313398
+    },
+    {
+      "epoch": 85,
+      "train_mse": 0.0004962148377671838,
+      "validation_mse": 0.0005342731019482017
+    },
+    {
+      "epoch": 86,
+      "train_mse": 0.0004847511590924114,
+      "validation_mse": 0.0005221915198490024
+    },
+    {
+      "epoch": 87,
+      "train_mse": 0.0004894168232567608,
+      "validation_mse": 0.0005256946315057576
+    },
+    {
+      "epoch": 88,
+      "train_mse": 0.0004907213151454926,
+      "validation_mse": 0.0005227793590165675
+    },
+    {
+      "epoch": 89,
+      "train_mse": 0.0004881466447841376,
+      "validation_mse": 0.0005231861723586917
+    },
+    {
+      "epoch": 90,
+      "train_mse": 0.0004817314038518816,
+      "validation_mse": 0.0005188164068385959
+    },
+    {
+      "epoch": 91,
+      "train_mse": 0.0004815788706764579,
+      "validation_mse": 0.0005165296606719494
+    },
+    {
+      "epoch": 92,
+      "train_mse": 0.0004784496850334108,
+      "validation_mse": 0.0005116138490848243
+    },
+    {
+      "epoch": 93,
+      "train_mse": 0.00047602778067812324,
+      "validation_mse": 0.0005109849735163152
+    },
+    {
+      "epoch": 94,
+      "train_mse": 0.0004836386942770332,
+      "validation_mse": 0.0005172661039978266
+    },
+    {
+      "epoch": 95,
+      "train_mse": 0.0004768052021972835,
+      "validation_mse": 0.0005110763595439494
+    },
+    {
+      "epoch": 96,
+      "train_mse": 0.0004796822904609144,
+      "validation_mse": 0.0005131456418894231
+    },
+    {
+      "epoch": 97,
+      "train_mse": 0.0004790400853380561,
+      "validation_mse": 0.0005135051324032247
+    },
+    {
+      "epoch": 98,
+      "train_mse": 0.0004751678497996181,
+      "validation_mse": 0.000506576441694051
+    },
+    {
+      "epoch": 99,
+      "train_mse": 0.00046469029621221125,
+      "validation_mse": 0.0004954573232680559
+    },
+    {
+      "epoch": 100,
+      "train_mse": 0.00046962895430624485,
+      "validation_mse": 0.0004986125859431922
+    }
+  ],
+  "limitations": [
+    "Nine legacy actions use a synthetic motion teacher; only salsa is mocap-derived (no synthetic dance labels).",
+    "Salsa teacher is a mean step cycle averaged over 20 train clips; individual styling is averaged out (turns ship as a separate direct-mocap segment clip, not via the MLP).",
+    "Mocap source is monocular phone video (proof-grade: foot slide, depth noise); retarget artifacts were filtered but not eliminated.",
+    "FK loss uses pelvis at rest translation (authoring adds bob/sway); penetration ground band is bind foot height - 0.03 m.",
+    "Network predicts local joint rotation offsets, not skin deformation quality.",
+    "Visual acceptance and native engine playback remain separate gates."
+  ]
+}

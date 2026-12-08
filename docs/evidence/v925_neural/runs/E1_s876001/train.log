@@ -1,0 +1,12 @@
+[ENMD v4] epoch 1/100 train_mse 0.000740 val_mse 0.000842
+[ENMD v4] epoch 10/100 train_mse 0.000687 val_mse 0.000783
+[ENMD v4] epoch 20/100 train_mse 0.000646 val_mse 0.000726
+[ENMD v4] epoch 30/100 train_mse 0.000615 val_mse 0.000685
+[ENMD v4] epoch 40/100 train_mse 0.000577 val_mse 0.000641
+[ENMD v4] epoch 50/100 train_mse 0.000556 val_mse 0.000617
+[ENMD v4] epoch 60/100 train_mse 0.000531 val_mse 0.000579
+[ENMD v4] epoch 70/100 train_mse 0.000508 val_mse 0.000551
+[ENMD v4] epoch 80/100 train_mse 0.000508 val_mse 0.000548
+[ENMD v4] epoch 90/100 train_mse 0.000482 val_mse 0.000519
+[ENMD v4] epoch 100/100 train_mse 0.000470 val_mse 0.000499
+{"argv": ["SCRATCH/tools/train_enmd.py", "--suite", "SCRATCH/work/suite", "--out", "SCRATCH/runs/E1_s876001", "--seed", "876001", "--rows-per-action", "700", "--salsa-rows", "2700", "--epochs", "100", "--hidden", "96", "--lr", "0.001", "--warm-start", "SCRATCH/work/suite/edon_core/models/enmd_v4.npz"], "seconds": 447.1, "python": "3.13.18", "numpy": "2.5.3", "checkpoint_sha256": "d7eec59c8981f7ce0453346d7da2c10cc67e0f1a1c94cb7c4e68bde769c7f6f1", "teacher_sha256": "444981ec289eca1fd9ecf3043b30244f28dc3146ba35f479282f3bac66acb92b", "template_sha256": "04397c302e328791c4a6adfbf00cc442cfad25311945fd66606f55a6e65530c8"}

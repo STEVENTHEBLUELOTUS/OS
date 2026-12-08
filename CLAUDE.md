@@ -1,6 +1,6 @@
 # Edon 3-D Labs & Studios — notes for Claude Code (and Ezra / Mifrenzi)
 
-Read `docs/evidence/v924/README.md` (latest PR Flag acceptance) and `docs/REPORT_V9_1_2.md` (current state), then `docs/REPORT_V9_1_1_EZRA_EVIDENCE.md` and
+Read `docs/evidence/v925_neural/README.md` (neural training), `docs/evidence/v924/README.md` (latest PR Flag acceptance) and `docs/REPORT_V9_1_2.md` (current state), then `docs/REPORT_V9_1_1_EZRA_EVIDENCE.md` and
 `docs/handoffs/` for history. If the
 `edon-3d-studio-engineer` skill is available, use it.
 
@@ -44,7 +44,10 @@ node tools/node/fbx_probe.mjs out.fbx # three.js FBXLoader: meshes/triangles/bon
 - `edon_studio/edon_studio_runner.py` + `run_edon.sh` — the short-command CLI.
 - `edon_studio/edon_gltf_fix.py` — neutral GLB fixes (reroot skinned meshes, append TANGENT); BIN bytes kept.
 - `edon_studio/edon_blender_tangents.py` — MikkTSpace tangents via Blender, fail-closed checks.
-- `edon_studio/acceptance/` — validators, Blender acceptance + cross-file equivalence, Godot, Android.
+- `edon_studio/acceptance/` — validators, Blender acceptance + cross-file equivalence, contact sheets
+  (Cycles on CPU; EEVEE/Workbench need OpenGL), Godot, Android.
+- `neural/` — patches and tools for the V9.2.3 suite's networks (ENMD, ENCD, Almanac). Gates are
+  pre-registered before training; `enmd_v4.npz` stays the default until Steven promotes a candidate.
 - `edon_studio/tests/` — pytest suite. `edon_studio/tools/node/` — validator scripts.
 - Never commit the on-device `audit_report.json` / `AUDIT_SUMMARY.md` v1 files: they list key-file names.
 

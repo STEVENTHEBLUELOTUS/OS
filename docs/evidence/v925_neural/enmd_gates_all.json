@@ -1,0 +1,158 @@
+{
+ "edon_core/models/enmd_v4.npz": {
+  "gates": {
+   "G1_teacher_mse_below_v4": false,
+   "G2_heldout_not_above_v4": true,
+   "G3_stress_all_pass": true,
+   "G4_penetration_within_1mm": true,
+   "G5_mean_action_fk_below_v4": false,
+   "G6_no_action_fk_5pct_worse": true,
+   "G7_foot_velocity_error_not_above_v4": true,
+   "G8_jerk_within_10pct": true
+  },
+  "all_pass": false,
+  "detail": {
+   "teacher_euler_mse": 0.0006974422722123563,
+   "held_out_fk_rms_m": 0.15114107777859617,
+   "salsa_fit_fk_rms_m": 0.016930235965684333,
+   "teacher_gap_floor_m": 0.15200539398174842,
+   "mean_action_fk_rms_m": 0.026640495415480126,
+   "worst_action_fk_ratio": 1.0,
+   "worst_action": "idle",
+   "max_penetration_m": 0.01579342995044082,
+   "foot_velocity_error_m_per_s": 0.6574647409991519,
+   "mean_jerk": 394.9437171148194,
+   "stress": "22207/22207"
+  }
+ },
+ "experiments/v92/enmd_v92_candidate.npz": {
+  "gates": {
+   "G1_teacher_mse_below_v4": true,
+   "G2_heldout_not_above_v4": false,
+   "G3_stress_all_pass": true,
+   "G4_penetration_within_1mm": true,
+   "G5_mean_action_fk_below_v4": true,
+   "G6_no_action_fk_5pct_worse": true,
+   "G7_foot_velocity_error_not_above_v4": true,
+   "G8_jerk_within_10pct": true
+  },
+  "all_pass": false,
+  "detail": {
+   "teacher_euler_mse": 0.0006658343481831253,
+   "held_out_fk_rms_m": 0.1514751484901779,
+   "salsa_fit_fk_rms_m": 0.016562802460041538,
+   "teacher_gap_floor_m": 0.15200539398174842,
+   "mean_action_fk_rms_m": 0.025454976054659545,
+   "worst_action_fk_ratio": 0.9862348026522175,
+   "worst_action": "salsa",
+   "max_penetration_m": 0.0163324509821184,
+   "foot_velocity_error_m_per_s": 0.6465238305868628,
+   "mean_jerk": 394.57068488589357,
+   "stress": "22207/22207"
+  }
+ },
+ "SCRATCH/runs/E1_s876001/checkpoint.npz": {
+  "gates": {
+   "G1_teacher_mse_below_v4": true,
+   "G2_heldout_not_above_v4": true,
+   "G3_stress_all_pass": true,
+   "G4_penetration_within_1mm": true,
+   "G5_mean_action_fk_below_v4": true,
+   "G6_no_action_fk_5pct_worse": true,
+   "G7_foot_velocity_error_not_above_v4": false,
+   "G8_jerk_within_10pct": true
+  },
+  "all_pass": false,
+  "detail": {
+   "teacher_euler_mse": 0.0004460868949536234,
+   "held_out_fk_rms_m": 0.15067877679542763,
+   "salsa_fit_fk_rms_m": 0.013149073162275681,
+   "teacher_gap_floor_m": 0.15200539398174842,
+   "mean_action_fk_rms_m": 0.023984496146189496,
+   "worst_action_fk_ratio": 1.0327797175684115,
+   "worst_action": "run",
+   "max_penetration_m": 0.010301194431309349,
+   "foot_velocity_error_m_per_s": 0.6594870485170413,
+   "mean_jerk": 394.3649479513377,
+   "stress": "22207/22207"
+  }
+ },
+ "SCRATCH/runs/E1_s924001/checkpoint.npz": {
+  "gates": {
+   "G1_teacher_mse_below_v4": true,
+   "G2_heldout_not_above_v4": false,
+   "G3_stress_all_pass": true,
+   "G4_penetration_within_1mm": true,
+   "G5_mean_action_fk_below_v4": true,
+   "G6_no_action_fk_5pct_worse": false,
+   "G7_foot_velocity_error_not_above_v4": false,
+   "G8_jerk_within_10pct": true
+  },
+  "all_pass": false,
+  "detail": {
+   "teacher_euler_mse": 0.0004652584029827267,
+   "held_out_fk_rms_m": 0.15241827238907238,
+   "salsa_fit_fk_rms_m": 0.012686535374308047,
+   "teacher_gap_floor_m": 0.15200539398174842,
+   "mean_action_fk_rms_m": 0.02502992822883222,
+   "worst_action_fk_ratio": 1.1542734059718962,
+   "worst_action": "run",
+   "max_penetration_m": 0.013633595213985175,
+   "foot_velocity_error_m_per_s": 0.6727155277237952,
+   "mean_jerk": 400.46399388170704,
+   "stress": "22207/22207"
+  }
+ },
+ "SCRATCH/runs/E2_s876001/checkpoint.npz": {
+  "gates": {
+   "G1_teacher_mse_below_v4": true,
+   "G2_heldout_not_above_v4": false,
+   "G3_stress_all_pass": true,
+   "G4_penetration_within_1mm": true,
+   "G5_mean_action_fk_below_v4": true,
+   "G6_no_action_fk_5pct_worse": true,
+   "G7_foot_velocity_error_not_above_v4": true,
+   "G8_jerk_within_10pct": true
+  },
+  "all_pass": false,
+  "detail": {
+   "teacher_euler_mse": 0.00026880312361754477,
+   "held_out_fk_rms_m": 0.15178558026260097,
+   "salsa_fit_fk_rms_m": 0.011775207248301623,
+   "teacher_gap_floor_m": 0.15200539398174842,
+   "mean_action_fk_rms_m": 0.009481520404588242,
+   "worst_action_fk_ratio": 0.726783491323328,
+   "worst_action": "salsa",
+   "max_penetration_m": 0.002271716889718875,
+   "foot_velocity_error_m_per_s": 0.05844584927382253,
+   "mean_jerk": 391.79821996729214,
+   "stress": "22207/22207"
+  }
+ },
+ "SCRATCH/runs/E2_s924001/checkpoint.npz": {
+  "gates": {
+   "G1_teacher_mse_below_v4": true,
+   "G2_heldout_not_above_v4": false,
+   "G3_stress_all_pass": true,
+   "G4_penetration_within_1mm": true,
+   "G5_mean_action_fk_below_v4": true,
+   "G6_no_action_fk_5pct_worse": true,
+   "G7_foot_velocity_error_not_above_v4": true,
+   "G8_jerk_within_10pct": true
+  },
+  "all_pass": false,
+  "detail": {
+   "teacher_euler_mse": 0.000261819688603282,
+   "held_out_fk_rms_m": 0.15163423681570642,
+   "salsa_fit_fk_rms_m": 0.011602672674570545,
+   "teacher_gap_floor_m": 0.15200539398174842,
+   "mean_action_fk_rms_m": 0.009056084940594861,
+   "worst_action_fk_ratio": 0.7236453206853816,
+   "worst_action": "salsa",
+   "max_penetration_m": 0.0017302535107478062,
+   "foot_velocity_error_m_per_s": 0.04970602247983015,
+   "mean_jerk": 388.37505738572906,
+   "stress": "22207/22207"
+  }
+ }
+}

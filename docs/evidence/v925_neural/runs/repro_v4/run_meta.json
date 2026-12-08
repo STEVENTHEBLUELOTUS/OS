@@ -1,0 +1,27 @@
+{
+ "argv": [
+  "SCRATCH/tools/train_enmd.py",
+  "--suite",
+  "SCRATCH/work/suite",
+  "--out",
+  "SCRATCH/runs/repro_v4",
+  "--seed",
+  "876001",
+  "--rows-per-action",
+  "700",
+  "--salsa-rows",
+  "2700",
+  "--epochs",
+  "100",
+  "--hidden",
+  "96",
+  "--lr",
+  "0.002"
+ ],
+ "seconds": 97.6,
+ "python": "3.13.18",
+ "numpy": "2.5.3",
+ "checkpoint_sha256": "bb32c36293687a426a94c07d0b34e6699ee3cf821d4c0fefb3d1abdec9204afb",
+ "teacher_sha256": "444981ec289eca1fd9ecf3043b30244f28dc3146ba35f479282f3bac66acb92b",
+ "template_sha256": "04397c302e328791c4a6adfbf00cc442cfad25311945fd66606f55a6e65530c8"
+}
