@@ -1,0 +1,95 @@
+{
+ "base": "LEO_V929_JOINTS_CLEAN.glb",
+ "candidate": "LEO_V9210_LEG_CANDIDATE.glb",
+ "bin_prefix_kept": true,
+ "bin_growth_bytes": 17900,
+ "other_top_level_keys_changed": [],
+ "accessors_prefix_identical": true,
+ "bufferviews_prefix_identical": true,
+ "accessors_appended": 6,
+ "primitives_changed": [
+  {
+   "mesh": 8,
+   "mesh_name": "LeoV16",
+   "node": "LeoV16",
+   "primitive": 2,
+   "attributes_changed": [
+    "JOINTS_0",
+    "WEIGHTS_0"
+   ],
+   "other_changed": {},
+   "vertices": 270,
+   "vertices_changed": 43,
+   "weights_finite": true,
+   "weights_nonnegative": true,
+   "weight_sum_max_dev": 3.818422555923462e-08,
+   "joint_index_max": 33,
+   "joint_count": 65,
+   "max_l1_change_per_vertex": 0.25582198798656464,
+   "net_weight_moved_to": {
+    "clavicle_l": 0.335,
+    "clavicle_r": 0.145,
+    "spine_02": 0.05,
+    "neck_01": 0.032
+   },
+   "net_weight_moved_from": {
+    "upperarm_l": -0.243,
+    "spine_03": -0.187,
+    "upperarm_r": -0.135
+   }
+  },
+  {
+   "mesh": 8,
+   "mesh_name": "LeoV16",
+   "node": "LeoV16",
+   "primitive": 3,
+   "attributes_changed": [
+    "JOINTS_0",
+    "WEIGHTS_0"
+   ],
+   "other_changed": {},
+   "vertices": 389,
+   "vertices_changed": 129,
+   "weights_finite": true,
+   "weights_nonnegative": true,
+   "weight_sum_max_dev": 3.6263372749090195e-08,
+   "joint_index_max": 62,
+   "joint_count": 65,
+   "max_l1_change_per_vertex": 0.875221073263674,
+   "net_weight_moved_to": {
+    "foot_r": 4.559,
+    "foot_l": 4.559,
+    "pelvis": 0.143,
+    "spine_01": 0.13
+   },
+   "net_weight_moved_from": {
+    "calf_r": -3.648,
+    "calf_l": -3.645,
+    "thigh_r": -1.171,
+    "thigh_l": -0.927
+   }
+  },
+  {
+   "mesh": 8,
+   "mesh_name": "LeoV16",
+   "node": "LeoV16",
+   "primitive": 4,
+   "attributes_changed": [
+    "JOINTS_0",
+    "WEIGHTS_0"
+   ],
+   "other_changed": {},
+   "vertices": 236,
+   "vertices_changed": 0,
+   "weights_finite": true,
+   "weights_nonnegative": true,
+   "weight_sum_max_dev": 3.4458935260772705e-08,
+   "joint_index_max": 64,
+   "joint_count": 65,
+   "max_l1_change_per_vertex": 0.0,
+   "net_weight_moved_to": {},
+   "net_weight_moved_from": {}
+  }
+ ],
+ "weight_only_change": true
+}

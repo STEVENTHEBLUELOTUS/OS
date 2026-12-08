@@ -1,6 +1,6 @@
 # Edon 3-D Labs & Studios — notes for Claude Code (and Ezra / Mifrenzi)
 
-Read `docs/evidence/v926/README.md` (latest: deep ENMD training, fight lab, Mixamo retargets, sport lab), `docs/evidence/v925_neural/README.md` (neural training), `docs/evidence/v924/README.md` (PR Flag acceptance) and `docs/REPORT_V9_1_2.md` (current state), then `docs/REPORT_V9_1_1_EZRA_EVIDENCE.md` and
+Read `docs/evidence/v9210/README.md` (latest: V9.2.7-9.2.9 verification, Godot 4.4.1 playback, Leo leg candidate), `docs/evidence/v926/README.md` (deep ENMD training, fight lab, Mixamo retargets, sport lab), `docs/evidence/v925_neural/README.md` (neural training), `docs/evidence/v924/README.md` (PR Flag acceptance) and `docs/REPORT_V9_1_2.md` (current state), then `docs/REPORT_V9_1_1_EZRA_EVIDENCE.md` and
 `docs/handoffs/` for history. If the
 `edon-3d-studio-engineer` skill is available, use it.
 
@@ -48,6 +48,10 @@ node tools/node/fbx_probe.mjs out.fbx # three.js FBXLoader: meshes/triangles/bon
   (Cycles on CPU; EEVEE/Workbench need OpenGL), Godot, Android.
 - `edon_studio/fight_lab/` — two-character fight choreography (5 styles) with F1-F5 gates, Mixamo retarget,
   clip export (`export_clips.py`) and Blender round trip. `edon_studio/sport_lab/` — sport clips with props.
+- `edon_studio/acceptance/godot/playback.gd` + `acceptance/godot_blender_compare.py` — Godot 4.4.1 headless playback of
+  every clip, compared with Blender joint by joint. Editor import must use `animation/fps=60` and the
+  AnimationPlayer optimizer off (defaults are lossy: up to 3.4 cm). `weight_lab.py` / `leg_blend.py` — per-part
+  deformation diagnosis and gated weight repair (knee/ankle blend).
 - `edon_studio/acceptance/screen_multipart.py` — runs the V9.2 deformation screen (needs the V9.2 QA overlay
   folder with `edon_v92_qa.py`) on multi-part characters such as Leo.
 - `neural/` — patches and tools for the V9.2.3 suite's networks (ENMD, ENCD, Almanac). Gates are

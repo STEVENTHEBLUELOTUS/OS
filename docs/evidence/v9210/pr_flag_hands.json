@@ -1,0 +1,11 @@
+{
+ "file": "PR_FLAG_V926.glb",
+ "sha256": "b6f70c03fba2890a738edc2a333d01cbf09a8ed92e14f99ef15a5f3065d7b770",
+ "measured_by": "Ezra (independent of evidence/v929/pr_flag_hand_fit.json, same numbers)",
+ "hand_dominant_vertices": {"l": 394, "r": 306},
+ "finger_slots": 40,
+ "finger_slots_with_weight_above_0.01": {"l": ["middle_01_l", "middle_02_l", "middle_03_l"], "r": ["middle_01_r", "middle_02_r", "middle_03_r"]},
+ "farthest_finger_joints_from_any_hand_vertex_cm": {"l": {"index_04_leaf_l": 5.0, "thumb_04_leaf_l": 4.8, "index_03_l": 3.1}, "r": {"thumb_04_leaf_r": 4.7, "index_04_leaf_r": 4.5, "index_03_r": 2.6}},
+ "mesh_observation": "mitten hand: one finger block plus a thumb, no separated fingers (visual/prflag_rest_hand_r.png)",
+ "plan": "weight the thumb geometry to thumb_01..03; smooth the knuckle blend of the finger block (already on the middle chain); author grips that curl the block and oppose the thumb; gate with the deformation screen and the sport lab's S2 hold test"
+}

@@ -1,0 +1,2284 @@
+{
+ "schema": "edon.acceptance.godot_blender_compare.1",
+ "godot_report": "runtime60.json",
+ "godot_version": "4.4.1-stable (official)",
+ "blender_version": "4.0.2",
+ "tolerance_m": 0.0001,
+ "between_keys_tolerance_m": 0.005,
+ "files": [
+  {
+   "path": "/tmp/claude-0/s/803713629754/scratchpad/godot/proj/assets/LEO_V926.glb",
+   "clips": {
+    "A_TPose": {
+     "godot_name": "A_TPose",
+     "worst_m": 2.784922980160568e-06,
+     "bone": "middle_04_leaf_r",
+     "t": 0.0,
+     "worst_between_keys_m": 2.784922980160568e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Crouch_Fwd_Loop": {
+     "godot_name": "Crouch_Fwd_Loop",
+     "worst_m": 1.1962068990304866e-06,
+     "bone": "ring_04_leaf_r",
+     "t": 0.0,
+     "worst_between_keys_m": 1.5353258696068833e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Crouch_Idle_Loop": {
+     "godot_name": "Crouch_Idle_Loop",
+     "worst_m": 1.3072531471196664e-06,
+     "bone": "thumb_04_leaf_l",
+     "t": 0.0,
+     "worst_between_keys_m": 1.3526651676351724e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Dance_Loop": {
+     "godot_name": "Dance_Loop",
+     "worst_m": 1.3194050563084277e-06,
+     "bone": "ring_03_r",
+     "t": 0.0,
+     "worst_between_keys_m": 2.157737536418194e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Death01": {
+     "godot_name": "Death01",
+     "worst_m": 2.2941770137956417e-06,
+     "bone": "index_04_leaf_l",
+     "t": 2.375,
+     "worst_between_keys_m": 0.00015174576997737253,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Driving_Loop": {
+     "godot_name": "Driving_Loop",
+     "worst_m": 1.3508788197230608e-06,
+     "bone": "thumb_04_leaf_l",
+     "t": 0.0,
+     "worst_between_keys_m": 1.363049052880698e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Fight_Boxing": {
+     "godot_name": "Fight_Boxing",
+     "worst_m": 1.0160592705541145e-06,
+     "bone": "pinky_04_leaf_r",
+     "t": 4.46666666666666,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Fight_Karate": {
+     "godot_name": "Fight_Karate",
+     "worst_m": 1.0808799963922266e-06,
+     "bone": "ring_02_r",
+     "t": 3.0,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Fight_Kickboxing_Taekwondo": {
+     "godot_name": "Fight_Kickboxing_Taekwondo",
+     "worst_m": 1.230155852802056e-06,
+     "bone": "pinky_04_leaf_r",
+     "t": 4.46666666666666,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Fight_Muay_Thai": {
+     "godot_name": "Fight_Muay_Thai",
+     "worst_m": 9.82262347619256e-07,
+     "bone": "pinky_04_leaf_r",
+     "t": 3.0,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Fight_Wing_Chun": {
+     "godot_name": "Fight_Wing_Chun",
+     "worst_m": 1.0835921146093513e-06,
+     "bone": "ring_02_r",
+     "t": 1.5,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Fixing_Kneeling": {
+     "godot_name": "Fixing_Kneeling",
+     "worst_m": 2.0731901546973038e-06,
+     "bone": "thumb_04_leaf_r",
+     "t": 5.16666650772095,
+     "worst_between_keys_m": 4.491458164855701e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Hit_Chest": {
+     "godot_name": "Hit_Chest",
+     "worst_m": 1.771985541206493e-06,
+     "bone": "pinky_04_leaf_r",
+     "t": 0.333333343267441,
+     "worst_between_keys_m": 1.715640779092819e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Hit_Head": {
+     "godot_name": "Hit_Head",
+     "worst_m": 1.584015162696637e-06,
+     "bone": "pinky_04_leaf_r",
+     "t": 0.416666656732559,
+     "worst_between_keys_m": 1.5720548504475276e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Idle_Loop": {
+     "godot_name": "Idle_Loop",
+     "worst_m": 1.8094032570889432e-06,
+     "bone": "upperarm_l",
+     "t": 0.0,
+     "worst_between_keys_m": 1.800822438479175e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Idle_Talking_Loop": {
+     "godot_name": "Idle_Talking_Loop",
+     "worst_m": 1.9472687842988597e-06,
+     "bone": "pinky_04_leaf_r",
+     "t": 2.91666674613953,
+     "worst_between_keys_m": 1.8875755901194686e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Idle_Torch_Loop": {
+     "godot_name": "Idle_Torch_Loop",
+     "worst_m": 1.771985541206493e-06,
+     "bone": "pinky_04_leaf_r",
+     "t": 0.0,
+     "worst_between_keys_m": 1.5602874890218286e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Interact": {
+     "godot_name": "Interact",
+     "worst_m": 1.771985541206493e-06,
+     "bone": "pinky_04_leaf_r",
+     "t": 0.0,
+     "worst_between_keys_m": 2.2230714724939504e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Jog_Fwd_Loop": {
+     "godot_name": "Jog_Fwd_Loop",
+     "worst_m": 1.6058032248673524e-06,
+     "bone": "middle_04_leaf_l",
+     "t": 0.0,
+     "worst_between_keys_m": 0.002009603148539168,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Jump_Land": {
+     "godot_name": "Jump_Land",
+     "worst_m": 2.0098346829518516e-06,
+     "bone": "pinky_04_leaf_r",
+     "t": 0.0,
+     "worst_between_keys_m": 3.7317592363702164e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Jump_Loop": {
+     "godot_name": "Jump_Loop",
+     "worst_m": 2.7198599334675938e-06,
+     "bone": "index_04_leaf_r",
+     "t": 2.5,
+     "worst_between_keys_m": 2.595412718549918e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Jump_Start": {
+     "godot_name": "Jump_Start",
+     "worst_m": 2.6710928934522488e-06,
+     "bone": "index_04_leaf_r",
+     "t": 1.33333337306976,
+     "worst_between_keys_m": 2.1035985671108805e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Mixamo_Body_Block": {
+     "godot_name": "Mixamo_Body_Block",
+     "worst_m": 1.1091359801376496e-06,
+     "bone": "middle_04_leaf_l",
+     "t": 0.866666666666667,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Center_Block": {
+     "godot_name": "Mixamo_Center_Block",
+     "worst_m": 8.971687092477303e-07,
+     "bone": "middle_03_l",
+     "t": 0.433333333333333,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Drop_Kick": {
+     "godot_name": "Mixamo_Drop_Kick",
+     "worst_m": 1.228781230931777e-06,
+     "bone": "ball_leaf_r",
+     "t": 1.46666666666667,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Excited": {
+     "godot_name": "Mixamo_Excited",
+     "worst_m": 1.2784640537978202e-06,
+     "bone": "middle_04_leaf_l",
+     "t": 4.93333333333333,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Flying_Knee_Punch_Combo": {
+     "godot_name": "Mixamo_Flying_Knee_Punch_Combo",
+     "worst_m": 1.252589739774392e-06,
+     "bone": "pinky_04_leaf_r",
+     "t": 0.666666666666667,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Goalkeeper_Catch": {
+     "godot_name": "Mixamo_Goalkeeper_Catch",
+     "worst_m": 1.3565786691595366e-06,
+     "bone": "ring_04_leaf_r",
+     "t": 0.966666666666667,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Goalkeeper_Catch_1": {
+     "godot_name": "Mixamo_Goalkeeper_Catch_1",
+     "worst_m": 1.264405455326821e-06,
+     "bone": "index_04_leaf_r",
+     "t": 2.06666666666667,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Golf_Pre_Putt": {
+     "godot_name": "Mixamo_Golf_Pre_Putt",
+     "worst_m": 1.3812339575596413e-06,
+     "bone": "index_04_leaf_l",
+     "t": 9.63333333333331,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Illegal_Elbow_Punch": {
+     "godot_name": "Mixamo_Illegal_Elbow_Punch",
+     "worst_m": 1.0084464738183398e-06,
+     "bone": "pinky_04_leaf_l",
+     "t": 1.13333333333333,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Jump": {
+     "godot_name": "Mixamo_Jump",
+     "worst_m": 1.066240299940009e-06,
+     "bone": "pinky_04_leaf_r",
+     "t": 1.1,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Opening_Door_Inwards": {
+     "godot_name": "Mixamo_Opening_Door_Inwards",
+     "worst_m": 1.3965814726185776e-06,
+     "bone": "ring_04_leaf_l",
+     "t": 6.36666679382324,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Punching": {
+     "godot_name": "Mixamo_Punching",
+     "worst_m": 1.1214794485172739e-06,
+     "bone": "pinky_04_leaf_l",
+     "t": 0.966666666666667,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Stand_To_Cover": {
+     "godot_name": "Mixamo_Stand_To_Cover",
+     "worst_m": 1.5304007621369085e-06,
+     "bone": "index_04_leaf_l",
+     "t": 1.13333332538605,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Start_Walking": {
+     "godot_name": "Mixamo_Start_Walking",
+     "worst_m": 1.4551348228137138e-06,
+     "bone": "index_04_leaf_r",
+     "t": 2.2,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Talking_On_Phone": {
+     "godot_name": "Mixamo_Talking_On_Phone",
+     "worst_m": 1.174169899111504e-06,
+     "bone": "middle_03_l",
+     "t": 29.1333333333339,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "PickUp_Table": {
+     "godot_name": "PickUp_Table",
+     "worst_m": 1.8155583604258195e-06,
+     "bone": "lowerarm_r",
+     "t": 0.0,
+     "worst_between_keys_m": 1.632733498436546e-05,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Pistol_Aim_Down": {
+     "godot_name": "Pistol_Aim_Down",
+     "worst_m": 1.2760302065058079e-06,
+     "bone": "index_04_leaf_l",
+     "t": 0.0,
+     "worst_between_keys_m": 1.2760302065058079e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Pistol_Aim_Neutral": {
+     "godot_name": "Pistol_Aim_Neutral",
+     "worst_m": 2.2932301286710067e-06,
+     "bone": "index_04_leaf_l",
+     "t": 0.0,
+     "worst_between_keys_m": 2.2932301286710067e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Pistol_Aim_Up": {
+     "godot_name": "Pistol_Aim_Up",
+     "worst_m": 1.9593185485134536e-06,
+     "bone": "middle_02_l",
+     "t": 0.0,
+     "worst_between_keys_m": 1.9593185485134536e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Pistol_Idle_Loop": {
+     "godot_name": "Pistol_Idle_Loop",
+     "worst_m": 1.6773075614064875e-06,
+     "bone": "upperarm_l",
+     "t": 0.0,
+     "worst_between_keys_m": 1.8087435327489445e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Pistol_Reload": {
+     "godot_name": "Pistol_Reload",
+     "worst_m": 2.1860059337960633e-06,
+     "bone": "index_04_leaf_l",
+     "t": 0.0,
+     "worst_between_keys_m": 2.6949276312895538e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Pistol_Shoot": {
+     "godot_name": "Pistol_Shoot",
+     "worst_m": 2.2932301286710067e-06,
+     "bone": "index_04_leaf_l",
+     "t": 0.625,
+     "worst_between_keys_m": 2.186158291708625e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Punch_Cross": {
+     "godot_name": "Punch_Cross",
+     "worst_m": 2.5214051605600482e-06,
+     "bone": "middle_04_leaf_l",
+     "t": 0.0,
+     "worst_between_keys_m": 4.6984403912203396e-05,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Punch_Jab": {
+     "godot_name": "Punch_Jab",
+     "worst_m": 2.5214051605600482e-06,
+     "bone": "middle_04_leaf_l",
+     "t": 0.0,
+     "worst_between_keys_m": 0.0019188368721243041,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Push_Loop": {
+     "godot_name": "Push_Loop",
+     "worst_m": 1.57028829763597e-06,
+     "bone": "middle_04_leaf_r",
+     "t": 0.0,
+     "worst_between_keys_m": 1.5526552340011175e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Roll": {
+     "godot_name": "Roll",
+     "worst_m": 1.528473787547008e-06,
+     "bone": "thumb_04_leaf_l",
+     "t": 0.0,
+     "worst_between_keys_m": 0.00022556182973887382,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Sitting_Enter": {
+     "godot_name": "Sitting_Enter",
+     "worst_m": 2.229006523050684e-06,
+     "bone": "pinky_04_leaf_r",
+     "t": 0.0,
+     "worst_between_keys_m": 2.008619045883967e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Sitting_Exit": {
+     "godot_name": "Sitting_Exit",
+     "worst_m": 1.8064239574303314e-06,
+     "bone": "upperarm_r",
+     "t": 1.0,
+     "worst_between_keys_m": 3.835160580059067e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Sitting_Idle_Loop": {
+     "godot_name": "Sitting_Idle_Loop",
+     "worst_m": 1.5668377909670093e-06,
+     "bone": "pinky_04_leaf_l",
+     "t": 1.66666662693024,
+     "worst_between_keys_m": 1.59597279871753e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Sitting_Talking_Loop": {
+     "godot_name": "Sitting_Talking_Loop",
+     "worst_m": 1.5258417984149552e-06,
+     "bone": "thumb_04_leaf_l",
+     "t": 0.0,
+     "worst_between_keys_m": 1.6104977584986856e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Spell_Simple_Enter": {
+     "godot_name": "Spell_Simple_Enter",
+     "worst_m": 1.5399468759016767e-06,
+     "bone": "pinky_03_r",
+     "t": 0.5,
+     "worst_between_keys_m": 1.65047833683362e-05,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Spell_Simple_Exit": {
+     "godot_name": "Spell_Simple_Exit",
+     "worst_m": 1.5399468759016767e-06,
+     "bone": "pinky_03_r",
+     "t": 0.0,
+     "worst_between_keys_m": 1.7206034721993494e-05,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Spell_Simple_Idle_Loop": {
+     "godot_name": "Spell_Simple_Idle_Loop",
+     "worst_m": 2.731349211298147e-06,
+     "bone": "thumb_04_leaf_l",
+     "t": 2.08333325386047,
+     "worst_between_keys_m": 1.985953620765006e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Spell_Simple_Shoot": {
+     "godot_name": "Spell_Simple_Shoot",
+     "worst_m": 2.053172380610483e-06,
+     "bone": "ring_04_leaf_l",
+     "t": 0.0,
+     "worst_between_keys_m": 2.9357934846937064e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Sport_Baseball_Pitch": {
+     "godot_name": "Sport_Baseball_Pitch",
+     "worst_m": 1.4505497841403433e-06,
+     "bone": "index_04_leaf_l",
+     "t": 2.98333334922791,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Sport_Baseball_Swing": {
+     "godot_name": "Sport_Baseball_Swing",
+     "worst_m": 1.3639243747590672e-06,
+     "bone": "ring_02_r",
+     "t": 1.86666666666667,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Sport_Basketball_Dribble": {
+     "godot_name": "Sport_Basketball_Dribble",
+     "worst_m": 9.46663628474986e-07,
+     "bone": "pinky_04_leaf_r",
+     "t": 0.0,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Sport_Basketball_Shot": {
+     "godot_name": "Sport_Basketball_Shot",
+     "worst_m": 1.1944189326376765e-06,
+     "bone": "thumb_03_l",
+     "t": 0.866666666666667,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Sport_Soccer_Kick": {
+     "godot_name": "Sport_Soccer_Kick",
+     "worst_m": 1.5565830298901315e-06,
+     "bone": "index_04_leaf_l",
+     "t": 2.48333334922791,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Sprint_Loop": {
+     "godot_name": "Sprint_Loop",
+     "worst_m": 1.5149432453082602e-06,
+     "bone": "pinky_03_r",
+     "t": 0.0,
+     "worst_between_keys_m": 1.5292396081289648e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Swim_Fwd_Loop": {
+     "godot_name": "Swim_Fwd_Loop",
+     "worst_m": 2.0294046743194125e-06,
+     "bone": "ring_04_leaf_l",
+     "t": 1.33333337306976,
+     "worst_between_keys_m": 2.63476802173857e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Swim_Idle_Loop": {
+     "godot_name": "Swim_Idle_Loop",
+     "worst_m": 1.5538882022545965e-06,
+     "bone": "ring_04_leaf_l",
+     "t": 0.0,
+     "worst_between_keys_m": 1.7444544449476328e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Sword_Attack": {
+     "godot_name": "Sword_Attack",
+     "worst_m": 1.5828933387863042e-06,
+     "bone": "ring_04_leaf_l",
+     "t": 1.5,
+     "worst_between_keys_m": 0.0009941716840202255,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Sword_Idle": {
+     "godot_name": "Sword_Idle",
+     "worst_m": 1.917565815704514e-06,
+     "bone": "ring_04_leaf_l",
+     "t": 0.0,
+     "worst_between_keys_m": 2.0171131204387803e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Walk_Formal_Loop": {
+     "godot_name": "Walk_Formal_Loop",
+     "worst_m": 1.4582271921994509e-06,
+     "bone": "pinky_04_leaf_r",
+     "t": 0.0,
+     "worst_between_keys_m": 1.6296175854792972e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Walk_Loop": {
+     "godot_name": "Walk_Loop",
+     "worst_m": 7.748693370530882e-07,
+     "bone": "thumb_04_leaf_l",
+     "t": 0.0,
+     "worst_between_keys_m": 1.1634362516369305e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    }
+   },
+   "worst_m": 2.784922980160568e-06,
+   "worst_between_keys_m": 0.002009603148539168,
+   "missing": [],
+   "clips_compared": 68,
+   "passed": true
+  },
+  {
+   "path": "/tmp/claude-0/s/803713629754/scratchpad/godot/proj/assets/LEO_V927_BOUNDARY_LOCKED_CANDIDATE.glb",
+   "clips": {
+    "A_TPose": {
+     "godot_name": "A_TPose",
+     "worst_m": 2.784922980160568e-06,
+     "bone": "middle_04_leaf_r",
+     "t": 0.0,
+     "worst_between_keys_m": 2.784922980160568e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Crouch_Fwd_Loop": {
+     "godot_name": "Crouch_Fwd_Loop",
+     "worst_m": 1.1962068990304866e-06,
+     "bone": "ring_04_leaf_r",
+     "t": 0.0,
+     "worst_between_keys_m": 1.5353258696068833e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Crouch_Idle_Loop": {
+     "godot_name": "Crouch_Idle_Loop",
+     "worst_m": 1.3072531471196664e-06,
+     "bone": "thumb_04_leaf_l",
+     "t": 0.0,
+     "worst_between_keys_m": 1.3526651676351724e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Dance_Loop": {
+     "godot_name": "Dance_Loop",
+     "worst_m": 1.3194050563084277e-06,
+     "bone": "ring_03_r",
+     "t": 0.0,
+     "worst_between_keys_m": 2.157737536418194e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Death01": {
+     "godot_name": "Death01",
+     "worst_m": 2.2941770137956417e-06,
+     "bone": "index_04_leaf_l",
+     "t": 2.375,
+     "worst_between_keys_m": 0.00015174576997737253,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Driving_Loop": {
+     "godot_name": "Driving_Loop",
+     "worst_m": 1.3508788197230608e-06,
+     "bone": "thumb_04_leaf_l",
+     "t": 0.0,
+     "worst_between_keys_m": 1.363049052880698e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Fight_Boxing": {
+     "godot_name": "Fight_Boxing",
+     "worst_m": 1.0160592705541145e-06,
+     "bone": "pinky_04_leaf_r",
+     "t": 4.46666666666666,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Fight_Karate": {
+     "godot_name": "Fight_Karate",
+     "worst_m": 1.0808799963922266e-06,
+     "bone": "ring_02_r",
+     "t": 3.0,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Fight_Kickboxing_Taekwondo": {
+     "godot_name": "Fight_Kickboxing_Taekwondo",
+     "worst_m": 1.230155852802056e-06,
+     "bone": "pinky_04_leaf_r",
+     "t": 4.46666666666666,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Fight_Muay_Thai": {
+     "godot_name": "Fight_Muay_Thai",
+     "worst_m": 9.82262347619256e-07,
+     "bone": "pinky_04_leaf_r",
+     "t": 3.0,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Fight_Wing_Chun": {
+     "godot_name": "Fight_Wing_Chun",
+     "worst_m": 1.0835921146093513e-06,
+     "bone": "ring_02_r",
+     "t": 1.5,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Fixing_Kneeling": {
+     "godot_name": "Fixing_Kneeling",
+     "worst_m": 2.0731901546973038e-06,
+     "bone": "thumb_04_leaf_r",
+     "t": 5.16666650772095,
+     "worst_between_keys_m": 4.491458164855701e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Hit_Chest": {
+     "godot_name": "Hit_Chest",
+     "worst_m": 1.771985541206493e-06,
+     "bone": "pinky_04_leaf_r",
+     "t": 0.333333343267441,
+     "worst_between_keys_m": 1.715640779092819e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Hit_Head": {
+     "godot_name": "Hit_Head",
+     "worst_m": 1.584015162696637e-06,
+     "bone": "pinky_04_leaf_r",
+     "t": 0.416666656732559,
+     "worst_between_keys_m": 1.5720548504475276e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Idle_Loop": {
+     "godot_name": "Idle_Loop",
+     "worst_m": 1.8094032570889432e-06,
+     "bone": "upperarm_l",
+     "t": 0.0,
+     "worst_between_keys_m": 1.800822438479175e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Idle_Talking_Loop": {
+     "godot_name": "Idle_Talking_Loop",
+     "worst_m": 1.9472687842988597e-06,
+     "bone": "pinky_04_leaf_r",
+     "t": 2.91666674613953,
+     "worst_between_keys_m": 1.8875755901194686e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Idle_Torch_Loop": {
+     "godot_name": "Idle_Torch_Loop",
+     "worst_m": 1.771985541206493e-06,
+     "bone": "pinky_04_leaf_r",
+     "t": 0.0,
+     "worst_between_keys_m": 1.5602874890218286e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Interact": {
+     "godot_name": "Interact",
+     "worst_m": 1.771985541206493e-06,
+     "bone": "pinky_04_leaf_r",
+     "t": 0.0,
+     "worst_between_keys_m": 2.2230714724939504e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Jog_Fwd_Loop": {
+     "godot_name": "Jog_Fwd_Loop",
+     "worst_m": 1.6058032248673524e-06,
+     "bone": "middle_04_leaf_l",
+     "t": 0.0,
+     "worst_between_keys_m": 0.002009603148539168,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Jump_Land": {
+     "godot_name": "Jump_Land",
+     "worst_m": 2.0098346829518516e-06,
+     "bone": "pinky_04_leaf_r",
+     "t": 0.0,
+     "worst_between_keys_m": 3.7317592363702164e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Jump_Loop": {
+     "godot_name": "Jump_Loop",
+     "worst_m": 2.7198599334675938e-06,
+     "bone": "index_04_leaf_r",
+     "t": 2.5,
+     "worst_between_keys_m": 2.595412718549918e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Jump_Start": {
+     "godot_name": "Jump_Start",
+     "worst_m": 2.6710928934522488e-06,
+     "bone": "index_04_leaf_r",
+     "t": 1.33333337306976,
+     "worst_between_keys_m": 2.1035985671108805e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Mixamo_Body_Block": {
+     "godot_name": "Mixamo_Body_Block",
+     "worst_m": 1.1091359801376496e-06,
+     "bone": "middle_04_leaf_l",
+     "t": 0.866666666666667,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Center_Block": {
+     "godot_name": "Mixamo_Center_Block",
+     "worst_m": 8.971687092477303e-07,
+     "bone": "middle_03_l",
+     "t": 0.433333333333333,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Drop_Kick": {
+     "godot_name": "Mixamo_Drop_Kick",
+     "worst_m": 1.228781230931777e-06,
+     "bone": "ball_leaf_r",
+     "t": 1.46666666666667,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Excited": {
+     "godot_name": "Mixamo_Excited",
+     "worst_m": 1.2784640537978202e-06,
+     "bone": "middle_04_leaf_l",
+     "t": 4.93333333333333,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Flying_Knee_Punch_Combo": {
+     "godot_name": "Mixamo_Flying_Knee_Punch_Combo",
+     "worst_m": 1.252589739774392e-06,
+     "bone": "pinky_04_leaf_r",
+     "t": 0.666666666666667,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Goalkeeper_Catch": {
+     "godot_name": "Mixamo_Goalkeeper_Catch",
+     "worst_m": 1.3565786691595366e-06,
+     "bone": "ring_04_leaf_r",
+     "t": 0.966666666666667,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Goalkeeper_Catch_1": {
+     "godot_name": "Mixamo_Goalkeeper_Catch_1",
+     "worst_m": 1.264405455326821e-06,
+     "bone": "index_04_leaf_r",
+     "t": 2.06666666666667,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Golf_Pre_Putt": {
+     "godot_name": "Mixamo_Golf_Pre_Putt",
+     "worst_m": 1.3812339575596413e-06,
+     "bone": "index_04_leaf_l",
+     "t": 9.63333333333331,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Illegal_Elbow_Punch": {
+     "godot_name": "Mixamo_Illegal_Elbow_Punch",
+     "worst_m": 1.0084464738183398e-06,
+     "bone": "pinky_04_leaf_l",
+     "t": 1.13333333333333,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Jump": {
+     "godot_name": "Mixamo_Jump",
+     "worst_m": 1.066240299940009e-06,
+     "bone": "pinky_04_leaf_r",
+     "t": 1.1,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Opening_Door_Inwards": {
+     "godot_name": "Mixamo_Opening_Door_Inwards",
+     "worst_m": 1.3965814726185776e-06,
+     "bone": "ring_04_leaf_l",
+     "t": 6.36666679382324,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Punching": {
+     "godot_name": "Mixamo_Punching",
+     "worst_m": 1.1214794485172739e-06,
+     "bone": "pinky_04_leaf_l",
+     "t": 0.966666666666667,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Stand_To_Cover": {
+     "godot_name": "Mixamo_Stand_To_Cover",
+     "worst_m": 1.5304007621369085e-06,
+     "bone": "index_04_leaf_l",
+     "t": 1.13333332538605,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Start_Walking": {
+     "godot_name": "Mixamo_Start_Walking",
+     "worst_m": 1.4551348228137138e-06,
+     "bone": "index_04_leaf_r",
+     "t": 2.2,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Talking_On_Phone": {
+     "godot_name": "Mixamo_Talking_On_Phone",
+     "worst_m": 1.174169899111504e-06,
+     "bone": "middle_03_l",
+     "t": 29.1333333333339,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "PickUp_Table": {
+     "godot_name": "PickUp_Table",
+     "worst_m": 1.8155583604258195e-06,
+     "bone": "lowerarm_r",
+     "t": 0.0,
+     "worst_between_keys_m": 1.632733498436546e-05,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Pistol_Aim_Down": {
+     "godot_name": "Pistol_Aim_Down",
+     "worst_m": 1.2760302065058079e-06,
+     "bone": "index_04_leaf_l",
+     "t": 0.0,
+     "worst_between_keys_m": 1.2760302065058079e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Pistol_Aim_Neutral": {
+     "godot_name": "Pistol_Aim_Neutral",
+     "worst_m": 2.2932301286710067e-06,
+     "bone": "index_04_leaf_l",
+     "t": 0.0,
+     "worst_between_keys_m": 2.2932301286710067e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Pistol_Aim_Up": {
+     "godot_name": "Pistol_Aim_Up",
+     "worst_m": 1.9593185485134536e-06,
+     "bone": "middle_02_l",
+     "t": 0.0,
+     "worst_between_keys_m": 1.9593185485134536e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Pistol_Idle_Loop": {
+     "godot_name": "Pistol_Idle_Loop",
+     "worst_m": 1.6773075614064875e-06,
+     "bone": "upperarm_l",
+     "t": 0.0,
+     "worst_between_keys_m": 1.8087435327489445e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Pistol_Reload": {
+     "godot_name": "Pistol_Reload",
+     "worst_m": 2.1860059337960633e-06,
+     "bone": "index_04_leaf_l",
+     "t": 0.0,
+     "worst_between_keys_m": 2.6949276312895538e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Pistol_Shoot": {
+     "godot_name": "Pistol_Shoot",
+     "worst_m": 2.2932301286710067e-06,
+     "bone": "index_04_leaf_l",
+     "t": 0.625,
+     "worst_between_keys_m": 2.186158291708625e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Punch_Cross": {
+     "godot_name": "Punch_Cross",
+     "worst_m": 2.5214051605600482e-06,
+     "bone": "middle_04_leaf_l",
+     "t": 0.0,
+     "worst_between_keys_m": 4.6984403912203396e-05,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Punch_Jab": {
+     "godot_name": "Punch_Jab",
+     "worst_m": 2.5214051605600482e-06,
+     "bone": "middle_04_leaf_l",
+     "t": 0.0,
+     "worst_between_keys_m": 0.0019188368721243041,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Push_Loop": {
+     "godot_name": "Push_Loop",
+     "worst_m": 1.57028829763597e-06,
+     "bone": "middle_04_leaf_r",
+     "t": 0.0,
+     "worst_between_keys_m": 1.5526552340011175e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Roll": {
+     "godot_name": "Roll",
+     "worst_m": 1.528473787547008e-06,
+     "bone": "thumb_04_leaf_l",
+     "t": 0.0,
+     "worst_between_keys_m": 0.00022556182973887382,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Sitting_Enter": {
+     "godot_name": "Sitting_Enter",
+     "worst_m": 2.229006523050684e-06,
+     "bone": "pinky_04_leaf_r",
+     "t": 0.0,
+     "worst_between_keys_m": 2.008619045883967e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Sitting_Exit": {
+     "godot_name": "Sitting_Exit",
+     "worst_m": 1.8064239574303314e-06,
+     "bone": "upperarm_r",
+     "t": 1.0,
+     "worst_between_keys_m": 3.835160580059067e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Sitting_Idle_Loop": {
+     "godot_name": "Sitting_Idle_Loop",
+     "worst_m": 1.5668377909670093e-06,
+     "bone": "pinky_04_leaf_l",
+     "t": 1.66666662693024,
+     "worst_between_keys_m": 1.59597279871753e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Sitting_Talking_Loop": {
+     "godot_name": "Sitting_Talking_Loop",
+     "worst_m": 1.5258417984149552e-06,
+     "bone": "thumb_04_leaf_l",
+     "t": 0.0,
+     "worst_between_keys_m": 1.6104977584986856e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Spell_Simple_Enter": {
+     "godot_name": "Spell_Simple_Enter",
+     "worst_m": 1.5399468759016767e-06,
+     "bone": "pinky_03_r",
+     "t": 0.5,
+     "worst_between_keys_m": 1.65047833683362e-05,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Spell_Simple_Exit": {
+     "godot_name": "Spell_Simple_Exit",
+     "worst_m": 1.5399468759016767e-06,
+     "bone": "pinky_03_r",
+     "t": 0.0,
+     "worst_between_keys_m": 1.7206034721993494e-05,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Spell_Simple_Idle_Loop": {
+     "godot_name": "Spell_Simple_Idle_Loop",
+     "worst_m": 2.731349211298147e-06,
+     "bone": "thumb_04_leaf_l",
+     "t": 2.08333325386047,
+     "worst_between_keys_m": 1.985953620765006e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Spell_Simple_Shoot": {
+     "godot_name": "Spell_Simple_Shoot",
+     "worst_m": 2.053172380610483e-06,
+     "bone": "ring_04_leaf_l",
+     "t": 0.0,
+     "worst_between_keys_m": 2.9357934846937064e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Sport_Baseball_Pitch": {
+     "godot_name": "Sport_Baseball_Pitch",
+     "worst_m": 1.4505497841403433e-06,
+     "bone": "index_04_leaf_l",
+     "t": 2.98333334922791,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Sport_Baseball_Swing": {
+     "godot_name": "Sport_Baseball_Swing",
+     "worst_m": 1.3639243747590672e-06,
+     "bone": "ring_02_r",
+     "t": 1.86666666666667,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Sport_Basketball_Dribble": {
+     "godot_name": "Sport_Basketball_Dribble",
+     "worst_m": 9.46663628474986e-07,
+     "bone": "pinky_04_leaf_r",
+     "t": 0.0,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Sport_Basketball_Shot": {
+     "godot_name": "Sport_Basketball_Shot",
+     "worst_m": 1.1944189326376765e-06,
+     "bone": "thumb_03_l",
+     "t": 0.866666666666667,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Sport_Soccer_Kick": {
+     "godot_name": "Sport_Soccer_Kick",
+     "worst_m": 1.5565830298901315e-06,
+     "bone": "index_04_leaf_l",
+     "t": 2.48333334922791,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Sprint_Loop": {
+     "godot_name": "Sprint_Loop",
+     "worst_m": 1.5149432453082602e-06,
+     "bone": "pinky_03_r",
+     "t": 0.0,
+     "worst_between_keys_m": 1.5292396081289648e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Swim_Fwd_Loop": {
+     "godot_name": "Swim_Fwd_Loop",
+     "worst_m": 2.0294046743194125e-06,
+     "bone": "ring_04_leaf_l",
+     "t": 1.33333337306976,
+     "worst_between_keys_m": 2.63476802173857e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Swim_Idle_Loop": {
+     "godot_name": "Swim_Idle_Loop",
+     "worst_m": 1.5538882022545965e-06,
+     "bone": "ring_04_leaf_l",
+     "t": 0.0,
+     "worst_between_keys_m": 1.7444544449476328e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Sword_Attack": {
+     "godot_name": "Sword_Attack",
+     "worst_m": 1.5828933387863042e-06,
+     "bone": "ring_04_leaf_l",
+     "t": 1.5,
+     "worst_between_keys_m": 0.0009941716840202255,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Sword_Idle": {
+     "godot_name": "Sword_Idle",
+     "worst_m": 1.917565815704514e-06,
+     "bone": "ring_04_leaf_l",
+     "t": 0.0,
+     "worst_between_keys_m": 2.0171131204387803e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Walk_Formal_Loop": {
+     "godot_name": "Walk_Formal_Loop",
+     "worst_m": 1.4582271921994509e-06,
+     "bone": "pinky_04_leaf_r",
+     "t": 0.0,
+     "worst_between_keys_m": 1.6296175854792972e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Walk_Loop": {
+     "godot_name": "Walk_Loop",
+     "worst_m": 7.748693370530882e-07,
+     "bone": "thumb_04_leaf_l",
+     "t": 0.0,
+     "worst_between_keys_m": 1.1634362516369305e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    }
+   },
+   "worst_m": 2.784922980160568e-06,
+   "worst_between_keys_m": 0.002009603148539168,
+   "missing": [],
+   "clips_compared": 68,
+   "passed": true
+  },
+  {
+   "path": "/tmp/claude-0/s/803713629754/scratchpad/godot/proj/assets/LEO_V929_SHOE_WEIGHT_CANDIDATE.glb",
+   "clips": {
+    "A_TPose": {
+     "godot_name": "A_TPose",
+     "worst_m": 2.784922980160568e-06,
+     "bone": "middle_04_leaf_r",
+     "t": 0.0,
+     "worst_between_keys_m": 2.784922980160568e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Crouch_Fwd_Loop": {
+     "godot_name": "Crouch_Fwd_Loop",
+     "worst_m": 1.1962068990304866e-06,
+     "bone": "ring_04_leaf_r",
+     "t": 0.0,
+     "worst_between_keys_m": 1.5353258696068833e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Crouch_Idle_Loop": {
+     "godot_name": "Crouch_Idle_Loop",
+     "worst_m": 1.3072531471196664e-06,
+     "bone": "thumb_04_leaf_l",
+     "t": 0.0,
+     "worst_between_keys_m": 1.3526651676351724e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Dance_Loop": {
+     "godot_name": "Dance_Loop",
+     "worst_m": 1.3194050563084277e-06,
+     "bone": "ring_03_r",
+     "t": 0.0,
+     "worst_between_keys_m": 2.157737536418194e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Death01": {
+     "godot_name": "Death01",
+     "worst_m": 2.2941770137956417e-06,
+     "bone": "index_04_leaf_l",
+     "t": 2.375,
+     "worst_between_keys_m": 0.00015174576997737253,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Driving_Loop": {
+     "godot_name": "Driving_Loop",
+     "worst_m": 1.3508788197230608e-06,
+     "bone": "thumb_04_leaf_l",
+     "t": 0.0,
+     "worst_between_keys_m": 1.363049052880698e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Fight_Boxing": {
+     "godot_name": "Fight_Boxing",
+     "worst_m": 1.0160592705541145e-06,
+     "bone": "pinky_04_leaf_r",
+     "t": 4.46666666666666,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Fight_Karate": {
+     "godot_name": "Fight_Karate",
+     "worst_m": 1.0808799963922266e-06,
+     "bone": "ring_02_r",
+     "t": 3.0,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Fight_Kickboxing_Taekwondo": {
+     "godot_name": "Fight_Kickboxing_Taekwondo",
+     "worst_m": 1.230155852802056e-06,
+     "bone": "pinky_04_leaf_r",
+     "t": 4.46666666666666,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Fight_Muay_Thai": {
+     "godot_name": "Fight_Muay_Thai",
+     "worst_m": 9.82262347619256e-07,
+     "bone": "pinky_04_leaf_r",
+     "t": 3.0,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Fight_Wing_Chun": {
+     "godot_name": "Fight_Wing_Chun",
+     "worst_m": 1.0835921146093513e-06,
+     "bone": "ring_02_r",
+     "t": 1.5,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Fixing_Kneeling": {
+     "godot_name": "Fixing_Kneeling",
+     "worst_m": 2.0731901546973038e-06,
+     "bone": "thumb_04_leaf_r",
+     "t": 5.16666650772095,
+     "worst_between_keys_m": 4.491458164855701e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Hit_Chest": {
+     "godot_name": "Hit_Chest",
+     "worst_m": 1.771985541206493e-06,
+     "bone": "pinky_04_leaf_r",
+     "t": 0.333333343267441,
+     "worst_between_keys_m": 1.715640779092819e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Hit_Head": {
+     "godot_name": "Hit_Head",
+     "worst_m": 1.584015162696637e-06,
+     "bone": "pinky_04_leaf_r",
+     "t": 0.416666656732559,
+     "worst_between_keys_m": 1.5720548504475276e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Idle_Loop": {
+     "godot_name": "Idle_Loop",
+     "worst_m": 1.8094032570889432e-06,
+     "bone": "upperarm_l",
+     "t": 0.0,
+     "worst_between_keys_m": 1.800822438479175e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Idle_Talking_Loop": {
+     "godot_name": "Idle_Talking_Loop",
+     "worst_m": 1.9472687842988597e-06,
+     "bone": "pinky_04_leaf_r",
+     "t": 2.91666674613953,
+     "worst_between_keys_m": 1.8875755901194686e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Idle_Torch_Loop": {
+     "godot_name": "Idle_Torch_Loop",
+     "worst_m": 1.771985541206493e-06,
+     "bone": "pinky_04_leaf_r",
+     "t": 0.0,
+     "worst_between_keys_m": 1.5602874890218286e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Interact": {
+     "godot_name": "Interact",
+     "worst_m": 1.771985541206493e-06,
+     "bone": "pinky_04_leaf_r",
+     "t": 0.0,
+     "worst_between_keys_m": 2.2230714724939504e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Jog_Fwd_Loop": {
+     "godot_name": "Jog_Fwd_Loop",
+     "worst_m": 1.6058032248673524e-06,
+     "bone": "middle_04_leaf_l",
+     "t": 0.0,
+     "worst_between_keys_m": 0.002009603148539168,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Jump_Land": {
+     "godot_name": "Jump_Land",
+     "worst_m": 2.0098346829518516e-06,
+     "bone": "pinky_04_leaf_r",
+     "t": 0.0,
+     "worst_between_keys_m": 3.7317592363702164e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Jump_Loop": {
+     "godot_name": "Jump_Loop",
+     "worst_m": 2.7198599334675938e-06,
+     "bone": "index_04_leaf_r",
+     "t": 2.5,
+     "worst_between_keys_m": 2.595412718549918e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Jump_Start": {
+     "godot_name": "Jump_Start",
+     "worst_m": 2.6710928934522488e-06,
+     "bone": "index_04_leaf_r",
+     "t": 1.33333337306976,
+     "worst_between_keys_m": 2.1035985671108805e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Mixamo_Body_Block": {
+     "godot_name": "Mixamo_Body_Block",
+     "worst_m": 1.1091359801376496e-06,
+     "bone": "middle_04_leaf_l",
+     "t": 0.866666666666667,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Center_Block": {
+     "godot_name": "Mixamo_Center_Block",
+     "worst_m": 8.971687092477303e-07,
+     "bone": "middle_03_l",
+     "t": 0.433333333333333,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Drop_Kick": {
+     "godot_name": "Mixamo_Drop_Kick",
+     "worst_m": 1.228781230931777e-06,
+     "bone": "ball_leaf_r",
+     "t": 1.46666666666667,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Excited": {
+     "godot_name": "Mixamo_Excited",
+     "worst_m": 1.2784640537978202e-06,
+     "bone": "middle_04_leaf_l",
+     "t": 4.93333333333333,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Flying_Knee_Punch_Combo": {
+     "godot_name": "Mixamo_Flying_Knee_Punch_Combo",
+     "worst_m": 1.252589739774392e-06,
+     "bone": "pinky_04_leaf_r",
+     "t": 0.666666666666667,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Goalkeeper_Catch": {
+     "godot_name": "Mixamo_Goalkeeper_Catch",
+     "worst_m": 1.3565786691595366e-06,
+     "bone": "ring_04_leaf_r",
+     "t": 0.966666666666667,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Goalkeeper_Catch_1": {
+     "godot_name": "Mixamo_Goalkeeper_Catch_1",
+     "worst_m": 1.264405455326821e-06,
+     "bone": "index_04_leaf_r",
+     "t": 2.06666666666667,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Golf_Pre_Putt": {
+     "godot_name": "Mixamo_Golf_Pre_Putt",
+     "worst_m": 1.3812339575596413e-06,
+     "bone": "index_04_leaf_l",
+     "t": 9.63333333333331,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Illegal_Elbow_Punch": {
+     "godot_name": "Mixamo_Illegal_Elbow_Punch",
+     "worst_m": 1.0084464738183398e-06,
+     "bone": "pinky_04_leaf_l",
+     "t": 1.13333333333333,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Jump": {
+     "godot_name": "Mixamo_Jump",
+     "worst_m": 1.066240299940009e-06,
+     "bone": "pinky_04_leaf_r",
+     "t": 1.1,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Opening_Door_Inwards": {
+     "godot_name": "Mixamo_Opening_Door_Inwards",
+     "worst_m": 1.3965814726185776e-06,
+     "bone": "ring_04_leaf_l",
+     "t": 6.36666679382324,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Punching": {
+     "godot_name": "Mixamo_Punching",
+     "worst_m": 1.1214794485172739e-06,
+     "bone": "pinky_04_leaf_l",
+     "t": 0.966666666666667,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Stand_To_Cover": {
+     "godot_name": "Mixamo_Stand_To_Cover",
+     "worst_m": 1.5304007621369085e-06,
+     "bone": "index_04_leaf_l",
+     "t": 1.13333332538605,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Start_Walking": {
+     "godot_name": "Mixamo_Start_Walking",
+     "worst_m": 1.4551348228137138e-06,
+     "bone": "index_04_leaf_r",
+     "t": 2.2,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Talking_On_Phone": {
+     "godot_name": "Mixamo_Talking_On_Phone",
+     "worst_m": 1.174169899111504e-06,
+     "bone": "middle_03_l",
+     "t": 29.1333333333339,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "PickUp_Table": {
+     "godot_name": "PickUp_Table",
+     "worst_m": 1.8155583604258195e-06,
+     "bone": "lowerarm_r",
+     "t": 0.0,
+     "worst_between_keys_m": 1.632733498436546e-05,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Pistol_Aim_Down": {
+     "godot_name": "Pistol_Aim_Down",
+     "worst_m": 1.2760302065058079e-06,
+     "bone": "index_04_leaf_l",
+     "t": 0.0,
+     "worst_between_keys_m": 1.2760302065058079e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Pistol_Aim_Neutral": {
+     "godot_name": "Pistol_Aim_Neutral",
+     "worst_m": 2.2932301286710067e-06,
+     "bone": "index_04_leaf_l",
+     "t": 0.0,
+     "worst_between_keys_m": 2.2932301286710067e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Pistol_Aim_Up": {
+     "godot_name": "Pistol_Aim_Up",
+     "worst_m": 1.9593185485134536e-06,
+     "bone": "middle_02_l",
+     "t": 0.0,
+     "worst_between_keys_m": 1.9593185485134536e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Pistol_Idle_Loop": {
+     "godot_name": "Pistol_Idle_Loop",
+     "worst_m": 1.6773075614064875e-06,
+     "bone": "upperarm_l",
+     "t": 0.0,
+     "worst_between_keys_m": 1.8087435327489445e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Pistol_Reload": {
+     "godot_name": "Pistol_Reload",
+     "worst_m": 2.1860059337960633e-06,
+     "bone": "index_04_leaf_l",
+     "t": 0.0,
+     "worst_between_keys_m": 2.6949276312895538e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Pistol_Shoot": {
+     "godot_name": "Pistol_Shoot",
+     "worst_m": 2.2932301286710067e-06,
+     "bone": "index_04_leaf_l",
+     "t": 0.625,
+     "worst_between_keys_m": 2.186158291708625e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Punch_Cross": {
+     "godot_name": "Punch_Cross",
+     "worst_m": 2.5214051605600482e-06,
+     "bone": "middle_04_leaf_l",
+     "t": 0.0,
+     "worst_between_keys_m": 4.6984403912203396e-05,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Punch_Jab": {
+     "godot_name": "Punch_Jab",
+     "worst_m": 2.5214051605600482e-06,
+     "bone": "middle_04_leaf_l",
+     "t": 0.0,
+     "worst_between_keys_m": 0.0019188368721243041,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Push_Loop": {
+     "godot_name": "Push_Loop",
+     "worst_m": 1.57028829763597e-06,
+     "bone": "middle_04_leaf_r",
+     "t": 0.0,
+     "worst_between_keys_m": 1.5526552340011175e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Roll": {
+     "godot_name": "Roll",
+     "worst_m": 1.528473787547008e-06,
+     "bone": "thumb_04_leaf_l",
+     "t": 0.0,
+     "worst_between_keys_m": 0.00022556182973887382,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Sitting_Enter": {
+     "godot_name": "Sitting_Enter",
+     "worst_m": 2.229006523050684e-06,
+     "bone": "pinky_04_leaf_r",
+     "t": 0.0,
+     "worst_between_keys_m": 2.008619045883967e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Sitting_Exit": {
+     "godot_name": "Sitting_Exit",
+     "worst_m": 1.8064239574303314e-06,
+     "bone": "upperarm_r",
+     "t": 1.0,
+     "worst_between_keys_m": 3.835160580059067e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Sitting_Idle_Loop": {
+     "godot_name": "Sitting_Idle_Loop",
+     "worst_m": 1.5668377909670093e-06,
+     "bone": "pinky_04_leaf_l",
+     "t": 1.66666662693024,
+     "worst_between_keys_m": 1.59597279871753e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Sitting_Talking_Loop": {
+     "godot_name": "Sitting_Talking_Loop",
+     "worst_m": 1.5258417984149552e-06,
+     "bone": "thumb_04_leaf_l",
+     "t": 0.0,
+     "worst_between_keys_m": 1.6104977584986856e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Spell_Simple_Enter": {
+     "godot_name": "Spell_Simple_Enter",
+     "worst_m": 1.5399468759016767e-06,
+     "bone": "pinky_03_r",
+     "t": 0.5,
+     "worst_between_keys_m": 1.65047833683362e-05,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Spell_Simple_Exit": {
+     "godot_name": "Spell_Simple_Exit",
+     "worst_m": 1.5399468759016767e-06,
+     "bone": "pinky_03_r",
+     "t": 0.0,
+     "worst_between_keys_m": 1.7206034721993494e-05,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Spell_Simple_Idle_Loop": {
+     "godot_name": "Spell_Simple_Idle_Loop",
+     "worst_m": 2.731349211298147e-06,
+     "bone": "thumb_04_leaf_l",
+     "t": 2.08333325386047,
+     "worst_between_keys_m": 1.985953620765006e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Spell_Simple_Shoot": {
+     "godot_name": "Spell_Simple_Shoot",
+     "worst_m": 2.053172380610483e-06,
+     "bone": "ring_04_leaf_l",
+     "t": 0.0,
+     "worst_between_keys_m": 2.9357934846937064e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Sport_Baseball_Pitch": {
+     "godot_name": "Sport_Baseball_Pitch",
+     "worst_m": 1.4505497841403433e-06,
+     "bone": "index_04_leaf_l",
+     "t": 2.98333334922791,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Sport_Baseball_Swing": {
+     "godot_name": "Sport_Baseball_Swing",
+     "worst_m": 1.3639243747590672e-06,
+     "bone": "ring_02_r",
+     "t": 1.86666666666667,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Sport_Basketball_Dribble": {
+     "godot_name": "Sport_Basketball_Dribble",
+     "worst_m": 9.46663628474986e-07,
+     "bone": "pinky_04_leaf_r",
+     "t": 0.0,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Sport_Basketball_Shot": {
+     "godot_name": "Sport_Basketball_Shot",
+     "worst_m": 1.1944189326376765e-06,
+     "bone": "thumb_03_l",
+     "t": 0.866666666666667,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Sport_Soccer_Kick": {
+     "godot_name": "Sport_Soccer_Kick",
+     "worst_m": 1.5565830298901315e-06,
+     "bone": "index_04_leaf_l",
+     "t": 2.48333334922791,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Sprint_Loop": {
+     "godot_name": "Sprint_Loop",
+     "worst_m": 1.5149432453082602e-06,
+     "bone": "pinky_03_r",
+     "t": 0.0,
+     "worst_between_keys_m": 1.5292396081289648e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Swim_Fwd_Loop": {
+     "godot_name": "Swim_Fwd_Loop",
+     "worst_m": 2.0294046743194125e-06,
+     "bone": "ring_04_leaf_l",
+     "t": 1.33333337306976,
+     "worst_between_keys_m": 2.63476802173857e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Swim_Idle_Loop": {
+     "godot_name": "Swim_Idle_Loop",
+     "worst_m": 1.5538882022545965e-06,
+     "bone": "ring_04_leaf_l",
+     "t": 0.0,
+     "worst_between_keys_m": 1.7444544449476328e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Sword_Attack": {
+     "godot_name": "Sword_Attack",
+     "worst_m": 1.5828933387863042e-06,
+     "bone": "ring_04_leaf_l",
+     "t": 1.5,
+     "worst_between_keys_m": 0.0009941716840202255,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Sword_Idle": {
+     "godot_name": "Sword_Idle",
+     "worst_m": 1.917565815704514e-06,
+     "bone": "ring_04_leaf_l",
+     "t": 0.0,
+     "worst_between_keys_m": 2.0171131204387803e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Walk_Formal_Loop": {
+     "godot_name": "Walk_Formal_Loop",
+     "worst_m": 1.4582271921994509e-06,
+     "bone": "pinky_04_leaf_r",
+     "t": 0.0,
+     "worst_between_keys_m": 1.6296175854792972e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    },
+    "Walk_Loop": {
+     "godot_name": "Walk_Loop",
+     "worst_m": 7.748693370530882e-07,
+     "bone": "thumb_04_leaf_l",
+     "t": 0.0,
+     "worst_between_keys_m": 1.1634362516369305e-06,
+     "samples": 5,
+     "common_key_samples": 2
+    }
+   },
+   "worst_m": 2.784922980160568e-06,
+   "worst_between_keys_m": 0.002009603148539168,
+   "missing": [],
+   "clips_compared": 68,
+   "passed": true
+  },
+  {
+   "path": "/tmp/claude-0/s/803713629754/scratchpad/godot/proj/assets/PR_FLAG_V926.glb",
+   "clips": {
+    "Alert": {
+     "godot_name": "Alert",
+     "worst_m": 1.1977604904239525e-06,
+     "bone": "calf_l",
+     "t": 3.0,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Alert_Quick_Turn_Right": {
+     "godot_name": "Alert_Quick_Turn_Right",
+     "worst_m": 9.59824497412915e-07,
+     "bone": "pinky_04_leaf_r",
+     "t": 2.1,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Arise": {
+     "godot_name": "Arise",
+     "worst_m": 3.190399597206235e-06,
+     "bone": "ball_l",
+     "t": 1.83333325386047,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Arm_Circle_Shuffle": {
+     "godot_name": "Arm_Circle_Shuffle",
+     "worst_m": 2.8142786863106102e-06,
+     "bone": "ball_l",
+     "t": 7.26666666666665,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "BackLeft_run_inplace": {
+     "godot_name": "BackLeft_run_inplace",
+     "worst_m": 1.6275895207044235e-06,
+     "bone": "ball_l",
+     "t": 0.6,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Back_Jump": {
+     "godot_name": "Back_Jump",
+     "worst_m": 1.2908224956815072e-06,
+     "bone": "index_04_leaf_r",
+     "t": 0.933333337306976,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Back_Jump_inplace": {
+     "godot_name": "Back_Jump_inplace",
+     "worst_m": 1.0588543805479213e-06,
+     "bone": "foot_l",
+     "t": 0.7,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Backflip": {
+     "godot_name": "Backflip",
+     "worst_m": 1.7828696056226474e-06,
+     "bone": "calf_l",
+     "t": 1.06666666666667,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Backflip_Jump": {
+     "godot_name": "Backflip_Jump",
+     "worst_m": 1.5759739230636863e-06,
+     "bone": "ball_leaf_r",
+     "t": 2.06666666666667,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Backflip_Sweep_Kick": {
+     "godot_name": "Backflip_Sweep_Kick",
+     "worst_m": 4.784734783265466e-06,
+     "bone": "ball_leaf_l",
+     "t": 3.63333333333333,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Backflip_Sweep_Kick_inplace": {
+     "godot_name": "Backflip_Sweep_Kick_inplace",
+     "worst_m": 4.756809163744158e-06,
+     "bone": "ball_leaf_l",
+     "t": 3.63333333333333,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Backflip_and_Hooks": {
+     "godot_name": "Backflip_and_Hooks",
+     "worst_m": 2.0374851983949196e-06,
+     "bone": "ball_leaf_l",
+     "t": 2.93333333333333,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Backflip_and_Rise": {
+     "godot_name": "Backflip_and_Rise",
+     "worst_m": 4.7126556663102975e-06,
+     "bone": "ball_leaf_l",
+     "t": 2.66666674613953,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Backflip_inplace": {
+     "godot_name": "Backflip_inplace",
+     "worst_m": 1.741651902040374e-06,
+     "bone": "calf_l",
+     "t": 1.06666666666667,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Fight_Boxing": {
+     "godot_name": "Fight_Boxing",
+     "worst_m": 1.3702588000980198e-06,
+     "bone": "pinky_04_leaf_r",
+     "t": 4.46666666666666,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Fight_Karate": {
+     "godot_name": "Fight_Karate",
+     "worst_m": 1.1577924165982492e-06,
+     "bone": "foot_l",
+     "t": 3.0,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Fight_Kickboxing_Taekwondo": {
+     "godot_name": "Fight_Kickboxing_Taekwondo",
+     "worst_m": 1.7326404874025147e-06,
+     "bone": "foot_r",
+     "t": 1.5,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Fight_Muay_Thai": {
+     "godot_name": "Fight_Muay_Thai",
+     "worst_m": 1.484143686054794e-06,
+     "bone": "foot_r",
+     "t": 1.5,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Fight_Wing_Chun": {
+     "godot_name": "Fight_Wing_Chun",
+     "worst_m": 1.1095112841717175e-06,
+     "bone": "foot_l",
+     "t": 0.0,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Body_Block": {
+     "godot_name": "Mixamo_Body_Block",
+     "worst_m": 2.098978415449948e-06,
+     "bone": "ball_leaf_l",
+     "t": 0.866666666666667,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Center_Block": {
+     "godot_name": "Mixamo_Center_Block",
+     "worst_m": 3.726750326149551e-06,
+     "bone": "ball_l",
+     "t": 0.433333333333333,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Drop_Kick": {
+     "godot_name": "Mixamo_Drop_Kick",
+     "worst_m": 4.567467215702973e-06,
+     "bone": "ball_l",
+     "t": 1.46666666666667,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Excited": {
+     "godot_name": "Mixamo_Excited",
+     "worst_m": 1.369554733021203e-06,
+     "bone": "ball_leaf_r",
+     "t": 0.0,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Flying_Knee_Punch_Combo": {
+     "godot_name": "Mixamo_Flying_Knee_Punch_Combo",
+     "worst_m": 4.145228793700481e-06,
+     "bone": "ball_leaf_l",
+     "t": 1.33333333333333,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Goalkeeper_Catch": {
+     "godot_name": "Mixamo_Goalkeeper_Catch",
+     "worst_m": 2.7896629390326884e-06,
+     "bone": "foot_l",
+     "t": 0.633333333333333,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Goalkeeper_Catch_1": {
+     "godot_name": "Mixamo_Goalkeeper_Catch_1",
+     "worst_m": 2.874027664634163e-06,
+     "bone": "ball_leaf_l",
+     "t": 1.36666666666667,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Golf_Pre_Putt": {
+     "godot_name": "Mixamo_Golf_Pre_Putt",
+     "worst_m": 1.3673388656323506e-06,
+     "bone": "ring_04_leaf_r",
+     "t": 3.2,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Illegal_Elbow_Punch": {
+     "godot_name": "Mixamo_Illegal_Elbow_Punch",
+     "worst_m": 1.2417236957549846e-06,
+     "bone": "calf_l",
+     "t": 1.13333333333333,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Jump": {
+     "godot_name": "Mixamo_Jump",
+     "worst_m": 2.335760730540063e-06,
+     "bone": "ball_leaf_l",
+     "t": 0.533333333333333,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Opening_Door_Inwards": {
+     "godot_name": "Mixamo_Opening_Door_Inwards",
+     "worst_m": 1.7271893772703685e-06,
+     "bone": "ball_l",
+     "t": 3.2,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Punching": {
+     "godot_name": "Mixamo_Punching",
+     "worst_m": 1.535036594829072e-06,
+     "bone": "foot_l",
+     "t": 0.333333333333333,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Stand_To_Cover": {
+     "godot_name": "Mixamo_Stand_To_Cover",
+     "worst_m": 2.5534742514630908e-06,
+     "bone": "ball_leaf_l",
+     "t": 1.13333332538605,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Start_Walking": {
+     "godot_name": "Mixamo_Start_Walking",
+     "worst_m": 2.069183313125177e-06,
+     "bone": "ball_l",
+     "t": 2.2,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Mixamo_Talking_On_Phone": {
+     "godot_name": "Mixamo_Talking_On_Phone",
+     "worst_m": 1.4061835974252365e-06,
+     "bone": "ball_leaf_r",
+     "t": 38.8333320617676,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Running": {
+     "godot_name": "Running",
+     "worst_m": 1.8874542753182665e-06,
+     "bone": "ball_l",
+     "t": 0.333333333333333,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Sport_Baseball_Pitch": {
+     "godot_name": "Sport_Baseball_Pitch",
+     "worst_m": 1.4277925331842551e-06,
+     "bone": "ball_l",
+     "t": 0.766666666666667,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Sport_Baseball_Swing": {
+     "godot_name": "Sport_Baseball_Swing",
+     "worst_m": 3.636343238155379e-06,
+     "bone": "ball_leaf_l",
+     "t": 1.26666666666667,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Sport_Basketball_Dribble": {
+     "godot_name": "Sport_Basketball_Dribble",
+     "worst_m": 1.7846590187048754e-06,
+     "bone": "foot_l",
+     "t": 0.0,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Sport_Basketball_Shot": {
+     "godot_name": "Sport_Basketball_Shot",
+     "worst_m": 1.237065647871331e-06,
+     "bone": "foot_l",
+     "t": 1.76666666666667,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Sport_Soccer_Kick": {
+     "godot_name": "Sport_Soccer_Kick",
+     "worst_m": 1.3194891993560123e-06,
+     "bone": "foot_l",
+     "t": 1.86666666666667,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "Walking": {
+     "godot_name": "Walking",
+     "worst_m": 1.5018603823191087e-06,
+     "bone": "ball_l",
+     "t": 0.766666666666667,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "_360_Power_Spin_Jump": {
+     "godot_name": "_360_Power_Spin_Jump",
+     "worst_m": 3.001461937406236e-06,
+     "bone": "ball_leaf_r",
+     "t": 1.53333333333333,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "air_squat": {
+     "godot_name": "air_squat",
+     "worst_m": 1.5505961504361168e-06,
+     "bone": "ball_l",
+     "t": 0.933333333333333,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    },
+    "baseball_pitching": {
+     "godot_name": "baseball_pitching",
+     "worst_m": 2.5155200315126394e-06,
+     "bone": "foot_l",
+     "t": 2.0,
+     "worst_between_keys_m": 0.0,
+     "samples": 5,
+     "common_key_samples": 5
+    }
+   },
+   "worst_m": 4.784734783265466e-06,
+   "worst_between_keys_m": 0.0,
+   "missing": [],
+   "clips_compared": 44,
+   "passed": true
+  }
+ ],
+ "passed": true,
+ "scope": "joint world positions at shared key times; skeleton only, not skinning or visuals"
+}

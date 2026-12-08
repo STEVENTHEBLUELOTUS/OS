@@ -1,0 +1,33 @@
+{
+ "base": "LEO_V929_SHOE_WEIGHT_CANDIDATE.glb",
+ "candidate": "LEO_V929_JOINTS_CLEAN.glb",
+ "bin_prefix_kept": true,
+ "bin_growth_bytes": 1888,
+ "other_top_level_keys_changed": [],
+ "accessors_prefix_identical": true,
+ "bufferviews_prefix_identical": true,
+ "accessors_appended": 1,
+ "primitives_changed": [
+  {
+   "mesh": 8,
+   "mesh_name": "LeoV16",
+   "node": "LeoV16",
+   "primitive": 4,
+   "attributes_changed": [
+    "JOINTS_0"
+   ],
+   "other_changed": {},
+   "vertices": 236,
+   "vertices_changed": 0,
+   "weights_finite": true,
+   "weights_nonnegative": true,
+   "weight_sum_max_dev": 3.4458935260772705e-08,
+   "joint_index_max": 64,
+   "joint_count": 65,
+   "max_l1_change_per_vertex": 0.0,
+   "net_weight_moved_to": {},
+   "net_weight_moved_from": {}
+  }
+ ],
+ "weight_only_change": true
+}

@@ -23,6 +23,15 @@ def pick_action(names, clip, armature_name):
     raise KeyError(f"no action for clip {clip!r} (armature {armature_name!r})")
 
 
+def in_bone_set(groups, bones):
+    """Is a vertex part of a limb? groups: [(bone_name, weight), ...] for that vertex.
+
+    Yes when one of the limb's bones carries > 0.3, or the limb's weights sum past 0.5 (smoothly skinned
+    fingertips spread weight so that no single finger bone passes 0.3)."""
+    inside = [w for name, w in groups if name in bones]
+    return any(w > 0.3 for w in inside) or sum(inside) > 0.5
+
+
 def channels_from_pose(pose):
     joints = [int(j) for j in pose["joint_nodes"]]
     T, Q, rest = pose["translation"], pose["rotation"], pose["rest_translation"]

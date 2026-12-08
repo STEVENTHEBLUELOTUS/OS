@@ -1,0 +1,40 @@
+{
+ "base": "LEO_V927_BOUNDARY_LOCKED_CANDIDATE.glb",
+ "candidate": "LEO_V929_SHOE_WEIGHT_CANDIDATE.glb",
+ "bin_prefix_kept": true,
+ "bin_growth_bytes": 5664,
+ "other_top_level_keys_changed": [],
+ "accessors_prefix_identical": true,
+ "bufferviews_prefix_identical": true,
+ "accessors_appended": 2,
+ "primitives_changed": [
+  {
+   "mesh": 8,
+   "mesh_name": "LeoV16",
+   "node": "LeoV16",
+   "primitive": 4,
+   "attributes_changed": [
+    "JOINTS_0",
+    "WEIGHTS_0"
+   ],
+   "other_changed": {},
+   "vertices": 236,
+   "vertices_changed": 156,
+   "weights_finite": true,
+   "weights_nonnegative": true,
+   "weight_sum_max_dev": 3.4458935260772705e-08,
+   "joint_index_max": 64,
+   "joint_count": 65,
+   "max_l1_change_per_vertex": 1.2000004649162292,
+   "net_weight_moved_to": {
+    "foot_r": 19.743,
+    "foot_l": 19.743
+   },
+   "net_weight_moved_from": {
+    "calf_r": -19.743,
+    "calf_l": -19.743
+   }
+  }
+ ],
+ "weight_only_change": true
+}

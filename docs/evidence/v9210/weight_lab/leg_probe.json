@@ -1,0 +1,2397 @@
+{
+ "pairs": {
+  "l": 0,
+  "r": 0
+ },
+ "trials": [
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.06,
+    "knee_s0": -0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.03,
+    "foot_max": 0.0
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.11235149201200766,
+     "stretch_max": 1.9825956867444,
+     "gap_max": 0.04815677758831462
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.07612311416797692,
+     "stretch_max": 1.9831011766292177,
+     "gap_max": 0.051975043718035456
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.06,
+    "knee_s0": -0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.05,
+    "foot_max": 0.0
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.11235149201200766,
+     "stretch_max": 1.9825956867444,
+     "gap_max": 0.04815677758831462
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.07612311416797692,
+     "stretch_max": 1.9831011766292177,
+     "gap_max": 0.051975043718035456
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.06,
+    "knee_s0": -0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.03,
+    "foot_max": 0.3
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.11235149201200766,
+     "stretch_max": 1.9825956867444,
+     "gap_max": 0.03457961290407188
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.07612311416797692,
+     "stretch_max": 1.9831011766292177,
+     "gap_max": 0.03899804971644819
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.06,
+    "knee_s0": -0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.05,
+    "foot_max": 0.3
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.11235149201200766,
+     "stretch_max": 1.9825956867444,
+     "gap_max": 0.035415899368600394
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.07612311416797692,
+     "stretch_max": 1.9831011766292177,
+     "gap_max": 0.0396137877609088
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.06,
+    "knee_s0": -0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.03,
+    "foot_max": 0.5
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.11235149201200766,
+     "stretch_max": 1.9825956867444,
+     "gap_max": 0.02561943347571459
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.07612311416797692,
+     "stretch_max": 1.9831011766292177,
+     "gap_max": 0.031822620696092686
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.06,
+    "knee_s0": -0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.05,
+    "foot_max": 0.5
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.11235149201200766,
+     "stretch_max": 1.9825956867444,
+     "gap_max": 0.02699828107681601
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.07612311416797692,
+     "stretch_max": 1.9831011766292177,
+     "gap_max": 0.033087004367775216
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.06,
+    "knee_s0": -0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.03,
+    "foot_max": 0.7
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.11235149201200766,
+     "stretch_max": 1.9825956867444,
+     "gap_max": 0.01680624379854361
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.07612311416797692,
+     "stretch_max": 1.9831011766292177,
+     "gap_max": 0.02324775596875364
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.06,
+    "knee_s0": -0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.05,
+    "foot_max": 0.7
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.11235149201200766,
+     "stretch_max": 1.9825956867444,
+     "gap_max": 0.01869644437555329
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.07612311416797692,
+     "stretch_max": 1.9831011766292177,
+     "gap_max": 0.025784431421789662
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.06,
+    "knee_s0": 0.0,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.03,
+    "foot_max": 0.0
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.03236252099929159,
+     "stretch_max": 1.8398993422261503,
+     "gap_max": 0.04815677758831462
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.011882448003595595,
+     "stretch_max": 1.8401763620437743,
+     "gap_max": 0.051975043718035456
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.06,
+    "knee_s0": 0.0,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.05,
+    "foot_max": 0.0
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.03236252099929159,
+     "stretch_max": 1.8398993422261503,
+     "gap_max": 0.04815677758831462
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.011882448003595595,
+     "stretch_max": 1.8401763620437743,
+     "gap_max": 0.051975043718035456
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.06,
+    "knee_s0": 0.0,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.03,
+    "foot_max": 0.3
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.03236252099929159,
+     "stretch_max": 1.8398993422261503,
+     "gap_max": 0.03457961290407188
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.011882448003595595,
+     "stretch_max": 1.8401763620437743,
+     "gap_max": 0.03899804971644819
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.06,
+    "knee_s0": 0.0,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.05,
+    "foot_max": 0.3
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.03236252099929159,
+     "stretch_max": 1.8398993422261503,
+     "gap_max": 0.035415899368600394
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.011882448003595595,
+     "stretch_max": 1.8401763620437743,
+     "gap_max": 0.0396137877609088
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.06,
+    "knee_s0": 0.0,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.03,
+    "foot_max": 0.5
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.03236252099929159,
+     "stretch_max": 1.8398993422261503,
+     "gap_max": 0.02561943347571459
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.011882448003595595,
+     "stretch_max": 1.8401763620437743,
+     "gap_max": 0.031822620696092686
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.06,
+    "knee_s0": 0.0,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.05,
+    "foot_max": 0.5
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.03236252099929159,
+     "stretch_max": 1.8398993422261503,
+     "gap_max": 0.02699828107681601
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.011882448003595595,
+     "stretch_max": 1.8401763620437743,
+     "gap_max": 0.033087004367775216
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.06,
+    "knee_s0": 0.0,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.03,
+    "foot_max": 0.7
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.03236252099929159,
+     "stretch_max": 1.8398993422261503,
+     "gap_max": 0.01680624379854361
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.011882448003595595,
+     "stretch_max": 1.8401763620437743,
+     "gap_max": 0.02324775596875364
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.06,
+    "knee_s0": 0.0,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.05,
+    "foot_max": 0.7
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.03236252099929159,
+     "stretch_max": 1.8398993422261503,
+     "gap_max": 0.01869644437555329
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.011882448003595595,
+     "stretch_max": 1.8401763620437743,
+     "gap_max": 0.025784431421789662
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.06,
+    "knee_s0": 0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.03,
+    "foot_max": 0.0
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.030261618238227702,
+     "stretch_max": 1.7754690468996215,
+     "gap_max": 0.04815677758831462
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.0353794405926403,
+     "stretch_max": 1.7747502556005625,
+     "gap_max": 0.051975043718035456
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.06,
+    "knee_s0": 0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.05,
+    "foot_max": 0.0
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.030261618238227702,
+     "stretch_max": 1.7754690468996215,
+     "gap_max": 0.04815677758831462
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.0353794405926403,
+     "stretch_max": 1.7747502556005625,
+     "gap_max": 0.051975043718035456
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.06,
+    "knee_s0": 0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.03,
+    "foot_max": 0.3
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.030261618238227702,
+     "stretch_max": 1.7754690468996215,
+     "gap_max": 0.03457961290407188
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.0353794405926403,
+     "stretch_max": 1.7747502556005625,
+     "gap_max": 0.03899804971644819
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.06,
+    "knee_s0": 0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.05,
+    "foot_max": 0.3
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.030261618238227702,
+     "stretch_max": 1.7754690468996215,
+     "gap_max": 0.035415899368600394
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.0353794405926403,
+     "stretch_max": 1.7747502556005625,
+     "gap_max": 0.0396137877609088
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.06,
+    "knee_s0": 0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.03,
+    "foot_max": 0.5
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.030261618238227702,
+     "stretch_max": 1.7754690468996215,
+     "gap_max": 0.02561943347571459
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.0353794405926403,
+     "stretch_max": 1.7747502556005625,
+     "gap_max": 0.031822620696092686
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.06,
+    "knee_s0": 0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.05,
+    "foot_max": 0.5
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.030261618238227702,
+     "stretch_max": 1.7754690468996215,
+     "gap_max": 0.02699828107681601
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.0353794405926403,
+     "stretch_max": 1.7747502556005625,
+     "gap_max": 0.033087004367775216
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.06,
+    "knee_s0": 0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.03,
+    "foot_max": 0.7
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.030261618238227702,
+     "stretch_max": 1.7754690468996215,
+     "gap_max": 0.01680624379854361
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.0353794405926403,
+     "stretch_max": 1.7747502556005625,
+     "gap_max": 0.02324775596875364
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.06,
+    "knee_s0": 0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.05,
+    "foot_max": 0.7
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.030261618238227702,
+     "stretch_max": 1.7754690468996215,
+     "gap_max": 0.01869644437555329
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.0353794405926403,
+     "stretch_max": 1.7747502556005625,
+     "gap_max": 0.025784431421789662
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.09,
+    "knee_s0": -0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.03,
+    "foot_max": 0.0
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.0772237411365358,
+     "stretch_max": 1.5321863163793226,
+     "gap_max": 0.04815677758831462
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.03971588796987783,
+     "stretch_max": 1.5383302147179028,
+     "gap_max": 0.051975043718035456
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.09,
+    "knee_s0": -0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.05,
+    "foot_max": 0.0
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.0772237411365358,
+     "stretch_max": 1.5321863163793226,
+     "gap_max": 0.04815677758831462
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.03971588796987783,
+     "stretch_max": 1.5383302147179028,
+     "gap_max": 0.051975043718035456
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.09,
+    "knee_s0": -0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.03,
+    "foot_max": 0.3
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.0772237411365358,
+     "stretch_max": 1.5321863163793226,
+     "gap_max": 0.03457961290407188
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.03971588796987783,
+     "stretch_max": 1.5383302147179028,
+     "gap_max": 0.03899804971644819
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.09,
+    "knee_s0": -0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.05,
+    "foot_max": 0.3
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.0772237411365358,
+     "stretch_max": 1.5321863163793226,
+     "gap_max": 0.035415899368600394
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.03971588796987783,
+     "stretch_max": 1.5383302147179028,
+     "gap_max": 0.0396137877609088
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.09,
+    "knee_s0": -0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.03,
+    "foot_max": 0.5
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.0772237411365358,
+     "stretch_max": 1.5321863163793226,
+     "gap_max": 0.02561943347571459
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.03971588796987783,
+     "stretch_max": 1.5383302147179028,
+     "gap_max": 0.031822620696092686
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.09,
+    "knee_s0": -0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.05,
+    "foot_max": 0.5
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.0772237411365358,
+     "stretch_max": 1.5321863163793226,
+     "gap_max": 0.02699828107681601
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.03971588796987783,
+     "stretch_max": 1.5383302147179028,
+     "gap_max": 0.033087004367775216
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.09,
+    "knee_s0": -0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.03,
+    "foot_max": 0.7
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.0772237411365358,
+     "stretch_max": 1.5321863163793226,
+     "gap_max": 0.01680624379854361
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.03971588796987783,
+     "stretch_max": 1.5383302147179028,
+     "gap_max": 0.02324775596875364
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.09,
+    "knee_s0": -0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.05,
+    "foot_max": 0.7
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.0772237411365358,
+     "stretch_max": 1.5321863163793226,
+     "gap_max": 0.01869644437555329
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.03971588796987783,
+     "stretch_max": 1.5383302147179028,
+     "gap_max": 0.025784431421789662
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.09,
+    "knee_s0": 0.0,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.03,
+    "foot_max": 0.0
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.0199044738071952,
+     "stretch_max": 1.543897462555294,
+     "gap_max": 0.04815677758831462
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.024145475178056208,
+     "stretch_max": 1.5487496814839028,
+     "gap_max": 0.051975043718035456
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.09,
+    "knee_s0": 0.0,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.05,
+    "foot_max": 0.0
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.0199044738071952,
+     "stretch_max": 1.543897462555294,
+     "gap_max": 0.04815677758831462
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.024145475178056208,
+     "stretch_max": 1.5487496814839028,
+     "gap_max": 0.051975043718035456
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.09,
+    "knee_s0": 0.0,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.03,
+    "foot_max": 0.3
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.0199044738071952,
+     "stretch_max": 1.543897462555294,
+     "gap_max": 0.03457961290407188
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.024145475178056208,
+     "stretch_max": 1.5487496814839028,
+     "gap_max": 0.03899804971644819
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.09,
+    "knee_s0": 0.0,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.05,
+    "foot_max": 0.3
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.0199044738071952,
+     "stretch_max": 1.543897462555294,
+     "gap_max": 0.035415899368600394
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.024145475178056208,
+     "stretch_max": 1.5487496814839028,
+     "gap_max": 0.0396137877609088
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.09,
+    "knee_s0": 0.0,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.03,
+    "foot_max": 0.5
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.0199044738071952,
+     "stretch_max": 1.543897462555294,
+     "gap_max": 0.02561943347571459
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.024145475178056208,
+     "stretch_max": 1.5487496814839028,
+     "gap_max": 0.031822620696092686
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.09,
+    "knee_s0": 0.0,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.05,
+    "foot_max": 0.5
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.0199044738071952,
+     "stretch_max": 1.543897462555294,
+     "gap_max": 0.02699828107681601
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.024145475178056208,
+     "stretch_max": 1.5487496814839028,
+     "gap_max": 0.033087004367775216
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.09,
+    "knee_s0": 0.0,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.03,
+    "foot_max": 0.7
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.0199044738071952,
+     "stretch_max": 1.543897462555294,
+     "gap_max": 0.01680624379854361
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.024145475178056208,
+     "stretch_max": 1.5487496814839028,
+     "gap_max": 0.02324775596875364
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.09,
+    "knee_s0": 0.0,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.05,
+    "foot_max": 0.7
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.0199044738071952,
+     "stretch_max": 1.543897462555294,
+     "gap_max": 0.01869644437555329
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.024145475178056208,
+     "stretch_max": 1.5487496814839028,
+     "gap_max": 0.025784431421789662
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.09,
+    "knee_s0": 0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.03,
+    "foot_max": 0.0
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.03894125566475504,
+     "stretch_max": 1.5946992113864529,
+     "gap_max": 0.04815677758831462
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.04384574785317017,
+     "stretch_max": 1.596889574324789,
+     "gap_max": 0.051975043718035456
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.09,
+    "knee_s0": 0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.05,
+    "foot_max": 0.0
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.03894125566475504,
+     "stretch_max": 1.5946992113864529,
+     "gap_max": 0.04815677758831462
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.04384574785317017,
+     "stretch_max": 1.596889574324789,
+     "gap_max": 0.051975043718035456
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.09,
+    "knee_s0": 0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.03,
+    "foot_max": 0.3
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.03894125566475504,
+     "stretch_max": 1.5946992113864529,
+     "gap_max": 0.03457961290407188
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.04384574785317017,
+     "stretch_max": 1.596889574324789,
+     "gap_max": 0.03899804971644819
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.09,
+    "knee_s0": 0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.05,
+    "foot_max": 0.3
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.03894125566475504,
+     "stretch_max": 1.5946992113864529,
+     "gap_max": 0.035415899368600394
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.04384574785317017,
+     "stretch_max": 1.596889574324789,
+     "gap_max": 0.0396137877609088
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.09,
+    "knee_s0": 0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.03,
+    "foot_max": 0.5
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.03894125566475504,
+     "stretch_max": 1.5946992113864529,
+     "gap_max": 0.02561943347571459
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.04384574785317017,
+     "stretch_max": 1.596889574324789,
+     "gap_max": 0.031822620696092686
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.09,
+    "knee_s0": 0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.05,
+    "foot_max": 0.5
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.03894125566475504,
+     "stretch_max": 1.5946992113864529,
+     "gap_max": 0.02699828107681601
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.04384574785317017,
+     "stretch_max": 1.596889574324789,
+     "gap_max": 0.033087004367775216
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.09,
+    "knee_s0": 0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.03,
+    "foot_max": 0.7
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.03894125566475504,
+     "stretch_max": 1.5946992113864529,
+     "gap_max": 0.01680624379854361
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.04384574785317017,
+     "stretch_max": 1.596889574324789,
+     "gap_max": 0.02324775596875364
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.09,
+    "knee_s0": 0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.05,
+    "foot_max": 0.7
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.03894125566475504,
+     "stretch_max": 1.5946992113864529,
+     "gap_max": 0.01869644437555329
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.04384574785317017,
+     "stretch_max": 1.596889574324789,
+     "gap_max": 0.025784431421789662
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.12,
+    "knee_s0": -0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.03,
+    "foot_max": 0.0
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.05418010630294365,
+     "stretch_max": 1.3481271696438566,
+     "gap_max": 0.04815677758831462
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.02767888779245419,
+     "stretch_max": 1.348278378975118,
+     "gap_max": 0.051975043718035456
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.12,
+    "knee_s0": -0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.05,
+    "foot_max": 0.0
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.05418010630294365,
+     "stretch_max": 1.3481271696438566,
+     "gap_max": 0.04815677758831462
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.02767888779245419,
+     "stretch_max": 1.348278378975118,
+     "gap_max": 0.051975043718035456
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.12,
+    "knee_s0": -0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.03,
+    "foot_max": 0.3
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.05418010630294365,
+     "stretch_max": 1.3481271696438566,
+     "gap_max": 0.03457961290407188
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.02767888779245419,
+     "stretch_max": 1.348278378975118,
+     "gap_max": 0.03899804971644819
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.12,
+    "knee_s0": -0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.05,
+    "foot_max": 0.3
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.05418010630294365,
+     "stretch_max": 1.3481271696438566,
+     "gap_max": 0.035415899368600394
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.02767888779245419,
+     "stretch_max": 1.348278378975118,
+     "gap_max": 0.0396137877609088
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.12,
+    "knee_s0": -0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.03,
+    "foot_max": 0.5
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.05418010630294365,
+     "stretch_max": 1.3481271696438566,
+     "gap_max": 0.02561943347571459
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.02767888779245419,
+     "stretch_max": 1.348278378975118,
+     "gap_max": 0.031822620696092686
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.12,
+    "knee_s0": -0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.05,
+    "foot_max": 0.5
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.05418010630294365,
+     "stretch_max": 1.3481271696438566,
+     "gap_max": 0.02699828107681601
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.02767888779245419,
+     "stretch_max": 1.348278378975118,
+     "gap_max": 0.033087004367775216
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.12,
+    "knee_s0": -0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.03,
+    "foot_max": 0.7
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.05418010630294365,
+     "stretch_max": 1.3481271696438566,
+     "gap_max": 0.01680624379854361
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.02767888779245419,
+     "stretch_max": 1.348278378975118,
+     "gap_max": 0.02324775596875364
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.12,
+    "knee_s0": -0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.05,
+    "foot_max": 0.7
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.05418010630294365,
+     "stretch_max": 1.3481271696438566,
+     "gap_max": 0.01869644437555329
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.02767888779245419,
+     "stretch_max": 1.348278378975118,
+     "gap_max": 0.025784431421789662
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.12,
+    "knee_s0": 0.0,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.03,
+    "foot_max": 0.0
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.0068236036770913805,
+     "stretch_max": 1.395003190529085,
+     "gap_max": 0.04815677758831462
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.026095541126771718,
+     "stretch_max": 1.39576789192656,
+     "gap_max": 0.051975043718035456
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.12,
+    "knee_s0": 0.0,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.05,
+    "foot_max": 0.0
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.0068236036770913805,
+     "stretch_max": 1.395003190529085,
+     "gap_max": 0.04815677758831462
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.026095541126771718,
+     "stretch_max": 1.39576789192656,
+     "gap_max": 0.051975043718035456
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.12,
+    "knee_s0": 0.0,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.03,
+    "foot_max": 0.3
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.0068236036770913805,
+     "stretch_max": 1.395003190529085,
+     "gap_max": 0.03457961290407188
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.026095541126771718,
+     "stretch_max": 1.39576789192656,
+     "gap_max": 0.03899804971644819
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.12,
+    "knee_s0": 0.0,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.05,
+    "foot_max": 0.3
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.0068236036770913805,
+     "stretch_max": 1.395003190529085,
+     "gap_max": 0.035415899368600394
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.026095541126771718,
+     "stretch_max": 1.39576789192656,
+     "gap_max": 0.0396137877609088
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.12,
+    "knee_s0": 0.0,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.03,
+    "foot_max": 0.5
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.0068236036770913805,
+     "stretch_max": 1.395003190529085,
+     "gap_max": 0.02561943347571459
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.026095541126771718,
+     "stretch_max": 1.39576789192656,
+     "gap_max": 0.031822620696092686
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.12,
+    "knee_s0": 0.0,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.05,
+    "foot_max": 0.5
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.0068236036770913805,
+     "stretch_max": 1.395003190529085,
+     "gap_max": 0.02699828107681601
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.026095541126771718,
+     "stretch_max": 1.39576789192656,
+     "gap_max": 0.033087004367775216
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.12,
+    "knee_s0": 0.0,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.03,
+    "foot_max": 0.7
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.0068236036770913805,
+     "stretch_max": 1.395003190529085,
+     "gap_max": 0.01680624379854361
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.026095541126771718,
+     "stretch_max": 1.39576789192656,
+     "gap_max": 0.02324775596875364
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.12,
+    "knee_s0": 0.0,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.05,
+    "foot_max": 0.7
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.0068236036770913805,
+     "stretch_max": 1.395003190529085,
+     "gap_max": 0.01869644437555329
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.026095541126771718,
+     "stretch_max": 1.39576789192656,
+     "gap_max": 0.025784431421789662
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.12,
+    "knee_s0": 0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.03,
+    "foot_max": 0.0
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.042342880816272334,
+     "stretch_max": 1.3896554841617654,
+     "gap_max": 0.04815677758831462
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.02979431280060805,
+     "stretch_max": 1.3916287320984715,
+     "gap_max": 0.051975043718035456
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.12,
+    "knee_s0": 0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.05,
+    "foot_max": 0.0
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.042342880816272334,
+     "stretch_max": 1.3896554841617654,
+     "gap_max": 0.04815677758831462
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.02979431280060805,
+     "stretch_max": 1.3916287320984715,
+     "gap_max": 0.051975043718035456
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.12,
+    "knee_s0": 0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.03,
+    "foot_max": 0.3
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.042342880816272334,
+     "stretch_max": 1.3896554841617654,
+     "gap_max": 0.03457961290407188
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.02979431280060805,
+     "stretch_max": 1.3916287320984715,
+     "gap_max": 0.03899804971644819
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.12,
+    "knee_s0": 0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.05,
+    "foot_max": 0.3
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.042342880816272334,
+     "stretch_max": 1.3896554841617654,
+     "gap_max": 0.035415899368600394
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.02979431280060805,
+     "stretch_max": 1.3916287320984715,
+     "gap_max": 0.0396137877609088
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.12,
+    "knee_s0": 0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.03,
+    "foot_max": 0.5
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.042342880816272334,
+     "stretch_max": 1.3896554841617654,
+     "gap_max": 0.02561943347571459
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.02979431280060805,
+     "stretch_max": 1.3916287320984715,
+     "gap_max": 0.031822620696092686
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.12,
+    "knee_s0": 0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.05,
+    "foot_max": 0.5
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.042342880816272334,
+     "stretch_max": 1.3896554841617654,
+     "gap_max": 0.02699828107681601
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.02979431280060805,
+     "stretch_max": 1.3916287320984715,
+     "gap_max": 0.033087004367775216
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.12,
+    "knee_s0": 0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.03,
+    "foot_max": 0.7
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.042342880816272334,
+     "stretch_max": 1.3896554841617654,
+     "gap_max": 0.01680624379854361
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.02979431280060805,
+     "stretch_max": 1.3916287320984715,
+     "gap_max": 0.02324775596875364
+    }
+   }
+  },
+  {
+   "params": {
+    "knee_reach": 0.12,
+    "knee_w": 0.12,
+    "knee_s0": 0.02,
+    "ankle_reach": 0.08,
+    "ankle_s0": 0.0,
+    "ankle_w": 0.05,
+    "foot_max": 0.7
+   },
+   "sides": {
+    "l": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.042342880816272334,
+     "stretch_max": 1.3896554841617654,
+     "gap_max": 0.01869644437555329
+    },
+    "r": {
+     "info": {
+      "knee_vertices": 33,
+      "ankle_vertices": 22
+     },
+     "pinch_min": 0.02979431280060805,
+     "stretch_max": 1.3916287320984715,
+     "gap_max": 0.025784431421789662
+    }
+   }
+  }
+ ],
+ "base": {
+  "l": {
+   "Fight_Wing_Chun": {
+    "knee_pinch_min_area_ratio": 0.743098543999207,
+    "knee_max_edge_ratio": 1.232729575366346,
+    "cuff_gap_opening_m": 0.005982390670971869
+   },
+   "Fight_Kickboxing_Taekwondo": {
+    "knee_pinch_min_area_ratio": 0.8232031770252151,
+    "knee_max_edge_ratio": 1.169549070788624,
+    "cuff_gap_opening_m": 0.004733494735386264
+   },
+   "Fight_Karate": {
+    "knee_pinch_min_area_ratio": 0.7438468190701909,
+    "knee_max_edge_ratio": 1.2321619806071467,
+    "cuff_gap_opening_m": 0.006484386523325707
+   },
+   "Fight_Muay_Thai": {
+    "knee_pinch_min_area_ratio": 0.857360193465442,
+    "knee_max_edge_ratio": 1.1368339326128403,
+    "cuff_gap_opening_m": 0.0069815746424407125
+   },
+   "Sport_Soccer_Kick": {
+    "knee_pinch_min_area_ratio": 0.6420999955531915,
+    "knee_max_edge_ratio": 1.2937451020038582,
+    "cuff_gap_opening_m": 0.011443525233459437
+   },
+   "Mixamo_Drop_Kick": {
+    "knee_pinch_min_area_ratio": 0.10798676907279604,
+    "knee_max_edge_ratio": 1.4037613572662002,
+    "cuff_gap_opening_m": 0.02589437827916599
+   },
+   "Mixamo_Flying_Knee_Punch_Combo": {
+    "knee_pinch_min_area_ratio": 0.05765229622341585,
+    "knee_max_edge_ratio": 1.4073644299501527,
+    "cuff_gap_opening_m": 0.048156774843237986
+   },
+   "Crouch_Fwd_Loop": {
+    "knee_pinch_min_area_ratio": 0.14897526799255884,
+    "knee_max_edge_ratio": 1.4078662790282004,
+    "cuff_gap_opening_m": 0.03426880165958894
+   },
+   "Jump_Land": {
+    "knee_pinch_min_area_ratio": 0.22755122370636385,
+    "knee_max_edge_ratio": 1.4079212839420923,
+    "cuff_gap_opening_m": 0.0236303071164171
+   },
+   "Roll": {
+    "knee_pinch_min_area_ratio": 0.2301710042272525,
+    "knee_max_edge_ratio": 1.4076920174110086,
+    "cuff_gap_opening_m": 0.03548139434360676
+   },
+   "Swim_Fwd_Loop": {
+    "knee_pinch_min_area_ratio": 0.2100419357378981,
+    "knee_max_edge_ratio": 1.399750935318248,
+    "cuff_gap_opening_m": 0.027250718737910268
+   },
+   "Fixing_Kneeling": {
+    "knee_pinch_min_area_ratio": 0.11473345895889514,
+    "knee_max_edge_ratio": 1.3860308660507041,
+    "cuff_gap_opening_m": 0.020156975240991387
+   },
+   "Sitting_Enter": {
+    "knee_pinch_min_area_ratio": 0.4808320267492562,
+    "knee_max_edge_ratio": 1.3643717397129573,
+    "cuff_gap_opening_m": 0.01143932016211187
+   },
+   "Sprint_Loop": {
+    "knee_pinch_min_area_ratio": 0.15403854873081346,
+    "knee_max_edge_ratio": 1.4079670333296743,
+    "cuff_gap_opening_m": 0.0097894630175473
+   },
+   "Mixamo_Jump": {
+    "knee_pinch_min_area_ratio": 0.08370255529300889,
+    "knee_max_edge_ratio": 1.4073310041688698,
+    "cuff_gap_opening_m": 0.014563046826480875
+   }
+  },
+  "r": {
+   "Fight_Wing_Chun": {
+    "knee_pinch_min_area_ratio": 0.35155117017263077,
+    "knee_max_edge_ratio": 1.3930543693855861,
+    "cuff_gap_opening_m": 0.04997730668125176
+   },
+   "Fight_Kickboxing_Taekwondo": {
+    "knee_pinch_min_area_ratio": 0.4870020339407378,
+    "knee_max_edge_ratio": 1.356697408486954,
+    "cuff_gap_opening_m": 0.02974755800540072
+   },
+   "Fight_Karate": {
+    "knee_pinch_min_area_ratio": 0.25282223517146196,
+    "knee_max_edge_ratio": 1.4067982580785137,
+    "cuff_gap_opening_m": 0.05197504844535134
+   },
+   "Fight_Muay_Thai": {
+    "knee_pinch_min_area_ratio": 0.6058893830184725,
+    "knee_max_edge_ratio": 1.310537609761509,
+    "cuff_gap_opening_m": 0.050593321277748494
+   },
+   "Sport_Soccer_Kick": {
+    "knee_pinch_min_area_ratio": 0.47543390463922025,
+    "knee_max_edge_ratio": 1.3604852360698227,
+    "cuff_gap_opening_m": 0.04268296317518236
+   },
+   "Mixamo_Drop_Kick": {
+    "knee_pinch_min_area_ratio": 0.05905347496726462,
+    "knee_max_edge_ratio": 1.4074373718088986,
+    "cuff_gap_opening_m": 0.03676122104197274
+   },
+   "Mixamo_Flying_Knee_Punch_Combo": {
+    "knee_pinch_min_area_ratio": 0.09249969554668941,
+    "knee_max_edge_ratio": 1.4075571409916878,
+    "cuff_gap_opening_m": 0.033887692267689
+   },
+   "Crouch_Fwd_Loop": {
+    "knee_pinch_min_area_ratio": 0.13142162648968164,
+    "knee_max_edge_ratio": 1.4076012378272058,
+    "cuff_gap_opening_m": 0.03310718761967698
+   },
+   "Jump_Land": {
+    "knee_pinch_min_area_ratio": 0.14040847389751468,
+    "knee_max_edge_ratio": 1.404822737283654,
+    "cuff_gap_opening_m": 0.03912145511739007
+   },
+   "Roll": {
+    "knee_pinch_min_area_ratio": 0.030955595727328405,
+    "knee_max_edge_ratio": 1.402467797221529,
+    "cuff_gap_opening_m": 0.04709975233128114
+   },
+   "Swim_Fwd_Loop": {
+    "knee_pinch_min_area_ratio": 0.14404282654083006,
+    "knee_max_edge_ratio": 1.4000021407621475,
+    "cuff_gap_opening_m": 0.027251549676134523
+   },
+   "Fixing_Kneeling": {
+    "knee_pinch_min_area_ratio": 0.35466521063853945,
+    "knee_max_edge_ratio": 1.3927625241794208,
+    "cuff_gap_opening_m": 0.05871059537080518
+   },
+   "Sitting_Enter": {
+    "knee_pinch_min_area_ratio": 0.484514422162639,
+    "knee_max_edge_ratio": 1.3610423740979765,
+    "cuff_gap_opening_m": 0.015502144052924365
+   },
+   "Sprint_Loop": {
+    "knee_pinch_min_area_ratio": 0.25862507176032795,
+    "knee_max_edge_ratio": 1.4064239134513186,
+    "cuff_gap_opening_m": 0.01470949633094878
+   },
+   "Mixamo_Jump": {
+    "knee_pinch_min_area_ratio": 0.18080419833342978,
+    "knee_max_edge_ratio": 1.4070609577443944,
+    "cuff_gap_opening_m": 0.019540536566751095
+   }
+  }
+ },
+ "seconds": 7.2
+}

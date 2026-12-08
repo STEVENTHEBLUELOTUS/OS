@@ -1,0 +1,384 @@
+{
+ "note": "fight lab re-measured with the corrected limb-membership rule (fight_export.in_bone_set); 'rule_v926' rows are the V9.2.6 evidence runs (single-bone rule)",
+ "fight": {
+  "wing_chun": {
+   "leo_v926_rule_v926": {
+    "all_gates_pass": true,
+    "B_sha256": "03196e32897d0788a330235cc3f3eb59a0226116d3585113c8a1e33ebb2b4d87",
+    "F1_m": 0.0118,
+    "F2_worst_m": 0.0081,
+    "F3_m": 0.0158,
+    "F4_m": 0.003,
+    "F1_narrow_diag_m": null
+   },
+   "leo_v926_corrected_rule": {
+    "all_gates_pass": true,
+    "B_sha256": "03196e32897d0788a330235cc3f3eb59a0226116d3585113c8a1e33ebb2b4d87",
+    "F1_m": 0.0118,
+    "F2_worst_m": 0.0067,
+    "F3_m": 0.0158,
+    "F4_m": 0.003,
+    "F1_narrow_diag_m": 0.0
+   },
+   "leo_v929_clean_rule_v926": {
+    "all_gates_pass": true,
+    "B_sha256": "ffe2596ffc2f936717e58c79f77b54481d74fada99e732044d771f98a0e55ef7",
+    "F1_m": 0.0118,
+    "F2_worst_m": 0.0081,
+    "F3_m": 0.0158,
+    "F4_m": 0.003,
+    "F1_narrow_diag_m": 0.0
+   },
+   "rejected_finger_candidate_corrected_rule": {
+    "all_gates_pass": true,
+    "B_sha256": "85fb2caa23828d376e8700ffba8c42671609ff5606a9a39d2b1ee844e0967810",
+    "F1_m": 0.0118,
+    "F2_worst_m": 0.0067,
+    "F3_m": 0.0158,
+    "F4_m": 0.003,
+    "F1_narrow_diag_m": 0.0
+   },
+   "leg_candidate_corrected_rule": {
+    "all_gates_pass": true,
+    "B_sha256": "d47441db5d17028dbdf798f2d30b42871d492bd2991505cc459a29854058dc3c",
+    "F1_m": 0.0118,
+    "F2_worst_m": 0.0067,
+    "F3_m": 0.0158,
+    "F4_m": 0.003,
+    "F1_narrow_diag_m": 0.0
+   }
+  },
+  "boxing": {
+   "leo_v926_rule_v926": {
+    "all_gates_pass": true,
+    "B_sha256": "03196e32897d0788a330235cc3f3eb59a0226116d3585113c8a1e33ebb2b4d87",
+    "F1_m": 0.0128,
+    "F2_worst_m": 0.0113,
+    "F3_m": 0.0105,
+    "F4_m": 0.0033,
+    "F1_narrow_diag_m": null
+   },
+   "leo_v926_corrected_rule": {
+    "all_gates_pass": true,
+    "B_sha256": "03196e32897d0788a330235cc3f3eb59a0226116d3585113c8a1e33ebb2b4d87",
+    "F1_m": 0.0128,
+    "F2_worst_m": 0.0113,
+    "F3_m": 0.0105,
+    "F4_m": 0.0033,
+    "F1_narrow_diag_m": 0.0
+   },
+   "leo_v929_clean_rule_v926": {
+    "all_gates_pass": true,
+    "B_sha256": "ffe2596ffc2f936717e58c79f77b54481d74fada99e732044d771f98a0e55ef7",
+    "F1_m": 0.0128,
+    "F2_worst_m": 0.0113,
+    "F3_m": 0.0105,
+    "F4_m": 0.0033,
+    "F1_narrow_diag_m": 0.0
+   },
+   "rejected_finger_candidate_corrected_rule": {
+    "all_gates_pass": false,
+    "B_sha256": "85fb2caa23828d376e8700ffba8c42671609ff5606a9a39d2b1ee844e0967810",
+    "F1_m": 0.0436,
+    "F2_worst_m": 0.0113,
+    "F3_m": 0.0105,
+    "F4_m": 0.0033,
+    "F1_narrow_diag_m": 0.0
+   },
+   "leg_candidate_corrected_rule": {
+    "all_gates_pass": true,
+    "B_sha256": "d47441db5d17028dbdf798f2d30b42871d492bd2991505cc459a29854058dc3c",
+    "F1_m": 0.0128,
+    "F2_worst_m": 0.0113,
+    "F3_m": 0.0105,
+    "F4_m": 0.0033,
+    "F1_narrow_diag_m": 0.0
+   }
+  },
+  "muay_thai": {
+   "leo_v926_rule_v926": {
+    "all_gates_pass": true,
+    "B_sha256": "03196e32897d0788a330235cc3f3eb59a0226116d3585113c8a1e33ebb2b4d87",
+    "F1_m": 0.0114,
+    "F2_worst_m": 0.0021,
+    "F3_m": 0.0094,
+    "F4_m": 0.0036,
+    "F1_narrow_diag_m": 0.0384
+   },
+   "leo_v926_corrected_rule": {
+    "all_gates_pass": true,
+    "B_sha256": "03196e32897d0788a330235cc3f3eb59a0226116d3585113c8a1e33ebb2b4d87",
+    "F1_m": 0.0114,
+    "F2_worst_m": 0.0021,
+    "F3_m": 0.0094,
+    "F4_m": 0.0036,
+    "F1_narrow_diag_m": 0.0384
+   },
+   "leo_v929_clean_rule_v926": {
+    "all_gates_pass": true,
+    "B_sha256": "ffe2596ffc2f936717e58c79f77b54481d74fada99e732044d771f98a0e55ef7",
+    "F1_m": 0.0114,
+    "F2_worst_m": 0.0021,
+    "F3_m": 0.0094,
+    "F4_m": 0.0036,
+    "F1_narrow_diag_m": 0.0384
+   },
+   "rejected_finger_candidate_corrected_rule": {
+    "all_gates_pass": true,
+    "B_sha256": "85fb2caa23828d376e8700ffba8c42671609ff5606a9a39d2b1ee844e0967810",
+    "F1_m": 0.0114,
+    "F2_worst_m": 0.0021,
+    "F3_m": 0.0094,
+    "F4_m": 0.0036,
+    "F1_narrow_diag_m": 0.0382
+   },
+   "leg_candidate_corrected_rule": {
+    "all_gates_pass": true,
+    "B_sha256": "d47441db5d17028dbdf798f2d30b42871d492bd2991505cc459a29854058dc3c",
+    "F1_m": 0.0114,
+    "F2_worst_m": 0.0021,
+    "F3_m": 0.0094,
+    "F4_m": 0.0036,
+    "F1_narrow_diag_m": 0.0382
+   }
+  },
+  "karate": {
+   "leo_v926_rule_v926": {
+    "all_gates_pass": true,
+    "B_sha256": "03196e32897d0788a330235cc3f3eb59a0226116d3585113c8a1e33ebb2b4d87",
+    "F1_m": 0.0128,
+    "F2_worst_m": 0.0002,
+    "F3_m": 0.0089,
+    "F4_m": 0.0043,
+    "F1_narrow_diag_m": null
+   },
+   "leo_v926_corrected_rule": {
+    "all_gates_pass": true,
+    "B_sha256": "03196e32897d0788a330235cc3f3eb59a0226116d3585113c8a1e33ebb2b4d87",
+    "F1_m": 0.0124,
+    "F2_worst_m": 0.0001,
+    "F3_m": 0.0089,
+    "F4_m": 0.0043,
+    "F1_narrow_diag_m": 0.0
+   },
+   "leo_v929_clean_rule_v926": {
+    "all_gates_pass": true,
+    "B_sha256": "ffe2596ffc2f936717e58c79f77b54481d74fada99e732044d771f98a0e55ef7",
+    "F1_m": 0.0128,
+    "F2_worst_m": 0.0002,
+    "F3_m": 0.0089,
+    "F4_m": 0.0043,
+    "F1_narrow_diag_m": 0.0
+   },
+   "rejected_finger_candidate_corrected_rule": {
+    "all_gates_pass": true,
+    "B_sha256": "85fb2caa23828d376e8700ffba8c42671609ff5606a9a39d2b1ee844e0967810",
+    "F1_m": 0.0124,
+    "F2_worst_m": 0.0001,
+    "F3_m": 0.0089,
+    "F4_m": 0.0043,
+    "F1_narrow_diag_m": 0.0
+   },
+   "leg_candidate_corrected_rule": {
+    "all_gates_pass": true,
+    "B_sha256": "d47441db5d17028dbdf798f2d30b42871d492bd2991505cc459a29854058dc3c",
+    "F1_m": 0.0124,
+    "F2_worst_m": 0.0001,
+    "F3_m": 0.0089,
+    "F4_m": 0.0043,
+    "F1_narrow_diag_m": 0.0
+   }
+  },
+  "kickboxing_taekwondo": {
+   "leo_v926_rule_v926": {
+    "all_gates_pass": true,
+    "B_sha256": "03196e32897d0788a330235cc3f3eb59a0226116d3585113c8a1e33ebb2b4d87",
+    "F1_m": 0.0128,
+    "F2_worst_m": 0.0041,
+    "F3_m": 0.0106,
+    "F4_m": 0.0044,
+    "F1_narrow_diag_m": null
+   },
+   "leo_v926_corrected_rule": {
+    "all_gates_pass": true,
+    "B_sha256": "03196e32897d0788a330235cc3f3eb59a0226116d3585113c8a1e33ebb2b4d87",
+    "F1_m": 0.0128,
+    "F2_worst_m": 0.0041,
+    "F3_m": 0.0106,
+    "F4_m": 0.0044,
+    "F1_narrow_diag_m": 0.0
+   },
+   "leo_v929_clean_rule_v926": {
+    "all_gates_pass": true,
+    "B_sha256": "ffe2596ffc2f936717e58c79f77b54481d74fada99e732044d771f98a0e55ef7",
+    "F1_m": 0.0128,
+    "F2_worst_m": 0.0041,
+    "F3_m": 0.0106,
+    "F4_m": 0.0044,
+    "F1_narrow_diag_m": 0.0
+   },
+   "rejected_finger_candidate_corrected_rule": {
+    "all_gates_pass": true,
+    "B_sha256": "85fb2caa23828d376e8700ffba8c42671609ff5606a9a39d2b1ee844e0967810",
+    "F1_m": 0.0128,
+    "F2_worst_m": 0.0028,
+    "F3_m": 0.0106,
+    "F4_m": 0.0044,
+    "F1_narrow_diag_m": 0.0
+   },
+   "leg_candidate_corrected_rule": {
+    "all_gates_pass": true,
+    "B_sha256": "d47441db5d17028dbdf798f2d30b42871d492bd2991505cc459a29854058dc3c",
+    "F1_m": 0.0128,
+    "F2_worst_m": 0.0028,
+    "F3_m": 0.0106,
+    "F4_m": 0.0044,
+    "F1_narrow_diag_m": 0.0
+   }
+  }
+ },
+ "sport": {
+  "soccer_kick": {
+   "leo_v926": {
+    "all_gates_pass": true,
+    "athlete_sha256": "03196e32897d0788a330235cc3f3eb59a0226116d3585113c8a1e33ebb2b4d87",
+    "failed": []
+   },
+   "leo_v929_clean": {
+    "all_gates_pass": true,
+    "athlete_sha256": "ffe2596ffc2f936717e58c79f77b54481d74fada99e732044d771f98a0e55ef7",
+    "failed": []
+   },
+   "rejected_finger_candidate": {
+    "all_gates_pass": true,
+    "athlete_sha256": "85fb2caa23828d376e8700ffba8c42671609ff5606a9a39d2b1ee844e0967810",
+    "failed": []
+   },
+   "leg_candidate": {
+    "all_gates_pass": true,
+    "athlete_sha256": "d47441db5d17028dbdf798f2d30b42871d492bd2991505cc459a29854058dc3c",
+    "failed": []
+   }
+  },
+  "basketball_dribble": {
+   "leo_v926": {
+    "all_gates_pass": true,
+    "athlete_sha256": "03196e32897d0788a330235cc3f3eb59a0226116d3585113c8a1e33ebb2b4d87",
+    "failed": []
+   },
+   "leo_v929_clean": {
+    "all_gates_pass": true,
+    "athlete_sha256": "ffe2596ffc2f936717e58c79f77b54481d74fada99e732044d771f98a0e55ef7",
+    "failed": []
+   },
+   "rejected_finger_candidate": {
+    "all_gates_pass": true,
+    "athlete_sha256": "85fb2caa23828d376e8700ffba8c42671609ff5606a9a39d2b1ee844e0967810",
+    "failed": []
+   },
+   "leg_candidate": {
+    "all_gates_pass": true,
+    "athlete_sha256": "d47441db5d17028dbdf798f2d30b42871d492bd2991505cc459a29854058dc3c",
+    "failed": []
+   }
+  },
+  "basketball_shot": {
+   "leo_v926": {
+    "all_gates_pass": false,
+    "athlete_sha256": "03196e32897d0788a330235cc3f3eb59a0226116d3585113c8a1e33ebb2b4d87",
+    "failed": [
+     "S4_launch_consistency"
+    ]
+   },
+   "leo_v929_clean": {
+    "all_gates_pass": false,
+    "athlete_sha256": "ffe2596ffc2f936717e58c79f77b54481d74fada99e732044d771f98a0e55ef7",
+    "failed": [
+     "S4_launch_consistency"
+    ]
+   },
+   "rejected_finger_candidate": {
+    "all_gates_pass": false,
+    "athlete_sha256": "85fb2caa23828d376e8700ffba8c42671609ff5606a9a39d2b1ee844e0967810",
+    "failed": [
+     "S4_launch_consistency"
+    ]
+   },
+   "leg_candidate": {
+    "all_gates_pass": false,
+    "athlete_sha256": "d47441db5d17028dbdf798f2d30b42871d492bd2991505cc459a29854058dc3c",
+    "failed": [
+     "S4_launch_consistency"
+    ]
+   }
+  },
+  "baseball_pitch": {
+   "leo_v926": {
+    "all_gates_pass": false,
+    "athlete_sha256": "03196e32897d0788a330235cc3f3eb59a0226116d3585113c8a1e33ebb2b4d87",
+    "failed": [
+     "S2_hold",
+     "S4_launch_consistency"
+    ]
+   },
+   "leo_v929_clean": {
+    "all_gates_pass": false,
+    "athlete_sha256": "ffe2596ffc2f936717e58c79f77b54481d74fada99e732044d771f98a0e55ef7",
+    "failed": [
+     "S2_hold",
+     "S4_launch_consistency"
+    ]
+   },
+   "rejected_finger_candidate": {
+    "all_gates_pass": false,
+    "athlete_sha256": "85fb2caa23828d376e8700ffba8c42671609ff5606a9a39d2b1ee844e0967810",
+    "failed": [
+     "S2_hold",
+     "S4_launch_consistency"
+    ]
+   },
+   "leg_candidate": {
+    "all_gates_pass": false,
+    "athlete_sha256": "d47441db5d17028dbdf798f2d30b42871d492bd2991505cc459a29854058dc3c",
+    "failed": [
+     "S2_hold",
+     "S4_launch_consistency"
+    ]
+   }
+  },
+  "baseball_swing": {
+   "leo_v926": {
+    "all_gates_pass": false,
+    "athlete_sha256": "03196e32897d0788a330235cc3f3eb59a0226116d3585113c8a1e33ebb2b4d87",
+    "failed": [
+     "S2_hold",
+     "S3_prop_body_overlap_max_m"
+    ]
+   },
+   "leo_v929_clean": {
+    "all_gates_pass": false,
+    "athlete_sha256": "ffe2596ffc2f936717e58c79f77b54481d74fada99e732044d771f98a0e55ef7",
+    "failed": [
+     "S2_hold",
+     "S3_prop_body_overlap_max_m"
+    ]
+   },
+   "rejected_finger_candidate": {
+    "all_gates_pass": false,
+    "athlete_sha256": "85fb2caa23828d376e8700ffba8c42671609ff5606a9a39d2b1ee844e0967810",
+    "failed": [
+     "S2_hold",
+     "S3_prop_body_overlap_max_m"
+    ]
+   },
+   "leg_candidate": {
+    "all_gates_pass": false,
+    "athlete_sha256": "d47441db5d17028dbdf798f2d30b42871d492bd2991505cc459a29854058dc3c",
+    "failed": [
+     "S2_hold",
+     "S3_prop_body_overlap_max_m"
+    ]
+   }
+  }
+ }
+}

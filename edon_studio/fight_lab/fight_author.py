@@ -24,6 +24,8 @@ from mathutils.bvhtree import BVHTree
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 import edon_gltf_fix as gf  # noqa: E402
+sys.path.insert(0, HERE)
+from fight_export import in_bone_set  # noqa: E402
 
 FPS = 30
 FRAMES = 180                      # frames 0..179, 6 s
@@ -121,10 +123,10 @@ class Fighter:
                                 ("fullleg", fullleg_bones), ("fullarm", fullarm_bones)):
                 for s in SIDES:
                     idx = [v.index for v in m.data.vertices
-                           if any(names.get(g.group) in groups[s] and g.weight > 0.3 for g in v.groups)]
+                           if in_bone_set([(names.get(g.group), g.weight) for g in v.groups], groups[s])]
                     entry[f"{key}_{s}"] = np.array(idx, dtype=np.int64)
             entry["head"] = np.array([v.index for v in m.data.vertices
-                                      if any(names.get(g.group) in ("Head", "neck_01") and g.weight > 0.3 for g in v.groups)],
+                                      if in_bone_set([(names.get(g.group), g.weight) for g in v.groups], {"Head", "neck_01"})],
                                      dtype=np.int64)
             sets[m.name] = entry
         return sets

@@ -1,0 +1,78 @@
+{
+ "base": "LEO_V926.glb",
+ "candidate": "LEO_V927_BOUNDARY_LOCKED_CANDIDATE.glb",
+ "bin_prefix_kept": true,
+ "bin_growth_bytes": 12144,
+ "other_top_level_keys_changed": [],
+ "accessors_prefix_identical": true,
+ "bufferviews_prefix_identical": true,
+ "accessors_appended": 4,
+ "primitives_changed": [
+  {
+   "mesh": 8,
+   "mesh_name": "LeoV16",
+   "node": "LeoV16",
+   "primitive": 2,
+   "attributes_changed": [
+    "JOINTS_0",
+    "WEIGHTS_0"
+   ],
+   "other_changed": {},
+   "vertices": 270,
+   "vertices_changed": 237,
+   "weights_finite": true,
+   "weights_nonnegative": true,
+   "weight_sum_max_dev": 4.470348358154297e-08,
+   "joint_index_max": 33,
+   "joint_count": 65,
+   "max_l1_change_per_vertex": 0.532965543679893,
+   "net_weight_moved_to": {
+    "lowerarm_r": 0.939,
+    "lowerarm_l": 0.939,
+    "pelvis": 0.808,
+    "spine_01": 0.269,
+    "clavicle_r": 0.252,
+    "clavicle_l": 0.1
+   },
+   "net_weight_moved_from": {
+    "spine_03": -0.83,
+    "spine_02": -0.812,
+    "upperarm_r": -0.708,
+    "upperarm_l": -0.708,
+    "neck_01": -0.249
+   }
+  },
+  {
+   "mesh": 8,
+   "mesh_name": "LeoV16",
+   "node": "LeoV16",
+   "primitive": 4,
+   "attributes_changed": [
+    "JOINTS_0",
+    "WEIGHTS_0"
+   ],
+   "other_changed": {},
+   "vertices": 236,
+   "vertices_changed": 232,
+   "weights_finite": true,
+   "weights_nonnegative": true,
+   "weight_sum_max_dev": 3.4458935260772705e-08,
+   "joint_index_max": 64,
+   "joint_count": 65,
+   "max_l1_change_per_vertex": 0.39999973261728883,
+   "net_weight_moved_to": {
+    "foot_l": 0.062,
+    "foot_r": 0.062,
+    "ball_leaf_l": 0.003,
+    "ball_leaf_r": 0.003
+   },
+   "net_weight_moved_from": {
+    "calf_r": -0.048,
+    "calf_l": -0.048,
+    "ball_l": -0.017,
+    "ball_r": -0.017
+   }
+  }
+ ],
+ "weight_only_change": true
+}

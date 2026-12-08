@@ -1,0 +1,425 @@
+{
+ "part": "LeoV16#3",
+ "vertices": 389,
+ "edges": 1027,
+ "clips": 68,
+ "flagged": [
+  "Crouch_Fwd_Loop",
+  "Jump_Land",
+  "Jump_Start",
+  "Roll",
+  "Swim_Fwd_Loop",
+  "Mixamo_Drop_Kick",
+  "Mixamo_Flying_Knee_Punch_Combo",
+  "Mixamo_Golf_Pre_Putt",
+  "Mixamo_Jump"
+ ],
+ "metrics": {
+  "A_TPose": [
+   1.0,
+   1.0
+  ],
+  "Crouch_Fwd_Loop": [
+   1.865,
+   0.3376
+  ],
+  "Crouch_Idle_Loop": [
+   1.7885,
+   0.3879
+  ],
+  "Dance_Loop": [
+   1.3114,
+   0.7509
+  ],
+  "Death01": [
+   1.625,
+   0.4508
+  ],
+  "Driving_Loop": [
+   1.6189,
+   0.4949
+  ],
+  "Fixing_Kneeling": [
+   1.6589,
+   0.399
+  ],
+  "Hit_Chest": [
+   1.2002,
+   0.8346
+  ],
+  "Hit_Head": [
+   1.1849,
+   0.8423
+  ],
+  "Idle_Loop": [
+   1.1968,
+   0.8343
+  ],
+  "Idle_Talking_Loop": [
+   1.1984,
+   0.8384
+  ],
+  "Idle_Torch_Loop": [
+   1.1987,
+   0.8339
+  ],
+  "Interact": [
+   1.1969,
+   0.8345
+  ],
+  "Jog_Fwd_Loop": [
+   1.5566,
+   0.436
+  ],
+  "Jump_Land": [
+   1.7924,
+   0.326
+  ],
+  "Jump_Loop": [
+   1.4856,
+   0.5177
+  ],
+  "Jump_Start": [
+   1.7013,
+   0.321
+  ],
+  "PickUp_Table": [
+   1.2357,
+   0.7874
+  ],
+  "Pistol_Aim_Down": [
+   1.1956,
+   0.8484
+  ],
+  "Pistol_Aim_Neutral": [
+   1.1697,
+   0.8517
+  ],
+  "Pistol_Aim_Up": [
+   1.1697,
+   0.8517
+  ],
+  "Pistol_Idle_Loop": [
+   1.1697,
+   0.8517
+  ],
+  "Pistol_Reload": [
+   1.1757,
+   0.8504
+  ],
+  "Pistol_Shoot": [
+   1.1697,
+   0.8517
+  ],
+  "Punch_Cross": [
+   1.2659,
+   0.7936
+  ],
+  "Punch_Jab": [
+   1.2709,
+   0.7896
+  ],
+  "Push_Loop": [
+   1.6848,
+   0.439
+  ],
+  "Roll": [
+   1.9341,
+   0.3343
+  ],
+  "Sitting_Enter": [
+   1.7507,
+   0.5238
+  ],
+  "Sitting_Exit": [
+   1.8185,
+   0.4733
+  ],
+  "Sitting_Idle_Loop": [
+   1.7197,
+   0.5289
+  ],
+  "Sitting_Talking_Loop": [
+   1.7264,
+   0.5206
+  ],
+  "Spell_Simple_Enter": [
+   1.2038,
+   0.8283
+  ],
+  "Spell_Simple_Exit": [
+   1.2038,
+   0.8283
+  ],
+  "Spell_Simple_Idle_Loop": [
+   1.2213,
+   0.8152
+  ],
+  "Spell_Simple_Shoot": [
+   1.2175,
+   0.8233
+  ],
+  "Sprint_Loop": [
+   1.6377,
+   0.4221
+  ],
+  "Swim_Fwd_Loop": [
+   1.7022,
+   0.3387
+  ],
+  "Swim_Idle_Loop": [
+   1.2335,
+   0.7824
+  ],
+  "Sword_Attack": [
+   1.5649,
+   0.5097
+  ],
+  "Sword_Idle": [
+   1.4179,
+   0.648
+  ],
+  "Walk_Formal_Loop": [
+   1.3914,
+   0.6861
+  ],
+  "Walk_Loop": [
+   1.3844,
+   0.7016
+  ],
+  "Fight_Wing_Chun": [
+   1.7049,
+   0.5413
+  ],
+  "Fight_Boxing": [
+   1.3201,
+   0.7552
+  ],
+  "Fight_Muay_Thai": [
+   1.6632,
+   0.6051
+  ],
+  "Fight_Karate": [
+   1.5212,
+   0.505
+  ],
+  "Fight_Kickboxing_Taekwondo": [
+   1.7311,
+   0.5854
+  ],
+  "Mixamo_Body_Block": [
+   1.3524,
+   0.7061
+  ],
+  "Mixamo_Center_Block": [
+   1.4699,
+   0.5994
+  ],
+  "Mixamo_Drop_Kick": [
+   1.9515,
+   0.2596
+  ],
+  "Mixamo_Excited": [
+   1.3142,
+   0.6931
+  ],
+  "Mixamo_Flying_Knee_Punch_Combo": [
+   1.8858,
+   0.2689
+  ],
+  "Mixamo_Goalkeeper_Catch": [
+   1.5209,
+   0.5614
+  ],
+  "Mixamo_Goalkeeper_Catch_1": [
+   1.6974,
+   0.473
+  ],
+  "Mixamo_Golf_Pre_Putt": [
+   1.8373,
+   0.2456
+  ],
+  "Mixamo_Illegal_Elbow_Punch": [
+   1.4586,
+   0.6135
+  ],
+  "Mixamo_Jump": [
+   1.8589,
+   0.342
+  ],
+  "Mixamo_Opening_Door_Inwards": [
+   1.3464,
+   0.7151
+  ],
+  "Mixamo_Punching": [
+   1.3813,
+   0.6848
+  ],
+  "Mixamo_Stand_To_Cover": [
+   1.5694,
+   0.5167
+  ],
+  "Mixamo_Start_Walking": [
+   1.2755,
+   0.7566
+  ],
+  "Mixamo_Talking_On_Phone": [
+   1.1985,
+   0.8016
+  ],
+  "Sport_Soccer_Kick": [
+   1.7451,
+   0.6332
+  ],
+  "Sport_Basketball_Dribble": [
+   1.3379,
+   0.708
+  ],
+  "Sport_Basketball_Shot": [
+   1.3476,
+   0.6977
+  ],
+  "Sport_Baseball_Pitch": [
+   1.5355,
+   0.5236
+  ],
+  "Sport_Baseball_Swing": [
+   1.3036,
+   0.7592
+  ]
+ },
+ "diagnosis": {
+  "Crouch_Fwd_Loop": {
+   "sample": 12,
+   "stretch_p99": 1.793,
+   "compression_p01": 0.338,
+   "edges_beyond_limits": 17,
+   "edges_total": 1027,
+   "bone_pairs": {
+    "pelvis|thigh_l": 5,
+    "calf_l|thigh_l": 4,
+    "calf_r|thigh_r": 3,
+    "pelvis|thigh_r": 3,
+    "pelvis|pelvis": 1,
+    "thigh_l|thigh_l": 1
+   }
+  },
+  "Jump_Land": {
+   "sample": 2,
+   "stretch_p99": 1.768,
+   "compression_p01": 0.326,
+   "edges_beyond_limits": 16,
+   "edges_total": 1027,
+   "bone_pairs": {
+    "pelvis|thigh_l": 5,
+    "calf_l|thigh_l": 4,
+    "calf_r|thigh_r": 4,
+    "pelvis|thigh_r": 2,
+    "thigh_l|thigh_l": 1
+   }
+  },
+  "Jump_Start": {
+   "sample": 4,
+   "stretch_p99": 1.647,
+   "compression_p01": 0.321,
+   "edges_beyond_limits": 14,
+   "edges_total": 1027,
+   "bone_pairs": {
+    "calf_l|thigh_l": 6,
+    "calf_r|thigh_r": 3,
+    "pelvis|thigh_r": 3,
+    "pelvis|thigh_l": 2
+   }
+  },
+  "Roll": {
+   "sample": 10,
+   "stretch_p99": 1.7,
+   "compression_p01": 0.334,
+   "edges_beyond_limits": 14,
+   "edges_total": 1027,
+   "bone_pairs": {
+    "calf_l|thigh_l": 4,
+    "calf_r|thigh_r": 4,
+    "pelvis|thigh_l": 3,
+    "pelvis|thigh_r": 3
+   }
+  },
+  "Swim_Fwd_Loop": {
+   "sample": 13,
+   "stretch_p99": 1.702,
+   "compression_p01": 0.339,
+   "edges_beyond_limits": 15,
+   "edges_total": 1027,
+   "bone_pairs": {
+    "pelvis|thigh_l": 4,
+    "calf_l|thigh_l": 3,
+    "calf_r|thigh_r": 3,
+    "pelvis|thigh_r": 3,
+    "thigh_l|thigh_l": 1,
+    "thigh_r|thigh_r": 1
+   }
+  },
+  "Mixamo_Drop_Kick": {
+   "sample": 6,
+   "stretch_p99": 1.952,
+   "compression_p01": 0.26,
+   "edges_beyond_limits": 24,
+   "edges_total": 1027,
+   "bone_pairs": {
+    "calf_r|thigh_r": 7,
+    "pelvis|thigh_l": 6,
+    "calf_l|thigh_l": 5,
+    "pelvis|thigh_r": 3,
+    "pelvis|pelvis": 1,
+    "thigh_l|thigh_l": 1,
+    "thigh_r|thigh_r": 1
+   }
+  },
+  "Mixamo_Flying_Knee_Punch_Combo": {
+   "sample": 14,
+   "stretch_p99": 1.858,
+   "compression_p01": 0.269,
+   "edges_beyond_limits": 21,
+   "edges_total": 1027,
+   "bone_pairs": {
+    "calf_r|thigh_r": 7,
+    "pelvis|thigh_l": 5,
+    "calf_l|thigh_l": 4,
+    "pelvis|thigh_r": 3,
+    "pelvis|pelvis": 1,
+    "thigh_l|thigh_l": 1
+   }
+  },
+  "Mixamo_Golf_Pre_Putt": {
+   "sample": 5,
+   "stretch_p99": 1.825,
+   "compression_p01": 0.246,
+   "edges_beyond_limits": 27,
+   "edges_total": 1027,
+   "bone_pairs": {
+    "calf_r|thigh_r": 8,
+    "calf_l|thigh_l": 7,
+    "pelvis|thigh_r": 4,
+    "pelvis|thigh_l": 3,
+    "calf_r|calf_r": 2,
+    "thigh_r|thigh_r": 2,
+    "pelvis|pelvis": 1
+   }
+  },
+  "Mixamo_Jump": {
+   "sample": 8,
+   "stretch_p99": 1.859,
+   "compression_p01": 0.342,
+   "edges_beyond_limits": 18,
+   "edges_total": 1027,
+   "bone_pairs": {
+    "calf_l|thigh_l": 4,
+    "pelvis|thigh_l": 4,
+    "calf_r|thigh_r": 4,
+    "pelvis|thigh_r": 4,
+    "pelvis|pelvis": 1,
+    "thigh_r|thigh_r": 1
+   }
+  }
+ }
+}

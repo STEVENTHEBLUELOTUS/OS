@@ -27,6 +27,7 @@ for _p in (ROOT, os.path.join(ROOT, "fight_lab"), HERE):
     sys.path.insert(0, _p)
 import fight_author as fa  # noqa: E402  (rig, mesh evaluation, BVH helpers, pose export)
 import props_glb  # noqa: E402
+from fight_export import in_bone_set  # noqa: E402  (shared limb-membership rule)
 import sport_physics as sp  # noqa: E402
 
 FPS = 60
@@ -146,11 +147,9 @@ class Lab:
         out = {}
         for m in self.F.meshes:
             names = {g.index: g.name for g in m.vertex_groups}
-            # a vertex belongs to the set if any one of its bones carries > 0.3 or their weights sum past 0.5
-            # (smoothly skinned fingers spread weight so no single bone passes 0.3)
             out[m.name] = np.array([v.index for v in m.data.vertices
-                                    if any(names.get(g.group) in bones and g.weight > 0.3 for g in v.groups)
-                                    or sum(g.weight for g in v.groups if names.get(g.group) in bones) > 0.5], dtype=np.int64)
+                                    if in_bone_set([(names.get(g.group), g.weight) for g in v.groups], bones)],
+                                   dtype=np.int64)
         return out
 
     def idx(self, key, offs):

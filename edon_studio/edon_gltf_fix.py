@@ -150,6 +150,146 @@ def add_tangents(data: bytes, mesh_index: int, prim_index: int, tangents: bytes)
     return write_glb(gltf, new_bin)
 
 
+def _read_components(gltf: dict, blob: bytes, index: int):
+    """Flat list of an accessor's components (handles byteStride and normalised integers)."""
+    acc = gltf["accessors"][index]
+    view = gltf["bufferViews"][acc["bufferView"]]
+    fmt = {5121: "B", 5123: "H", 5125: "I", 5126: "f"}[acc["componentType"]]
+    size = struct.calcsize("<" + fmt)
+    n = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}[acc["type"]]
+    stride = view.get("byteStride") or size * n
+    base = view.get("byteOffset", 0) + acc.get("byteOffset", 0)
+    out = []
+    for i in range(acc["count"]):
+        out.extend(struct.unpack_from("<" + fmt * n, blob, base + i * stride))
+    if acc.get("normalized") and fmt != "f":
+        top = float((1 << (8 * size)) - 1)
+        out = [v / top for v in out]
+    return out
+
+
+def animation_common_key_times(data: bytes, decimals: int = 5) -> dict:
+    """{clip name: set of key times (rounded) present in EVERY sampler of that clip}.
+
+    Engines agree exactly only at these times; between keys, glTF asks for slerp on rotations while some
+    importers (Blender) interpolate quaternion components linearly."""
+    gltf, blob = read_glb(data)
+    out = {}
+    for anim in gltf.get("animations", []):
+        common = None
+        for smp in anim.get("samplers", []):
+            keys = {round(t, decimals) for t in _read_components(gltf, blob, smp["input"])}
+            common = keys if common is None else common & keys
+        out[anim.get("name")] = common or set()
+    return out
+
+
+def zero_unused_joint_slots(data: bytes):
+    """Set JOINTS_n indices to 0 wherever the matching WEIGHTS_n component is 0.
+
+    Khronos warns (ACCESSOR_JOINTS_USED_ZERO_WEIGHT) when a skin slot keeps a joint index but carries no
+    weight; skinning is unaffected. Fixed joints go into a new accessor after the existing BIN bytes (the
+    old accessor is left in place). Returns (bytes, report); a clean file is returned unchanged."""
+    import array
+
+    gltf, blob = read_glb(data)
+    report = {"primitives_fixed": 0, "slots_zeroed": 0, "accessors_added": 0}
+    if blob is None or not gltf.get("meshes"):
+        return data, report
+    new_bin = bytearray(blob)
+    replaced = {}
+    for mesh in gltf["meshes"]:
+        for prim in mesh.get("primitives", []):
+            attrs = prim.get("attributes", {})
+            for key in [k for k in attrs if k.startswith("JOINTS_")]:
+                wkey = "WEIGHTS_" + key.split("_", 1)[1]
+                if wkey not in attrs:
+                    continue
+                pair = (attrs[key], attrs[wkey])
+                if pair not in replaced:
+                    joints = _read_components(gltf, blob, attrs[key])
+                    weights = _read_components(gltf, blob, attrs[wkey])
+                    stale = [i for i, (j, w) in enumerate(zip(joints, weights)) if w == 0 and j != 0]
+                    if not stale:
+                        replaced[pair] = (attrs[key], 0)
+                    else:
+                        for i in stale:
+                            joints[i] = 0
+                        acc = gltf["accessors"][attrs[key]]
+                        code = {5121: "B", 5123: "H", 5125: "I"}[acc["componentType"]]
+                        packed = array.array(code, joints)
+                        if sys.byteorder != "little":
+                            packed.byteswap()
+                        while len(new_bin) % 4:
+                            new_bin.append(0)
+                        gltf["bufferViews"].append({"buffer": 0, "byteOffset": len(new_bin),
+                                                    "byteLength": len(packed) * packed.itemsize, "target": 34962})
+                        new_bin.extend(packed.tobytes())
+                        gltf["accessors"].append({"bufferView": len(gltf["bufferViews"]) - 1,
+                                                  "componentType": acc["componentType"], "count": acc["count"],
+                                                  "type": acc["type"]})
+                        replaced[pair] = (len(gltf["accessors"]) - 1, len(stale))
+                        report["accessors_added"] += 1
+                new_index, zeroed = replaced[pair]
+                if new_index != attrs[key]:
+                    attrs[key] = new_index
+                    report["primitives_fixed"] += 1
+                    report["slots_zeroed"] += zeroed
+    if not report["primitives_fixed"]:
+        return data, report
+    while len(new_bin) % 4:
+        new_bin.append(0)
+    gltf["buffers"][0]["byteLength"] = len(new_bin)
+    return write_glb(gltf, bytes(new_bin)), report
+
+
+def set_primitive_skin(data: bytes, mesh_index: int, prim_index: int, joints, weights) -> bytes:
+    """Point one primitive's JOINTS_0/WEIGHTS_0 at new accessors (appended after the existing BIN bytes).
+
+    joints: N x 4 skin-joint indices; weights: N x 4, non-negative, each row summing to 1 (1e-4). Slots with
+    zero weight should carry joint 0 (Khronos ACCESSOR_JOINTS_USED_ZERO_WEIGHT). Nothing else changes."""
+    import array
+
+    gltf, blob = read_glb(data)
+    if blob is None:
+        raise ValueError("GLB has no BIN chunk")
+    prim = gltf["meshes"][mesh_index]["primitives"][prim_index]
+    count = gltf["accessors"][prim["attributes"]["POSITION"]]["count"]
+    rows_j = [[int(v) for v in r] for r in joints]
+    rows_w = [[float(v) for v in r] for r in weights]
+    if len(rows_j) != count or len(rows_w) != count or any(len(r) != 4 for r in rows_j + rows_w):
+        raise ValueError("joints and weights must be %d x 4 (vertex count)" % count)
+    n_joints = len(gltf["skins"][0]["joints"])
+    for rj, rw in zip(rows_j, rows_w):
+        if any(j < 0 or j >= n_joints for j in rj):
+            raise ValueError("joint index outside the skin's %d joints" % n_joints)
+        if any(w < 0 for w in rw) or abs(sum(rw) - 1.0) > 1e-4:
+            raise ValueError("weights must be non-negative and sum to 1 per vertex")
+    new_bin = bytearray(blob)
+    jtype = 5121 if n_joints <= 256 else 5123
+
+    def add(flat, code, comp, extra=None):
+        arr = array.array(code, flat)
+        if sys.byteorder != "little":
+            arr.byteswap()
+        while len(new_bin) % 4:
+            new_bin.append(0)
+        gltf["bufferViews"].append({"buffer": 0, "byteOffset": len(new_bin), "byteLength": len(arr) * arr.itemsize,
+                                    "target": 34962})
+        new_bin.extend(arr.tobytes())
+        acc = {"bufferView": len(gltf["bufferViews"]) - 1, "componentType": comp, "count": count, "type": "VEC4"}
+        acc.update(extra or {})
+        gltf["accessors"].append(acc)
+        return len(gltf["accessors"]) - 1
+
+    prim["attributes"]["JOINTS_0"] = add([v for r in rows_j for v in r], "B" if jtype == 5121 else "H", jtype)
+    prim["attributes"]["WEIGHTS_0"] = add([v for r in rows_w for v in r], "f", 5126)
+    while len(new_bin) % 4:
+        new_bin.append(0)
+    gltf["buffers"][0]["byteLength"] = len(new_bin)
+    return write_glb(gltf, bytes(new_bin))
+
+
 def append_animation(data: bytes, name: str, times, channels) -> bytes:
     """Append one animation clip; existing BIN bytes stay in place (new data goes after them).
 

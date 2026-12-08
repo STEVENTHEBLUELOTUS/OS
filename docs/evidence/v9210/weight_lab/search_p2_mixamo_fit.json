@@ -1,0 +1,395 @@
+{
+ "base_fit_flagged": 5,
+ "base_fit_excess": 0.7778,
+ "base_all_flagged": 8,
+ "zone_seed_vertices": 43,
+ "trials": [
+  {
+   "ring": 0,
+   "lam": 0.25,
+   "iters": 1,
+   "zone": 43,
+   "fit_flagged": 1,
+   "fit_excess": 0.2975,
+   "all_flagged": 4,
+   "regressions": []
+  },
+  {
+   "ring": 0,
+   "lam": 0.25,
+   "iters": 2,
+   "zone": 43,
+   "fit_flagged": 1,
+   "fit_excess": 0.1944,
+   "all_flagged": 4,
+   "regressions": []
+  },
+  {
+   "ring": 0,
+   "lam": 0.25,
+   "iters": 4,
+   "zone": 43,
+   "fit_flagged": 1,
+   "fit_excess": 0.0014,
+   "all_flagged": 4,
+   "regressions": []
+  },
+  {
+   "ring": 0,
+   "lam": 0.5,
+   "iters": 1,
+   "zone": 43,
+   "fit_flagged": 1,
+   "fit_excess": 0.1616,
+   "all_flagged": 4,
+   "regressions": []
+  },
+  {
+   "ring": 0,
+   "lam": 0.5,
+   "iters": 2,
+   "zone": 43,
+   "fit_flagged": 0,
+   "fit_excess": 0.0,
+   "all_flagged": 3,
+   "regressions": []
+  },
+  {
+   "ring": 0,
+   "lam": 0.5,
+   "iters": 4,
+   "zone": 43,
+   "fit_flagged": 0,
+   "fit_excess": 0.0,
+   "all_flagged": 3,
+   "regressions": []
+  },
+  {
+   "ring": 0,
+   "lam": 0.75,
+   "iters": 1,
+   "zone": 43,
+   "fit_flagged": 0,
+   "fit_excess": 0.0,
+   "all_flagged": 3,
+   "regressions": []
+  },
+  {
+   "ring": 0,
+   "lam": 0.75,
+   "iters": 2,
+   "zone": 43,
+   "fit_flagged": 0,
+   "fit_excess": 0.0,
+   "all_flagged": 3,
+   "regressions": []
+  },
+  {
+   "ring": 0,
+   "lam": 0.75,
+   "iters": 4,
+   "zone": 43,
+   "fit_flagged": 0,
+   "fit_excess": 0.0,
+   "all_flagged": 3,
+   "regressions": []
+  },
+  {
+   "ring": 0,
+   "lam": 1.0,
+   "iters": 1,
+   "zone": 43,
+   "fit_flagged": 0,
+   "fit_excess": 0.0,
+   "all_flagged": 3,
+   "regressions": []
+  },
+  {
+   "ring": 0,
+   "lam": 1.0,
+   "iters": 2,
+   "zone": 43,
+   "fit_flagged": 0,
+   "fit_excess": 0.0,
+   "all_flagged": 3,
+   "regressions": []
+  },
+  {
+   "ring": 0,
+   "lam": 1.0,
+   "iters": 4,
+   "zone": 43,
+   "fit_flagged": 0,
+   "fit_excess": 0.0,
+   "all_flagged": 3,
+   "regressions": []
+  },
+  {
+   "ring": 1,
+   "lam": 0.25,
+   "iters": 1,
+   "zone": 86,
+   "fit_flagged": 1,
+   "fit_excess": 0.2975,
+   "all_flagged": 4,
+   "regressions": []
+  },
+  {
+   "ring": 1,
+   "lam": 0.25,
+   "iters": 2,
+   "zone": 86,
+   "fit_flagged": 1,
+   "fit_excess": 0.186,
+   "all_flagged": 4,
+   "regressions": []
+  },
+  {
+   "ring": 1,
+   "lam": 0.25,
+   "iters": 4,
+   "zone": 86,
+   "fit_flagged": 0,
+   "fit_excess": 0.0,
+   "all_flagged": 3,
+   "regressions": []
+  },
+  {
+   "ring": 1,
+   "lam": 0.5,
+   "iters": 1,
+   "zone": 86,
+   "fit_flagged": 1,
+   "fit_excess": 0.1616,
+   "all_flagged": 4,
+   "regressions": []
+  },
+  {
+   "ring": 1,
+   "lam": 0.5,
+   "iters": 2,
+   "zone": 86,
+   "fit_flagged": 0,
+   "fit_excess": 0.0,
+   "all_flagged": 3,
+   "regressions": []
+  },
+  {
+   "ring": 1,
+   "lam": 0.5,
+   "iters": 4,
+   "zone": 86,
+   "fit_flagged": 0,
+   "fit_excess": 0.0,
+   "all_flagged": 3,
+   "regressions": []
+  },
+  {
+   "ring": 1,
+   "lam": 0.75,
+   "iters": 1,
+   "zone": 86,
+   "fit_flagged": 0,
+   "fit_excess": 0.0,
+   "all_flagged": 3,
+   "regressions": []
+  },
+  {
+   "ring": 1,
+   "lam": 0.75,
+   "iters": 2,
+   "zone": 86,
+   "fit_flagged": 0,
+   "fit_excess": 0.0,
+   "all_flagged": 3,
+   "regressions": []
+  },
+  {
+   "ring": 1,
+   "lam": 0.75,
+   "iters": 4,
+   "zone": 86,
+   "fit_flagged": 0,
+   "fit_excess": 0.0,
+   "all_flagged": 3,
+   "regressions": []
+  },
+  {
+   "ring": 1,
+   "lam": 1.0,
+   "iters": 1,
+   "zone": 86,
+   "fit_flagged": 0,
+   "fit_excess": 0.0,
+   "all_flagged": 3,
+   "regressions": []
+  },
+  {
+   "ring": 1,
+   "lam": 1.0,
+   "iters": 2,
+   "zone": 86,
+   "fit_flagged": 0,
+   "fit_excess": 0.0,
+   "all_flagged": 3,
+   "regressions": []
+  },
+  {
+   "ring": 1,
+   "lam": 1.0,
+   "iters": 4,
+   "zone": 86,
+   "fit_flagged": 0,
+   "fit_excess": 0.0,
+   "all_flagged": 3,
+   "regressions": []
+  },
+  {
+   "ring": 2,
+   "lam": 0.25,
+   "iters": 1,
+   "zone": 130,
+   "fit_flagged": 1,
+   "fit_excess": 0.2975,
+   "all_flagged": 4,
+   "regressions": []
+  },
+  {
+   "ring": 2,
+   "lam": 0.25,
+   "iters": 2,
+   "zone": 130,
+   "fit_flagged": 1,
+   "fit_excess": 0.186,
+   "all_flagged": 4,
+   "regressions": []
+  },
+  {
+   "ring": 2,
+   "lam": 0.25,
+   "iters": 4,
+   "zone": 130,
+   "fit_flagged": 0,
+   "fit_excess": 0.0,
+   "all_flagged": 3,
+   "regressions": []
+  },
+  {
+   "ring": 2,
+   "lam": 0.5,
+   "iters": 1,
+   "zone": 130,
+   "fit_flagged": 1,
+   "fit_excess": 0.1616,
+   "all_flagged": 4,
+   "regressions": []
+  },
+  {
+   "ring": 2,
+   "lam": 0.5,
+   "iters": 2,
+   "zone": 130,
+   "fit_flagged": 0,
+   "fit_excess": 0.0,
+   "all_flagged": 3,
+   "regressions": []
+  },
+  {
+   "ring": 2,
+   "lam": 0.5,
+   "iters": 4,
+   "zone": 130,
+   "fit_flagged": 0,
+   "fit_excess": 0.0,
+   "all_flagged": 3,
+   "regressions": []
+  },
+  {
+   "ring": 2,
+   "lam": 0.75,
+   "iters": 1,
+   "zone": 130,
+   "fit_flagged": 0,
+   "fit_excess": 0.0,
+   "all_flagged": 3,
+   "regressions": []
+  },
+  {
+   "ring": 2,
+   "lam": 0.75,
+   "iters": 2,
+   "zone": 130,
+   "fit_flagged": 0,
+   "fit_excess": 0.0,
+   "all_flagged": 3,
+   "regressions": []
+  },
+  {
+   "ring": 2,
+   "lam": 0.75,
+   "iters": 4,
+   "zone": 130,
+   "fit_flagged": 0,
+   "fit_excess": 0.0,
+   "all_flagged": 3,
+   "regressions": []
+  },
+  {
+   "ring": 2,
+   "lam": 1.0,
+   "iters": 1,
+   "zone": 130,
+   "fit_flagged": 0,
+   "fit_excess": 0.0,
+   "all_flagged": 3,
+   "regressions": []
+  },
+  {
+   "ring": 2,
+   "lam": 1.0,
+   "iters": 2,
+   "zone": 130,
+   "fit_flagged": 0,
+   "fit_excess": 0.0,
+   "all_flagged": 3,
+   "regressions": []
+  },
+  {
+   "ring": 2,
+   "lam": 1.0,
+   "iters": 4,
+   "zone": 130,
+   "fit_flagged": 0,
+   "fit_excess": 0.0,
+   "all_flagged": 3,
+   "regressions": []
+  }
+ ],
+ "part": 2,
+ "locked_vertices": 33,
+ "fit_clips": 15,
+ "held_out_clips": 5,
+ "seconds": 22.6,
+ "best": {
+  "ring": 0,
+  "lam": 0.5,
+  "iters": 2
+ },
+ "fit": {
+  "before": 5,
+  "after": 0,
+  "fixed": [
+   "Mixamo_Body_Block",
+   "Mixamo_Flying_Knee_Punch_Combo",
+   "Mixamo_Golf_Pre_Putt",
+   "Mixamo_Jump",
+   "Mixamo_Talking_On_Phone"
+  ]
+ },
+ "held_out": {
+  "before": 3,
+  "after": 3,
+  "fixed": [],
+  "regressed": []
+ }
+}

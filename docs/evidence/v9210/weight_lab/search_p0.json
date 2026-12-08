@@ -1,0 +1,478 @@
+{
+ "base_fit_flagged": 9,
+ "base_fit_excess": 2.782,
+ "base_all_flagged": 11,
+ "zone_seed_vertices": 31,
+ "trials": [
+  {
+   "ring": 0,
+   "lam": 0.25,
+   "iters": 1,
+   "zone": 31,
+   "fit_flagged": 9,
+   "fit_excess": 2.7248,
+   "all_flagged": 11,
+   "regressions": []
+  },
+  {
+   "ring": 0,
+   "lam": 0.25,
+   "iters": 2,
+   "zone": 31,
+   "fit_flagged": 10,
+   "fit_excess": 2.7925,
+   "all_flagged": 12,
+   "regressions": [
+    "Interact",
+    "Mixamo_Jump"
+   ]
+  },
+  {
+   "ring": 0,
+   "lam": 0.25,
+   "iters": 4,
+   "zone": 31,
+   "fit_flagged": 10,
+   "fit_excess": 2.8541,
+   "all_flagged": 12,
+   "regressions": [
+    "Interact",
+    "Mixamo_Jump"
+   ]
+  },
+  {
+   "ring": 0,
+   "lam": 0.5,
+   "iters": 1,
+   "zone": 31,
+   "fit_flagged": 10,
+   "fit_excess": 2.7221,
+   "all_flagged": 11,
+   "regressions": [
+    "Interact"
+   ]
+  },
+  {
+   "ring": 0,
+   "lam": 0.5,
+   "iters": 2,
+   "zone": 31,
+   "fit_flagged": 10,
+   "fit_excess": 2.8096,
+   "all_flagged": 12,
+   "regressions": [
+    "Interact",
+    "Mixamo_Jump"
+   ]
+  },
+  {
+   "ring": 0,
+   "lam": 0.5,
+   "iters": 4,
+   "zone": 31,
+   "fit_flagged": 10,
+   "fit_excess": 5.0648,
+   "all_flagged": 12,
+   "regressions": [
+    "Roll"
+   ]
+  },
+  {
+   "ring": 0,
+   "lam": 0.75,
+   "iters": 1,
+   "zone": 31,
+   "fit_flagged": 9,
+   "fit_excess": 2.861,
+   "all_flagged": 11,
+   "regressions": [
+    "Mixamo_Jump"
+   ]
+  },
+  {
+   "ring": 0,
+   "lam": 0.75,
+   "iters": 2,
+   "zone": 31,
+   "fit_flagged": 10,
+   "fit_excess": 2.1261,
+   "all_flagged": 11,
+   "regressions": [
+    "Interact",
+    "Roll"
+   ]
+  },
+  {
+   "ring": 0,
+   "lam": 0.75,
+   "iters": 4,
+   "zone": 31,
+   "fit_flagged": 12,
+   "fit_excess": 5.2324,
+   "all_flagged": 16,
+   "regressions": [
+    "Interact",
+    "Roll",
+    "Sitting_Enter",
+    "Mixamo_Jump",
+    "Mixamo_Stand_To_Cover"
+   ]
+  },
+  {
+   "ring": 0,
+   "lam": 1.0,
+   "iters": 1,
+   "zone": 31,
+   "fit_flagged": 10,
+   "fit_excess": 3.3634,
+   "all_flagged": 12,
+   "regressions": [
+    "Interact",
+    "Mixamo_Jump"
+   ]
+  },
+  {
+   "ring": 0,
+   "lam": 1.0,
+   "iters": 2,
+   "zone": 31,
+   "fit_flagged": 10,
+   "fit_excess": 3.7558,
+   "all_flagged": 12,
+   "regressions": [
+    "Interact",
+    "Roll"
+   ]
+  },
+  {
+   "ring": 0,
+   "lam": 1.0,
+   "iters": 4,
+   "zone": 31,
+   "fit_flagged": 19,
+   "fit_excess": 10.6305,
+   "all_flagged": 27,
+   "regressions": [
+    "Crouch_Fwd_Loop",
+    "Crouch_Idle_Loop",
+    "Death01",
+    "Interact",
+    "Roll",
+    "Sitting_Enter",
+    "Spell_Simple_Enter",
+    "Spell_Simple_Exit",
+    "Spell_Simple_Idle_Loop",
+    "Spell_Simple_Shoot",
+    "Mixamo_Drop_Kick",
+    "Mixamo_Excited",
+    "Mixamo_Goalkeeper_Catch_1",
+    "Mixamo_Jump",
+    "Mixamo_Stand_To_Cover",
+    "Mixamo_Talking_On_Phone"
+   ]
+  },
+  {
+   "ring": 1,
+   "lam": 0.25,
+   "iters": 1,
+   "zone": 57,
+   "fit_flagged": 9,
+   "fit_excess": 2.7248,
+   "all_flagged": 11,
+   "regressions": []
+  },
+  {
+   "ring": 1,
+   "lam": 0.25,
+   "iters": 2,
+   "zone": 57,
+   "fit_flagged": 10,
+   "fit_excess": 2.7465,
+   "all_flagged": 11,
+   "regressions": [
+    "Interact"
+   ]
+  },
+  {
+   "ring": 1,
+   "lam": 0.25,
+   "iters": 4,
+   "zone": 57,
+   "fit_flagged": 10,
+   "fit_excess": 2.5829,
+   "all_flagged": 11,
+   "regressions": [
+    "Interact"
+   ]
+  },
+  {
+   "ring": 1,
+   "lam": 0.5,
+   "iters": 1,
+   "zone": 57,
+   "fit_flagged": 10,
+   "fit_excess": 2.7221,
+   "all_flagged": 11,
+   "regressions": [
+    "Interact"
+   ]
+  },
+  {
+   "ring": 1,
+   "lam": 0.5,
+   "iters": 2,
+   "zone": 57,
+   "fit_flagged": 9,
+   "fit_excess": 2.4439,
+   "all_flagged": 11,
+   "regressions": [
+    "Mixamo_Jump"
+   ]
+  },
+  {
+   "ring": 1,
+   "lam": 0.5,
+   "iters": 4,
+   "zone": 57,
+   "fit_flagged": 1,
+   "fit_excess": 0.024,
+   "all_flagged": 1,
+   "regressions": []
+  },
+  {
+   "ring": 1,
+   "lam": 0.75,
+   "iters": 1,
+   "zone": 57,
+   "fit_flagged": 9,
+   "fit_excess": 2.5656,
+   "all_flagged": 11,
+   "regressions": [
+    "Mixamo_Jump"
+   ]
+  },
+  {
+   "ring": 1,
+   "lam": 0.75,
+   "iters": 2,
+   "zone": 57,
+   "fit_flagged": 10,
+   "fit_excess": 2.3353,
+   "all_flagged": 11,
+   "regressions": [
+    "Interact"
+   ]
+  },
+  {
+   "ring": 1,
+   "lam": 0.75,
+   "iters": 4,
+   "zone": 57,
+   "fit_flagged": 9,
+   "fit_excess": 0.1557,
+   "all_flagged": 10,
+   "regressions": []
+  },
+  {
+   "ring": 1,
+   "lam": 1.0,
+   "iters": 1,
+   "zone": 57,
+   "fit_flagged": 10,
+   "fit_excess": 3.0323,
+   "all_flagged": 11,
+   "regressions": [
+    "Interact"
+   ]
+  },
+  {
+   "ring": 1,
+   "lam": 1.0,
+   "iters": 2,
+   "zone": 57,
+   "fit_flagged": 2,
+   "fit_excess": 0.0234,
+   "all_flagged": 2,
+   "regressions": []
+  },
+  {
+   "ring": 1,
+   "lam": 1.0,
+   "iters": 4,
+   "zone": 57,
+   "fit_flagged": 9,
+   "fit_excess": 1.887,
+   "all_flagged": 10,
+   "regressions": [
+    "Interact"
+   ]
+  },
+  {
+   "ring": 2,
+   "lam": 0.25,
+   "iters": 1,
+   "zone": 80,
+   "fit_flagged": 9,
+   "fit_excess": 2.7248,
+   "all_flagged": 11,
+   "regressions": []
+  },
+  {
+   "ring": 2,
+   "lam": 0.25,
+   "iters": 2,
+   "zone": 80,
+   "fit_flagged": 10,
+   "fit_excess": 2.7461,
+   "all_flagged": 11,
+   "regressions": [
+    "Interact"
+   ]
+  },
+  {
+   "ring": 2,
+   "lam": 0.25,
+   "iters": 4,
+   "zone": 80,
+   "fit_flagged": 10,
+   "fit_excess": 2.5779,
+   "all_flagged": 11,
+   "regressions": [
+    "Interact"
+   ]
+  },
+  {
+   "ring": 2,
+   "lam": 0.5,
+   "iters": 1,
+   "zone": 80,
+   "fit_flagged": 10,
+   "fit_excess": 2.7216,
+   "all_flagged": 11,
+   "regressions": [
+    "Interact"
+   ]
+  },
+  {
+   "ring": 2,
+   "lam": 0.5,
+   "iters": 2,
+   "zone": 80,
+   "fit_flagged": 9,
+   "fit_excess": 2.4439,
+   "all_flagged": 11,
+   "regressions": [
+    "Mixamo_Jump"
+   ]
+  },
+  {
+   "ring": 2,
+   "lam": 0.5,
+   "iters": 4,
+   "zone": 80,
+   "fit_flagged": 6,
+   "fit_excess": 1.1656,
+   "all_flagged": 6,
+   "regressions": []
+  },
+  {
+   "ring": 2,
+   "lam": 0.75,
+   "iters": 1,
+   "zone": 80,
+   "fit_flagged": 9,
+   "fit_excess": 2.5656,
+   "all_flagged": 11,
+   "regressions": [
+    "Mixamo_Jump"
+   ]
+  },
+  {
+   "ring": 2,
+   "lam": 0.75,
+   "iters": 2,
+   "zone": 80,
+   "fit_flagged": 10,
+   "fit_excess": 2.3353,
+   "all_flagged": 11,
+   "regressions": [
+    "Interact"
+   ]
+  },
+  {
+   "ring": 2,
+   "lam": 0.75,
+   "iters": 4,
+   "zone": 80,
+   "fit_flagged": 2,
+   "fit_excess": 0.0682,
+   "all_flagged": 2,
+   "regressions": []
+  },
+  {
+   "ring": 2,
+   "lam": 1.0,
+   "iters": 1,
+   "zone": 80,
+   "fit_flagged": 10,
+   "fit_excess": 3.0319,
+   "all_flagged": 11,
+   "regressions": [
+    "Interact"
+   ]
+  },
+  {
+   "ring": 2,
+   "lam": 1.0,
+   "iters": 2,
+   "zone": 80,
+   "fit_flagged": 2,
+   "fit_excess": 0.0234,
+   "all_flagged": 2,
+   "regressions": []
+  },
+  {
+   "ring": 2,
+   "lam": 1.0,
+   "iters": 4,
+   "zone": 80,
+   "fit_flagged": 8,
+   "fit_excess": 1.2936,
+   "all_flagged": 8,
+   "regressions": []
+  }
+ ],
+ "part": 0,
+ "locked_vertices": 20,
+ "fit_clips": 43,
+ "held_out_clips": 25,
+ "seconds": 23.6,
+ "best": {
+  "ring": 1,
+  "lam": 0.5,
+  "iters": 4
+ },
+ "fit": {
+  "before": 9,
+  "after": 1,
+  "fixed": [
+   "Idle_Talking_Loop",
+   "Pistol_Aim_Down",
+   "Pistol_Aim_Neutral",
+   "Pistol_Aim_Up",
+   "Pistol_Idle_Loop",
+   "Pistol_Reload",
+   "Pistol_Shoot",
+   "Sitting_Talking_Loop"
+  ]
+ },
+ "held_out": {
+  "before": 2,
+  "after": 0,
+  "fixed": [
+   "Mixamo_Goalkeeper_Catch",
+   "Mixamo_Golf_Pre_Putt"
+  ],
+  "regressed": []
+ }
+}

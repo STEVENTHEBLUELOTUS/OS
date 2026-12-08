@@ -1,0 +1,446 @@
+{
+ "base_fit_flagged": 5,
+ "base_fit_excess": 0.0924,
+ "base_all_flagged": 9,
+ "zone_seed_vertices": 63,
+ "trials": [
+  {
+   "ring": 0,
+   "lam": 0.25,
+   "iters": 1,
+   "zone": 63,
+   "fit_flagged": 4,
+   "fit_excess": 0.1222,
+   "all_flagged": 8,
+   "regressions": []
+  },
+  {
+   "ring": 0,
+   "lam": 0.25,
+   "iters": 2,
+   "zone": 63,
+   "fit_flagged": 2,
+   "fit_excess": 0.0635,
+   "all_flagged": 6,
+   "regressions": []
+  },
+  {
+   "ring": 0,
+   "lam": 0.25,
+   "iters": 4,
+   "zone": 63,
+   "fit_flagged": 2,
+   "fit_excess": 0.0059,
+   "all_flagged": 5,
+   "regressions": []
+  },
+  {
+   "ring": 0,
+   "lam": 0.5,
+   "iters": 1,
+   "zone": 63,
+   "fit_flagged": 2,
+   "fit_excess": 0.0471,
+   "all_flagged": 6,
+   "regressions": []
+  },
+  {
+   "ring": 0,
+   "lam": 0.5,
+   "iters": 2,
+   "zone": 63,
+   "fit_flagged": 0,
+   "fit_excess": 0.0,
+   "all_flagged": 3,
+   "regressions": []
+  },
+  {
+   "ring": 0,
+   "lam": 0.5,
+   "iters": 4,
+   "zone": 63,
+   "fit_flagged": 0,
+   "fit_excess": 0.0,
+   "all_flagged": 2,
+   "regressions": []
+  },
+  {
+   "ring": 0,
+   "lam": 0.75,
+   "iters": 1,
+   "zone": 63,
+   "fit_flagged": 1,
+   "fit_excess": 0.006,
+   "all_flagged": 4,
+   "regressions": []
+  },
+  {
+   "ring": 0,
+   "lam": 0.75,
+   "iters": 2,
+   "zone": 63,
+   "fit_flagged": 0,
+   "fit_excess": 0.0,
+   "all_flagged": 2,
+   "regressions": []
+  },
+  {
+   "ring": 0,
+   "lam": 0.75,
+   "iters": 4,
+   "zone": 63,
+   "fit_flagged": 0,
+   "fit_excess": 0.0,
+   "all_flagged": 3,
+   "regressions": []
+  },
+  {
+   "ring": 0,
+   "lam": 1.0,
+   "iters": 1,
+   "zone": 63,
+   "fit_flagged": 0,
+   "fit_excess": 0.0,
+   "all_flagged": 3,
+   "regressions": []
+  },
+  {
+   "ring": 0,
+   "lam": 1.0,
+   "iters": 2,
+   "zone": 63,
+   "fit_flagged": 0,
+   "fit_excess": 0.0,
+   "all_flagged": 3,
+   "regressions": []
+  },
+  {
+   "ring": 0,
+   "lam": 1.0,
+   "iters": 4,
+   "zone": 63,
+   "fit_flagged": 0,
+   "fit_excess": 0.0,
+   "all_flagged": 3,
+   "regressions": []
+  },
+  {
+   "ring": 1,
+   "lam": 0.25,
+   "iters": 1,
+   "zone": 162,
+   "fit_flagged": 4,
+   "fit_excess": 0.1222,
+   "all_flagged": 8,
+   "regressions": []
+  },
+  {
+   "ring": 1,
+   "lam": 0.25,
+   "iters": 2,
+   "zone": 162,
+   "fit_flagged": 4,
+   "fit_excess": 0.0782,
+   "all_flagged": 8,
+   "regressions": [
+    "Crouch_Idle_Loop"
+   ]
+  },
+  {
+   "ring": 1,
+   "lam": 0.25,
+   "iters": 4,
+   "zone": 162,
+   "fit_flagged": 4,
+   "fit_excess": 0.0858,
+   "all_flagged": 8,
+   "regressions": [
+    "Crouch_Idle_Loop"
+   ]
+  },
+  {
+   "ring": 1,
+   "lam": 0.5,
+   "iters": 1,
+   "zone": 162,
+   "fit_flagged": 4,
+   "fit_excess": 0.0747,
+   "all_flagged": 8,
+   "regressions": [
+    "Crouch_Idle_Loop"
+   ]
+  },
+  {
+   "ring": 1,
+   "lam": 0.5,
+   "iters": 2,
+   "zone": 162,
+   "fit_flagged": 4,
+   "fit_excess": 0.0346,
+   "all_flagged": 8,
+   "regressions": [
+    "Crouch_Idle_Loop"
+   ]
+  },
+  {
+   "ring": 1,
+   "lam": 0.5,
+   "iters": 4,
+   "zone": 162,
+   "fit_flagged": 5,
+   "fit_excess": 0.1946,
+   "all_flagged": 9,
+   "regressions": [
+    "Crouch_Idle_Loop",
+    "Fixing_Kneeling"
+   ]
+  },
+  {
+   "ring": 1,
+   "lam": 0.75,
+   "iters": 1,
+   "zone": 162,
+   "fit_flagged": 1,
+   "fit_excess": 0.0171,
+   "all_flagged": 5,
+   "regressions": []
+  },
+  {
+   "ring": 1,
+   "lam": 0.75,
+   "iters": 2,
+   "zone": 162,
+   "fit_flagged": 4,
+   "fit_excess": 0.0835,
+   "all_flagged": 8,
+   "regressions": [
+    "Crouch_Idle_Loop"
+   ]
+  },
+  {
+   "ring": 1,
+   "lam": 0.75,
+   "iters": 4,
+   "zone": 162,
+   "fit_flagged": 5,
+   "fit_excess": 0.2709,
+   "all_flagged": 10,
+   "regressions": [
+    "Crouch_Idle_Loop",
+    "Fixing_Kneeling",
+    "Fight_Muay_Thai"
+   ]
+  },
+  {
+   "ring": 1,
+   "lam": 1.0,
+   "iters": 1,
+   "zone": 162,
+   "fit_flagged": 2,
+   "fit_excess": 0.0355,
+   "all_flagged": 5,
+   "regressions": []
+  },
+  {
+   "ring": 1,
+   "lam": 1.0,
+   "iters": 2,
+   "zone": 162,
+   "fit_flagged": 4,
+   "fit_excess": 0.116,
+   "all_flagged": 8,
+   "regressions": [
+    "Crouch_Idle_Loop"
+   ]
+  },
+  {
+   "ring": 1,
+   "lam": 1.0,
+   "iters": 4,
+   "zone": 162,
+   "fit_flagged": 4,
+   "fit_excess": 0.2684,
+   "all_flagged": 10,
+   "regressions": [
+    "Crouch_Idle_Loop",
+    "Fight_Wing_Chun",
+    "Fight_Muay_Thai"
+   ]
+  },
+  {
+   "ring": 2,
+   "lam": 0.25,
+   "iters": 1,
+   "zone": 245,
+   "fit_flagged": 4,
+   "fit_excess": 0.1222,
+   "all_flagged": 8,
+   "regressions": []
+  },
+  {
+   "ring": 2,
+   "lam": 0.25,
+   "iters": 2,
+   "zone": 245,
+   "fit_flagged": 4,
+   "fit_excess": 0.0782,
+   "all_flagged": 8,
+   "regressions": [
+    "Crouch_Idle_Loop"
+   ]
+  },
+  {
+   "ring": 2,
+   "lam": 0.25,
+   "iters": 4,
+   "zone": 245,
+   "fit_flagged": 4,
+   "fit_excess": 0.0894,
+   "all_flagged": 8,
+   "regressions": [
+    "Crouch_Idle_Loop"
+   ]
+  },
+  {
+   "ring": 2,
+   "lam": 0.5,
+   "iters": 1,
+   "zone": 245,
+   "fit_flagged": 4,
+   "fit_excess": 0.0747,
+   "all_flagged": 8,
+   "regressions": [
+    "Crouch_Idle_Loop"
+   ]
+  },
+  {
+   "ring": 2,
+   "lam": 0.5,
+   "iters": 2,
+   "zone": 245,
+   "fit_flagged": 4,
+   "fit_excess": 0.0346,
+   "all_flagged": 8,
+   "regressions": [
+    "Crouch_Idle_Loop"
+   ]
+  },
+  {
+   "ring": 2,
+   "lam": 0.5,
+   "iters": 4,
+   "zone": 245,
+   "fit_flagged": 5,
+   "fit_excess": 0.1964,
+   "all_flagged": 9,
+   "regressions": [
+    "Crouch_Idle_Loop",
+    "Fixing_Kneeling"
+   ]
+  },
+  {
+   "ring": 2,
+   "lam": 0.75,
+   "iters": 1,
+   "zone": 245,
+   "fit_flagged": 1,
+   "fit_excess": 0.0171,
+   "all_flagged": 5,
+   "regressions": []
+  },
+  {
+   "ring": 2,
+   "lam": 0.75,
+   "iters": 2,
+   "zone": 245,
+   "fit_flagged": 4,
+   "fit_excess": 0.0967,
+   "all_flagged": 8,
+   "regressions": [
+    "Crouch_Idle_Loop"
+   ]
+  },
+  {
+   "ring": 2,
+   "lam": 0.75,
+   "iters": 4,
+   "zone": 245,
+   "fit_flagged": 5,
+   "fit_excess": 0.188,
+   "all_flagged": 12,
+   "regressions": [
+    "Crouch_Idle_Loop",
+    "Fixing_Kneeling",
+    "Fight_Wing_Chun",
+    "Fight_Muay_Thai",
+    "Sport_Soccer_Kick"
+   ]
+  },
+  {
+   "ring": 2,
+   "lam": 1.0,
+   "iters": 1,
+   "zone": 245,
+   "fit_flagged": 2,
+   "fit_excess": 0.0355,
+   "all_flagged": 5,
+   "regressions": []
+  },
+  {
+   "ring": 2,
+   "lam": 1.0,
+   "iters": 2,
+   "zone": 245,
+   "fit_flagged": 4,
+   "fit_excess": 0.0877,
+   "all_flagged": 9,
+   "regressions": [
+    "Crouch_Idle_Loop",
+    "Fight_Wing_Chun"
+   ]
+  },
+  {
+   "ring": 2,
+   "lam": 1.0,
+   "iters": 4,
+   "zone": 245,
+   "fit_flagged": 3,
+   "fit_excess": 0.2006,
+   "all_flagged": 10,
+   "regressions": [
+    "Fight_Wing_Chun",
+    "Fight_Muay_Thai",
+    "Sport_Soccer_Kick"
+   ]
+  }
+ ],
+ "part": 3,
+ "locked_vertices": 13,
+ "fit_clips": 43,
+ "held_out_clips": 25,
+ "seconds": 26.1,
+ "best": {
+  "ring": 0,
+  "lam": 0.5,
+  "iters": 2
+ },
+ "fit": {
+  "before": 5,
+  "after": 0,
+  "fixed": [
+   "Crouch_Fwd_Loop",
+   "Jump_Land",
+   "Jump_Start",
+   "Roll",
+   "Swim_Fwd_Loop"
+  ]
+ },
+ "held_out": {
+  "before": 4,
+  "after": 3,
+  "fixed": [
+   "Mixamo_Jump"
+  ],
+  "regressed": []
+ }
+}

@@ -1,0 +1,707 @@
+{
+ "schema": "edon.acceptance.blender.1",
+ "blender_version": "4.0.2",
+ "samples_per_clip": 17,
+ "files": [
+  {
+   "path": "/tmp/claude-0/s/803713629754/scratchpad/v929work/val/LEO_V9210_LEG_CANDIDATE.glb",
+   "bytes": 11564724,
+   "sha256": "d47441db5d17028dbdf798f2d30b42871d492bd2991505cc459a29854058dc3c",
+   "imported": true,
+   "error": null,
+   "triangles": 4286,
+   "vertices": 2584,
+   "joints": 65,
+   "armatures": 1,
+   "actions": [
+    {
+     "name": "A_TPose_Armature",
+     "frame_start": 0.0,
+     "frame_end": 60.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.0,
+     "error": null
+    },
+    {
+     "name": "Crouch_Fwd_Loop_Armature",
+     "frame_start": 0.0,
+     "frame_end": 48.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.8840545408193283,
+     "error": null
+    },
+    {
+     "name": "Crouch_Idle_Loop_Armature",
+     "frame_start": 0.0,
+     "frame_end": 70.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.08172764059163613,
+     "error": null
+    },
+    {
+     "name": "Dance_Loop_Armature",
+     "frame_start": 0.0,
+     "frame_end": 24.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.35359337024458143,
+     "error": null
+    },
+    {
+     "name": "Death01_Armature",
+     "frame_start": 0.0,
+     "frame_end": 57.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 2.343574781651292,
+     "error": null
+    },
+    {
+     "name": "Driving_Loop_Armature",
+     "frame_start": 0.0,
+     "frame_end": 40.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.01679655463546933,
+     "error": null
+    },
+    {
+     "name": "Fight_Boxing_Armature",
+     "frame_start": 0.0,
+     "frame_end": 143.1999969482422,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.49519679314073817,
+     "error": null
+    },
+    {
+     "name": "Fight_Karate_Armature",
+     "frame_start": 0.0,
+     "frame_end": 143.1999969482422,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.9655362747370727,
+     "error": null
+    },
+    {
+     "name": "Fight_Kickboxing_Taekwondo_Armature",
+     "frame_start": 0.0,
+     "frame_end": 143.1999969482422,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.3176924856737562,
+     "error": null
+    },
+    {
+     "name": "Fight_Muay_Thai_Armature",
+     "frame_start": 0.0,
+     "frame_end": 143.1999969482422,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.1643522150822874,
+     "error": null
+    },
+    {
+     "name": "Fight_Wing_Chun_Armature",
+     "frame_start": 0.0,
+     "frame_end": 143.1999969482422,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.1528084756666674,
+     "error": null
+    },
+    {
+     "name": "Fixing_Kneeling_Armature",
+     "frame_start": 0.0,
+     "frame_end": 124.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.1914302023201273,
+     "error": null
+    },
+    {
+     "name": "Hit_Chest_Armature",
+     "frame_start": 0.0,
+     "frame_end": 8.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.41159889106591235,
+     "error": null
+    },
+    {
+     "name": "Hit_Head_Armature",
+     "frame_start": 0.0,
+     "frame_end": 10.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.20131968875339043,
+     "error": null
+    },
+    {
+     "name": "Idle_Loop_Armature",
+     "frame_start": 0.0,
+     "frame_end": 60.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.052615128571038644,
+     "error": null
+    },
+    {
+     "name": "Idle_Talking_Loop_Armature",
+     "frame_start": 0.0,
+     "frame_end": 70.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.15213191290416908,
+     "error": null
+    },
+    {
+     "name": "Idle_Torch_Loop_Armature",
+     "frame_start": 0.0,
+     "frame_end": 30.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.09152917518032777,
+     "error": null
+    },
+    {
+     "name": "Interact_Armature",
+     "frame_start": 0.0,
+     "frame_end": 48.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.837258773038103,
+     "error": null
+    },
+    {
+     "name": "Jog_Fwd_Loop_Armature",
+     "frame_start": 0.0,
+     "frame_end": 22.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.5187697719644018,
+     "error": null
+    },
+    {
+     "name": "Jump_Land_Armature",
+     "frame_start": 0.0,
+     "frame_end": 30.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.0750882927874106,
+     "error": null
+    },
+    {
+     "name": "Jump_Loop_Armature",
+     "frame_start": 0.0,
+     "frame_end": 60.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.12106056540784936,
+     "error": null
+    },
+    {
+     "name": "Jump_Start_Armature",
+     "frame_start": 0.0,
+     "frame_end": 32.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.2018517131670594,
+     "error": null
+    },
+    {
+     "name": "Mixamo_Body_Block_Armature",
+     "frame_start": 0.0,
+     "frame_end": 82.4000015258789,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.7735896068562096,
+     "error": null
+    },
+    {
+     "name": "Mixamo_Center_Block_Armature",
+     "frame_start": 0.0,
+     "frame_end": 42.400001525878906,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.06434416490039,
+     "error": null
+    },
+    {
+     "name": "Mixamo_Drop_Kick_Armature",
+     "frame_start": 0.0,
+     "frame_end": 69.60000610351562,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.7875975573533955,
+     "error": null
+    },
+    {
+     "name": "Mixamo_Excited_Armature",
+     "frame_start": 0.0,
+     "frame_end": 157.20001220703125,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.8730794940265023,
+     "error": null
+    },
+    {
+     "name": "Mixamo_Flying_Knee_Punch_Combo_Armature",
+     "frame_start": 0.0,
+     "frame_end": 64.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 4.219630483966085,
+     "error": null
+    },
+    {
+     "name": "Mixamo_Goalkeeper_Catch_1_Armature",
+     "frame_start": 0.0,
+     "frame_end": 65.5999984741211,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.9288194504225809,
+     "error": null
+    },
+    {
+     "name": "Mixamo_Goalkeeper_Catch_Armature",
+     "frame_start": 0.0,
+     "frame_end": 30.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.980086379609713,
+     "error": null
+    },
+    {
+     "name": "Mixamo_Golf_Pre_Putt_Armature",
+     "frame_start": 0.0,
+     "frame_end": 308.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 2.0067728877839337,
+     "error": null
+    },
+    {
+     "name": "Mixamo_Illegal_Elbow_Punch_Armature",
+     "frame_start": 0.0,
+     "frame_end": 54.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.9702550513205574,
+     "error": null
+    },
+    {
+     "name": "Mixamo_Jump_Armature",
+     "frame_start": 0.0,
+     "frame_end": 52.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.331925020813566,
+     "error": null
+    },
+    {
+     "name": "Mixamo_Opening_Door_Inwards_Armature",
+     "frame_start": 0.0,
+     "frame_end": 152.8000030517578,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.770605193143988,
+     "error": null
+    },
+    {
+     "name": "Mixamo_Punching_Armature",
+     "frame_start": 0.0,
+     "frame_end": 30.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.6651656100212189,
+     "error": null
+    },
+    {
+     "name": "Mixamo_Stand_To_Cover_Armature",
+     "frame_start": 0.0,
+     "frame_end": 27.200000762939453,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.5553276432601044,
+     "error": null
+    },
+    {
+     "name": "Mixamo_Start_Walking_Armature",
+     "frame_start": 0.0,
+     "frame_end": 70.4000015258789,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.8534346249867006,
+     "error": null
+    },
+    {
+     "name": "Mixamo_Talking_On_Phone_Armature",
+     "frame_start": 0.0,
+     "frame_end": 932.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.199030553642585,
+     "error": null
+    },
+    {
+     "name": "PickUp_Table_Armature",
+     "frame_start": 0.0,
+     "frame_end": 20.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.8850521491592114,
+     "error": null
+    },
+    {
+     "name": "Pistol_Aim_Down_Armature",
+     "frame_start": 0.0,
+     "frame_end": 4.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.0,
+     "error": null
+    },
+    {
+     "name": "Pistol_Aim_Neutral_Armature",
+     "frame_start": 0.0,
+     "frame_end": 4.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.0,
+     "error": null
+    },
+    {
+     "name": "Pistol_Aim_Up_Armature",
+     "frame_start": 0.0,
+     "frame_end": 4.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.0,
+     "error": null
+    },
+    {
+     "name": "Pistol_Idle_Loop_Armature",
+     "frame_start": 0.0,
+     "frame_end": 40.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.03553844543378703,
+     "error": null
+    },
+    {
+     "name": "Pistol_Reload_Armature",
+     "frame_start": 0.0,
+     "frame_end": 40.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.6839326018753561,
+     "error": null
+    },
+    {
+     "name": "Pistol_Shoot_Armature",
+     "frame_start": 0.0,
+     "frame_end": 15.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.07472035618998882,
+     "error": null
+    },
+    {
+     "name": "Punch_Cross_Armature",
+     "frame_start": 0.0,
+     "frame_end": 24.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.688557657387516,
+     "error": null
+    },
+    {
+     "name": "Punch_Jab_Armature",
+     "frame_start": 0.0,
+     "frame_end": 20.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.6799720956995595,
+     "error": null
+    },
+    {
+     "name": "Push_Loop_Armature",
+     "frame_start": 0.0,
+     "frame_end": 64.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.6819417755004188,
+     "error": null
+    },
+    {
+     "name": "Roll_Armature",
+     "frame_start": 0.0,
+     "frame_end": 35.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.6388928746765947,
+     "error": null
+    },
+    {
+     "name": "Sitting_Enter_Armature",
+     "frame_start": 0.0,
+     "frame_end": 31.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.493288835686258,
+     "error": null
+    },
+    {
+     "name": "Sitting_Exit_Armature",
+     "frame_start": 0.0,
+     "frame_end": 24.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.5789189146633597,
+     "error": null
+    },
+    {
+     "name": "Sitting_Idle_Loop_Armature",
+     "frame_start": 0.0,
+     "frame_end": 40.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.01694275330234005,
+     "error": null
+    },
+    {
+     "name": "Sitting_Talking_Loop_Armature",
+     "frame_start": 0.0,
+     "frame_end": 70.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.1513879797017341,
+     "error": null
+    },
+    {
+     "name": "Spell_Simple_Enter_Armature",
+     "frame_start": 0.0,
+     "frame_end": 12.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.1178295586254734,
+     "error": null
+    },
+    {
+     "name": "Spell_Simple_Exit_Armature",
+     "frame_start": 0.0,
+     "frame_end": 10.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.1099617158271653,
+     "error": null
+    },
+    {
+     "name": "Spell_Simple_Idle_Loop_Armature",
+     "frame_start": 0.0,
+     "frame_end": 50.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.09704318203234528,
+     "error": null
+    },
+    {
+     "name": "Spell_Simple_Shoot_Armature",
+     "frame_start": 0.0,
+     "frame_end": 12.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.09669026778790389,
+     "error": null
+    },
+    {
+     "name": "Sport_Baseball_Pitch_Armature",
+     "frame_start": 0.0,
+     "frame_end": 71.5999984741211,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.0812345256628446,
+     "error": null
+    },
+    {
+     "name": "Sport_Baseball_Swing_Armature",
+     "frame_start": 0.0,
+     "frame_end": 59.599998474121094,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.7473618024272441,
+     "error": null
+    },
+    {
+     "name": "Sport_Basketball_Dribble_Armature",
+     "frame_start": 0.0,
+     "frame_end": 72.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.20077824030760144,
+     "error": null
+    },
+    {
+     "name": "Sport_Basketball_Shot_Armature",
+     "frame_start": 0.0,
+     "frame_end": 83.5999984741211,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.7850990589186814,
+     "error": null
+    },
+    {
+     "name": "Sport_Soccer_Kick_Armature",
+     "frame_start": 0.0,
+     "frame_end": 59.599998474121094,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 2.403872483436311,
+     "error": null
+    },
+    {
+     "name": "Sprint_Loop_Armature",
+     "frame_start": 0.0,
+     "frame_end": 16.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.2880836534586377,
+     "error": null
+    },
+    {
+     "name": "Swim_Fwd_Loop_Armature",
+     "frame_start": 0.0,
+     "frame_end": 32.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.8802808872691925,
+     "error": null
+    },
+    {
+     "name": "Swim_Idle_Loop_Armature",
+     "frame_start": 0.0,
+     "frame_end": 80.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.6196375335084242,
+     "error": null
+    },
+    {
+     "name": "Sword_Attack_Armature",
+     "frame_start": 0.0,
+     "frame_end": 36.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.470310563566436,
+     "error": null
+    },
+    {
+     "name": "Sword_Idle_Armature",
+     "frame_start": 0.0,
+     "frame_end": 40.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.06062881082194314,
+     "error": null
+    },
+    {
+     "name": "Walk_Formal_Loop_Armature",
+     "frame_start": 0.0,
+     "frame_end": 32.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.8285337947383254,
+     "error": null
+    },
+    {
+     "name": "Walk_Loop_Armature",
+     "frame_start": 0.0,
+     "frame_end": 32.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.8285250278646531,
+     "error": null
+    }
+   ],
+   "errors": [],
+   "mesh_inventory": [
+    {
+     "name": "CapBrim",
+     "vertices": 72,
+     "triangles": 140,
+     "bound_armature": "Armature"
+    },
+    {
+     "name": "CapButton",
+     "vertices": 33,
+     "triangles": 36,
+     "bound_armature": "Armature"
+    },
+    {
+     "name": "CapCrown",
+     "vertices": 253,
+     "triangles": 132,
+     "bound_armature": "Armature"
+    },
+    {
+     "name": "CargoFlapL",
+     "vertices": 14,
+     "triangles": 12,
+     "bound_armature": "Armature"
+    },
+    {
+     "name": "CargoFlapR",
+     "vertices": 14,
+     "triangles": 12,
+     "bound_armature": "Armature"
+    },
+    {
+     "name": "CargoPocketL",
+     "vertices": 14,
+     "triangles": 12,
+     "bound_armature": "Armature"
+    },
+    {
+     "name": "CargoPocketR",
+     "vertices": 14,
+     "triangles": 12,
+     "bound_armature": "Armature"
+    },
+    {
+     "name": "Chain",
+     "vertices": 102,
+     "triangles": 160,
+     "bound_armature": "Armature"
+    },
+    {
+     "name": "LeoV16",
+     "vertices": 2054,
+     "triangles": 3758,
+     "bound_armature": "Armature"
+    },
+    {
+     "name": "Pendant",
+     "vertices": 14,
+     "triangles": 12,
+     "bound_armature": "Armature"
+    }
+   ],
+   "importer_helper_objects": [
+    {
+     "name": "Icosphere",
+     "vertices": 42,
+     "triangles": 80,
+     "excluded_because": [
+      "in glTF_not_exported",
+      "bone custom shape"
+     ]
+    }
+   ]
+  }
+ ],
+ "all_passed": true
+}

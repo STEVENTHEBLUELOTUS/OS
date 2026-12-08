@@ -1,0 +1,463 @@
+{
+ "part": "LeoV16#0",
+ "vertices": 320,
+ "edges": 904,
+ "clips": 68,
+ "flagged": [
+  "Fixing_Kneeling",
+  "Idle_Talking_Loop",
+  "Pistol_Aim_Down",
+  "Pistol_Aim_Neutral",
+  "Pistol_Aim_Up",
+  "Pistol_Idle_Loop",
+  "Pistol_Reload",
+  "Pistol_Shoot",
+  "Sitting_Talking_Loop",
+  "Mixamo_Goalkeeper_Catch",
+  "Mixamo_Golf_Pre_Putt"
+ ],
+ "metrics": {
+  "A_TPose": [
+   1.0,
+   1.0
+  ],
+  "Crouch_Fwd_Loop": [
+   1.6487,
+   0.7503
+  ],
+  "Crouch_Idle_Loop": [
+   1.6719,
+   0.7563
+  ],
+  "Dance_Loop": [
+   1.5633,
+   0.5569
+  ],
+  "Death01": [
+   1.8706,
+   0.5363
+  ],
+  "Driving_Loop": [
+   1.5598,
+   0.5795
+  ],
+  "Fixing_Kneeling": [
+   2.6176,
+   0.5795
+  ],
+  "Hit_Chest": [
+   1.5465,
+   0.5795
+  ],
+  "Hit_Head": [
+   1.5434,
+   0.5795
+  ],
+  "Idle_Loop": [
+   1.5375,
+   0.5795
+  ],
+  "Idle_Talking_Loop": [
+   2.4549,
+   0.5507
+  ],
+  "Idle_Torch_Loop": [
+   1.5116,
+   0.6077
+  ],
+  "Interact": [
+   1.7319,
+   0.5531
+  ],
+  "Jog_Fwd_Loop": [
+   1.5447,
+   0.5531
+  ],
+  "Jump_Land": [
+   1.5441,
+   0.5795
+  ],
+  "Jump_Loop": [
+   1.528,
+   0.8256
+  ],
+  "Jump_Start": [
+   1.5375,
+   0.5795
+  ],
+  "PickUp_Table": [
+   1.5375,
+   0.5753
+  ],
+  "Pistol_Aim_Down": [
+   2.2091,
+   0.6851
+  ],
+  "Pistol_Aim_Neutral": [
+   2.2091,
+   0.6851
+  ],
+  "Pistol_Aim_Up": [
+   2.2091,
+   0.6851
+  ],
+  "Pistol_Idle_Loop": [
+   2.2091,
+   0.685
+  ],
+  "Pistol_Reload": [
+   2.2091,
+   0.6254
+  ],
+  "Pistol_Shoot": [
+   2.2091,
+   0.673
+  ],
+  "Punch_Cross": [
+   1.5439,
+   0.4718
+  ],
+  "Punch_Jab": [
+   1.5483,
+   0.4709
+  ],
+  "Push_Loop": [
+   1.3291,
+   0.6514
+  ],
+  "Roll": [
+   1.9006,
+   0.4896
+  ],
+  "Sitting_Enter": [
+   1.5559,
+   0.5795
+  ],
+  "Sitting_Exit": [
+   1.5586,
+   0.579
+  ],
+  "Sitting_Idle_Loop": [
+   1.2229,
+   0.6908
+  ],
+  "Sitting_Talking_Loop": [
+   2.4549,
+   0.5984
+  ],
+  "Spell_Simple_Enter": [
+   1.8057,
+   0.5684
+  ],
+  "Spell_Simple_Exit": [
+   1.8562,
+   0.5581
+  ],
+  "Spell_Simple_Idle_Loop": [
+   1.8562,
+   0.8309
+  ],
+  "Spell_Simple_Shoot": [
+   1.8979,
+   0.8208
+  ],
+  "Sprint_Loop": [
+   1.5447,
+   0.5531
+  ],
+  "Swim_Fwd_Loop": [
+   1.1657,
+   0.6035
+  ],
+  "Swim_Idle_Loop": [
+   1.4981,
+   0.7459
+  ],
+  "Sword_Attack": [
+   1.7824,
+   0.5663
+  ],
+  "Sword_Idle": [
+   1.5559,
+   0.621
+  ],
+  "Walk_Formal_Loop": [
+   1.5375,
+   0.5795
+  ],
+  "Walk_Loop": [
+   1.5736,
+   0.5795
+  ],
+  "Fight_Wing_Chun": [
+   1.1716,
+   0.635
+  ],
+  "Fight_Boxing": [
+   1.1898,
+   0.4387
+  ],
+  "Fight_Muay_Thai": [
+   1.1951,
+   0.4254
+  ],
+  "Fight_Karate": [
+   1.1487,
+   0.6575
+  ],
+  "Fight_Kickboxing_Taekwondo": [
+   1.178,
+   0.574
+  ],
+  "Mixamo_Body_Block": [
+   1.4025,
+   0.4957
+  ],
+  "Mixamo_Center_Block": [
+   1.4549,
+   0.4821
+  ],
+  "Mixamo_Drop_Kick": [
+   1.5907,
+   0.5656
+  ],
+  "Mixamo_Excited": [
+   1.695,
+   0.4816
+  ],
+  "Mixamo_Flying_Knee_Punch_Combo": [
+   1.5935,
+   0.5919
+  ],
+  "Mixamo_Goalkeeper_Catch": [
+   2.1059,
+   0.5869
+  ],
+  "Mixamo_Goalkeeper_Catch_1": [
+   1.6973,
+   0.6034
+  ],
+  "Mixamo_Golf_Pre_Putt": [
+   2.0493,
+   0.5734
+  ],
+  "Mixamo_Illegal_Elbow_Punch": [
+   1.4261,
+   0.46
+  ],
+  "Mixamo_Jump": [
+   1.9811,
+   0.6867
+  ],
+  "Mixamo_Opening_Door_Inwards": [
+   1.7316,
+   0.4922
+  ],
+  "Mixamo_Punching": [
+   1.6684,
+   0.435
+  ],
+  "Mixamo_Stand_To_Cover": [
+   1.9153,
+   0.7582
+  ],
+  "Mixamo_Start_Walking": [
+   1.3829,
+   0.6281
+  ],
+  "Mixamo_Talking_On_Phone": [
+   1.6787,
+   0.4239
+  ],
+  "Sport_Soccer_Kick": [
+   1.1714,
+   0.636
+  ],
+  "Sport_Basketball_Dribble": [
+   1.1744,
+   0.5837
+  ],
+  "Sport_Basketball_Shot": [
+   1.1939,
+   0.4442
+  ],
+  "Sport_Baseball_Pitch": [
+   1.1821,
+   0.5341
+  ],
+  "Sport_Baseball_Swing": [
+   1.1869,
+   0.4484
+  ]
+ },
+ "diagnosis": {
+  "Fixing_Kneeling": {
+   "sample": 12,
+   "stretch_p99": 2.618,
+   "compression_p01": 0.646,
+   "edges_beyond_limits": 14,
+   "edges_total": 904,
+   "bone_pairs": {
+    "middle_03_l|middle_03_l": 5,
+    "middle_03_l|ring_03_l": 3,
+    "middle_02_l|ring_02_l": 2,
+    "index_03_l|middle_03_l": 2,
+    "pinky_03_l|ring_02_l": 1,
+    "ring_03_l|ring_03_l": 1
+   }
+  },
+  "Idle_Talking_Loop": {
+   "sample": 4,
+   "stretch_p99": 2.455,
+   "compression_p01": 0.554,
+   "edges_beyond_limits": 14,
+   "edges_total": 904,
+   "bone_pairs": {
+    "middle_03_l|middle_03_l": 4,
+    "middle_03_r|middle_03_r": 3,
+    "index_02_l|middle_02_l": 2,
+    "index_03_l|middle_03_l": 2,
+    "index_02_l|middle_03_l": 1,
+    "index_03_l|index_03_l": 1,
+    "index_03_r|middle_03_r": 1
+   }
+  },
+  "Pistol_Aim_Down": {
+   "sample": 0,
+   "stretch_p99": 2.209,
+   "compression_p01": 0.685,
+   "edges_beyond_limits": 11,
+   "edges_total": 904,
+   "bone_pairs": {
+    "middle_03_r|middle_03_r": 4,
+    "index_02_r|middle_02_r": 2,
+    "index_03_r|middle_03_r": 2,
+    "pinky_03_l|ring_02_l": 1,
+    "middle_03_l|ring_03_l": 1,
+    "index_02_r|middle_03_r": 1
+   }
+  },
+  "Pistol_Aim_Neutral": {
+   "sample": 0,
+   "stretch_p99": 2.209,
+   "compression_p01": 0.685,
+   "edges_beyond_limits": 11,
+   "edges_total": 904,
+   "bone_pairs": {
+    "middle_03_r|middle_03_r": 4,
+    "index_02_r|middle_02_r": 2,
+    "index_03_r|middle_03_r": 2,
+    "pinky_03_l|ring_02_l": 1,
+    "middle_03_l|ring_03_l": 1,
+    "index_02_r|middle_03_r": 1
+   }
+  },
+  "Pistol_Aim_Up": {
+   "sample": 0,
+   "stretch_p99": 2.209,
+   "compression_p01": 0.685,
+   "edges_beyond_limits": 11,
+   "edges_total": 904,
+   "bone_pairs": {
+    "middle_03_r|middle_03_r": 4,
+    "index_02_r|middle_02_r": 2,
+    "index_03_r|middle_03_r": 2,
+    "pinky_03_l|ring_02_l": 1,
+    "middle_03_l|ring_03_l": 1,
+    "index_02_r|middle_03_r": 1
+   }
+  },
+  "Pistol_Idle_Loop": {
+   "sample": 8,
+   "stretch_p99": 2.209,
+   "compression_p01": 0.685,
+   "edges_beyond_limits": 11,
+   "edges_total": 904,
+   "bone_pairs": {
+    "middle_03_r|middle_03_r": 4,
+    "index_02_r|middle_02_r": 2,
+    "index_03_r|middle_03_r": 2,
+    "pinky_03_l|ring_02_l": 1,
+    "middle_03_l|ring_03_l": 1,
+    "index_02_r|middle_03_r": 1
+   }
+  },
+  "Pistol_Reload": {
+   "sample": 0,
+   "stretch_p99": 2.209,
+   "compression_p01": 0.685,
+   "edges_beyond_limits": 11,
+   "edges_total": 904,
+   "bone_pairs": {
+    "middle_03_r|middle_03_r": 4,
+    "index_02_r|middle_02_r": 2,
+    "index_03_r|middle_03_r": 2,
+    "pinky_03_l|ring_02_l": 1,
+    "middle_03_l|ring_03_l": 1,
+    "index_02_r|middle_03_r": 1
+   }
+  },
+  "Pistol_Shoot": {
+   "sample": 0,
+   "stretch_p99": 2.209,
+   "compression_p01": 0.685,
+   "edges_beyond_limits": 11,
+   "edges_total": 904,
+   "bone_pairs": {
+    "middle_03_r|middle_03_r": 4,
+    "index_02_r|middle_02_r": 2,
+    "index_03_r|middle_03_r": 2,
+    "pinky_03_l|ring_02_l": 1,
+    "middle_03_l|ring_03_l": 1,
+    "index_02_r|middle_03_r": 1
+   }
+  },
+  "Sitting_Talking_Loop": {
+   "sample": 6,
+   "stretch_p99": 2.455,
+   "compression_p01": 0.599,
+   "edges_beyond_limits": 14,
+   "edges_total": 904,
+   "bone_pairs": {
+    "middle_03_l|middle_03_l": 4,
+    "middle_03_r|middle_03_r": 3,
+    "index_02_l|middle_02_l": 2,
+    "index_03_l|middle_03_l": 2,
+    "index_02_l|middle_03_l": 1,
+    "index_03_l|index_03_l": 1,
+    "index_03_r|middle_03_r": 1
+   }
+  },
+  "Mixamo_Goalkeeper_Catch": {
+   "sample": 3,
+   "stretch_p99": 2.106,
+   "compression_p01": 0.685,
+   "edges_beyond_limits": 12,
+   "edges_total": 904,
+   "bone_pairs": {
+    "middle_03_l|middle_03_l": 4,
+    "middle_03_r|middle_03_r": 3,
+    "index_03_l|middle_03_l": 2,
+    "index_03_r|middle_03_r": 2,
+    "index_02_l|middle_02_l": 1
+   }
+  },
+  "Mixamo_Golf_Pre_Putt": {
+   "sample": 11,
+   "stretch_p99": 2.049,
+   "compression_p01": 0.625,
+   "edges_beyond_limits": 12,
+   "edges_total": 904,
+   "bone_pairs": {
+    "middle_03_r|middle_03_r": 4,
+    "index_03_r|middle_03_r": 2,
+    "pinky_03_l|ring_02_l": 1,
+    "middle_03_l|middle_03_l": 1,
+    "ring_02_r|ring_03_r": 1,
+    "pinky_03_r|ring_02_r": 1,
+    "index_02_r|middle_02_r": 1,
+    "index_02_r|middle_03_r": 1
+   }
+  }
+ }
+}

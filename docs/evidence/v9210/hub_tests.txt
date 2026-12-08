@@ -1,0 +1,1 @@
+EDON V9.2.9 hub regression tests run by Ezra on 2026-12-08 in a fresh venv (numpy/scipy/pytest from PyPI): 14 passed in 1.66s (tests/test_hub.py tests/test_v929.py)
