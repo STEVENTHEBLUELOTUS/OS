@@ -1,0 +1,503 @@
+diff -ruN '--exclude=__pycache__' '--exclude=.pytest_cache' pkg/suite/edon_core/motion_brain.py work_e2/suite/edon_core/motion_brain.py
+--- pkg/suite/edon_core/motion_brain.py	2026-12-08 07:14:57.787483423 +0000
++++ work_e2/suite/edon_core/motion_brain.py	2026-12-08 07:50:57.595613662 +0000
+@@ -446,9 +446,43 @@
+     return out
+ 
+ 
++
++def skate_terms(pos1: np.ndarray, pos2: np.ndarray, dt_row: np.ndarray, foot_idx, contact: np.ndarray,
++                w_skate: float, ref_vel_xz: np.ndarray | None = None):
++    """Foot-skate loss on phase pairs and its gradients w.r.t. the two position batches.
++
++    L = w_skate * sum_{rows, feet} contact * || v - v_ref || / (rows * feet), v = horizontal (x, z)
++    foot velocity between phase p and p + dphase (pos2 - pos1) / dt. ref_vel_xz None means v_ref = 0
++    (legacy ENMD v4 behaviour); otherwise ref_vel_xz[row, k] is the target velocity of foot k
++    (the teacher's own planted-foot velocity). contact[row, k] is a stop-gradient weight.
++    Returns (loss, dpos1, dpos2) with dpos shaped like pos.
++    """
++    rows = pos1.shape[0]
++    norm = max(rows * len(foot_idx), 1)
++    dpos1 = np.zeros_like(pos1)
++    dpos2 = np.zeros_like(pos2)
++    loss = 0.0
++    for k, fi in enumerate(foot_idx):
++        vel = (pos2[:, fi][:, [0, 2]] - pos1[:, fi][:, [0, 2]]) / dt_row[:, None]
++        err = vel if ref_vel_xz is None else vel - ref_vel_xz[:, k]
++        mag = np.linalg.norm(err, axis=1)
++        loss += float(w_skate * np.sum(contact[:, k] * mag) / norm)
++        coef = w_skate * contact[:, k] / norm
++        unit = err / np.maximum(mag[:, None], 1e-9)
++        dpos2[:, fi, 0] += coef * unit[:, 0] / dt_row
++        dpos2[:, fi, 2] += coef * unit[:, 1] / dt_row
++        dpos1[:, fi, 0] -= coef * unit[:, 0] / dt_row
++        dpos1[:, fi, 2] -= coef * unit[:, 1] / dt_row
++    return loss, dpos1, dpos2
++
++
+ def train_model(output: str | Path = DEFAULT_MODEL, report_path: str | Path = DEFAULT_REPORT,
+                 seed: int = 876001, rows_per_action: int = 700, salsa_rows: int = 2700,
+-                epochs: int = 100, hidden: int = 96, warm_start: str | Path | None = None, learning_rate: float = 0.002) -> dict:
++                epochs: int = 100, hidden: int = 96, warm_start: str | Path | None = None, learning_rate: float = 0.002,
++                skate_mode: str = 'legacy', skate_actions: tuple | None = None,
++                max_steps: int | None = None, lr_min: float | None = None,
++                step_callback=None, callback_every: int = 0,
++                last_output: str | Path | None = None) -> dict:
+     """Train ENMD v4 with world-space FK loss (MiFrenzi #1/#2/#3/#5/#6).
+ 
+     Targets are axis-angle residuals. Loss = rotation MSE (regularizer)
+@@ -471,7 +505,9 @@
+     foot_idx = [BONES.index(b) for b in ('foot_l', 'ball_l', 'foot_r', 'ball_r')]
+     ground_y = float(min(bind_pos[i, 1] for i in foot_idx)) - 0.03
+     W_POS, W_ROT, W_PEN, W_SKATE, W_SMOOTH = 50.0, 1.0, 20.0, 2.0, 0.05
+-    SKATE_ACTIONS = ('walk', 'run', 'sprint', 'salsa')
++    if skate_mode not in ('legacy', 'teacher_velocity'):
++        raise ValueError(f'unknown skate_mode {skate_mode!r}')
++    SKATE_ACTIONS = tuple(skate_actions) if skate_actions else ('walk', 'run', 'sprint', 'salsa')
+     DPHASE = 2 * np.pi / 48.0
+ 
+     rng = np.random.default_rng(seed)
+@@ -509,6 +545,13 @@
+         _chunk = y_train[_s:_s + 512].astype(np.float64)
+         teacher_pos_train[_s:_s + 512] = skel.forward(_chunk.reshape(-1, len(BONES), 3))
+ 
++    teacher_pos_next = None
++    if skate_mode == 'teacher_velocity':
++        y_next = teacher_batch_axisangle(a_train.tolist(), ph_train + DPHASE, e_train, s_train, t_train)
++        teacher_pos_next = np.empty_like(teacher_pos_train)
++        for _s in range(0, len(train_idx), 512):
++            teacher_pos_next[_s:_s + 512] = skel.forward(
++                y_next[_s:_s + 512].astype(np.float64).reshape(-1, len(BONES), 3))
+     scale = np.maximum(np.std(y_train, axis=0), 0.07).astype(np.float32)
+     y_train_n, y_val_n = y_train / scale, y_val / scale
+     w1 = rng.normal(0, math.sqrt(2 / (INPUTS + hidden)), (INPUTS, hidden)).astype(np.float32)
+@@ -587,20 +630,20 @@
+                 pos2 = skel_b.forward(pred2.reshape(len(six), len(BONES), 3))
+                 pos1 = pred_pos[six]
+                 dt_row = (DPHASE / (2 * np.pi)) * t_train[ix][six].astype(np.float64)
+-                dpos2 = np.zeros_like(pos2)
+-                dpos1_skate = np.zeros_like(pos1)
+-                for fi in foot_idx:
+-                    hgt = pos1[:, fi, 1] - (ground_y + 0.03)
+-                    contact = np.clip((0.04 - hgt) / 0.04, 0.0, 1.0)  # stop-grad weight
+-                    vel_xz = (pos2[:, fi][:, [0, 2]] - pos1[:, fi][:, [0, 2]]) / dt_row[:, None]
+-                    speed = np.linalg.norm(vel_xz, axis=1)
+-                    # L += W_SKATE * mean(contact * speed); d speed/d vel = vel/speed
+-                    coef = W_SKATE * contact / max(len(six) * len(foot_idx), 1)
+-                    unit = vel_xz / np.maximum(speed[:, None], 1e-9)
+-                    dpos2[:, fi, 0] += coef * unit[:, 0] / dt_row
+-                    dpos2[:, fi, 2] += coef * unit[:, 1] / dt_row
+-                    dpos1_skate[:, fi, 0] -= coef * unit[:, 0] / dt_row
+-                    dpos1_skate[:, fi, 2] -= coef * unit[:, 1] / dt_row
++                if skate_mode == 'legacy':
++                    # contact from the PREDICTED foot height, target velocity 0 (ENMD v4)
++                    hgt = pos1[:, foot_idx, 1] - (ground_y + 0.03)
++                    contact = np.clip((0.04 - hgt) / 0.04, 0.0, 1.0)
++                    ref_v = None
++                else:
++                    # contact from the TEACHER's foot height, target = teacher planted-foot velocity
++                    tp1 = teacher_pos_train[ix][six]
++                    tp2 = teacher_pos_next[ix][six]
++                    hgt = tp1[:, foot_idx, 1] - (ground_y + 0.03)
++                    contact = np.clip((0.04 - hgt) / 0.04, 0.0, 1.0)
++                    ref_v = np.stack([(tp2[:, fi][:, [0, 2]] - tp1[:, fi][:, [0, 2]]) / dt_row[:, None]
++                                      for fi in foot_idx], axis=1)
++                _, dpos1_skate, dpos2 = skate_terms(pos1, pos2, dt_row, foot_idx, contact, W_SKATE, ref_v)
+                 dpred2 = skel_b.backward(dpos2).reshape(len(six), OUTPUTS)
+                 # smoothness: ||omega2 - omega1||^2
+                 dsm = W_SMOOTH * (2.0 / len(six)) * (pred2 - pred[six])
+@@ -616,12 +659,21 @@
+             if grads_extra is not None:
+                 grads = [g + ge for g, ge in zip(grads, grads_extra)]
+             step += 1
++            if lr_min is not None and max_steps:
++                # cosine decay from learning_rate to lr_min over max_steps (deep runs only)
++                lr_t = lr_min + 0.5 * (lr - lr_min) * (1.0 + math.cos(math.pi * min(step, max_steps) / max_steps))
++            else:
++                lr_t = lr
+             for k, (param, grad_k) in enumerate(zip(params, grads)):
+                 m[k] = beta1 * m[k] + (1 - beta1) * grad_k
+                 v[k] = beta2 * v[k] + (1 - beta2) * (grad_k * grad_k)
+                 mhat = m[k] / (1 - beta1 ** step)
+                 vhat = v[k] / (1 - beta2 ** step)
+-                param -= lr * mhat / (np.sqrt(vhat) + eps)
++                param -= lr_t * mhat / (np.sqrt(vhat) + eps)
++            if step_callback is not None and callback_every and step % callback_every == 0:
++                step_callback(step, [p_.copy() for p_ in params], scale.copy())
++            if max_steps is not None and step >= max_steps:
++                break
+         # validation in Euler space (comparable to v3 best_validation_mse)
+         val_pred_n = np.tanh(x_val @ w1 + b1) @ w2 + b2
+         val_pred = val_pred_n * scale
+@@ -636,6 +688,11 @@
+         if val_mse < best:
+             best = val_mse
+             best_params = [p.copy() for p in params]
++        if max_steps is not None and step >= max_steps:
++            break
++    if last_output is not None:
++        Path(last_output).parent.mkdir(parents=True, exist_ok=True)
++        np.savez_compressed(last_output, w1=params[0], b1=params[1], w2=params[2], b2=params[3], output_scale=scale)
+     w1, b1, w2, b2 = best_params
+     Path(output).parent.mkdir(parents=True, exist_ok=True)
+     np.savez_compressed(output, w1=w1, b1=b1, w2=w2, b2=b2, output_scale=scale)
+@@ -668,10 +725,15 @@
+         'fk_loss': {'weights': {'position': W_POS, 'rotation': W_ROT, 'penetration': W_PEN,
+                                 'skate': W_SKATE, 'smoothness': W_SMOOTH},
+                     'ground_y_m': ground_y,
++                    'skate_mode': skate_mode, 'skate_actions': list(SKATE_ACTIONS),
+                     'jacobian': 'analytic (edon_core.fk), finite-difference verified by probes/fk_gradient_check.py'},
+         'seed': seed, 'synthetic_rows': int(rows_per_action * (len(ACTIONS) - 1)),
+         'mocap_rows': int(salsa_rows), 'total_rows': int(len(x)),
+         'train_rows': int(len(train_idx)),
++        'optimizer_steps_completed': int(step), 'max_steps': max_steps,
++        'epochs_completed': int(len(history) - (1 if warm_start is not None else 0)),
++        'learning_rate_schedule': (f'cosine {learning_rate} -> {lr_min} over {max_steps} steps'
++                                   if (lr_min is not None and max_steps) else f'constant {learning_rate}'),
+         'validation_rows': int(len(val_idx)), 'epochs': epochs, 'hidden_units': hidden,
+         'input_features': INPUTS, 'output_channels': OUTPUTS,
+         'training_source': 'Synthetic analytic kinematic targets for 9 legacy actions; salsa action trained on real-mocap mean step cycles (teacher v2: 24 included retargeted salsa clips of 37, quality tiers A/B/C, performer-split holdout). No synthetic labels for any dance action. No human-rated quality labels.',
+diff -ruN '--exclude=__pycache__' '--exclude=.pytest_cache' pkg/suite/experiments/v926/enmd_per_performer.py work_e2/suite/experiments/v926/enmd_per_performer.py
+--- pkg/suite/experiments/v926/enmd_per_performer.py	1970-01-01 00:00:00.000000000 +0000
++++ work_e2/suite/experiments/v926/enmd_per_performer.py	2026-12-08 08:05:12.123677992 +0000
+@@ -0,0 +1,105 @@
++"""Policy (c): score ENMD salsa against each held-out performer separately (V9.2.6).
++
++Input: an .npz holding, for every held-out performer id P, the arrays the teacher-v2 build writes per
++table: axisangle_table_P (720 phase bins x 66) and ref_quats_P (22 x 4); optional excluded_joints_P
++(joint names left out of that performer's score, e.g. the ball joint under a convention-flipped foot). Build them from the retargeted
++clips with probes/build_mocap_teacher_v2.py (one "table" per performer instead of per tier). Neither the
++clips nor that script is in the V9.2.3 packages, so policy (c) stays blocked until they are supplied.
++
++usage: python3 enmd_per_performer.py PER_PERFORMER.npz OUT.json CKPT [CKPT ...] [--baseline CKPT]
++
++Per performer: model FK RMS (salsa at energy = stride = 1, 240 phases, train-teacher chart), and the
++floor (train teacher vs that performer). Verdicts: c_strict = performers where the model is not worse
++than the baseline; c_floor = performers where the model is within that performer's floor.
++"""
++from __future__ import annotations
++
++import json
++import re
++import sys
++from pathlib import Path
++
++import numpy as np
++
++ROOT = Path(__file__).resolve().parents[2]
++if str(ROOT) not in sys.path:
++    sys.path.insert(0, str(ROOT))
++from edon_core import motion_brain as m  # noqa: E402
++from edon_core.fk import Skeleton  # noqa: E402
++
++PHASES = np.linspace(0, 2 * np.pi, 240, endpoint=False, dtype=np.float32)
++
++
++def _load_performers(path):
++    data = np.load(path, allow_pickle=False)
++    ids = sorted(re.sub(r"^axisangle_table_", "", k) for k in data.files if k.startswith("axisangle_table_"))
++    if not ids:
++        raise ValueError("no axisangle_table_<performer> arrays found")
++    out = {}
++    for pid in ids:
++        if f"ref_quats_{pid}" not in data.files:
++            raise ValueError(f"missing ref_quats_{pid}")
++        table = np.asarray(data[f"axisangle_table_{pid}"], dtype=np.float32)
++        ref = np.asarray(data[f"ref_quats_{pid}"], dtype=np.float64)
++        if table.ndim != 2 or table.shape[1] != m.OUTPUTS or ref.shape != (len(m.BONES), 4):
++            raise ValueError(f"performer {pid}: table {table.shape}, ref {ref.shape}")
++        excl = [str(x) for x in data[f"excluded_joints_{pid}"]] if f"excluded_joints_{pid}" in data.files else []
++        unknown = [x for x in excl if x not in m.BONES]
++        if unknown:
++            raise ValueError(f"performer {pid}: unknown excluded joints {unknown}")
++        out[pid] = (table, ref, excl)
++    return out
++
++
++def _rms(a, b):
++    return float(np.sqrt(np.mean(np.sum((a - b) ** 2, axis=-1))))
++
++
++def evaluate(per_performer_npz, checkpoints, baseline=None):
++    sk = Skeleton(m.TEMPLATE_PATH, m.BONES, ref_quats=m.ref_quats('all'))
++    fk = lambda aa: sk.forward(np.asarray(aa, dtype=np.float64).reshape(-1, len(m.BONES), 3))
++    train_pos = fk(m.salsa_axisangle(PHASES, 1.0, 1.0, table='all'))
++    perf_pos, performers = {}, {}
++    keep = {}
++    for pid, (table, ref, excl) in _load_performers(per_performer_npz).items():
++        aa = m._scale_pose(m._interp_table(table, PHASES), 1.0, 1.0)
++        perf_pos[pid] = fk(m.rechart_axisangle(aa, ref, m.ref_quats('all')))
++        keep[pid] = np.array([b not in excl for b in m.BONES])
++        performers[pid] = {"floor_fk_rms_m": _rms(train_pos[:, keep[pid]], perf_pos[pid][:, keep[pid]]),
++                           "excluded_joints": excl}
++    report = {"schema": "edon.enmd.per_performer.1", "performers": performers, "checkpoints": {}}
++    scores = {}
++    for ck in list(dict.fromkeys(list(checkpoints) + ([baseline] if baseline else []))):
++        brain = m.MotionBrain(ck)
++        pred = fk(brain.predict_axisangle(['salsa'] * len(PHASES), PHASES, 1.0, 1.0))
++        rows = {pid: {"fk_rms_m": _rms(pred[:, keep[pid]], pos[:, keep[pid]])} for pid, pos in perf_pos.items()}
++        rows["_salsa_fit_fk_rms_m"] = _rms(pred, train_pos)
++        scores[str(ck)] = rows
++    for ck, rows in scores.items():
++        base = scores.get(str(baseline)) if baseline else None
++        rows["_verdicts"] = {
++            "performers": len(perf_pos),
++            "c_strict_performers_not_worse": None if base is None else
++            sum(rows[p]["fk_rms_m"] <= base[p]["fk_rms_m"] for p in perf_pos),
++            "c_floor_performers_within_floor": sum(rows[p]["fk_rms_m"] <= performers[p]["floor_fk_rms_m"] for p in perf_pos),
++        }
++        report["checkpoints"][ck] = rows
++    return report
++
++
++def main(argv):
++    if len(argv) < 3:
++        print(__doc__)
++        return 2
++    baseline = None
++    if "--baseline" in argv:
++        i = argv.index("--baseline"); baseline = argv[i + 1]; argv = argv[:i] + argv[i + 2:]
++    rep = evaluate(argv[0], argv[2:], baseline)
++    Path(argv[1]).write_text(json.dumps(rep, indent=1))
++    for ck, rows in rep["checkpoints"].items():
++        print(ck, rows["_verdicts"])
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main(sys.argv[1:]))
+diff -ruN '--exclude=__pycache__' '--exclude=.pytest_cache' pkg/suite/optional_systems/almanac_core/neural_mind.py work_e2/suite/optional_systems/almanac_core/neural_mind.py
+--- pkg/suite/optional_systems/almanac_core/neural_mind.py	2026-12-08 07:14:57.806548462 +0000
++++ work_e2/suite/optional_systems/almanac_core/neural_mind.py	2026-12-08 07:23:43.170184835 +0000
+@@ -26,8 +26,16 @@
+             L["B"] += self.rng.standard_normal(L["B"].shape) * rate
+ 
+     def clone(self):
+-        import copy
+-        return copy.deepcopy(self)
++        """Copy the weights; SHARE the random generator.
++
++        V9.2.5 fix: copy.deepcopy also copied the generator, so every clone drew the same
++        mutation and an evolve() pool of N candidates was one candidate repeated N times.
++        Sharing the parent's generator gives each candidate different noise while a run
++        stays deterministic for a given seed."""
++        other = NeuralMind.__new__(NeuralMind)
++        other.rng = self.rng
++        other.layers = [{"W": L["W"].copy(), "B": L["B"].copy()} for L in self.layers]
++        return other
+ 
+ 
+ def evolve(X, Y, sizes, generations=40, pool=6, seed=0, rate0=0.3):
+diff -ruN '--exclude=__pycache__' '--exclude=.pytest_cache' pkg/suite/optional_systems/almanac_core/tests/test_v925_neural_mind_pool.py work_e2/suite/optional_systems/almanac_core/tests/test_v925_neural_mind_pool.py
+--- pkg/suite/optional_systems/almanac_core/tests/test_v925_neural_mind_pool.py	1970-01-01 00:00:00.000000000 +0000
++++ work_e2/suite/optional_systems/almanac_core/tests/test_v925_neural_mind_pool.py	2026-12-08 07:23:25.302647524 +0000
+@@ -0,0 +1,50 @@
++"""V9.2.5: NeuralMind.clone() deep-copied the network's random generator, so every candidate in an
++evolve() generation drew the SAME mutation: the pool of `pool` candidates was one candidate repeated.
++After the fix the candidates share the parent's generator, so each draws different noise, and runs
++stay deterministic for a given seed."""
++import sys
++from pathlib import Path
++
++import numpy as np
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++from neural_mind import NeuralMind, evolve  # noqa: E402
++
++
++def _flat(mind):
++    return np.concatenate([np.concatenate([L["W"].ravel(), L["B"].ravel()]) for L in mind.layers])
++
++
++def test_pool_candidates_receive_different_mutations():
++    best = NeuralMind([2, 8, 1], np.random.default_rng(0))
++    cands = []
++    for _ in range(6):
++        c = best.clone()
++        c.mutate(0.3)
++        cands.append(_flat(c))
++    assert len({c.tobytes() for c in cands}) == 6
++
++
++def test_clone_does_not_share_weights_with_parent():
++    best = NeuralMind([2, 8, 1], np.random.default_rng(1))
++    before = _flat(best).copy()
++    c = best.clone()
++    c.mutate(0.5)
++    assert np.array_equal(_flat(best), before)
++
++
++def test_evolve_is_deterministic_for_a_seed():
++    rng = np.random.default_rng(3)
++    X = rng.uniform(-1, 1, (64, 2))
++    Y = np.sin(X[:, :1]) + 0.5 * X[:, 1:]
++    a, ha = evolve(X, Y, [2, 8, 1], generations=20, pool=6, seed=7)
++    b, hb = evolve(X, Y, [2, 8, 1], generations=20, pool=6, seed=7)
++    assert ha == hb and np.array_equal(_flat(a), _flat(b))
++
++
++def test_loss_history_never_increases():
++    rng = np.random.default_rng(4)
++    X = rng.uniform(-1, 1, (64, 2))
++    Y = np.sin(X[:, :1]) + 0.5 * X[:, 1:]
++    _, h = evolve(X, Y, [2, 8, 1], generations=30, pool=6, seed=2)
++    assert all(b <= a for a, b in zip(h, h[1:]))
+diff -ruN '--exclude=__pycache__' '--exclude=.pytest_cache' pkg/suite/tests/test_v925_enmd_skate.py work_e2/suite/tests/test_v925_enmd_skate.py
+--- pkg/suite/tests/test_v925_enmd_skate.py	1970-01-01 00:00:00.000000000 +0000
++++ work_e2/suite/tests/test_v925_enmd_skate.py	2026-12-08 07:21:24.032476782 +0000
+@@ -0,0 +1,73 @@
++"""V9.2.5: ENMD skate term (edon_core.motion_brain.skate_terms).
++
++The v4 trainer penalised planted-foot speed toward ZERO and only for walk/run/sprint/salsa. For
++in-place cycles the teacher's planted feet move (walk ~1.3 m/s), so that term fought the teacher,
++and idle/talk/wave/interact had no foot-slide term at all. skate_mode='teacher_velocity' targets
++the teacher's own planted-foot velocity instead. These tests pin the gradient and both modes."""
++import sys
++from pathlib import Path
++
++import numpy as np
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++from edon_core.motion_brain import skate_terms  # noqa: E402
++
++FEET = [3, 7]
++
++
++def _setup(seed=0, rows=5, joints=10):
++    rng = np.random.default_rng(seed)
++    pos1 = rng.normal(size=(rows, joints, 3))
++    pos2 = pos1 + rng.normal(scale=0.05, size=(rows, joints, 3))
++    dt = rng.uniform(0.01, 0.05, rows)
++    contact = rng.uniform(0.1, 1.0, (rows, len(FEET)))
++    ref = rng.normal(size=(rows, len(FEET), 2))
++    return pos1, pos2, dt, contact, ref
++
++
++def _fd_check(ref):
++    pos1, pos2, dt, contact, _ = _setup()
++    loss, d1, d2 = skate_terms(pos1, pos2, dt, FEET, contact, 2.0, ref)
++    eps = 1e-6
++    for which, arr, grad in (("pos1", pos1, d1), ("pos2", pos2, d2)):
++        for (r, j, c) in [(0, 3, 0), (2, 7, 2), (4, 3, 2), (1, 7, 0), (3, 5, 1)]:
++            plus, minus = arr.copy(), arr.copy()
++            plus[r, j, c] += eps
++            minus[r, j, c] -= eps
++            args_p = (plus, pos2) if which == "pos1" else (pos1, plus)
++            args_m = (minus, pos2) if which == "pos1" else (pos1, minus)
++            num = (skate_terms(*args_p, dt, FEET, contact, 2.0, ref)[0]
++                   - skate_terms(*args_m, dt, FEET, contact, 2.0, ref)[0]) / (2 * eps)
++            assert abs(num - grad[r, j, c]) < 1e-5 * max(1.0, abs(num)), (which, r, j, c, num, grad[r, j, c])
++
++
++def test_gradient_matches_finite_differences_legacy():
++    _fd_check(None)
++
++
++def test_gradient_matches_finite_differences_teacher_velocity():
++    _fd_check(_setup()[4])
++
++
++def test_teacher_velocity_loss_is_zero_when_prediction_moves_like_the_teacher():
++    pos1, pos2, dt, contact, _ = _setup()
++    vel = np.stack([(pos2[:, f][:, [0, 2]] - pos1[:, f][:, [0, 2]]) / dt[:, None] for f in FEET], axis=1)
++    loss, d1, d2 = skate_terms(pos1, pos2, dt, FEET, contact, 2.0, vel)
++    assert loss < 1e-12
++    assert np.abs(d1).max() < 1e-6 and np.abs(d2).max() < 1e-6
++
++
++def test_legacy_mode_penalises_any_planted_motion():
++    pos1, pos2, dt, contact, _ = _setup()
++    loss, _, _ = skate_terms(pos1, pos2, dt, FEET, contact, 2.0, None)
++    assert loss > 0
++    still, _, _ = skate_terms(pos1, pos1.copy(), dt, FEET, contact, 2.0, None)
++    assert still == 0.0
++
++
++def test_only_feet_get_gradient():
++    pos1, pos2, dt, contact, ref = _setup()
++    _, d1, d2 = skate_terms(pos1, pos2, dt, FEET, contact, 2.0, ref)
++    other = [j for j in range(pos1.shape[1]) if j not in FEET]
++    assert np.abs(d1[:, other]).max() == 0 and np.abs(d2[:, other]).max() == 0
++    assert np.abs(d1[:, FEET, 1]).max() == 0  # height is not part of the skate term
+diff -ruN '--exclude=__pycache__' '--exclude=.pytest_cache' pkg/suite/tests/test_v926_per_performer.py work_e2/suite/tests/test_v926_per_performer.py
+--- pkg/suite/tests/test_v926_per_performer.py	1970-01-01 00:00:00.000000000 +0000
++++ work_e2/suite/tests/test_v926_per_performer.py	2026-12-08 08:05:12.123677992 +0000
+@@ -0,0 +1,78 @@
++"""V9.2.6 policy (c): score ENMD salsa against each held-out performer separately.
++
++The pooled held-out check compares against the MEAN cycle of 4 held-out performers, which the train
++teacher itself misses by 0.152 m. Per-performer scoring needs one table per performer, built from the
++retargeted clips with probes/build_mocap_teacher_v2.py (neither is in the V9.2.3 packages). These tests
++pin the evaluator on synthetic tables; they are plumbing tests, not evidence about real performers."""
++import sys
++from pathlib import Path
++
++import numpy as np
++import pytest
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(ROOT))
++sys.path.insert(0, str(ROOT / "experiments" / "v926"))
++from edon_core import motion_brain as m  # noqa: E402
++import enmd_per_performer as pp  # noqa: E402
++
++
++def _tables(tmp_path, entries):
++    arrays = {}
++    for pid, (table, ref) in entries.items():
++        arrays[f"axisangle_table_{pid}"] = table.astype(np.float32)
++        arrays[f"ref_quats_{pid}"] = ref.astype(np.float32)
++    path = tmp_path / "per_performer.npz"
++    np.savez(path, **arrays)
++    return path
++
++
++def test_performer_equal_to_train_teacher_has_zero_floor_and_error_equals_salsa_fit(tmp_path):
++    t = m._salsa_tables()
++    path = _tables(tmp_path, {"P_same": (t["aa_all"], t["ref_all"])})
++    rep = pp.evaluate(path, [m.DEFAULT_MODEL])
++    row = rep["checkpoints"][str(m.DEFAULT_MODEL)]["P_same"]
++    assert rep["performers"]["P_same"]["floor_fk_rms_m"] < 1e-6
++    assert abs(row["fk_rms_m"] - rep["checkpoints"][str(m.DEFAULT_MODEL)]["_salsa_fit_fk_rms_m"]) < 1e-9
++
++
++def test_reports_every_performer_and_policy_verdicts(tmp_path):
++    t = m._salsa_tables()
++    rng = np.random.default_rng(0)
++    entries = {f"P{i}": (t["aa_holdout"] + rng.normal(0, 0.02, t["aa_holdout"].shape), t["ref_holdout"]) for i in range(4)}
++    rep = pp.evaluate(_tables(tmp_path, entries), [m.DEFAULT_MODEL, m.DEFAULT_MODEL], baseline=m.DEFAULT_MODEL)
++    rows = rep["checkpoints"][str(m.DEFAULT_MODEL)]
++    assert sorted(k for k in rows if not k.startswith("_")) == ["P0", "P1", "P2", "P3"]
++    v = rows["_verdicts"]
++    assert v["c_strict_performers_not_worse"] == 4          # the baseline against itself
++    assert set(v) >= {"c_strict_performers_not_worse", "c_floor_performers_within_floor", "performers"}
++
++
++def test_missing_ref_quats_is_refused(tmp_path):
++    path = tmp_path / "bad.npz"
++    np.savez(path, axisangle_table_P0=np.zeros((720, 66), np.float32))
++    with pytest.raises(ValueError, match="ref_quats_P0"):
++        pp.evaluate(path, [m.DEFAULT_MODEL])
++
++
++def test_pooled_held_out_table_as_one_performer_reproduces_the_official_score(tmp_path):
++    t = m._salsa_tables()
++    path = _tables(tmp_path, {"pooled": (t["aa_holdout"], t["ref_holdout"])})
++    rep = pp.evaluate(path, [m.DEFAULT_MODEL])
++    score = rep["checkpoints"][str(m.DEFAULT_MODEL)]["pooled"]["fk_rms_m"]
++    assert abs(score - 0.15114107777859617) < 1e-9          # V9.2 evaluate() for enmd_v4.npz
++    assert abs(rep["performers"]["pooled"]["floor_fk_rms_m"] - 0.15200539398174842) < 1e-9
++
++
++def test_excluded_joints_are_left_out_of_the_score(tmp_path):
++    t = m._salsa_tables()
++    bad = t["aa_all"].copy()
++    ball = m.BONES.index("foot_r")
++    bad[:, 3 * ball:3 * ball + 3] += 1.0          # wreck the right foot rotation (moves only ball_r)
++    arrays = {"axisangle_table_P": bad.astype(np.float32), "ref_quats_P": t["ref_all"].astype(np.float32),
++              "excluded_joints_P": np.array(["ball_r"])}
++    path = tmp_path / "p.npz"
++    np.savez(path, **arrays)
++    rep = pp.evaluate(path, [m.DEFAULT_MODEL])
++    assert rep["performers"]["P"]["floor_fk_rms_m"] < 1e-6       # identical to train teacher once ball_r is dropped
++    assert rep["performers"]["P"]["excluded_joints"] == ["ball_r"]

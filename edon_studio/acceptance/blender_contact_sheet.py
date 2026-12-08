@@ -103,7 +103,10 @@ tmp = os.path.splitext(out_png)[0] + "_tiles"
 os.makedirs(tmp, exist_ok=True)
 for r, f in enumerate(files):
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    bpy.ops.import_scene.gltf(filepath=f)
+    if f.lower().endswith(".fbx"):
+        bpy.ops.import_scene.fbx(filepath=f)
+    else:
+        bpy.ops.import_scene.gltf(filepath=f)
     scene = setup_scene()
     meshes = character_mesh()
     arm = next((o for o in scene.objects if o.type == "ARMATURE"), None)  # None for static props
@@ -121,6 +124,8 @@ for r, f in enumerate(files):
     path = os.path.join(tmp, f"r{r}_c{c}.png"); render_tile(scene, path); tiles.append((r, c, path)); c += 1
     for clip in clips:
         act = bpy.data.actions.get(clip) or next((a for a in bpy.data.actions if a.name.startswith(clip + "_")), None)
+        if act is None and len(bpy.data.actions) == 1:
+            act = bpy.data.actions[0]                    # e.g. a Mixamo FBX with its single clip
         if act is None or arm is None:
             print("missing clip", clip, "in", f); c += len(FRACTIONS); continue
         arm.animation_data.action = act

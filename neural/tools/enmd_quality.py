@@ -1,6 +1,6 @@
 """ENMD quality report for one or more checkpoints (teacher-independent metrics + V9.2 gate metrics).
 
-usage: python3 -I enmd_quality.py SUITE OUT.json CKPT [CKPT ...]
+usage: python3 -I enmd_quality.py SUITE OUT.json CKPT [CKPT ...]   (or import and call load(SUITE))
 
 Metrics (all from the checkpoint's own output through the UAL65 template FK):
 - v92_gate: the V9.2 evaluate() metrics, unchanged (teacher Euler MSE on 2,560 fixed rows;
@@ -15,22 +15,32 @@ Metrics (all from the checkpoint's own output through the UAL65 template FK):
 """
 import hashlib, json, sys, tempfile
 from pathlib import Path
-SUITE = Path(sys.argv[1]).resolve(); sys.path.insert(0, str(SUITE))
 import numpy as np
 import importlib.util
-from edon_core import motion_brain as m
-from edon_core.fk import Skeleton
-from edon_core.robustness import run_stress_battery
 
-spec = importlib.util.spec_from_file_location("v92trainer", SUITE / "experiments/v92/train_enmd_candidate.py")
-v92 = importlib.util.module_from_spec(spec); spec.loader.exec_module(v92)
+m = v92 = SK = BIND = FEET = J = None
+BIND_FOOT_Y = GROUND_Y = None
+run_stress_battery = None
 
-J = len(m.BONES)
-SK = Skeleton(m.TEMPLATE_PATH, m.BONES, ref_quats=m.ref_quats('all'))
-BIND = Skeleton(m.TEMPLATE_PATH, m.BONES).bind_positions()
-FEET = [m.BONES.index(b) for b in ('foot_l', 'ball_l', 'foot_r', 'ball_r')]
-BIND_FOOT_Y = float(min(BIND[i, 1] for i in FEET))
-GROUND_Y = BIND_FOOT_Y - 0.03                      # same band as the training penetration loss
+
+def load(suite):
+    """Import the suite (motion_brain, FK, stress battery) from SUITE and set module globals."""
+    global m, v92, SK, BIND, FEET, J, BIND_FOOT_Y, GROUND_Y, run_stress_battery
+    suite = Path(suite).resolve()
+    if str(suite) not in sys.path:
+        sys.path.insert(0, str(suite))
+    from edon_core import motion_brain as _m
+    from edon_core.fk import Skeleton
+    from edon_core.robustness import run_stress_battery as _rsb
+    spec = importlib.util.spec_from_file_location("v92trainer", suite / "experiments/v92/train_enmd_candidate.py")
+    _v92 = importlib.util.module_from_spec(spec); spec.loader.exec_module(_v92)
+    m, v92, run_stress_battery = _m, _v92, _rsb
+    J = len(m.BONES)
+    SK = Skeleton(m.TEMPLATE_PATH, m.BONES, ref_quats=m.ref_quats('all'))
+    BIND = Skeleton(m.TEMPLATE_PATH, m.BONES).bind_positions()
+    FEET = [m.BONES.index(b) for b in ('foot_l', 'ball_l', 'foot_r', 'ball_r')]
+    BIND_FOOT_Y = float(min(BIND[i, 1] for i in FEET))
+    GROUND_Y = BIND_FOOT_Y - 0.03                      # same band as the training penetration loss
 
 
 def fk(aa):
@@ -116,7 +126,17 @@ def stress(ckpt):
     return keep
 
 
+def full_record(ckpt_path):
+    """Every metric for one checkpoint file (same content as a main() report entry)."""
+    p = Path(ckpt_path); brain = m.MotionBrain(p)
+    return {"sha256": hashlib.sha256(p.read_bytes()).hexdigest(), "hidden_units": int(brain.w1.shape[1]),
+            "v92_gate": {k: v for k, v in v92.evaluate(p).items()},
+            "salsa_decomposition": salsa_decomposition(brain), "per_action": per_action_fidelity(brain),
+            "physical": physical_all(brain), "stress": stress(p)}
+
+
 def main():
+    load(sys.argv[1])
     out_path = Path(sys.argv[2]); report = {"ground_band_y_m": GROUND_Y, "bind_foot_y_m": BIND_FOOT_Y,
                                              "salsa_cycle_s": m.ACTION_CYCLE_S['salsa'],
                                              "teacher_physical": physical_all(None), "checkpoints": {}}

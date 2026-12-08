@@ -1,0 +1,860 @@
+{
+ "schema": "edon.acceptance.blender_crossfile.1",
+ "blender_version": "4.0.2",
+ "samples_per_clip": 17,
+ "a": {
+  "path": "/tmp/claude-0/s/803713629754/scratchpad/neural/fight/assets/LEO_V926_ROOTED.glb",
+  "sha256": "03196e32897d0788a330235cc3f3eb59a0226116d3585113c8a1e33ebb2b4d87",
+  "armatures": 1,
+  "meshes": {
+   "CapBrim": 72,
+   "CapButton": 33,
+   "CapCrown": 253,
+   "CargoFlapL": 14,
+   "CargoFlapR": 14,
+   "CargoPocketL": 14,
+   "CargoPocketR": 14,
+   "Chain": 102,
+   "LeoV16": 2054,
+   "Pendant": 14
+  },
+  "clips": {
+   "__rest_pose__": {
+    "frame_start": 0.0,
+    "frame_end": 0.0
+   },
+   "A_TPose_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 60.0
+   },
+   "Crouch_Fwd_Loop_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 48.0
+   },
+   "Crouch_Idle_Loop_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 70.0
+   },
+   "Dance_Loop_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 24.0
+   },
+   "Death01_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 57.0
+   },
+   "Driving_Loop_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 40.0
+   },
+   "Fixing_Kneeling_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 124.0
+   },
+   "Hit_Chest_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 8.0
+   },
+   "Hit_Head_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 10.0
+   },
+   "Idle_Loop_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 60.0
+   },
+   "Idle_Talking_Loop_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 70.0
+   },
+   "Idle_Torch_Loop_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 30.0
+   },
+   "Interact_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 48.0
+   },
+   "Jog_Fwd_Loop_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 22.0
+   },
+   "Jump_Land_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 30.0
+   },
+   "Jump_Loop_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 60.0
+   },
+   "Jump_Start_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 32.0
+   },
+   "PickUp_Table_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 20.0
+   },
+   "Pistol_Aim_Down_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 4.0
+   },
+   "Pistol_Aim_Neutral_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 4.0
+   },
+   "Pistol_Aim_Up_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 4.0
+   },
+   "Pistol_Idle_Loop_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 40.0
+   },
+   "Pistol_Reload_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 40.0
+   },
+   "Pistol_Shoot_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 15.0
+   },
+   "Punch_Cross_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 24.0
+   },
+   "Punch_Jab_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 20.0
+   },
+   "Push_Loop_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 64.0
+   },
+   "Roll_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 35.0
+   },
+   "Sitting_Enter_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 31.0
+   },
+   "Sitting_Exit_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 24.0
+   },
+   "Sitting_Idle_Loop_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 40.0
+   },
+   "Sitting_Talking_Loop_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 70.0
+   },
+   "Spell_Simple_Enter_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 12.0
+   },
+   "Spell_Simple_Exit_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 10.0
+   },
+   "Spell_Simple_Idle_Loop_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 50.0
+   },
+   "Spell_Simple_Shoot_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 12.0
+   },
+   "Sprint_Loop_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 16.0
+   },
+   "Swim_Fwd_Loop_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 32.0
+   },
+   "Swim_Idle_Loop_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 80.0
+   },
+   "Sword_Attack_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 36.0
+   },
+   "Sword_Idle_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 40.0
+   },
+   "Walk_Formal_Loop_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 32.0
+   },
+   "Walk_Loop_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 32.0
+   }
+  }
+ },
+ "b": {
+  "path": "/tmp/claude-0/s/803713629754/scratchpad/neural/fight/final/LEO_V926.glb",
+  "sha256": "3aab9d085ef2e470676331870a1dc69fa418f05b27b324a6b423ddf280b4dece",
+  "armatures": 1,
+  "meshes": {
+   "CapBrim": 72,
+   "CapButton": 33,
+   "CapCrown": 253,
+   "CargoFlapL": 14,
+   "CargoFlapR": 14,
+   "CargoPocketL": 14,
+   "CargoPocketR": 14,
+   "Chain": 102,
+   "LeoV16": 2054,
+   "Pendant": 14
+  },
+  "clips": {
+   "__rest_pose__": {
+    "frame_start": 0.0,
+    "frame_end": 0.0
+   },
+   "A_TPose_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 60.0
+   },
+   "Crouch_Fwd_Loop_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 48.0
+   },
+   "Crouch_Idle_Loop_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 70.0
+   },
+   "Dance_Loop_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 24.0
+   },
+   "Death01_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 57.0
+   },
+   "Driving_Loop_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 40.0
+   },
+   "Fight_Boxing_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 143.1999969482422
+   },
+   "Fight_Karate_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 143.1999969482422
+   },
+   "Fight_Kickboxing_Taekwondo_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 143.1999969482422
+   },
+   "Fight_Muay_Thai_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 143.1999969482422
+   },
+   "Fight_Wing_Chun_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 143.1999969482422
+   },
+   "Fixing_Kneeling_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 124.0
+   },
+   "Hit_Chest_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 8.0
+   },
+   "Hit_Head_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 10.0
+   },
+   "Idle_Loop_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 60.0
+   },
+   "Idle_Talking_Loop_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 70.0
+   },
+   "Idle_Torch_Loop_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 30.0
+   },
+   "Interact_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 48.0
+   },
+   "Jog_Fwd_Loop_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 22.0
+   },
+   "Jump_Land_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 30.0
+   },
+   "Jump_Loop_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 60.0
+   },
+   "Jump_Start_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 32.0
+   },
+   "Mixamo_Body_Block_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 82.4000015258789
+   },
+   "Mixamo_Center_Block_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 42.400001525878906
+   },
+   "Mixamo_Drop_Kick_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 69.60000610351562
+   },
+   "Mixamo_Excited_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 157.20001220703125
+   },
+   "Mixamo_Flying_Knee_Punch_Combo_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 64.0
+   },
+   "Mixamo_Goalkeeper_Catch_1_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 65.5999984741211
+   },
+   "Mixamo_Goalkeeper_Catch_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 30.0
+   },
+   "Mixamo_Golf_Pre_Putt_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 308.0
+   },
+   "Mixamo_Illegal_Elbow_Punch_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 54.0
+   },
+   "Mixamo_Jump_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 52.0
+   },
+   "Mixamo_Opening_Door_Inwards_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 152.8000030517578
+   },
+   "Mixamo_Punching_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 30.0
+   },
+   "Mixamo_Stand_To_Cover_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 27.200000762939453
+   },
+   "Mixamo_Start_Walking_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 70.4000015258789
+   },
+   "Mixamo_Talking_On_Phone_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 932.0
+   },
+   "PickUp_Table_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 20.0
+   },
+   "Pistol_Aim_Down_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 4.0
+   },
+   "Pistol_Aim_Neutral_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 4.0
+   },
+   "Pistol_Aim_Up_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 4.0
+   },
+   "Pistol_Idle_Loop_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 40.0
+   },
+   "Pistol_Reload_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 40.0
+   },
+   "Pistol_Shoot_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 15.0
+   },
+   "Punch_Cross_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 24.0
+   },
+   "Punch_Jab_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 20.0
+   },
+   "Push_Loop_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 64.0
+   },
+   "Roll_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 35.0
+   },
+   "Sitting_Enter_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 31.0
+   },
+   "Sitting_Exit_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 24.0
+   },
+   "Sitting_Idle_Loop_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 40.0
+   },
+   "Sitting_Talking_Loop_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 70.0
+   },
+   "Spell_Simple_Enter_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 12.0
+   },
+   "Spell_Simple_Exit_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 10.0
+   },
+   "Spell_Simple_Idle_Loop_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 50.0
+   },
+   "Spell_Simple_Shoot_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 12.0
+   },
+   "Sprint_Loop_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 16.0
+   },
+   "Swim_Fwd_Loop_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 32.0
+   },
+   "Swim_Idle_Loop_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 80.0
+   },
+   "Sword_Attack_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 36.0
+   },
+   "Sword_Idle_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 40.0
+   },
+   "Walk_Formal_Loop_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 32.0
+   },
+   "Walk_Loop_Armature": {
+    "frame_start": 0.0,
+    "frame_end": 32.0
+   }
+  }
+ },
+ "tolerance_m": 1e-05,
+ "vertex_comparisons": 1891488,
+ "extra_clips_in_b": [
+  "Fight_Boxing_Armature",
+  "Fight_Karate_Armature",
+  "Fight_Kickboxing_Taekwondo_Armature",
+  "Fight_Muay_Thai_Armature",
+  "Fight_Wing_Chun_Armature",
+  "Mixamo_Body_Block_Armature",
+  "Mixamo_Center_Block_Armature",
+  "Mixamo_Drop_Kick_Armature",
+  "Mixamo_Excited_Armature",
+  "Mixamo_Flying_Knee_Punch_Combo_Armature",
+  "Mixamo_Goalkeeper_Catch_1_Armature",
+  "Mixamo_Goalkeeper_Catch_Armature",
+  "Mixamo_Golf_Pre_Putt_Armature",
+  "Mixamo_Illegal_Elbow_Punch_Armature",
+  "Mixamo_Jump_Armature",
+  "Mixamo_Opening_Door_Inwards_Armature",
+  "Mixamo_Punching_Armature",
+  "Mixamo_Stand_To_Cover_Armature",
+  "Mixamo_Start_Walking_Armature",
+  "Mixamo_Talking_On_Phone_Armature"
+ ],
+ "allow_extra_clips_in_b": true,
+ "max_vertex_error_m": 0.0,
+ "clips_compared": 44,
+ "clips_passed": 44,
+ "per_clip": [
+  {
+   "clip": "A_TPose_Armature",
+   "frame_start": 0.0,
+   "frame_end": 60.0,
+   "samples": 17,
+   "max_vertex_error_m": 0.0,
+   "passed": true
+  },
+  {
+   "clip": "Crouch_Fwd_Loop_Armature",
+   "frame_start": 0.0,
+   "frame_end": 48.0,
+   "samples": 17,
+   "max_vertex_error_m": 0.0,
+   "passed": true
+  },
+  {
+   "clip": "Crouch_Idle_Loop_Armature",
+   "frame_start": 0.0,
+   "frame_end": 70.0,
+   "samples": 17,
+   "max_vertex_error_m": 0.0,
+   "passed": true
+  },
+  {
+   "clip": "Dance_Loop_Armature",
+   "frame_start": 0.0,
+   "frame_end": 24.0,
+   "samples": 17,
+   "max_vertex_error_m": 0.0,
+   "passed": true
+  },
+  {
+   "clip": "Death01_Armature",
+   "frame_start": 0.0,
+   "frame_end": 57.0,
+   "samples": 17,
+   "max_vertex_error_m": 0.0,
+   "passed": true
+  },
+  {
+   "clip": "Driving_Loop_Armature",
+   "frame_start": 0.0,
+   "frame_end": 40.0,
+   "samples": 17,
+   "max_vertex_error_m": 0.0,
+   "passed": true
+  },
+  {
+   "clip": "Fixing_Kneeling_Armature",
+   "frame_start": 0.0,
+   "frame_end": 124.0,
+   "samples": 17,
+   "max_vertex_error_m": 0.0,
+   "passed": true
+  },
+  {
+   "clip": "Hit_Chest_Armature",
+   "frame_start": 0.0,
+   "frame_end": 8.0,
+   "samples": 17,
+   "max_vertex_error_m": 0.0,
+   "passed": true
+  },
+  {
+   "clip": "Hit_Head_Armature",
+   "frame_start": 0.0,
+   "frame_end": 10.0,
+   "samples": 17,
+   "max_vertex_error_m": 0.0,
+   "passed": true
+  },
+  {
+   "clip": "Idle_Loop_Armature",
+   "frame_start": 0.0,
+   "frame_end": 60.0,
+   "samples": 17,
+   "max_vertex_error_m": 0.0,
+   "passed": true
+  },
+  {
+   "clip": "Idle_Talking_Loop_Armature",
+   "frame_start": 0.0,
+   "frame_end": 70.0,
+   "samples": 17,
+   "max_vertex_error_m": 0.0,
+   "passed": true
+  },
+  {
+   "clip": "Idle_Torch_Loop_Armature",
+   "frame_start": 0.0,
+   "frame_end": 30.0,
+   "samples": 17,
+   "max_vertex_error_m": 0.0,
+   "passed": true
+  },
+  {
+   "clip": "Interact_Armature",
+   "frame_start": 0.0,
+   "frame_end": 48.0,
+   "samples": 17,
+   "max_vertex_error_m": 0.0,
+   "passed": true
+  },
+  {
+   "clip": "Jog_Fwd_Loop_Armature",
+   "frame_start": 0.0,
+   "frame_end": 22.0,
+   "samples": 17,
+   "max_vertex_error_m": 0.0,
+   "passed": true
+  },
+  {
+   "clip": "Jump_Land_Armature",
+   "frame_start": 0.0,
+   "frame_end": 30.0,
+   "samples": 17,
+   "max_vertex_error_m": 0.0,
+   "passed": true
+  },
+  {
+   "clip": "Jump_Loop_Armature",
+   "frame_start": 0.0,
+   "frame_end": 60.0,
+   "samples": 17,
+   "max_vertex_error_m": 0.0,
+   "passed": true
+  },
+  {
+   "clip": "Jump_Start_Armature",
+   "frame_start": 0.0,
+   "frame_end": 32.0,
+   "samples": 17,
+   "max_vertex_error_m": 0.0,
+   "passed": true
+  },
+  {
+   "clip": "PickUp_Table_Armature",
+   "frame_start": 0.0,
+   "frame_end": 20.0,
+   "samples": 17,
+   "max_vertex_error_m": 0.0,
+   "passed": true
+  },
+  {
+   "clip": "Pistol_Aim_Down_Armature",
+   "frame_start": 0.0,
+   "frame_end": 4.0,
+   "samples": 17,
+   "max_vertex_error_m": 0.0,
+   "passed": true
+  },
+  {
+   "clip": "Pistol_Aim_Neutral_Armature",
+   "frame_start": 0.0,
+   "frame_end": 4.0,
+   "samples": 17,
+   "max_vertex_error_m": 0.0,
+   "passed": true
+  },
+  {
+   "clip": "Pistol_Aim_Up_Armature",
+   "frame_start": 0.0,
+   "frame_end": 4.0,
+   "samples": 17,
+   "max_vertex_error_m": 0.0,
+   "passed": true
+  },
+  {
+   "clip": "Pistol_Idle_Loop_Armature",
+   "frame_start": 0.0,
+   "frame_end": 40.0,
+   "samples": 17,
+   "max_vertex_error_m": 0.0,
+   "passed": true
+  },
+  {
+   "clip": "Pistol_Reload_Armature",
+   "frame_start": 0.0,
+   "frame_end": 40.0,
+   "samples": 17,
+   "max_vertex_error_m": 0.0,
+   "passed": true
+  },
+  {
+   "clip": "Pistol_Shoot_Armature",
+   "frame_start": 0.0,
+   "frame_end": 15.0,
+   "samples": 17,
+   "max_vertex_error_m": 0.0,
+   "passed": true
+  },
+  {
+   "clip": "Punch_Cross_Armature",
+   "frame_start": 0.0,
+   "frame_end": 24.0,
+   "samples": 17,
+   "max_vertex_error_m": 0.0,
+   "passed": true
+  },
+  {
+   "clip": "Punch_Jab_Armature",
+   "frame_start": 0.0,
+   "frame_end": 20.0,
+   "samples": 17,
+   "max_vertex_error_m": 0.0,
+   "passed": true
+  },
+  {
+   "clip": "Push_Loop_Armature",
+   "frame_start": 0.0,
+   "frame_end": 64.0,
+   "samples": 17,
+   "max_vertex_error_m": 0.0,
+   "passed": true
+  },
+  {
+   "clip": "Roll_Armature",
+   "frame_start": 0.0,
+   "frame_end": 35.0,
+   "samples": 17,
+   "max_vertex_error_m": 0.0,
+   "passed": true
+  },
+  {
+   "clip": "Sitting_Enter_Armature",
+   "frame_start": 0.0,
+   "frame_end": 31.0,
+   "samples": 17,
+   "max_vertex_error_m": 0.0,
+   "passed": true
+  },
+  {
+   "clip": "Sitting_Exit_Armature",
+   "frame_start": 0.0,
+   "frame_end": 24.0,
+   "samples": 17,
+   "max_vertex_error_m": 0.0,
+   "passed": true
+  },
+  {
+   "clip": "Sitting_Idle_Loop_Armature",
+   "frame_start": 0.0,
+   "frame_end": 40.0,
+   "samples": 17,
+   "max_vertex_error_m": 0.0,
+   "passed": true
+  },
+  {
+   "clip": "Sitting_Talking_Loop_Armature",
+   "frame_start": 0.0,
+   "frame_end": 70.0,
+   "samples": 17,
+   "max_vertex_error_m": 0.0,
+   "passed": true
+  },
+  {
+   "clip": "Spell_Simple_Enter_Armature",
+   "frame_start": 0.0,
+   "frame_end": 12.0,
+   "samples": 17,
+   "max_vertex_error_m": 0.0,
+   "passed": true
+  },
+  {
+   "clip": "Spell_Simple_Exit_Armature",
+   "frame_start": 0.0,
+   "frame_end": 10.0,
+   "samples": 17,
+   "max_vertex_error_m": 0.0,
+   "passed": true
+  },
+  {
+   "clip": "Spell_Simple_Idle_Loop_Armature",
+   "frame_start": 0.0,
+   "frame_end": 50.0,
+   "samples": 17,
+   "max_vertex_error_m": 0.0,
+   "passed": true
+  },
+  {
+   "clip": "Spell_Simple_Shoot_Armature",
+   "frame_start": 0.0,
+   "frame_end": 12.0,
+   "samples": 17,
+   "max_vertex_error_m": 0.0,
+   "passed": true
+  },
+  {
+   "clip": "Sprint_Loop_Armature",
+   "frame_start": 0.0,
+   "frame_end": 16.0,
+   "samples": 17,
+   "max_vertex_error_m": 0.0,
+   "passed": true
+  },
+  {
+   "clip": "Swim_Fwd_Loop_Armature",
+   "frame_start": 0.0,
+   "frame_end": 32.0,
+   "samples": 17,
+   "max_vertex_error_m": 0.0,
+   "passed": true
+  },
+  {
+   "clip": "Swim_Idle_Loop_Armature",
+   "frame_start": 0.0,
+   "frame_end": 80.0,
+   "samples": 17,
+   "max_vertex_error_m": 0.0,
+   "passed": true
+  },
+  {
+   "clip": "Sword_Attack_Armature",
+   "frame_start": 0.0,
+   "frame_end": 36.0,
+   "samples": 17,
+   "max_vertex_error_m": 0.0,
+   "passed": true
+  },
+  {
+   "clip": "Sword_Idle_Armature",
+   "frame_start": 0.0,
+   "frame_end": 40.0,
+   "samples": 17,
+   "max_vertex_error_m": 0.0,
+   "passed": true
+  },
+  {
+   "clip": "Walk_Formal_Loop_Armature",
+   "frame_start": 0.0,
+   "frame_end": 32.0,
+   "samples": 17,
+   "max_vertex_error_m": 0.0,
+   "passed": true
+  },
+  {
+   "clip": "Walk_Loop_Armature",
+   "frame_start": 0.0,
+   "frame_end": 32.0,
+   "samples": 17,
+   "max_vertex_error_m": 0.0,
+   "passed": true
+  },
+  {
+   "clip": "__rest_pose__",
+   "frame_start": 0.0,
+   "frame_end": 0.0,
+   "samples": 1,
+   "max_vertex_error_m": 0.0,
+   "passed": true
+  }
+ ],
+ "problems": [],
+ "passed": true,
+ "scope": "numerical evaluated-mesh equivalence in Blender; not visual or engine certification"
+}

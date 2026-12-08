@@ -150,6 +150,79 @@ def add_tangents(data: bytes, mesh_index: int, prim_index: int, tangents: bytes)
     return write_glb(gltf, new_bin)
 
 
+def append_animation(data: bytes, name: str, times, channels) -> bytes:
+    """Append one animation clip; existing BIN bytes stay in place (new data goes after them).
+
+    times: N non-negative, strictly increasing seconds (shared by every sampler).
+    channels: (node_index, path, values) with path "translation"/"scale" (N x 3) or "rotation"
+    (N x 4 quaternion x, y, z, w, unit length within 1e-3; stored normalized). LINEAR samplers.
+    Refuses a clip name that already exists."""
+    import array
+
+    gltf, bin_chunk = read_glb(data)
+    if bin_chunk is None:
+        raise ValueError("GLB has no BIN chunk")
+    buffers = gltf.get("buffers", [])
+    if not buffers or "uri" in buffers[0]:
+        raise ValueError("buffer 0 must be the GLB-embedded BIN buffer")
+    if any(a.get("name") == name for a in gltf.get("animations", [])):
+        raise ValueError("an animation named %r already exists" % name)
+    t = [float(x) for x in times]
+    if not t or t[0] < 0 or any(b <= a for a, b in zip(t, t[1:])):
+        raise ValueError("times must be non-negative and strictly increasing")
+    n_nodes = len(gltf.get("nodes", []))
+    widths = {"translation": 3, "scale": 3, "rotation": 4}
+    packed = []
+    for node, path, values in channels:
+        if not (0 <= int(node) < n_nodes):
+            raise ValueError("channel node %r does not exist" % node)
+        if path not in widths:
+            raise ValueError("unsupported path %r" % path)
+        rows = [list(map(float, r)) for r in values]
+        if len(rows) != len(t) or any(len(r) != widths[path] for r in rows):
+            raise ValueError("values for node %d %s must be %d x %d" % (node, path, len(t), widths[path]))
+        if path == "rotation":
+            fixed = []
+            for r in rows:
+                norm = sum(c * c for c in r) ** 0.5
+                if abs(norm - 1.0) > 1e-3:
+                    raise ValueError("rotation for node %d is not a unit quaternion" % node)
+                fixed.append([c / norm for c in r])
+            rows = fixed
+        packed.append((int(node), path, rows))
+
+    new_bin = bytearray(bin_chunk)
+    views = gltf.setdefault("bufferViews", [])
+    accs = gltf.setdefault("accessors", [])
+
+    def add_floats(flat, count, kind, bounds=None):
+        while len(new_bin) % 4:
+            new_bin.append(0)
+        arr = array.array("f", flat)
+        if sys.byteorder != "little":
+            arr.byteswap()
+        views.append({"buffer": 0, "byteOffset": len(new_bin), "byteLength": len(arr) * 4})
+        new_bin.extend(arr.tobytes())
+        acc = {"bufferView": len(views) - 1, "componentType": 5126, "count": count, "type": kind}
+        if bounds:
+            acc["min"], acc["max"] = bounds
+        accs.append(acc)
+        return len(accs) - 1
+
+    t32 = array.array("f", t)
+    t_acc = add_floats(t, len(t), "SCALAR", ([float(t32[0])], [float(t32[-1])]))
+    samplers, chans = [], []
+    for node, path, rows in packed:
+        o_acc = add_floats([c for r in rows for c in r], len(rows), "VEC4" if path == "rotation" else "VEC3")
+        samplers.append({"input": t_acc, "output": o_acc, "interpolation": "LINEAR"})
+        chans.append({"sampler": len(samplers) - 1, "target": {"node": node, "path": path}})
+    gltf.setdefault("animations", []).append({"name": name, "samplers": samplers, "channels": chans})
+    while len(new_bin) % 4:
+        new_bin.append(0)
+    buffers[0]["byteLength"] = len(new_bin)
+    return write_glb(gltf, bytes(new_bin))
+
+
 def _le(vals) -> bytes:
     import array
     c = array.array("f", vals)

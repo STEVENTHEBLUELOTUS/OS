@@ -1,0 +1,303 @@
+{
+ "Salsa_5sF5Sv_ueds_P1": {
+  "recomputed": {
+   "tier": "B",
+   "frames": 155,
+   "usable_frames": 112,
+   "peaks_found": 4,
+   "median_cycle_s": 2.2666664123535156,
+   "median_pelvis_delta_rad": 0.1759,
+   "facing_flipped": false
+  },
+  "build_record": {
+   "tier": "B",
+   "frames": 155,
+   "usable_frames": 112,
+   "peaks_found": 4,
+   "median_cycle_s": 2.2666664123535156,
+   "median_pelvis_delta_rad": 0.1759,
+   "facing_flipped": false
+  },
+  "matches": {
+   "tier": true,
+   "frames": true,
+   "usable_frames": true,
+   "peaks_found": true,
+   "median_cycle_s": true,
+   "median_pelvis_delta_rad": true,
+   "facing_flipped": true
+  },
+  "all_match": true,
+  "holdout": false,
+  "alignment_shift_bins": 0
+ },
+ "Salsa_9N-cA759yZY_P1": {
+  "recomputed": {
+   "tier": "B",
+   "frames": 186,
+   "usable_frames": 153,
+   "peaks_found": 11,
+   "median_cycle_s": 0.8666664958000183,
+   "median_pelvis_delta_rad": 0.182,
+   "facing_flipped": false
+  },
+  "build_record": {
+   "tier": "B",
+   "frames": 186,
+   "usable_frames": 153,
+   "peaks_found": 11,
+   "median_cycle_s": 0.8666664958000183,
+   "median_pelvis_delta_rad": 0.182,
+   "facing_flipped": false
+  },
+  "matches": {
+   "tier": true,
+   "frames": true,
+   "usable_frames": true,
+   "peaks_found": true,
+   "median_cycle_s": true,
+   "median_pelvis_delta_rad": true,
+   "facing_flipped": true
+  },
+  "all_match": true,
+  "holdout": false,
+  "alignment_shift_bins": 0,
+  "table_refused": "FATAL [Salsa_9N-cA759yZY_P1]: bone foot_l has no weighted frames in any bin",
+  "partial_table_excluded_joints": [
+   "ball_l"
+  ]
+ },
+ "Salsa_CQalua51A8M_P1": {
+  "recomputed": {
+   "tier": "B",
+   "frames": 193,
+   "usable_frames": 160,
+   "peaks_found": 9,
+   "median_cycle_s": 1.4999996423721313,
+   "median_pelvis_delta_rad": 0.2154,
+   "facing_flipped": false
+  },
+  "build_record": {
+   "tier": "B",
+   "frames": 193,
+   "usable_frames": 160,
+   "peaks_found": 9,
+   "median_cycle_s": 1.4999996423721313,
+   "median_pelvis_delta_rad": 0.2154,
+   "facing_flipped": false
+  },
+  "matches": {
+   "tier": true,
+   "frames": true,
+   "usable_frames": true,
+   "peaks_found": true,
+   "median_cycle_s": true,
+   "median_pelvis_delta_rad": true,
+   "facing_flipped": true
+  },
+  "all_match": true,
+  "holdout": false,
+  "alignment_shift_bins": 0
+ },
+ "Salsa_CQalua51A8M_P2": {
+  "recomputed": {
+   "tier": "B",
+   "frames": 193,
+   "usable_frames": 132,
+   "peaks_found": 12,
+   "median_cycle_s": 1.0,
+   "median_pelvis_delta_rad": 0.2106,
+   "facing_flipped": false
+  },
+  "build_record": {
+   "tier": "B",
+   "frames": 193,
+   "usable_frames": 132,
+   "peaks_found": 12,
+   "median_cycle_s": 1.0,
+   "median_pelvis_delta_rad": 0.2106,
+   "facing_flipped": false
+  },
+  "matches": {
+   "tier": true,
+   "frames": true,
+   "usable_frames": true,
+   "peaks_found": true,
+   "median_cycle_s": true,
+   "median_pelvis_delta_rad": true,
+   "facing_flipped": true
+  },
+  "all_match": true,
+  "holdout": true,
+  "alignment_shift_bins": 0,
+  "table_refused": "FATAL [Salsa_CQalua51A8M_P2]: bone foot_r has no weighted frames in any bin",
+  "partial_table_excluded_joints": [
+   "ball_r"
+  ]
+ },
+ "Salsa_VgYjOYhuKGA_P1": {
+  "recomputed": {
+   "tier": "B",
+   "frames": 330,
+   "usable_frames": 278,
+   "peaks_found": 15,
+   "median_cycle_s": 1.1666668057441711,
+   "median_pelvis_delta_rad": 0.1801,
+   "facing_flipped": false
+  },
+  "build_record": {
+   "tier": "B",
+   "frames": 330,
+   "usable_frames": 278,
+   "peaks_found": 15,
+   "median_cycle_s": 1.1666668057441711,
+   "median_pelvis_delta_rad": 0.1801,
+   "facing_flipped": false
+  },
+  "matches": {
+   "tier": true,
+   "frames": true,
+   "usable_frames": true,
+   "peaks_found": true,
+   "median_cycle_s": true,
+   "median_pelvis_delta_rad": true,
+   "facing_flipped": true
+  },
+  "all_match": true,
+  "holdout": false,
+  "alignment_shift_bins": 0,
+  "table_refused": "FATAL [Salsa_VgYjOYhuKGA_P1]: bone foot_l has no weighted frames in any bin",
+  "partial_table_excluded_joints": [
+   "ball_l",
+   "ball_r"
+  ]
+ },
+ "Salsa_sZdtybCPGqo_P1": {
+  "recomputed": {
+   "tier": "B",
+   "frames": 209,
+   "usable_frames": 135,
+   "peaks_found": 8,
+   "median_cycle_s": 1.7333333492279053,
+   "median_pelvis_delta_rad": 0.2143,
+   "facing_flipped": false
+  },
+  "build_record": {
+   "tier": "B",
+   "frames": 209,
+   "usable_frames": 135,
+   "peaks_found": 8,
+   "median_cycle_s": 1.7333333492279053,
+   "median_pelvis_delta_rad": 0.2143,
+   "facing_flipped": false
+  },
+  "matches": {
+   "tier": true,
+   "frames": true,
+   "usable_frames": true,
+   "peaks_found": true,
+   "median_cycle_s": true,
+   "median_pelvis_delta_rad": true,
+   "facing_flipped": true
+  },
+  "all_match": true,
+  "holdout": false,
+  "alignment_shift_bins": 0
+ },
+ "Salsa_sZdtybCPGqo_P2": {
+  "recomputed": {
+   "tier": "C",
+   "frames": 235,
+   "usable_frames": 158,
+   "peaks_found": 8,
+   "median_cycle_s": 1.8000001907348633,
+   "median_pelvis_delta_rad": 0.2711,
+   "facing_flipped": false
+  },
+  "build_record": {
+   "tier": "C",
+   "frames": 235,
+   "usable_frames": 158,
+   "peaks_found": 8,
+   "median_cycle_s": 1.8000001907348633,
+   "median_pelvis_delta_rad": 0.2711,
+   "facing_flipped": false
+  },
+  "matches": {
+   "tier": true,
+   "frames": true,
+   "usable_frames": true,
+   "peaks_found": true,
+   "median_cycle_s": true,
+   "median_pelvis_delta_rad": true,
+   "facing_flipped": true
+  },
+  "all_match": true,
+  "holdout": true,
+  "alignment_shift_bins": 0
+ },
+ "Salsa_sZdtybCPGqo_P4": {
+  "recomputed": {
+   "tier": "B",
+   "frames": 102,
+   "usable_frames": 78,
+   "peaks_found": 4,
+   "median_cycle_s": 2.0,
+   "median_pelvis_delta_rad": 0.1889,
+   "facing_flipped": false
+  },
+  "build_record": {
+   "tier": "B",
+   "frames": 102,
+   "usable_frames": 78,
+   "peaks_found": 4,
+   "median_cycle_s": 2.0,
+   "median_pelvis_delta_rad": 0.1889,
+   "facing_flipped": false
+  },
+  "matches": {
+   "tier": true,
+   "frames": true,
+   "usable_frames": true,
+   "peaks_found": true,
+   "median_cycle_s": true,
+   "median_pelvis_delta_rad": true,
+   "facing_flipped": true
+  },
+  "all_match": true,
+  "holdout": false,
+  "alignment_shift_bins": 0
+ },
+ "Salsa_sZdtybCPGqo_P6": {
+  "recomputed": {
+   "tier": "B",
+   "frames": 47,
+   "usable_frames": 16,
+   "peaks_found": 2,
+   "median_cycle_s": 0.9999999403953552,
+   "median_pelvis_delta_rad": 0.1529,
+   "facing_flipped": false
+  },
+  "build_record": {
+   "tier": "B",
+   "frames": 47,
+   "usable_frames": 16,
+   "peaks_found": 2,
+   "median_cycle_s": 0.9999999403953552,
+   "median_pelvis_delta_rad": 0.1529,
+   "facing_flipped": false
+  },
+  "matches": {
+   "tier": true,
+   "frames": true,
+   "usable_frames": true,
+   "peaks_found": true,
+   "median_cycle_s": true,
+   "median_pelvis_delta_rad": true,
+   "facing_flipped": true
+  },
+  "all_match": true,
+  "holdout": false,
+  "alignment_shift_bins": null
+ }
+}

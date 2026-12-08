@@ -1,6 +1,6 @@
 # Edon 3-D Labs & Studios — notes for Claude Code (and Ezra / Mifrenzi)
 
-Read `docs/evidence/v925_neural/README.md` (neural training), `docs/evidence/v924/README.md` (latest PR Flag acceptance) and `docs/REPORT_V9_1_2.md` (current state), then `docs/REPORT_V9_1_1_EZRA_EVIDENCE.md` and
+Read `docs/evidence/v926/README.md` (latest: deep ENMD training, fight lab, Mixamo retargets, sport lab), `docs/evidence/v925_neural/README.md` (neural training), `docs/evidence/v924/README.md` (PR Flag acceptance) and `docs/REPORT_V9_1_2.md` (current state), then `docs/REPORT_V9_1_1_EZRA_EVIDENCE.md` and
 `docs/handoffs/` for history. If the
 `edon-3d-studio-engineer` skill is available, use it.
 
@@ -46,6 +46,10 @@ node tools/node/fbx_probe.mjs out.fbx # three.js FBXLoader: meshes/triangles/bon
 - `edon_studio/edon_blender_tangents.py` — MikkTSpace tangents via Blender, fail-closed checks.
 - `edon_studio/acceptance/` — validators, Blender acceptance + cross-file equivalence, contact sheets
   (Cycles on CPU; EEVEE/Workbench need OpenGL), Godot, Android.
+- `edon_studio/fight_lab/` — two-character fight choreography (5 styles) with F1-F5 gates, Mixamo retarget,
+  clip export (`export_clips.py`) and Blender round trip. `edon_studio/sport_lab/` — sport clips with props.
+- `edon_studio/acceptance/screen_multipart.py` — runs the V9.2 deformation screen (needs the V9.2 QA overlay
+  folder with `edon_v92_qa.py`) on multi-part characters such as Leo.
 - `neural/` — patches and tools for the V9.2.3 suite's networks (ENMD, ENCD, Almanac). Gates are
   pre-registered before training; `enmd_v4.npz` stays the default until Steven promotes a candidate.
 - `edon_studio/tests/` — pytest suite. `edon_studio/tools/node/` — validator scripts.

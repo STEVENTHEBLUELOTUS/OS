@@ -3,14 +3,16 @@
 Run (from edon_studio/):
     blender -b --factory-startup --python-exit-code 1 --python acceptance/blender_crossfile.py -- \
         --a ORIGINAL.glb --b CANDIDATE.glb --out build/acceptance/crossfile.json \
-        [--samples 17] [--tolerance 1e-5]
+        [--samples 17] [--tolerance 1e-5] [--allow-extra-clips-in-b]
 
 Both files are imported into a fresh scene in turn. For the rest pose and for every action,
 the evaluated world-space vertex positions of each character mesh are sampled at the same
 fractional frame times, then compared vertex by vertex (meshes paired by object name, clips
 paired by action name). Importer helper objects (the bone-display Icosphere) are excluded.
 
-Fails closed: a different clip set, frame range, mesh name set or vertex count is a failure,
+Every pose bone is reset to rest before each clip (glTF: joints a clip does not animate are at rest).
+Fails closed: a different clip set (unless --allow-extra-clips-in-b, which permits clips only in B and
+lists them), frame range, mesh name set or vertex count is a failure,
 as is any sampled difference above --tolerance (metres, default 1e-5 = 0.01 mm; Blender
 evaluates skinning in float32). This is numerical equivalence in one native evaluator, not
 visual or engine certification.
@@ -34,9 +36,14 @@ REST = "__rest_pose__"
 
 def _args():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    opts = {"a": None, "b": None, "out": "crossfile.json", "samples": 17, "tolerance": 1e-5}
+    opts = {"a": None, "b": None, "out": "crossfile.json", "samples": 17, "tolerance": 1e-5,
+            "allow_extra": False}
     i = 0
     while i < len(argv):
+        if argv[i] == "--allow-extra-clips-in-b":
+            opts["allow_extra"] = True
+            i += 1
+            continue
         key = argv[i].lstrip("-")
         if key not in opts or i + 1 >= len(argv):
             raise SystemExit("unknown or incomplete argument: " + argv[i])
@@ -78,6 +85,16 @@ def _positions(depsgraph):
     return out
 
 
+def _reset_pose(arm):
+    """glTF: a joint a clip does not animate sits at its rest transform. Blender instead keeps whatever
+    the previously evaluated clip left, so reset before every clip (V9.2.6 fix)."""
+    for pb in arm.pose.bones:
+        pb.location = (0.0, 0.0, 0.0)
+        pb.rotation_mode = "QUATERNION"
+        pb.rotation_quaternion = (1.0, 0.0, 0.0, 0.0)
+        pb.scale = (1.0, 1.0, 1.0)
+
+
 def _sample_file(path, samples):
     _reset()
     _import(path)
@@ -96,6 +113,7 @@ def _sample_file(path, samples):
             track.is_solo = False
             track.mute = True
         arm.animation_data.action = None
+        _reset_pose(arm)
     scene.frame_set(0)
     depsgraph.update()
     data[REST] = [_positions(depsgraph)]
@@ -105,6 +123,7 @@ def _sample_file(path, samples):
         return info, data
     for action in bpy.data.actions:
         lo, hi = (float(x) for x in action.frame_range)
+        _reset_pose(arm)
         arm.animation_data.action = action
         frames = []
         for k in range(samples):
@@ -117,7 +136,7 @@ def _sample_file(path, samples):
     return info, data
 
 
-def compare(info_a, data_a, info_b, data_b, tolerance):
+def compare(info_a, data_a, info_b, data_b, tolerance, allow_extra=False):
     problems = []
     if info_a["armatures"] != 1 or info_b["armatures"] != 1:
         problems.append("each file must have exactly one armature (got %d and %d)"
@@ -128,9 +147,10 @@ def compare(info_a, data_a, info_b, data_b, tolerance):
     if not info_a["meshes"]:
         problems.append("no character meshes found")
     clips_a, clips_b = set(info_a["clips"]), set(info_b["clips"])
-    if clips_a != clips_b:
+    extra_b = sorted(clips_b - clips_a)
+    if clips_a - clips_b or (extra_b and not allow_extra):
         problems.append("clip sets differ: only in A %s, only in B %s"
-                        % (sorted(clips_a - clips_b), sorted(clips_b - clips_a)))
+                        % (sorted(clips_a - clips_b), extra_b))
 
     per_clip = []
     worst = 0.0
@@ -167,7 +187,8 @@ def compare(info_a, data_a, info_b, data_b, tolerance):
         worst = max(worst, clip_worst)
         per_clip.append(rec)
 
-    return {"tolerance_m": tolerance, "vertex_comparisons": comparisons,
+    return {"tolerance_m": tolerance, "vertex_comparisons": comparisons, "extra_clips_in_b": extra_b,
+            "allow_extra_clips_in_b": allow_extra,
             "max_vertex_error_m": worst, "clips_compared": len(per_clip),
             "clips_passed": sum(1 for c in per_clip if c["passed"]), "per_clip": per_clip,
             "problems": problems, "passed": not problems and bool(per_clip)}
@@ -177,7 +198,7 @@ def main():
     opts = _args()
     info_a, data_a = _sample_file(opts["a"], opts["samples"])
     info_b, data_b = _sample_file(opts["b"], opts["samples"])
-    result = compare(info_a, data_a, info_b, data_b, opts["tolerance"])
+    result = compare(info_a, data_a, info_b, data_b, opts["tolerance"], opts["allow_extra"])
     report = {"schema": SCHEMA, "blender_version": bpy.app.version_string,
               "samples_per_clip": opts["samples"], "a": info_a, "b": info_b, **result,
               "scope": "numerical evaluated-mesh equivalence in Blender; not visual or engine certification"}

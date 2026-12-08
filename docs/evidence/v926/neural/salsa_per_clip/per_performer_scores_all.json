@@ -1,0 +1,206 @@
+{
+ "schema": "edon.enmd.per_performer.1",
+ "performers": {
+  "Salsa_5sF5Sv_ueds_P1": {
+   "floor_fk_rms_m": 0.19616863744637805,
+   "excluded_joints": []
+  },
+  "Salsa_9N-cA759yZY_P1": {
+   "floor_fk_rms_m": 0.09017175862403928,
+   "excluded_joints": [
+    "ball_l"
+   ]
+  },
+  "Salsa_CQalua51A8M_P1": {
+   "floor_fk_rms_m": 0.1958000856603469,
+   "excluded_joints": []
+  },
+  "Salsa_CQalua51A8M_P2": {
+   "floor_fk_rms_m": 0.1397821971242951,
+   "excluded_joints": [
+    "ball_r"
+   ]
+  },
+  "Salsa_VgYjOYhuKGA_P1": {
+   "floor_fk_rms_m": 0.09687321499523349,
+   "excluded_joints": [
+    "ball_l",
+    "ball_r"
+   ]
+  },
+  "Salsa_sZdtybCPGqo_P1": {
+   "floor_fk_rms_m": 0.1473995478127683,
+   "excluded_joints": []
+  },
+  "Salsa_sZdtybCPGqo_P2": {
+   "floor_fk_rms_m": 0.13408953558819697,
+   "excluded_joints": []
+  },
+  "Salsa_sZdtybCPGqo_P4": {
+   "floor_fk_rms_m": 0.148115654142059,
+   "excluded_joints": []
+  }
+ },
+ "checkpoints": {
+  "edon_core/models/enmd_v4.npz": {
+   "Salsa_5sF5Sv_ueds_P1": {
+    "fk_rms_m": 0.19560963356216635
+   },
+   "Salsa_9N-cA759yZY_P1": {
+    "fk_rms_m": 0.0904338729879674
+   },
+   "Salsa_CQalua51A8M_P1": {
+    "fk_rms_m": 0.1949136072105079
+   },
+   "Salsa_CQalua51A8M_P2": {
+    "fk_rms_m": 0.1386849225002307
+   },
+   "Salsa_VgYjOYhuKGA_P1": {
+    "fk_rms_m": 0.09800479716021913
+   },
+   "Salsa_sZdtybCPGqo_P1": {
+    "fk_rms_m": 0.14619278194951593
+   },
+   "Salsa_sZdtybCPGqo_P2": {
+    "fk_rms_m": 0.1323847892077595
+   },
+   "Salsa_sZdtybCPGqo_P4": {
+    "fk_rms_m": 0.14703115419770332
+   },
+   "_salsa_fit_fk_rms_m": 0.016930235965684333,
+   "_verdicts": {
+    "performers": 8,
+    "c_strict_performers_not_worse": 8,
+    "c_floor_performers_within_floor": 6
+   }
+  },
+  "/tmp/claude-0/s/803713629754/scratchpad/salsa_recovery/../neural/runs/E2_s876001/checkpoint.npz": {
+   "Salsa_5sF5Sv_ueds_P1": {
+    "fk_rms_m": 0.19640423726721065
+   },
+   "Salsa_9N-cA759yZY_P1": {
+    "fk_rms_m": 0.09032249042533287
+   },
+   "Salsa_CQalua51A8M_P1": {
+    "fk_rms_m": 0.194930329203712
+   },
+   "Salsa_CQalua51A8M_P2": {
+    "fk_rms_m": 0.13996705288960015
+   },
+   "Salsa_VgYjOYhuKGA_P1": {
+    "fk_rms_m": 0.09746561640267991
+   },
+   "Salsa_sZdtybCPGqo_P1": {
+    "fk_rms_m": 0.14669282317147958
+   },
+   "Salsa_sZdtybCPGqo_P2": {
+    "fk_rms_m": 0.13306445478626436
+   },
+   "Salsa_sZdtybCPGqo_P4": {
+    "fk_rms_m": 0.14745228278166872
+   },
+   "_salsa_fit_fk_rms_m": 0.011775207248301623,
+   "_verdicts": {
+    "performers": 8,
+    "c_strict_performers_not_worse": 2,
+    "c_floor_performers_within_floor": 4
+   }
+  },
+  "/tmp/claude-0/s/803713629754/scratchpad/salsa_recovery/../neural/runs/E2_s924001/checkpoint.npz": {
+   "Salsa_5sF5Sv_ueds_P1": {
+    "fk_rms_m": 0.1956907920428342
+   },
+   "Salsa_9N-cA759yZY_P1": {
+    "fk_rms_m": 0.08983718004786995
+   },
+   "Salsa_CQalua51A8M_P1": {
+    "fk_rms_m": 0.19492104632407972
+   },
+   "Salsa_CQalua51A8M_P2": {
+    "fk_rms_m": 0.13916631305198832
+   },
+   "Salsa_VgYjOYhuKGA_P1": {
+    "fk_rms_m": 0.0971329990401215
+   },
+   "Salsa_sZdtybCPGqo_P1": {
+    "fk_rms_m": 0.14623363698458233
+   },
+   "Salsa_sZdtybCPGqo_P2": {
+    "fk_rms_m": 0.13296884060581313
+   },
+   "Salsa_sZdtybCPGqo_P4": {
+    "fk_rms_m": 0.14726688491469386
+   },
+   "_salsa_fit_fk_rms_m": 0.011602672674570545,
+   "_verdicts": {
+    "performers": 8,
+    "c_strict_performers_not_worse": 2,
+    "c_floor_performers_within_floor": 7
+   }
+  },
+  "/tmp/claude-0/s/803713629754/scratchpad/salsa_recovery/../neural/runs/D_s926001/checkpoint.npz": {
+   "Salsa_5sF5Sv_ueds_P1": {
+    "fk_rms_m": 0.19646367034973874
+   },
+   "Salsa_9N-cA759yZY_P1": {
+    "fk_rms_m": 0.09030308183731324
+   },
+   "Salsa_CQalua51A8M_P1": {
+    "fk_rms_m": 0.19572089380212163
+   },
+   "Salsa_CQalua51A8M_P2": {
+    "fk_rms_m": 0.14038800290508544
+   },
+   "Salsa_VgYjOYhuKGA_P1": {
+    "fk_rms_m": 0.09726835794849263
+   },
+   "Salsa_sZdtybCPGqo_P1": {
+    "fk_rms_m": 0.14743734530622685
+   },
+   "Salsa_sZdtybCPGqo_P2": {
+    "fk_rms_m": 0.13443342322657473
+   },
+   "Salsa_sZdtybCPGqo_P4": {
+    "fk_rms_m": 0.1482422511660609
+   },
+   "_salsa_fit_fk_rms_m": 0.006761722807053531,
+   "_verdicts": {
+    "performers": 8,
+    "c_strict_performers_not_worse": 2,
+    "c_floor_performers_within_floor": 1
+   }
+  },
+  "/tmp/claude-0/s/803713629754/scratchpad/salsa_recovery/../neural/runs/D_s926002/checkpoint.npz": {
+   "Salsa_5sF5Sv_ueds_P1": {
+    "fk_rms_m": 0.19646981527137888
+   },
+   "Salsa_9N-cA759yZY_P1": {
+    "fk_rms_m": 0.09036538596627017
+   },
+   "Salsa_CQalua51A8M_P1": {
+    "fk_rms_m": 0.1956579489550908
+   },
+   "Salsa_CQalua51A8M_P2": {
+    "fk_rms_m": 0.14042805584578127
+   },
+   "Salsa_VgYjOYhuKGA_P1": {
+    "fk_rms_m": 0.09709981870431995
+   },
+   "Salsa_sZdtybCPGqo_P1": {
+    "fk_rms_m": 0.14738265700477296
+   },
+   "Salsa_sZdtybCPGqo_P2": {
+    "fk_rms_m": 0.13435617640150116
+   },
+   "Salsa_sZdtybCPGqo_P4": {
+    "fk_rms_m": 0.14818901426861095
+   },
+   "_salsa_fit_fk_rms_m": 0.006787954438326016,
+   "_verdicts": {
+    "performers": 8,
+    "c_strict_performers_not_worse": 2,
+    "c_floor_performers_within_floor": 2
+   }
+  }
+ }
+}

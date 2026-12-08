@@ -1,0 +1,11 @@
+LEO_V926.glb errors 0 warnings 0
+  W UNUSED_OBJECT /meshes/0/primitives/0/attributes/TEXCOORD_0 This object may be unused.
+  W UNUSED_OBJECT /meshes/1/primitives/0/attributes/TEXCOORD_0 This object may be unused.
+  W UNUSED_OBJECT /meshes/2/primitives/0/attributes/TEXCOORD_0 This object may be unused.
+  W UNUSED_OBJECT /meshes/3/primitives/0/attributes/TEXCOORD_0 This object may be unused.
+  W UNUSED_OBJECT /meshes/4/primitives/0/attributes/TEXCOORD_0 This object may be unused.
+  W UNUSED_OBJECT /meshes/5/primitives/0/attributes/TEXCOORD_0 This object may be unused.
+  W UNUSED_OBJECT /meshes/6/primitives/0/attributes/TEXCOORD_0 This object may be unused.
+  W UNUSED_OBJECT /meshes/7/primitives/0/attributes/TEXCOORD_0 This object may be unused.
+  W UNUSED_OBJECT /meshes/8/primitives/0/attributes/TEXCOORD_0 This object may be unused.
+  W UNUSED_OBJECT /meshes/8/primitives/5/attributes/TEXCOORD_0 This object may be unused.

@@ -1,0 +1,4 @@
+PR_FLAG_V926.glb errors 0 warnings 0
+  W UNUSED_OBJECT /accessors/3 This object may be unused.
+  W UNUSED_OBJECT /accessors/4 This object may be unused.
+  W UNUSED_OBJECT /accessors/6 This object may be unused.
