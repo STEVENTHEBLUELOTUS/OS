@@ -20,6 +20,8 @@ import os
 import sys
 
 import bpy
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from acceptance_policy import blender_record_passed
 
 SCHEMA = "edon.acceptance.blender.1"
 
@@ -74,8 +76,37 @@ def _import(path):
         raise ValueError("Blender importer not used for " + ext)
 
 
+HELPER_COLLECTION = "glTF_not_exported"
+
+
+def _helper_objects():
+    """Mesh objects the importer adds that are not character geometry.
+
+    Blender's glTF importer creates an 'Icosphere' (42 vertices, 80 triangles) in the
+    'glTF_not_exported' collection and uses it as every bone's display shape."""
+    shapes = set()
+    for o in bpy.context.scene.objects:
+        if o.type == "ARMATURE" and o.pose:
+            for pb in o.pose.bones:
+                if pb.custom_shape is not None:
+                    shapes.add(pb.custom_shape.name)
+    out = []
+    for o in bpy.context.scene.objects:
+        if o.type != "MESH":
+            continue
+        reasons = []
+        if any(c.name == HELPER_COLLECTION for c in o.users_collection):
+            reasons.append("in " + HELPER_COLLECTION)
+        if o.name in shapes:
+            reasons.append("bone custom shape")
+        if reasons:
+            out.append((o, reasons))
+    return out
+
+
 def _mesh_objects():
-    return [o for o in bpy.context.scene.objects if o.type == "MESH"]
+    helpers = {o.name for o, _ in _helper_objects()}
+    return [o for o in bpy.context.scene.objects if o.type == "MESH" and o.name not in helpers]
 
 
 def _evaluated_stats(depsgraph):
@@ -99,7 +130,7 @@ def _evaluated_positions(depsgraph):
         ev = obj.evaluated_get(depsgraph)
         me = ev.to_mesh()
         try:
-            mat = obj.matrix_world
+            mat = ev.matrix_world
             for v in me.vertices:
                 w = mat @ v.co
                 pts.append((w.x, w.y, w.z))
@@ -124,19 +155,26 @@ def _play_actions(armatures, samples, errors):
             if arm.animation_data is None:
                 arm.animation_data_create()
             arm.animation_data.action = action
+            for track in arm.animation_data.nla_tracks:
+                track.is_solo = False
+                track.mute = True
             first = None
             for k in range(samples):
                 f = lo + (hi - lo) * k / (samples - 1) if samples > 1 else lo
-                scene.frame_set(int(round(f)))
+                scene.frame_set(math.floor(f), subframe=f-math.floor(f))
                 depsgraph.update()
                 pts = _evaluated_positions(depsgraph)
                 rec["frames_sampled"] += 1
                 bad = sum(1 for p in pts for c in p if not math.isfinite(c))
                 rec["nan_vertices"] += bad
+                if not pts:
+                    raise RuntimeError("no evaluated mesh vertices")
                 if first is None:
                     first = pts
                     continue
-                n = min(len(first), len(pts))
+                if len(first) != len(pts) or not pts:
+                    raise RuntimeError("evaluated vertex count changed or is empty")
+                n = len(first)
                 worst = 0.0
                 for i in range(n):
                     a, b = first[i], pts[i]
@@ -168,6 +206,15 @@ def _check_file(path, samples):
     rec["triangles"], rec["vertices"] = _evaluated_stats(depsgraph)
     armatures = [o for o in bpy.context.scene.objects if o.type == "ARMATURE"]
     rec["armatures"] = len(armatures)
+    rec["mesh_inventory"] = [{"name": o.name, "vertices": len(o.data.vertices),
+                              "triangles": sum(max(len(poly.vertices)-2, 0) for poly in o.data.polygons),
+                              "bound_armature": o.find_armature().name if o.find_armature() else None}
+                             for o in _mesh_objects()]
+    rec["importer_helper_objects"] = [
+        {"name": o.name, "vertices": len(o.data.vertices),
+         "triangles": sum(max(len(poly.vertices)-2, 0) for poly in o.data.polygons),
+         "excluded_because": reasons}
+        for o, reasons in _helper_objects()]
     rec["joints"] = max((len(a.data.bones) for a in armatures), default=0)
     rec["actions"] = _play_actions(armatures, samples, rec["errors"])
     return rec
@@ -180,7 +227,7 @@ def main():
     all_ok = True
     for path in opts["inputs"]:
         rec = _check_file(path, opts["samples"])
-        if rec["error"] or any(a["error"] for a in rec["actions"]):
+        if not blender_record_passed(rec, opts["samples"]):
             all_ok = False
         report["files"].append(rec)
         print("%s imported=%s tris=%s joints=%s actions=%d errors=%d" % (

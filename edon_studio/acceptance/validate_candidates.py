@@ -10,6 +10,7 @@ FBX probe returns a result without an error. Exit code 1 if anything fails.
 """
 
 import json
+import hashlib
 import os
 import re
 import subprocess
@@ -29,7 +30,7 @@ def check_gltf(path):
     m = GLTF_RE.search(proc.stdout)
     rec = {"path": path, "validator": "khronos-gltf", "exit_code": proc.returncode,
            "errors": None, "warnings": None, "messages": [line.strip() for line in proc.stdout.splitlines()
-                                                        if line.strip().startswith(("E ", "W "))][:20]}
+                                                        if line.strip().startswith(("E ", "W "))]}
     if m:
         rec["errors"] = int(m.group("e"))
         rec["warnings"] = int(m.group("w"))
@@ -44,8 +45,10 @@ def check_fbx(path):
     rec = {"path": path, "validator": "threejs-fbxloader", "exit_code": proc.returncode}
     try:
         data = json.loads(proc.stdout.strip().splitlines()[-1])
-        result = data.get(os.path.basename(path), {})
-    except (ValueError, IndexError):
+        result = data.get(os.path.basename(path))
+        if not isinstance(result, dict) or not result:
+            result = {"error": "missing or empty file-specific FBX result"}
+    except (ValueError, IndexError, AttributeError, TypeError):
         result = {"error": (proc.stderr or proc.stdout).strip()[-400:] or "no output"}
     rec["result"] = result
     rec["passed"] = proc.returncode == 0 and "error" not in result
@@ -60,12 +63,21 @@ def main(argv):
     report = {"schema": "edon.acceptance.validators.1", "files": [], "all_passed": True}
     for f in files:
         ext = os.path.splitext(f)[1].lower()
-        if ext in (".glb", ".gltf"):
-            rec = check_gltf(f)
-        elif ext == ".fbx":
-            rec = check_fbx(f)
+        try:
+            if ext in (".glb", ".gltf"):
+                rec = check_gltf(f)
+            elif ext == ".fbx":
+                rec = check_fbx(f)
+            else:
+                rec = {"path": f, "validator": None, "passed": False, "detail": "no validator for " + ext}
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            rec = {"path": f, "passed": False, "detail": str(exc), "status": "BLOCKED_OR_TIMEOUT"}
+        if os.path.isfile(f):
+            with open(f, "rb") as fh:
+                rec["sha256"] = hashlib.file_digest(fh, "sha256").hexdigest()
         else:
-            rec = {"path": f, "validator": None, "passed": False, "detail": "no validator for " + ext}
+            rec["passed"] = False
+        rec["command"] = ["node", os.path.join(NODE_DIR, "validate.mjs" if ext in (".glb", ".gltf") else "fbx_probe.mjs"), f] if ext in (".glb", ".gltf", ".fbx") else None
         report["files"].append(rec)
         report["all_passed"] = report["all_passed"] and rec["passed"]
         print("%s %s" % ("PASS" if rec["passed"] else "FAIL", os.path.basename(f)))

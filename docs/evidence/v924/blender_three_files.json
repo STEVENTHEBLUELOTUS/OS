@@ -1,0 +1,620 @@
+{
+ "schema": "edon.acceptance.blender.1",
+ "blender_version": "4.0.2",
+ "samples_per_clip": 17,
+ "files": [
+  {
+   "path": "SCRATCH/v922/orig/original.glb",
+   "bytes": 39530424,
+   "sha256": "870583d2ca6cfd13221ae9ed31c13fcaa12e1b0498149b51f817a98242d0463e",
+   "imported": true,
+   "error": null,
+   "triangles": 10000,
+   "vertices": 11047,
+   "joints": 36,
+   "armatures": 1,
+   "actions": [
+    {
+     "name": "_360_Power_Spin_Jump_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 72.80000305175781,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 2.9991892616265714,
+     "error": null
+    },
+    {
+     "name": "air_squat_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 44.79999542236328,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.7262123693936394,
+     "error": null
+    },
+    {
+     "name": "Alert_Quick_Turn_Right_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 67.19999694824219,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.8329944645522512,
+     "error": null
+    },
+    {
+     "name": "Alert_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 96.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.222426644616429,
+     "error": null
+    },
+    {
+     "name": "Arise_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 44.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.8284983796679175,
+     "error": null
+    },
+    {
+     "name": "Arm_Circle_Shuffle_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 232.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.1705326133875102,
+     "error": null
+    },
+    {
+     "name": "Back_Jump_inplace_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 22.399999618530273,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.2848726995610706,
+     "error": null
+    },
+    {
+     "name": "Back_Jump_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 22.399999618530273,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 2.0396272712302173,
+     "error": null
+    },
+    {
+     "name": "Backflip_and_Hooks_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 140.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.9116099586195265,
+     "error": null
+    },
+    {
+     "name": "Backflip_and_Rise_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 64.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 2.507541929584953,
+     "error": null
+    },
+    {
+     "name": "Backflip_inplace_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 51.20000457763672,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.8806045642277078,
+     "error": null
+    },
+    {
+     "name": "Backflip_Jump_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 98.39999389648438,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.6999482064574762,
+     "error": null
+    },
+    {
+     "name": "Backflip_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 51.20000457763672,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.8786862041397863,
+     "error": null
+    },
+    {
+     "name": "Backflip_Sweep_Kick_inplace_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 116.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.8319505878226403,
+     "error": null
+    },
+    {
+     "name": "Backflip_Sweep_Kick_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 116.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 2.445709897359886,
+     "error": null
+    },
+    {
+     "name": "BackLeft_run_inplace_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 19.200000762939453,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.5077326281028849,
+     "error": null
+    },
+    {
+     "name": "baseball_pitching_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 95.19999694824219,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.4980711820434731,
+     "error": null
+    },
+    {
+     "name": "Running_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 15.199999809265137,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.9627446667677844,
+     "error": null
+    },
+    {
+     "name": "Walking_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 24.799999237060547,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.6183808042647984,
+     "error": null
+    }
+   ],
+   "errors": [],
+   "mesh_inventory": [
+    {
+     "name": "Mesh_0",
+     "vertices": 11047,
+     "triangles": 10000,
+     "bound_armature": "SmartRigArmature"
+    }
+   ],
+   "importer_helper_objects": [
+    {
+     "name": "Icosphere",
+     "vertices": 42,
+     "triangles": 80,
+     "excluded_because": [
+      "in glTF_not_exported",
+      "bone custom shape"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "SCRATCH/v922/cand/EDON_V9_2_2_PR_FLAG_SOURCE_MOTION_65J_19CLIPS.glb",
+   "bytes": 39761940,
+   "sha256": "3ecde31005e3fcfd2c6dd6c859b23a6f8c1c9839f999bb25a16f942f991225db",
+   "imported": true,
+   "error": null,
+   "triangles": 10000,
+   "vertices": 11047,
+   "joints": 65,
+   "armatures": 1,
+   "actions": [
+    {
+     "name": "_360_Power_Spin_Jump_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 72.80000305175781,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 2.999187546845015,
+     "error": null
+    },
+    {
+     "name": "air_squat_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 44.79999542236328,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.7262123799822294,
+     "error": null
+    },
+    {
+     "name": "Alert_Quick_Turn_Right_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 67.19999694824219,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.8329944923500392,
+     "error": null
+    },
+    {
+     "name": "Alert_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 96.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.2224268590840929,
+     "error": null
+    },
+    {
+     "name": "Arise_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 44.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.8284984976059848,
+     "error": null
+    },
+    {
+     "name": "Arm_Circle_Shuffle_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 232.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.1705318253309605,
+     "error": null
+    },
+    {
+     "name": "Back_Jump_inplace_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 22.399999618530273,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.284872690861286,
+     "error": null
+    },
+    {
+     "name": "Back_Jump_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 22.399999618530273,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 2.0396268246522857,
+     "error": null
+    },
+    {
+     "name": "Backflip_and_Hooks_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 140.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.9116092868585446,
+     "error": null
+    },
+    {
+     "name": "Backflip_and_Rise_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 64.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 2.507541903881737,
+     "error": null
+    },
+    {
+     "name": "Backflip_inplace_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 51.20000457763672,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.880604572809755,
+     "error": null
+    },
+    {
+     "name": "Backflip_Jump_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 98.39999389648438,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.6999479480087083,
+     "error": null
+    },
+    {
+     "name": "Backflip_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 51.20000457763672,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.8786862091682923,
+     "error": null
+    },
+    {
+     "name": "Backflip_Sweep_Kick_inplace_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 116.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.8319501554822306,
+     "error": null
+    },
+    {
+     "name": "Backflip_Sweep_Kick_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 116.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 2.445710295869088,
+     "error": null
+    },
+    {
+     "name": "BackLeft_run_inplace_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 19.200000762939453,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.5077326490366806,
+     "error": null
+    },
+    {
+     "name": "baseball_pitching_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 95.19999694824219,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.4980711065846137,
+     "error": null
+    },
+    {
+     "name": "Running_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 15.199999809265137,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.9627447843226938,
+     "error": null
+    },
+    {
+     "name": "Walking_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 24.799999237060547,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.6183814688882678,
+     "error": null
+    }
+   ],
+   "errors": [],
+   "mesh_inventory": [
+    {
+     "name": "Mesh_0",
+     "vertices": 11047,
+     "triangles": 10000,
+     "bound_armature": "SmartRigArmature"
+    }
+   ],
+   "importer_helper_objects": [
+    {
+     "name": "Icosphere",
+     "vertices": 42,
+     "triangles": 80,
+     "excluded_because": [
+      "in glTF_not_exported",
+      "bone custom shape"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "SCRATCH/v923/corr/EDON_V9_2_3_PR_FLAG_CORRECTED_65J_19CLIPS.glb",
+   "bytes": 39761928,
+   "sha256": "521fc11d23e14202bdbd0581ddf495f0a16dfc23761ed12920a50715b0250398",
+   "imported": true,
+   "error": null,
+   "triangles": 10000,
+   "vertices": 11047,
+   "joints": 65,
+   "armatures": 1,
+   "actions": [
+    {
+     "name": "_360_Power_Spin_Jump_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 72.80000305175781,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 2.999187546845015,
+     "error": null
+    },
+    {
+     "name": "air_squat_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 44.79999542236328,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.7262123799822294,
+     "error": null
+    },
+    {
+     "name": "Alert_Quick_Turn_Right_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 67.19999694824219,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.8329944923500392,
+     "error": null
+    },
+    {
+     "name": "Alert_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 96.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.2224268590840929,
+     "error": null
+    },
+    {
+     "name": "Arise_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 44.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.8284984976059848,
+     "error": null
+    },
+    {
+     "name": "Arm_Circle_Shuffle_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 232.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.1705318253309605,
+     "error": null
+    },
+    {
+     "name": "Back_Jump_inplace_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 22.399999618530273,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.284872690861286,
+     "error": null
+    },
+    {
+     "name": "Back_Jump_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 22.399999618530273,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 2.0396268246522857,
+     "error": null
+    },
+    {
+     "name": "Backflip_and_Hooks_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 140.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.9116092868585446,
+     "error": null
+    },
+    {
+     "name": "Backflip_and_Rise_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 64.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 2.507541903881737,
+     "error": null
+    },
+    {
+     "name": "Backflip_inplace_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 51.20000457763672,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.880604572809755,
+     "error": null
+    },
+    {
+     "name": "Backflip_Jump_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 98.39999389648438,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.6999479480087083,
+     "error": null
+    },
+    {
+     "name": "Backflip_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 51.20000457763672,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.8786862091682923,
+     "error": null
+    },
+    {
+     "name": "Backflip_Sweep_Kick_inplace_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 116.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.8319501554822306,
+     "error": null
+    },
+    {
+     "name": "Backflip_Sweep_Kick_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 116.0,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 2.445710295869088,
+     "error": null
+    },
+    {
+     "name": "BackLeft_run_inplace_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 19.200000762939453,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.5077326490366806,
+     "error": null
+    },
+    {
+     "name": "baseball_pitching_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 95.19999694824219,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 1.4980711065846137,
+     "error": null
+    },
+    {
+     "name": "Running_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 15.199999809265137,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.9627447843226938,
+     "error": null
+    },
+    {
+     "name": "Walking_SmartRigArmature",
+     "frame_start": 0.0,
+     "frame_end": 24.799999237060547,
+     "frames_sampled": 17,
+     "nan_vertices": 0,
+     "max_displacement_m": 0.6183814688882678,
+     "error": null
+    }
+   ],
+   "errors": [],
+   "mesh_inventory": [
+    {
+     "name": "Mesh_0",
+     "vertices": 11047,
+     "triangles": 10000,
+     "bound_armature": "SmartRigArmature"
+    }
+   ],
+   "importer_helper_objects": [
+    {
+     "name": "Icosphere",
+     "vertices": 42,
+     "triangles": 80,
+     "excluded_because": [
+      "in glTF_not_exported",
+      "bone custom shape"
+     ]
+    }
+   ]
+  }
+ ],
+ "all_passed": true
+}

@@ -12,11 +12,16 @@ const SCHEMA := "edon.acceptance.godot.1"
 
 func _init() -> void:
 	var args := _parse_args(OS.get_cmdline_user_args())
+	if args["inputs"].is_empty():
+		push_error("no input files")
+		quit(2)
+		return
 	var report := {
 		"schema": SCHEMA,
 		"godot_version": Engine.get_version_info().get("string", "unknown"),
 		"files": [],
 		"all_passed": true,
+		"scope": "runtime GLTFDocument load and inventory only; not animation playback or visual acceptance",
 	}
 	for path in args["inputs"]:
 		var rec := _check_file(path)

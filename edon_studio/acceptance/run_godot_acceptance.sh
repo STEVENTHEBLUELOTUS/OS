@@ -13,6 +13,7 @@ shift 3
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ABS_OUT="$(mkdir -p "$(dirname "$OUT")" && cd "$(dirname "$OUT")" && pwd)/$(basename "$OUT")"
+[ ! -e "$ABS_OUT" ] || { echo "refusing existing report" >&2; exit 2; }
 ABS_INPUTS=()
 for f in "$@"; do ABS_INPUTS+=("$(cd "$(dirname "$f")" && pwd)/$(basename "$f")"); done
 
@@ -27,7 +28,7 @@ echo "godot import exit code: $IMPORT_RC"
 LOAD_RC=$?
 echo "godot load exit code: $LOAD_RC"
 
-if [ "$IMPORT_RC" -ne 0 ] || [ "$LOAD_RC" -ne 0 ]; then
+if [ "$IMPORT_RC" -ne 0 ] || [ "$LOAD_RC" -ne 0 ] || [ ! -s "$ABS_OUT" ]; then
     echo "FAILED: see $(dirname "$ABS_OUT")/godot_import.log and godot_load.log"
     exit 1
 fi

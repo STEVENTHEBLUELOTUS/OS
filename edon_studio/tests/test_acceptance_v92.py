@@ -83,3 +83,32 @@ def test_unknown_extension_fails_rather_than_passes(tmp_path):
     f = tmp_path / "x.3mf"
     f.write_bytes(b"x")
     assert vc.main([str(tmp_path / "r.json"), str(f)]) == 1
+
+
+def test_blender_policy_rejects_nonfinite_and_empty_actions():
+    from acceptance_policy import blender_record_passed
+    rec={"imported":True,"armatures":1,"joints":65,"vertices":11047,"actions":[{"frames_sampled":9,"nan_vertices":0,"max_displacement_m":0.4}]}
+    assert blender_record_passed(rec,9)
+    rec["actions"][0]["nan_vertices"]=1
+    assert not blender_record_passed(rec,9)
+    rec["actions"][0]["nan_vertices"]=0
+    rec["actions"][0]["max_displacement_m"]=float("inf")
+    assert not blender_record_passed(rec,9)
+    rec["actions"]=[]
+    assert not blender_record_passed(rec,9)
+
+def test_blender_policy_rejects_incomplete_sample_count():
+    from acceptance_policy import blender_record_passed
+    rec={"imported":True,"armatures":1,"joints":65,"vertices":10,"actions":[{"frames_sampled":8,"nan_vertices":0,"max_displacement_m":0.1}]}
+    assert not blender_record_passed(rec,9)
+
+def test_missing_fbx_result_fails(monkeypatch):
+    class Done:
+        returncode=0
+        stdout='{}'
+        stderr=''
+    monkeypatch.setattr(vc, '_run', lambda cmd: Done())
+    assert not vc.check_fbx('missing.fbx')['passed']
+
+def test_short_framestats_rows_do_not_crash():
+    assert aft.parse_framestats('---PROFILEDATA---\nIntendedVsync,FrameCompleted,Flags\n100,200\n---PROFILEDATA---')==[]

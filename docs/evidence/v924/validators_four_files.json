@@ -1,0 +1,84 @@
+{
+ "schema": "edon.acceptance.validators.1",
+ "files": [
+  {
+   "path": "SCRATCH/v922/orig/original.glb",
+   "validator": "khronos-gltf",
+   "exit_code": 0,
+   "errors": 0,
+   "warnings": 2,
+   "messages": [
+    "W MESH_PRIMITIVE_GENERATED_TANGENT_SPACE /meshes/0/primitives/0/material Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+    "W NODE_SKINNED_MESH_NON_ROOT /nodes/36 Node with a skinned mesh is not root. Parent transforms will not affect a skinned mesh."
+   ],
+   "passed": false,
+   "sha256": "870583d2ca6cfd13221ae9ed31c13fcaa12e1b0498149b51f817a98242d0463e",
+   "command": [
+    "node",
+    "/home/user/OS/edon_studio/tools/node/validate.mjs",
+    "SCRATCH/v922/orig/original.glb"
+   ]
+  },
+  {
+   "path": "SCRATCH/v923/corr/EDON_V9_2_3_PR_FLAG_CORRECTED_65J_19CLIPS.glb",
+   "validator": "khronos-gltf",
+   "exit_code": 0,
+   "errors": 0,
+   "warnings": 2,
+   "messages": [
+    "W MESH_PRIMITIVE_GENERATED_TANGENT_SPACE /meshes/0/primitives/0/material Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+    "W NODE_SKINNED_MESH_NON_ROOT /nodes/32 Node with a skinned mesh is not root. Parent transforms will not affect a skinned mesh.",
+    "W UNUSED_OBJECT /accessors/3 This object may be unused.",
+    "W UNUSED_OBJECT /accessors/4 This object may be unused.",
+    "W UNUSED_OBJECT /accessors/6 This object may be unused."
+   ],
+   "passed": false,
+   "sha256": "521fc11d23e14202bdbd0581ddf495f0a16dfc23761ed12920a50715b0250398",
+   "command": [
+    "node",
+    "/home/user/OS/edon_studio/tools/node/validate.mjs",
+    "SCRATCH/v923/corr/EDON_V9_2_3_PR_FLAG_CORRECTED_65J_19CLIPS.glb"
+   ]
+  },
+  {
+   "path": "SCRATCH/v924/EDON_V9_2_4_PR_FLAG_ROOTED_65J_19CLIPS.glb",
+   "validator": "khronos-gltf",
+   "exit_code": 0,
+   "errors": 0,
+   "warnings": 1,
+   "messages": [
+    "W MESH_PRIMITIVE_GENERATED_TANGENT_SPACE /meshes/0/primitives/0/material Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+    "W UNUSED_OBJECT /accessors/3 This object may be unused.",
+    "W UNUSED_OBJECT /accessors/4 This object may be unused.",
+    "W UNUSED_OBJECT /accessors/6 This object may be unused."
+   ],
+   "passed": false,
+   "sha256": "6cc7889f84f263bf203c79ebe4eecdfbddd82e3f37b6f1111d6bc7007f453839",
+   "command": [
+    "node",
+    "/home/user/OS/edon_studio/tools/node/validate.mjs",
+    "SCRATCH/v924/EDON_V9_2_4_PR_FLAG_ROOTED_65J_19CLIPS.glb"
+   ]
+  },
+  {
+   "path": "SCRATCH/v924/EDON_V9_2_4_PR_FLAG_TANGENTS_65J_19CLIPS.glb",
+   "validator": "khronos-gltf",
+   "exit_code": 0,
+   "errors": 0,
+   "warnings": 0,
+   "messages": [
+    "W UNUSED_OBJECT /accessors/3 This object may be unused.",
+    "W UNUSED_OBJECT /accessors/4 This object may be unused.",
+    "W UNUSED_OBJECT /accessors/6 This object may be unused."
+   ],
+   "passed": true,
+   "sha256": "1db193e6fef5c9f061938fd8898e2480c951c5be925c5f90359af2e269cd1258",
+   "command": [
+    "node",
+    "/home/user/OS/edon_studio/tools/node/validate.mjs",
+    "SCRATCH/v924/EDON_V9_2_4_PR_FLAG_TANGENTS_65J_19CLIPS.glb"
+   ]
+  }
+ ],
+ "all_passed": false
+}

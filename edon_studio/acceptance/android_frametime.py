@@ -74,7 +74,7 @@ def parse_framestats(text):
     frames = []
     for row in body[1:]:
         cells = row.split(",")
-        if len(cells) <= max(i_vs, i_done):
+        if len(cells) <= max(i_vs, i_done, i_flags if i_flags is not None else 0):
             continue
         try:
             vs = int(cells[i_vs])
@@ -104,6 +104,7 @@ def summarize(frames, jank_ms):
         "frames": len(times),
         "p50_ms": percentile(times, 50),
         "p90_ms": percentile(times, 90),
+        "p95_ms": percentile(times, 95),
         "p99_ms": percentile(times, 99),
         "max_ms": times[-1] if times else None,
         "jank_threshold_ms": jank_ms,
@@ -164,6 +165,8 @@ def main(argv=None):
         "device": props,
         "seconds_recorded": args.seconds,
         "frame_summary": summarize(frames, args.jank_ms),
+        "measurement_scope": "Android gfxinfo window timing; not proof of Godot GPU/render frame time. Correlate with engine probe and thermal capture.",
+        "device_certified": False,
         "total_pss_kb": parse_meminfo_total_pss_kb(meminfo),
     }
     if not frames:

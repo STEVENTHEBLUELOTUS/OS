@@ -1,6 +1,6 @@
 # Edon 3-D Labs & Studios — notes for Claude Code (and Ezra / Mifrenzi)
 
-Read `docs/REPORT_V9_1_2.md` first (current state), then `docs/REPORT_V9_1_1_EZRA_EVIDENCE.md` and
+Read `docs/evidence/v924/README.md` (latest PR Flag acceptance) and `docs/REPORT_V9_1_2.md` (current state), then `docs/REPORT_V9_1_1_EZRA_EVIDENCE.md` and
 `docs/handoffs/` for history. If the
 `edon-3d-studio-engineer` skill is available, use it.
 
@@ -42,6 +42,9 @@ node tools/node/fbx_probe.mjs out.fbx # three.js FBXLoader: meshes/triangles/bon
 - `edon_studio/edon_mesh_convert.py` — 3MF parser (mm, Z-up -> m, Y-up) and OBJ/GLB/FBX writers.
 - `edon_studio/edon_3d_studio_packager.py` — manifest, plans (plan_only), HUD + streaming server, pack.
 - `edon_studio/edon_studio_runner.py` + `run_edon.sh` — the short-command CLI.
+- `edon_studio/edon_gltf_fix.py` — neutral GLB fixes (reroot skinned meshes, append TANGENT); BIN bytes kept.
+- `edon_studio/edon_blender_tangents.py` — MikkTSpace tangents via Blender, fail-closed checks.
+- `edon_studio/acceptance/` — validators, Blender acceptance + cross-file equivalence, Godot, Android.
 - `edon_studio/tests/` — pytest suite. `edon_studio/tools/node/` — validator scripts.
 - Never commit the on-device `audit_report.json` / `AUDIT_SUMMARY.md` v1 files: they list key-file names.
 
