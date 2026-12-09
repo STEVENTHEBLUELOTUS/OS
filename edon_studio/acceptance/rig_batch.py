@@ -29,8 +29,12 @@ def one(tpl, static, out_dir, qa, markers_dir=None):
     row = {"id": cid, "static": static}
     mk = os.path.join(markers_dir, f"{cid}.json") if markers_dir else None
     mk_args = ["--markers", mk] if mk and os.path.exists(mk) else []
+    allow = []
     if mk_args:
         row["markers"] = mk
+        allow = json.load(open(mk)).get("heat_allow_missing", [])
+    heat_extra = ["--allow-missing", ",".join(allow)] if allow else []
+    fit_extra = ["--heat-allow-missing", ",".join(allow)] if allow else []
     t0 = time.time()
     pre, npz = f"{out_dir}/{cid}_pre.glb", f"{out_dir}/{cid}_heat.npz"
     final, rep = f"{out_dir}/{cid}_UAL65.glb", f"{out_dir}/{cid}_UAL65.json"
@@ -44,11 +48,11 @@ def one(tpl, static, out_dir, qa, markers_dir=None):
                 row["error"] = "fit: " + (se.strip().splitlines() or ["?"])[-1]
                 return row
             code, so, se = run(["blender", "-b", "--factory-startup", "--python", f"{HERE}/blender_heat_weights.py",
-                                "--", pre, npz], 3600)
+                                "--", pre, npz] + heat_extra, 3600)
             heat = npz if code == 0 and os.path.exists(npz) else None
             row["heat"] = [ln for ln in so.splitlines() if ln.startswith("HEAT")]
         args = [sys.executable, "-I", "edon_fit_rig.py", tpl, static, final, "--name", f"C_{cid}",
-                "--report", rep, "--png", f"{out_dir}/{cid}_skel.png"] + (["--heat", heat] if heat else []) + mk_args
+                "--report", rep, "--png", f"{out_dir}/{cid}_skel.png"] + (["--heat", heat] if heat else []) + mk_args + fit_extra
         code, so, se = run(args, 3600)
         if code:
             row["error"] = "final: " + (se.strip().splitlines() or ["?"])[-1]

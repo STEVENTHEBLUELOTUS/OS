@@ -20,6 +20,8 @@ argv = sys.argv[sys.argv.index("--") + 1:]
 src, out = argv[0], argv[1]
 voxel = float(argv[argv.index("--voxel") + 1]) if "--voxel" in argv else 0.01
 keep_largest = "--keep-largest" in argv     # drop floating islands of the voxel proxy (they can make the solve fail)
+# bones a character may leave empty, e.g. a hand modelled fused to the thigh: it should follow the leg
+allow_missing = set(argv[argv.index("--allow-missing") + 1].split(",")) if "--allow-missing" in argv else set()
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=src)
@@ -101,7 +103,7 @@ for vox, keep in tries:
     proxy, empty = make_proxy(vox, keep)
     print("HEAT try voxel %.4f keep_largest %s -> empty groups %d, proxy vertices %d"
           % (vox, keep, len(empty), len(proxy.data.vertices)))
-    missing = [b for b in MAJOR if b in empty]
+    missing = [b for b in MAJOR if b in empty and b not in allow_missing]
     if not missing:
         used_try = (vox, keep)
         break

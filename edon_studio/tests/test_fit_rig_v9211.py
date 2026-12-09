@@ -416,3 +416,32 @@ def test_low_poly_hands_become_rigid_and_detailed_hands_keep_fingers():
     rig2, rep2, _ = fr.build(glb, TPL_BYTES, smooth=2, tpl=TPL, rigid_hands_below=0)
     _, _, _, D2 = _skin(rig2)
     assert rep2["rigid_hands"] == [] and D2[:, fingers].max() > 0.5
+
+
+def test_shoes_are_rigid_with_no_toe_bend():
+    # a toe bend stretched Leo's sneaker soles in every kick; sneakers and boots do not bend at the ball
+    glb, truth, bones, P, F = _static()
+    rig, rep, (P2, F2, G, _) = fr.build(glb, TPL_BYTES, smooth=2, tpl=TPL)
+    _, _, _, D = _skin(rig)
+    for s in ("l", "r"):
+        assert D[:, TPL.k[f"ball_{s}"]].max() == 0 and D[:, TPL.k[f"ball_leaf_{s}"]].max() == 0
+    H = np.ptp(P[:, 1])
+    ankle = G[TPL.k["foot_l"], :3, 3]
+    shoe = (bones == "foot_l") & (P[:, 1] < ankle[1] - 0.03 * H)    # below the ankle blend
+    assert D[shoe, TPL.k["foot_l"]].min() > 0.95                   # the shoe moves as one piece
+
+
+def test_a_fused_hand_may_be_allowed_to_stay_empty(tmp_path):
+    # a hand modelled fused to the thigh gets no heat weight of its own (it should follow the leg); the whole
+    # solve must not be thrown away for it when the character's markers allow it
+    glb, truth, bones, P, F = _static()
+    base, _, _ = fr.build(glb, TPL_BYTES, smooth=6, tpl=TPL)
+    _, _, _, D = _skin(base)
+    D[:, TPL.k["thigh_r"]] += D[:, TPL.k["hand_r"]]
+    D[:, TPL.k["hand_r"]] = 0
+    npz = tmp_path / "fused.npz"
+    np.savez(npz, positions=P, weights=D.astype(np.float32), names=np.array(TPL.names), empty=np.array(["hand_r"]))
+    _, rep_strict, _ = fr.build(glb, TPL_BYTES, smooth=6, tpl=TPL, heat=str(npz))
+    _, rep_allow, _ = fr.build(glb, TPL_BYTES, smooth=6, tpl=TPL, heat=str(npz), heat_allow_missing=("hand_r",))
+    assert "bone heat failed" in rep_strict["weight_source"]
+    assert rep_allow["weight_source"] == "bone_heat_voxel_proxy"

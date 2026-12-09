@@ -20,6 +20,7 @@ What this does instead (geometry is never changed or decimated; only a skin and 
 
 CLI: python3 -I edon_fit_rig.py TEMPLATE.glb STATIC.glb OUT.glb [--report R.json] [--png P.png]
      [--smooth N|auto] [--heat HEAT.npz] [--heat-smooth N|auto] [--markers ARMS.json] [--name NAME]
+     [--heat-allow-missing bone,bone]   (bones a character may leave empty, e.g. a hand fused to the thigh)
 Needs NumPy and SciPy (KD-tree, sparse matrices, morphology).
 """
 import json
@@ -959,7 +960,11 @@ MAJOR_BONES = ["pelvis", "spine_01", "spine_02", "spine_03", "neck_01", "Head"] 
 # Widths measured on Leo's kick/crouch frames (knee: 4.5% halves kick collapse vs none and costs no screen clip;
 # 3.2% collapsed least but flagged 3 deep-crouch clips) and the deformation screen (ankle/toe narrower than
 # 2.5%/1.5% stretched the shoe collar in ordinary walking: Blue Outfit 40 -> 35 of 43 clips).
-HINGES = (("thigh", "calf", "foot", 0.045), ("calf", "foot", "ball", 0.025), ("foot", "ball", "ball_leaf", 0.015),
+# Shoes are rigid (toe weight folded into the foot, see rigid_shoes), so there is no toe hinge. An optional 5th
+# value moves a blend centre along the limb (+ toward the child): moving the ankle blend 3% of height into the
+# shoe scored better on the screen (Leo 36 -> 40 of 47) but visibly folded the shoe upper with the shin, and 2%
+# above the joint dragged the trouser cuff onto the instep, so the ankle blend stays centred on the joint.
+HINGES = (("thigh", "calf", "foot", 0.045), ("calf", "foot", "ball", 0.025),
           ("upperarm", "lowerarm", "hand", 0.016))
 
 
@@ -973,7 +978,9 @@ def hinge_blend(D, P, G, tpl, H, hinges=None):
     and all-child below. Other bones' weights are untouched. Only vertices within 0.12*H of the joint and
     already carrying weight on those two bones change."""
     pos = G[:, :3, 3]
-    for a, b, c, w in (HINGES if hinges is None else hinges):
+    for hinge in (HINGES if hinges is None else hinges):
+        a, b, c, w = hinge[:4]
+        shift = hinge[4] if len(hinge) > 4 else 0.0     # blend centre moved along the limb (fraction of H)
         for side in LIMB_SIDES:
             ka, kb, kc = (tpl.k[f"{x}_{side}"] for x in (a, b, c))
             j = pos[kb]
@@ -983,7 +990,7 @@ def hinge_blend(D, P, G, tpl, H, hinges=None):
             ax /= np.linalg.norm(ax)
             m = D[:, ka] + D[:, kb]
             near = (m > 1e-6) & (np.linalg.norm(P - j, axis=1) < 0.12 * H)
-            sv = (P[near] - j) @ ax
+            sv = (P[near] - j) @ ax - shift * H
             x = np.clip(0.5 + sv / (2 * w * H), 0, 1)
             child = m[near] * x * x * (3 - 2 * x)
             D[near, kb] = child.astype(D.dtype)
@@ -992,6 +999,17 @@ def hinge_blend(D, P, G, tpl, H, hinges=None):
 
 
 FINGER_PARTS = ("index", "middle", "ring", "pinky", "thumb")
+
+
+def rigid_shoes(D, tpl):
+    """Fold toe (ball, ball_leaf) weight into the foot bone: sneakers and boots do not bend at the ball, and
+    a toe bend stretched Leo's shoe soles in every kick."""
+    for side in LIMB_SIDES:
+        fk = tpl.k[f"foot_{side}"]
+        for n in (f"ball_{side}", f"ball_leaf_{side}"):
+            D[:, fk] += D[:, tpl.k[n]]
+            D[:, tpl.k[n]] = 0
+    return D
 
 
 def rigid_low_poly_hands(D, tpl, below=3000):
@@ -1022,7 +1040,8 @@ def auto_smooth_iterations(P, F, H, radius_frac=0.013):
 
 
 def build(static_glb: bytes, template_glb: bytes, name="EdonFittedRig", smooth=2, tpl=None, heat=None,
-          heat_smooth="auto", heat_mix=0.0, markers=None, hinges=True, arm_fade=True, rigid_hands_below=3000):
+          heat_smooth="auto", heat_mix=0.0, markers=None, hinges=True, arm_fade=True, rigid_hands_below=3000,
+          shoes_rigid=True, heat_allow_missing=()):
     """Return (rigged GLB bytes, report). The source mesh bytes are kept; skin and clips appended.
 
     smooth: smoothing passes for the template-transfer weights ("auto" = resolution-aware).
@@ -1043,7 +1062,7 @@ def build(static_glb: bytes, template_glb: bytes, name="EdonFittedRig", smooth=2
     if heat is not None:
         Dh = external_weights(heat, P, tpl.names)
         heat_unweighted = int((Dh.sum(1) <= 1e-6).sum())
-        missing = [b for b in MAJOR_BONES if b in tpl.k and Dh[:, tpl.k[b]].max() <= 1e-6]
+        missing = [b for b in MAJOR_BONES if b in tpl.k and b not in heat_allow_missing and Dh[:, tpl.k[b]].max() <= 1e-6]
         if heat_unweighted > 0.5 * len(P) or missing:   # Blender's heat solve failed (fully or partly)
             weight_source = "template_transfer (bone heat failed%s)" % (": no " + ",".join(missing) if missing else "")
             Dh, heat = None, None
@@ -1071,6 +1090,8 @@ def build(static_glb: bytes, template_glb: bytes, name="EdonFittedRig", smooth=2
     if hinges:
         D = hinge_blend(D, P, G, tpl, lm["height"])
     D, rigid_hands = rigid_low_poly_hands(D, tpl, rigid_hands_below)
+    if shoes_rigid:
+        D = rigid_shoes(D, tpl)
     J, W = top4(D)
     s = retarget_translations(tpl, t_new, lm["scale_k"])
 
@@ -1236,7 +1257,8 @@ def main(argv):
     data, rep, (P, F, G, tpl) = build(open(src, "rb").read(), open(tpl_path, "rb").read(),
                                       name=opt("--name", "EdonFittedRig"), smooth=sm if sm == "auto" else int(sm),
                                       heat=opt("--heat"), heat_smooth=hs if hs == "auto" else int(hs),
-                                      markers=json.load(open(opt("--markers"))) if opt("--markers") else None)
+                                      markers=json.load(open(opt("--markers"))) if opt("--markers") else None,
+                                      heat_allow_missing=tuple(opt("--heat-allow-missing", "").split(",")) if opt("--heat-allow-missing") else ())
     with open(out, "wb") as f:
         f.write(data)
     if opt("--report"):
