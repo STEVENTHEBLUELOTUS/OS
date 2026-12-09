@@ -441,7 +441,10 @@ def test_a_fused_hand_may_be_allowed_to_stay_empty(tmp_path):
     D[:, TPL.k["hand_r"]] = 0
     npz = tmp_path / "fused.npz"
     np.savez(npz, positions=P, weights=D.astype(np.float32), names=np.array(TPL.names), empty=np.array(["hand_r"]))
-    _, rep_strict, _ = fr.build(glb, TPL_BYTES, smooth=6, tpl=TPL, heat=str(npz))
-    _, rep_allow, _ = fr.build(glb, TPL_BYTES, smooth=6, tpl=TPL, heat=str(npz), heat_allow_missing=("hand_r",))
+    # the synthetic figure has no clavicle region and its source rig has rigid shoes (no toe weight)
+    synthetic_gaps = ("clavicle_l", "clavicle_r", "ball_l", "ball_r")
+    _, rep_strict, _ = fr.build(glb, TPL_BYTES, smooth=6, tpl=TPL, heat=str(npz), heat_allow_missing=synthetic_gaps)
+    _, rep_allow, _ = fr.build(glb, TPL_BYTES, smooth=6, tpl=TPL, heat=str(npz),
+                               heat_allow_missing=synthetic_gaps + ("hand_r",))
     assert "bone heat failed" in rep_strict["weight_source"]
     assert rep_allow["weight_source"] == "bone_heat_voxel_proxy"
