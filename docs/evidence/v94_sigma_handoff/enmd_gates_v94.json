@@ -1,0 +1,103 @@
+{
+ "baseline": "edon_core/models/enmd_v4.npz",
+ "v4_g2v_held_out_m": 0.1527128962064683,
+ "floor_m": 0.15633284469793854,
+ "candidates": {
+  "R_s876001": {
+   "gates": {
+    "G2v_held_out_below_v4": false,
+    "G3_stress_all_pass": true,
+    "G4_penetration_within_1mm": false,
+    "G5s_mean_synthetic_fk_below_v4": true,
+    "G6s_no_synthetic_action_5pct_worse": false,
+    "G7_foot_speed_error_le_v4": true,
+    "G8_jerk_le_1p10_v4": false
+   },
+   "all_pass": false,
+   "values": {
+    "held_out_mm": 156.85,
+    "max_pen_mm": 17.1,
+    "v4_max_pen_mm": 15.8,
+    "mean_syn_fk_mm": 27.35,
+    "v4_mean_syn_fk_mm": 27.45,
+    "worst_syn_ratio": 1.161,
+    "foot_err": 0.6311,
+    "v4_foot_err": 0.6575,
+    "jerk": 898.7,
+    "v4_jerk": 394.9
+   }
+  },
+  "R_s924001": {
+   "gates": {
+    "G2v_held_out_below_v4": false,
+    "G3_stress_all_pass": true,
+    "G4_penetration_within_1mm": true,
+    "G5s_mean_synthetic_fk_below_v4": false,
+    "G6s_no_synthetic_action_5pct_worse": false,
+    "G7_foot_speed_error_le_v4": false,
+    "G8_jerk_le_1p10_v4": false
+   },
+   "all_pass": false,
+   "values": {
+    "held_out_mm": 156.56,
+    "max_pen_mm": 11.9,
+    "v4_max_pen_mm": 15.8,
+    "mean_syn_fk_mm": 27.58,
+    "v4_mean_syn_fk_mm": 27.45,
+    "worst_syn_ratio": 1.134,
+    "foot_err": 0.6626,
+    "v4_foot_err": 0.6575,
+    "jerk": 795.1,
+    "v4_jerk": 394.9
+   }
+  },
+  "E2_s876001": {
+   "gates": {
+    "G2v_held_out_below_v4": false,
+    "G3_stress_all_pass": true,
+    "G4_penetration_within_1mm": true,
+    "G5s_mean_synthetic_fk_below_v4": true,
+    "G6s_no_synthetic_action_5pct_worse": true,
+    "G7_foot_speed_error_le_v4": true,
+    "G8_jerk_le_1p10_v4": false
+   },
+   "all_pass": false,
+   "values": {
+    "held_out_mm": 157.31,
+    "max_pen_mm": 16.7,
+    "v4_max_pen_mm": 15.8,
+    "mean_syn_fk_mm": 9.12,
+    "v4_mean_syn_fk_mm": 27.45,
+    "worst_syn_ratio": 0.618,
+    "foot_err": 0.0929,
+    "v4_foot_err": 0.6575,
+    "jerk": 882.5,
+    "v4_jerk": 394.9
+   }
+  },
+  "E2_s924001": {
+   "gates": {
+    "G2v_held_out_below_v4": false,
+    "G3_stress_all_pass": true,
+    "G4_penetration_within_1mm": true,
+    "G5s_mean_synthetic_fk_below_v4": true,
+    "G6s_no_synthetic_action_5pct_worse": true,
+    "G7_foot_speed_error_le_v4": true,
+    "G8_jerk_le_1p10_v4": false
+   },
+   "all_pass": false,
+   "values": {
+    "held_out_mm": 156.77,
+    "max_pen_mm": 14.5,
+    "v4_max_pen_mm": 15.8,
+    "mean_syn_fk_mm": 9.15,
+    "v4_mean_syn_fk_mm": 27.45,
+    "worst_syn_ratio": 0.652,
+    "foot_err": 0.0817,
+    "v4_foot_err": 0.6575,
+    "jerk": 947.9,
+    "v4_jerk": 394.9
+   }
+  }
+ }
+}

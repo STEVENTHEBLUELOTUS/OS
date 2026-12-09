@@ -1,0 +1,96 @@
+{
+ "base_fit_flagged": 5,
+ "base_fit_excess": 0.599,
+ "base_all_flagged": 5,
+ "zone_seed_vertices": 48252,
+ "trials": [
+  {
+   "ring": 0,
+   "lam": 0.25,
+   "iters": 1,
+   "zone": 48252,
+   "fit_flagged": 5,
+   "fit_excess": 0.6003,
+   "all_flagged": 5,
+   "regressions": []
+  },
+  {
+   "ring": 0,
+   "lam": 0.25,
+   "iters": 2,
+   "zone": 48252,
+   "fit_flagged": 5,
+   "fit_excess": 0.6087,
+   "all_flagged": 5,
+   "regressions": []
+  },
+  {
+   "ring": 0,
+   "lam": 0.5,
+   "iters": 1,
+   "zone": 48252,
+   "fit_flagged": 5,
+   "fit_excess": 0.6144,
+   "all_flagged": 5,
+   "regressions": []
+  },
+  {
+   "ring": 0,
+   "lam": 0.5,
+   "iters": 2,
+   "zone": 48252,
+   "fit_flagged": 5,
+   "fit_excess": 0.6371,
+   "all_flagged": 5,
+   "regressions": []
+  },
+  {
+   "ring": 1,
+   "lam": 0.25,
+   "iters": 1,
+   "zone": 82334,
+   "fit_flagged": 5,
+   "fit_excess": 0.6068,
+   "all_flagged": 5,
+   "regressions": []
+  },
+  {
+   "ring": 1,
+   "lam": 0.25,
+   "iters": 2,
+   "zone": 82334,
+   "fit_flagged": 5,
+   "fit_excess": 0.6192,
+   "all_flagged": 5,
+   "regressions": []
+  },
+  {
+   "ring": 1,
+   "lam": 0.5,
+   "iters": 1,
+   "zone": 82334,
+   "fit_flagged": 5,
+   "fit_excess": 0.6295,
+   "all_flagged": 5,
+   "regressions": []
+  },
+  {
+   "ring": 1,
+   "lam": 0.5,
+   "iters": 2,
+   "zone": 82334,
+   "fit_flagged": 5,
+   "fit_excess": 0.6604,
+   "all_flagged": 5,
+   "regressions": []
+  }
+ ],
+ "fit_clips": [
+  "Roll",
+  "Mixamo_Drop_Kick",
+  "Mixamo_Flying_Knee_Punch_Combo",
+  "Mixamo_Golf_Pre_Putt",
+  "Mixamo_Jump"
+ ],
+ "locked_vertices": 71299
+}

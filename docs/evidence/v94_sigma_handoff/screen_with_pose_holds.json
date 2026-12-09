@@ -1,0 +1,1071 @@
+{
+ "00ede9e9_UAL65": {
+  "counts": {
+   "SCREEN_PASS": 43,
+   "FLAGGED": 0,
+   "ERROR": 0
+  },
+  "pose_holds": {
+   "allowlist": "pose_holds.json",
+   "verified_constant": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "listed_but_moving": [],
+   "static_names_given_to_auditor": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "holds_passing": 4
+  },
+  "flagged": []
+ },
+ "0a646a6c_UAL65": {
+  "counts": {
+   "SCREEN_PASS": 43,
+   "FLAGGED": 0,
+   "ERROR": 0
+  },
+  "pose_holds": {
+   "allowlist": "pose_holds.json",
+   "verified_constant": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "listed_but_moving": [],
+   "static_names_given_to_auditor": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "holds_passing": 4
+  },
+  "flagged": []
+ },
+ "0e946acf_UAL65": {
+  "counts": {
+   "SCREEN_PASS": 43,
+   "FLAGGED": 0,
+   "ERROR": 0
+  },
+  "pose_holds": {
+   "allowlist": "pose_holds.json",
+   "verified_constant": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "listed_but_moving": [],
+   "static_names_given_to_auditor": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "holds_passing": 4
+  },
+  "flagged": []
+ },
+ "0f91004e_UAL65": {
+  "counts": {
+   "SCREEN_PASS": 42,
+   "FLAGGED": 1,
+   "ERROR": 0
+  },
+  "pose_holds": {
+   "allowlist": "pose_holds.json",
+   "verified_constant": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "listed_but_moving": [],
+   "static_names_given_to_auditor": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "holds_passing": 4
+  },
+  "flagged": [
+   "Roll"
+  ]
+ },
+ "10a2a406_UAL65": {
+  "counts": {
+   "SCREEN_PASS": 43,
+   "FLAGGED": 0,
+   "ERROR": 0
+  },
+  "pose_holds": {
+   "allowlist": "pose_holds.json",
+   "verified_constant": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "listed_but_moving": [],
+   "static_names_given_to_auditor": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "holds_passing": 4
+  },
+  "flagged": []
+ },
+ "1443b1db_UAL65": {
+  "counts": {
+   "SCREEN_PASS": 43,
+   "FLAGGED": 0,
+   "ERROR": 0
+  },
+  "pose_holds": {
+   "allowlist": "pose_holds.json",
+   "verified_constant": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "listed_but_moving": [],
+   "static_names_given_to_auditor": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "holds_passing": 4
+  },
+  "flagged": []
+ },
+ "1e197bb8_UAL65": {
+  "counts": {
+   "SCREEN_PASS": 43,
+   "FLAGGED": 0,
+   "ERROR": 0
+  },
+  "pose_holds": {
+   "allowlist": "pose_holds.json",
+   "verified_constant": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "listed_but_moving": [],
+   "static_names_given_to_auditor": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "holds_passing": 4
+  },
+  "flagged": []
+ },
+ "1fab24_UAL65": {
+  "counts": {
+   "SCREEN_PASS": 39,
+   "FLAGGED": 4,
+   "ERROR": 0
+  },
+  "pose_holds": {
+   "allowlist": "pose_holds.json",
+   "verified_constant": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "listed_but_moving": [],
+   "static_names_given_to_auditor": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "holds_passing": 4
+  },
+  "flagged": [
+   "Push_Loop",
+   "Roll",
+   "Swim_Fwd_Loop",
+   "Sword_Attack"
+  ]
+ },
+ "2852fefd_UAL65": {
+  "counts": {
+   "SCREEN_PASS": 43,
+   "FLAGGED": 0,
+   "ERROR": 0
+  },
+  "pose_holds": {
+   "allowlist": "pose_holds.json",
+   "verified_constant": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "listed_but_moving": [],
+   "static_names_given_to_auditor": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "holds_passing": 4
+  },
+  "flagged": []
+ },
+ "2a1240f5_UAL65": {
+  "counts": {
+   "SCREEN_PASS": 43,
+   "FLAGGED": 0,
+   "ERROR": 0
+  },
+  "pose_holds": {
+   "allowlist": "pose_holds.json",
+   "verified_constant": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "listed_but_moving": [],
+   "static_names_given_to_auditor": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "holds_passing": 4
+  },
+  "flagged": []
+ },
+ "35ef6652_UAL65": {
+  "counts": {
+   "SCREEN_PASS": 43,
+   "FLAGGED": 0,
+   "ERROR": 0
+  },
+  "pose_holds": {
+   "allowlist": "pose_holds.json",
+   "verified_constant": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "listed_but_moving": [],
+   "static_names_given_to_auditor": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "holds_passing": 4
+  },
+  "flagged": []
+ },
+ "4349400e_UAL65": {
+  "counts": {
+   "SCREEN_PASS": 43,
+   "FLAGGED": 0,
+   "ERROR": 0
+  },
+  "pose_holds": {
+   "allowlist": "pose_holds.json",
+   "verified_constant": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "listed_but_moving": [],
+   "static_names_given_to_auditor": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "holds_passing": 4
+  },
+  "flagged": []
+ },
+ "434d8f07_UAL65": {
+  "counts": {
+   "SCREEN_PASS": 43,
+   "FLAGGED": 0,
+   "ERROR": 0
+  },
+  "pose_holds": {
+   "allowlist": "pose_holds.json",
+   "verified_constant": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "listed_but_moving": [],
+   "static_names_given_to_auditor": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "holds_passing": 4
+  },
+  "flagged": []
+ },
+ "437b28fe_UAL65": {
+  "counts": {
+   "SCREEN_PASS": 43,
+   "FLAGGED": 0,
+   "ERROR": 0
+  },
+  "pose_holds": {
+   "allowlist": "pose_holds.json",
+   "verified_constant": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "listed_but_moving": [],
+   "static_names_given_to_auditor": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "holds_passing": 4
+  },
+  "flagged": []
+ },
+ "4689a989_UAL65": {
+  "counts": {
+   "SCREEN_PASS": 32,
+   "FLAGGED": 11,
+   "ERROR": 0
+  },
+  "pose_holds": {
+   "allowlist": "pose_holds.json",
+   "verified_constant": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "listed_but_moving": [],
+   "static_names_given_to_auditor": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "holds_passing": 2
+  },
+  "flagged": [
+   "Crouch_Fwd_Loop",
+   "Death01",
+   "Fixing_Kneeling",
+   "Jump_Land",
+   "Pistol_Aim_Down",
+   "Pistol_Aim_Up",
+   "Punch_Cross",
+   "Push_Loop",
+   "Roll",
+   "Swim_Fwd_Loop",
+   "Sword_Attack"
+  ]
+ },
+ "46b155c3_UAL65": {
+  "counts": {
+   "SCREEN_PASS": 43,
+   "FLAGGED": 0,
+   "ERROR": 0
+  },
+  "pose_holds": {
+   "allowlist": "pose_holds.json",
+   "verified_constant": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "listed_but_moving": [],
+   "static_names_given_to_auditor": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "holds_passing": 4
+  },
+  "flagged": []
+ },
+ "4ef0512c_UAL65": {
+  "counts": {
+   "SCREEN_PASS": 43,
+   "FLAGGED": 0,
+   "ERROR": 0
+  },
+  "pose_holds": {
+   "allowlist": "pose_holds.json",
+   "verified_constant": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "listed_but_moving": [],
+   "static_names_given_to_auditor": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "holds_passing": 4
+  },
+  "flagged": []
+ },
+ "4fe38d21_UAL65": {
+  "counts": {
+   "SCREEN_PASS": 43,
+   "FLAGGED": 0,
+   "ERROR": 0
+  },
+  "pose_holds": {
+   "allowlist": "pose_holds.json",
+   "verified_constant": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "listed_but_moving": [],
+   "static_names_given_to_auditor": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "holds_passing": 4
+  },
+  "flagged": []
+ },
+ "51142062_UAL65": {
+  "counts": {
+   "SCREEN_PASS": 43,
+   "FLAGGED": 0,
+   "ERROR": 0
+  },
+  "pose_holds": {
+   "allowlist": "pose_holds.json",
+   "verified_constant": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "listed_but_moving": [],
+   "static_names_given_to_auditor": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "holds_passing": 4
+  },
+  "flagged": []
+ },
+ "563ec8ab_UAL65": {
+  "counts": {
+   "SCREEN_PASS": 43,
+   "FLAGGED": 0,
+   "ERROR": 0
+  },
+  "pose_holds": {
+   "allowlist": "pose_holds.json",
+   "verified_constant": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "listed_but_moving": [],
+   "static_names_given_to_auditor": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "holds_passing": 4
+  },
+  "flagged": []
+ },
+ "6d900c15_UAL65": {
+  "counts": {
+   "SCREEN_PASS": 43,
+   "FLAGGED": 0,
+   "ERROR": 0
+  },
+  "pose_holds": {
+   "allowlist": "pose_holds.json",
+   "verified_constant": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "listed_but_moving": [],
+   "static_names_given_to_auditor": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "holds_passing": 4
+  },
+  "flagged": []
+ },
+ "739516bc_UAL65": {
+  "counts": {
+   "SCREEN_PASS": 37,
+   "FLAGGED": 6,
+   "ERROR": 0
+  },
+  "pose_holds": {
+   "allowlist": "pose_holds.json",
+   "verified_constant": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "listed_but_moving": [],
+   "static_names_given_to_auditor": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "holds_passing": 4
+  },
+  "flagged": [
+   "Fixing_Kneeling",
+   "Jog_Fwd_Loop",
+   "Roll",
+   "Sprint_Loop",
+   "Swim_Fwd_Loop",
+   "Sword_Attack"
+  ]
+ },
+ "7a6a2903_UAL65": {
+  "counts": {
+   "SCREEN_PASS": 43,
+   "FLAGGED": 0,
+   "ERROR": 0
+  },
+  "pose_holds": {
+   "allowlist": "pose_holds.json",
+   "verified_constant": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "listed_but_moving": [],
+   "static_names_given_to_auditor": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "holds_passing": 4
+  },
+  "flagged": []
+ },
+ "810b5b0e_UAL65": {
+  "counts": {
+   "SCREEN_PASS": 41,
+   "FLAGGED": 2,
+   "ERROR": 0
+  },
+  "pose_holds": {
+   "allowlist": "pose_holds.json",
+   "verified_constant": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "listed_but_moving": [],
+   "static_names_given_to_auditor": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "holds_passing": 4
+  },
+  "flagged": [
+   "Swim_Fwd_Loop",
+   "Sword_Attack"
+  ]
+ },
+ "82d42b1e_UAL65": {
+  "counts": {
+   "SCREEN_PASS": 42,
+   "FLAGGED": 1,
+   "ERROR": 0
+  },
+  "pose_holds": {
+   "allowlist": "pose_holds.json",
+   "verified_constant": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "listed_but_moving": [],
+   "static_names_given_to_auditor": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "holds_passing": 4
+  },
+  "flagged": [
+   "Roll"
+  ]
+ },
+ "85985cd4_UAL65": {
+  "counts": {
+   "SCREEN_PASS": 42,
+   "FLAGGED": 1,
+   "ERROR": 0
+  },
+  "pose_holds": {
+   "allowlist": "pose_holds.json",
+   "verified_constant": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "listed_but_moving": [],
+   "static_names_given_to_auditor": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "holds_passing": 4
+  },
+  "flagged": [
+   "Roll"
+  ]
+ },
+ "863e5b59_UAL65": {
+  "counts": {
+   "SCREEN_PASS": 42,
+   "FLAGGED": 1,
+   "ERROR": 0
+  },
+  "pose_holds": {
+   "allowlist": "pose_holds.json",
+   "verified_constant": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "listed_but_moving": [],
+   "static_names_given_to_auditor": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "holds_passing": 4
+  },
+  "flagged": [
+   "Swim_Fwd_Loop"
+  ]
+ },
+ "8abe461a_UAL65": {
+  "counts": {
+   "SCREEN_PASS": 9,
+   "FLAGGED": 34,
+   "ERROR": 0
+  },
+  "pose_holds": {
+   "allowlist": "pose_holds.json",
+   "verified_constant": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "listed_but_moving": [],
+   "static_names_given_to_auditor": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "holds_passing": 1
+  },
+  "flagged": [
+   "Crouch_Fwd_Loop",
+   "Crouch_Idle_Loop",
+   "Death01",
+   "Driving_Loop",
+   "Fixing_Kneeling",
+   "Idle_Torch_Loop",
+   "Interact",
+   "Jog_Fwd_Loop",
+   "Jump_Land",
+   "Jump_Loop",
+   "Jump_Start",
+   "PickUp_Table",
+   "Pistol_Aim_Down",
+   "Pistol_Aim_Neutral",
+   "Pistol_Aim_Up",
+   "Pistol_Idle_Loop",
+   "Pistol_Reload",
+   "Pistol_Shoot",
+   "Punch_Cross",
+   "Punch_Jab",
+   "Push_Loop",
+   "Roll",
+   "Sitting_Enter",
+   "Sitting_Exit",
+   "Sitting_Idle_Loop",
+   "Sitting_Talking_Loop",
+   "Spell_Simple_Enter",
+   "Spell_Simple_Exit",
+   "Spell_Simple_Idle_Loop",
+   "Spell_Simple_Shoot",
+   "Sprint_Loop",
+   "Swim_Fwd_Loop",
+   "Sword_Attack",
+   "Sword_Idle"
+  ]
+ },
+ "8d1926_UAL65": {
+  "counts": {
+   "SCREEN_PASS": 43,
+   "FLAGGED": 0,
+   "ERROR": 0
+  },
+  "pose_holds": {
+   "allowlist": "pose_holds.json",
+   "verified_constant": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "listed_but_moving": [],
+   "static_names_given_to_auditor": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "holds_passing": 4
+  },
+  "flagged": []
+ },
+ "906200e5_UAL65": {
+  "counts": {
+   "SCREEN_PASS": 43,
+   "FLAGGED": 0,
+   "ERROR": 0
+  },
+  "pose_holds": {
+   "allowlist": "pose_holds.json",
+   "verified_constant": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "listed_but_moving": [],
+   "static_names_given_to_auditor": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "holds_passing": 4
+  },
+  "flagged": []
+ },
+ "909f751f_UAL65": {
+  "counts": {
+   "SCREEN_PASS": 41,
+   "FLAGGED": 2,
+   "ERROR": 0
+  },
+  "pose_holds": {
+   "allowlist": "pose_holds.json",
+   "verified_constant": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "listed_but_moving": [],
+   "static_names_given_to_auditor": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "holds_passing": 4
+  },
+  "flagged": [
+   "Roll",
+   "Sword_Attack"
+  ]
+ },
+ "97741a11_UAL65": {
+  "counts": {
+   "SCREEN_PASS": 43,
+   "FLAGGED": 0,
+   "ERROR": 0
+  },
+  "pose_holds": {
+   "allowlist": "pose_holds.json",
+   "verified_constant": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "listed_but_moving": [],
+   "static_names_given_to_auditor": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "holds_passing": 4
+  },
+  "flagged": []
+ },
+ "9acb89cd_UAL65": {
+  "counts": {
+   "SCREEN_PASS": 42,
+   "FLAGGED": 1,
+   "ERROR": 0
+  },
+  "pose_holds": {
+   "allowlist": "pose_holds.json",
+   "verified_constant": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "listed_but_moving": [],
+   "static_names_given_to_auditor": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "holds_passing": 4
+  },
+  "flagged": [
+   "Sword_Attack"
+  ]
+ },
+ "LEO_PLAID_CARGO_UAL65_68CLIPS": {
+  "counts": {
+   "SCREEN_PASS": 63,
+   "FLAGGED": 5,
+   "ERROR": 0
+  },
+  "pose_holds": {
+   "allowlist": "pose_holds.json",
+   "verified_constant": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "listed_but_moving": [],
+   "static_names_given_to_auditor": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "holds_passing": 4
+  },
+  "flagged": [
+   "Mixamo_Drop_Kick",
+   "Mixamo_Flying_Knee_Punch_Combo",
+   "Mixamo_Golf_Pre_Putt",
+   "Mixamo_Jump",
+   "Roll"
+  ]
+ },
+ "cffb1a87_UAL65": {
+  "counts": {
+   "SCREEN_PASS": 43,
+   "FLAGGED": 0,
+   "ERROR": 0
+  },
+  "pose_holds": {
+   "allowlist": "pose_holds.json",
+   "verified_constant": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "listed_but_moving": [],
+   "static_names_given_to_auditor": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "holds_passing": 4
+  },
+  "flagged": []
+ },
+ "d1994f43_UAL65": {
+  "counts": {
+   "SCREEN_PASS": 43,
+   "FLAGGED": 0,
+   "ERROR": 0
+  },
+  "pose_holds": {
+   "allowlist": "pose_holds.json",
+   "verified_constant": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "listed_but_moving": [],
+   "static_names_given_to_auditor": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "holds_passing": 4
+  },
+  "flagged": []
+ },
+ "e5a9ce0d_UAL65": {
+  "counts": {
+   "SCREEN_PASS": 43,
+   "FLAGGED": 0,
+   "ERROR": 0
+  },
+  "pose_holds": {
+   "allowlist": "pose_holds.json",
+   "verified_constant": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "listed_but_moving": [],
+   "static_names_given_to_auditor": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "holds_passing": 4
+  },
+  "flagged": []
+ },
+ "mf_5e87c5_UAL65": {
+  "counts": {
+   "SCREEN_PASS": 35,
+   "FLAGGED": 8,
+   "ERROR": 0
+  },
+  "pose_holds": {
+   "allowlist": "pose_holds.json",
+   "verified_constant": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "listed_but_moving": [],
+   "static_names_given_to_auditor": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "holds_passing": 3
+  },
+  "flagged": [
+   "Crouch_Fwd_Loop",
+   "Death01",
+   "Fixing_Kneeling",
+   "Jump_Land",
+   "Jump_Start",
+   "Pistol_Aim_Down",
+   "Pistol_Reload",
+   "Sword_Attack"
+  ]
+ },
+ "mf_9b7c07_UAL65": {
+  "counts": {
+   "SCREEN_PASS": 40,
+   "FLAGGED": 3,
+   "ERROR": 0
+  },
+  "pose_holds": {
+   "allowlist": "pose_holds.json",
+   "verified_constant": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "listed_but_moving": [],
+   "static_names_given_to_auditor": [
+    "A_TPose",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up"
+   ],
+   "holds_passing": 4
+  },
+  "flagged": [
+   "Fixing_Kneeling",
+   "Swim_Fwd_Loop",
+   "Sword_Attack"
+  ]
+ }
+}

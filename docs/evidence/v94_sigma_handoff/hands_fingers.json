@@ -1,0 +1,501 @@
+{
+ "note": "Finger joints carrying skin weight (UAL65 thumb/index/middle/ring/pinky chains incl. leaf joints, both hands = 40) on every final rig and on Codex's V9.3 PR Flag; and, for the high-resolution characters below full marks, the share of the screen's over-limit edges (worst sample of each flagged moving clip) that touch a hand or finger bone.",
+ "finger_coverage": {
+  "00ede9e9": {
+   "finger_joints": 40,
+   "finger_joints_weighted": 0,
+   "hand_vertices": 2083,
+   "vertices": 9321
+  },
+  "0a646a6c": {
+   "finger_joints": 40,
+   "finger_joints_weighted": 24,
+   "hand_vertices": 17180,
+   "vertices": 138353
+  },
+  "0e946acf": {
+   "finger_joints": 40,
+   "finger_joints_weighted": 19,
+   "hand_vertices": 17308,
+   "vertices": 431538
+  },
+  "0f91004e": {
+   "finger_joints": 40,
+   "finger_joints_weighted": 0,
+   "hand_vertices": 1017,
+   "vertices": 12820
+  },
+  "10a2a406": {
+   "finger_joints": 40,
+   "finger_joints_weighted": 24,
+   "hand_vertices": 34626,
+   "vertices": 747594
+  },
+  "1443b1db": {
+   "finger_joints": 40,
+   "finger_joints_weighted": 0,
+   "hand_vertices": 479,
+   "vertices": 11644
+  },
+  "1e197bb8": {
+   "finger_joints": 40,
+   "finger_joints_weighted": 16,
+   "hand_vertices": 19468,
+   "vertices": 409303
+  },
+  "1fab24": {
+   "finger_joints": 40,
+   "finger_joints_weighted": 22,
+   "hand_vertices": 13667,
+   "vertices": 579626
+  },
+  "2852fefd": {
+   "finger_joints": 40,
+   "finger_joints_weighted": 0,
+   "hand_vertices": 1984,
+   "vertices": 10440
+  },
+  "2a1240f5": {
+   "finger_joints": 40,
+   "finger_joints_weighted": 23,
+   "hand_vertices": 16362,
+   "vertices": 188790
+  },
+  "35ef6652": {
+   "finger_joints": 40,
+   "finger_joints_weighted": 23,
+   "hand_vertices": 18830,
+   "vertices": 191671
+  },
+  "4349400e": {
+   "finger_joints": 40,
+   "finger_joints_weighted": 23,
+   "hand_vertices": 14343,
+   "vertices": 419731
+  },
+  "434d8f07": {
+   "finger_joints": 40,
+   "finger_joints_weighted": 0,
+   "hand_vertices": 1971,
+   "vertices": 9427
+  },
+  "437b28fe": {
+   "finger_joints": 40,
+   "finger_joints_weighted": 22,
+   "hand_vertices": 23538,
+   "vertices": 334902
+  },
+  "4689a989": {
+   "finger_joints": 40,
+   "finger_joints_weighted": 28,
+   "hand_vertices": 14866,
+   "vertices": 247398
+  },
+  "46b155c3": {
+   "finger_joints": 40,
+   "finger_joints_weighted": 22,
+   "hand_vertices": 13796,
+   "vertices": 510548
+  },
+  "4ef0512c": {
+   "finger_joints": 40,
+   "finger_joints_weighted": 22,
+   "hand_vertices": 19813,
+   "vertices": 561931
+  },
+  "4fe38d21": {
+   "finger_joints": 40,
+   "finger_joints_weighted": 23,
+   "hand_vertices": 16946,
+   "vertices": 297105
+  },
+  "51142062": {
+   "finger_joints": 40,
+   "finger_joints_weighted": 0,
+   "hand_vertices": 246,
+   "vertices": 11020
+  },
+  "563ec8ab": {
+   "finger_joints": 40,
+   "finger_joints_weighted": 24,
+   "hand_vertices": 22536,
+   "vertices": 373085
+  },
+  "6d900c15": {
+   "finger_joints": 40,
+   "finger_joints_weighted": 24,
+   "hand_vertices": 17666,
+   "vertices": 452145
+  },
+  "739516bc": {
+   "finger_joints": 40,
+   "finger_joints_weighted": 21,
+   "hand_vertices": 11561,
+   "vertices": 547095
+  },
+  "7a6a2903": {
+   "finger_joints": 40,
+   "finger_joints_weighted": 0,
+   "hand_vertices": 871,
+   "vertices": 11646
+  },
+  "810b5b0e": {
+   "finger_joints": 40,
+   "finger_joints_weighted": 12,
+   "hand_vertices": 20503,
+   "vertices": 558091
+  },
+  "82d42b1e": {
+   "finger_joints": 40,
+   "finger_joints_weighted": 23,
+   "hand_vertices": 15371,
+   "vertices": 238458
+  },
+  "85985cd4": {
+   "finger_joints": 40,
+   "finger_joints_weighted": 0,
+   "hand_vertices": 817,
+   "vertices": 9589
+  },
+  "863e5b59": {
+   "finger_joints": 40,
+   "finger_joints_weighted": 18,
+   "hand_vertices": 15689,
+   "vertices": 381574
+  },
+  "8abe461a": {
+   "finger_joints": 40,
+   "finger_joints_weighted": 0,
+   "hand_vertices": 632,
+   "vertices": 9518
+  },
+  "8d1926": {
+   "finger_joints": 40,
+   "finger_joints_weighted": 20,
+   "hand_vertices": 17944,
+   "vertices": 289472
+  },
+  "906200e5": {
+   "finger_joints": 40,
+   "finger_joints_weighted": 0,
+   "hand_vertices": 1519,
+   "vertices": 10118
+  },
+  "909f751f": {
+   "finger_joints": 40,
+   "finger_joints_weighted": 22,
+   "hand_vertices": 16142,
+   "vertices": 191471
+  },
+  "97741a11": {
+   "finger_joints": 40,
+   "finger_joints_weighted": 23,
+   "hand_vertices": 17207,
+   "vertices": 539956
+  },
+  "9acb89cd": {
+   "finger_joints": 40,
+   "finger_joints_weighted": 25,
+   "hand_vertices": 29736,
+   "vertices": 536985
+  },
+  "cffb1a87": {
+   "finger_joints": 40,
+   "finger_joints_weighted": 0,
+   "hand_vertices": 1228,
+   "vertices": 10149
+  },
+  "d1994f43": {
+   "finger_joints": 40,
+   "finger_joints_weighted": 20,
+   "hand_vertices": 15260,
+   "vertices": 459757
+  },
+  "e5a9ce0d": {
+   "finger_joints": 40,
+   "finger_joints_weighted": 20,
+   "hand_vertices": 18141,
+   "vertices": 256279
+  },
+  "mf_5e87c5": {
+   "finger_joints": 40,
+   "finger_joints_weighted": 11,
+   "hand_vertices": 117748,
+   "vertices": 2168544
+  },
+  "mf_9b7c07": {
+   "finger_joints": 40,
+   "finger_joints_weighted": 23,
+   "hand_vertices": 151726,
+   "vertices": 3515099
+  },
+  "EDON_V9_3_PR_FLAG_10000tri_65J_4": {
+   "finger_joints": 40,
+   "finger_joints_weighted": 6,
+   "hand_vertices": 700,
+   "vertices": 11047
+  }
+ },
+ "hand_share_of_flagged_edges": {
+  "1fab24": {
+   "flagged_moving_clips": 4,
+   "over_limit_edges": 113125,
+   "on_hands": 1608,
+   "hand_share": 0.0142,
+   "per_clip": {
+    "Push_Loop": {
+     "over_limit_edges": 26331,
+     "on_hands": 593,
+     "hand_share": 0.0225
+    },
+    "Roll": {
+     "over_limit_edges": 24609,
+     "on_hands": 219,
+     "hand_share": 0.0089
+    },
+    "Swim_Fwd_Loop": {
+     "over_limit_edges": 33541,
+     "on_hands": 14,
+     "hand_share": 0.0004
+    },
+    "Sword_Attack": {
+     "over_limit_edges": 28644,
+     "on_hands": 782,
+     "hand_share": 0.0273
+    }
+   }
+  },
+  "4689a989": {
+   "flagged_moving_clips": 9,
+   "over_limit_edges": 99544,
+   "on_hands": 9380,
+   "hand_share": 0.0942,
+   "per_clip": {
+    "Crouch_Fwd_Loop": {
+     "over_limit_edges": 11822,
+     "on_hands": 717,
+     "hand_share": 0.0606
+    },
+    "Death01": {
+     "over_limit_edges": 9080,
+     "on_hands": 797,
+     "hand_share": 0.0878
+    },
+    "Fixing_Kneeling": {
+     "over_limit_edges": 11095,
+     "on_hands": 1470,
+     "hand_share": 0.1325
+    },
+    "Jump_Land": {
+     "over_limit_edges": 9683,
+     "on_hands": 1498,
+     "hand_share": 0.1547
+    },
+    "Punch_Cross": {
+     "over_limit_edges": 7344,
+     "on_hands": 1604,
+     "hand_share": 0.2184
+    },
+    "Push_Loop": {
+     "over_limit_edges": 11963,
+     "on_hands": 1244,
+     "hand_share": 0.104
+    },
+    "Roll": {
+     "over_limit_edges": 16872,
+     "on_hands": 710,
+     "hand_share": 0.0421
+    },
+    "Swim_Fwd_Loop": {
+     "over_limit_edges": 10877,
+     "on_hands": 159,
+     "hand_share": 0.0146
+    },
+    "Sword_Attack": {
+     "over_limit_edges": 10808,
+     "on_hands": 1181,
+     "hand_share": 0.1093
+    }
+   }
+  },
+  "739516bc": {
+   "flagged_moving_clips": 6,
+   "over_limit_edges": 114256,
+   "on_hands": 1413,
+   "hand_share": 0.0124,
+   "per_clip": {
+    "Fixing_Kneeling": {
+     "over_limit_edges": 17873,
+     "on_hands": 164,
+     "hand_share": 0.0092
+    },
+    "Jog_Fwd_Loop": {
+     "over_limit_edges": 20080,
+     "on_hands": 359,
+     "hand_share": 0.0179
+    },
+    "Roll": {
+     "over_limit_edges": 15673,
+     "on_hands": 0,
+     "hand_share": 0.0
+    },
+    "Sprint_Loop": {
+     "over_limit_edges": 18253,
+     "on_hands": 359,
+     "hand_share": 0.0197
+    },
+    "Swim_Fwd_Loop": {
+     "over_limit_edges": 17115,
+     "on_hands": 6,
+     "hand_share": 0.0004
+    },
+    "Sword_Attack": {
+     "over_limit_edges": 25262,
+     "on_hands": 525,
+     "hand_share": 0.0208
+    }
+   }
+  },
+  "810b5b0e": {
+   "flagged_moving_clips": 2,
+   "over_limit_edges": 37630,
+   "on_hands": 460,
+   "hand_share": 0.0122,
+   "per_clip": {
+    "Swim_Fwd_Loop": {
+     "over_limit_edges": 15602,
+     "on_hands": 11,
+     "hand_share": 0.0007
+    },
+    "Sword_Attack": {
+     "over_limit_edges": 22028,
+     "on_hands": 449,
+     "hand_share": 0.0204
+    }
+   }
+  },
+  "82d42b1e": {
+   "flagged_moving_clips": 1,
+   "over_limit_edges": 12427,
+   "on_hands": 22,
+   "hand_share": 0.0018,
+   "per_clip": {
+    "Roll": {
+     "over_limit_edges": 12427,
+     "on_hands": 22,
+     "hand_share": 0.0018
+    }
+   }
+  },
+  "863e5b59": {
+   "flagged_moving_clips": 1,
+   "over_limit_edges": 15650,
+   "on_hands": 230,
+   "hand_share": 0.0147,
+   "per_clip": {
+    "Swim_Fwd_Loop": {
+     "over_limit_edges": 15650,
+     "on_hands": 230,
+     "hand_share": 0.0147
+    }
+   }
+  },
+  "909f751f": {
+   "flagged_moving_clips": 2,
+   "over_limit_edges": 15775,
+   "on_hands": 772,
+   "hand_share": 0.0489,
+   "per_clip": {
+    "Roll": {
+     "over_limit_edges": 8853,
+     "on_hands": 70,
+     "hand_share": 0.0079
+    },
+    "Sword_Attack": {
+     "over_limit_edges": 6922,
+     "on_hands": 702,
+     "hand_share": 0.1014
+    }
+   }
+  },
+  "9acb89cd": {
+   "flagged_moving_clips": 1,
+   "over_limit_edges": 20537,
+   "on_hands": 1041,
+   "hand_share": 0.0507,
+   "per_clip": {
+    "Sword_Attack": {
+     "over_limit_edges": 20537,
+     "on_hands": 1041,
+     "hand_share": 0.0507
+    }
+   }
+  },
+  "mf_5e87c5": {
+   "flagged_moving_clips": 7,
+   "over_limit_edges": 193785,
+   "on_hands": 5075,
+   "hand_share": 0.0262,
+   "per_clip": {
+    "Crouch_Fwd_Loop": {
+     "over_limit_edges": 25958,
+     "on_hands": 56,
+     "hand_share": 0.0022
+    },
+    "Death01": {
+     "over_limit_edges": 31993,
+     "on_hands": 56,
+     "hand_share": 0.0018
+    },
+    "Fixing_Kneeling": {
+     "over_limit_edges": 29162,
+     "on_hands": 620,
+     "hand_share": 0.0213
+    },
+    "Jump_Land": {
+     "over_limit_edges": 24473,
+     "on_hands": 1077,
+     "hand_share": 0.044
+    },
+    "Jump_Start": {
+     "over_limit_edges": 24631,
+     "on_hands": 1324,
+     "hand_share": 0.0538
+    },
+    "Pistol_Reload": {
+     "over_limit_edges": 24625,
+     "on_hands": 1073,
+     "hand_share": 0.0436
+    },
+    "Sword_Attack": {
+     "over_limit_edges": 32943,
+     "on_hands": 869,
+     "hand_share": 0.0264
+    }
+   }
+  },
+  "mf_9b7c07": {
+   "flagged_moving_clips": 3,
+   "over_limit_edges": 150753,
+   "on_hands": 6622,
+   "hand_share": 0.0439,
+   "per_clip": {
+    "Fixing_Kneeling": {
+     "over_limit_edges": 44787,
+     "on_hands": 3352,
+     "hand_share": 0.0748
+    },
+    "Swim_Fwd_Loop": {
+     "over_limit_edges": 48095,
+     "on_hands": 200,
+     "hand_share": 0.0042
+    },
+    "Sword_Attack": {
+     "over_limit_edges": 57871,
+     "on_hands": 3070,
+     "hand_share": 0.053
+    }
+   }
+  }
+ }
+}

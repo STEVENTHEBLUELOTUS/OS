@@ -1,0 +1,34 @@
+{
+ "schema": "edon.pose_holds.1",
+ "purpose": "Clips that are intentional held poses in the source template. The deformation screen treats a listed clip as a pose hold only if every one of its channels is constant in the file being screened; then the auditor flags it if the body moves ('expected_static_pose_moves') instead of flagging it for not moving, and its stretch and compression checks still apply. No motion is ever synthesized.",
+ "template": "UAL_65_Production_Template.glb",
+ "template_sha256": "04397c302e328791c4a6adfbf00cc442cfad25311945fd66606f55a6e65530c8",
+ "reviewed_by": "Ezra (V9.4), measured from the template's bytes; requested by Sigma (Intelligence Council), directed by Steven. Codex found the same three aim holds in PR Flag.",
+ "reviewed_on": "2026-12-09",
+ "clips": {
+  "A_TPose": {
+   "channels": 195,
+   "keys_per_channel": 2,
+   "varying_channels_in_template": 0,
+   "kind": "reference T-pose"
+  },
+  "Pistol_Aim_Down": {
+   "channels": 195,
+   "keys_per_channel": 2,
+   "varying_channels_in_template": 0,
+   "kind": "held aim pose (single pose, no motion)"
+  },
+  "Pistol_Aim_Neutral": {
+   "channels": 195,
+   "keys_per_channel": 2,
+   "varying_channels_in_template": 0,
+   "kind": "held aim pose (single pose, no motion)"
+  },
+  "Pistol_Aim_Up": {
+   "channels": 195,
+   "keys_per_channel": 2,
+   "varying_channels_in_template": 0,
+   "kind": "held aim pose (single pose, no motion)"
+  }
+ }
+}

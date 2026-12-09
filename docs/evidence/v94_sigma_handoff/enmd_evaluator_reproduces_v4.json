@@ -1,0 +1,13 @@
+{
+ "holdout_teacher": "/tmp/claude-0/s/803713629754/scratchpad/neural/work_e2/suite/edon_core/models/salsa_mocap_teacher_v2.npz",
+ "phases": 240,
+ "train_vs_holdout_teacher_fk_rms_m": 0.15200539403718052,
+ "models": {
+  "v4": {
+   "checkpoint": "/tmp/claude-0/s/803713629754/scratchpad/neural/work_e2/suite/edon_core/models/enmd_v4.npz",
+   "chart_teacher": "/tmp/claude-0/s/803713629754/scratchpad/neural/work_e2/suite/edon_core/models/salsa_mocap_teacher_v2.npz",
+   "held_out_fk_rms_m": 0.15114107781822445,
+   "fit_to_own_train_teacher_fk_rms_m": 0.016930235965684333
+  }
+ }
+}

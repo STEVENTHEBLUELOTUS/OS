@@ -1,0 +1,92 @@
+{
+ "summary": {
+  "videos": 11,
+  "built": 2,
+  "mean_floor_mm": 183.7,
+  "mean_v4_mm": 169.54,
+  "videos_where_v4_is_below_the_floor": 2
+ },
+ "per_video": {
+  "4Yl8rDUqW0Y": {
+   "held_out_clips": [
+    "Salsa_4Yl8rDUqW0Y_P1",
+    "Salsa_4Yl8rDUqW0Y_P10",
+    "Salsa_4Yl8rDUqW0Y_P16",
+    "Salsa_4Yl8rDUqW0Y_P17",
+    "Salsa_4Yl8rDUqW0Y_P2",
+    "Salsa_4Yl8rDUqW0Y_P23",
+    "Salsa_4Yl8rDUqW0Y_P3",
+    "Salsa_4Yl8rDUqW0Y_P30",
+    "Salsa_4Yl8rDUqW0Y_P33"
+   ],
+   "error": "FATAL [tierC]: too many empty phase bins [1, 4, 6, 8, 9, 13, 16, 19, 21, 23, 24, 26, 28, 31, 32, 34, 35, 36, 37, 38, 39, 41, 42, 43, 45, 46, 47]"
+  },
+  "5TSldGfAQDw": {
+   "held_out_clips": [
+    "Salsa_5TSldGfAQDw_P1"
+   ],
+   "error": "FATAL [holdout]: bone foot_l has no weighted frames in any bin"
+  },
+  "5sF5Sv_ueds": {
+   "held_out_clips": [
+    "Salsa_5sF5Sv_ueds_P1"
+   ],
+   "floor_mm": 197.19,
+   "v4_mm": 195.61
+  },
+  "9N-cA759yZY": {
+   "held_out_clips": [
+    "Salsa_9N-cA759yZY_P1"
+   ],
+   "error": "FATAL [holdout]: bone foot_l has no weighted frames in any bin"
+  },
+  "CQalua51A8M": {
+   "held_out_clips": [
+    "Salsa_CQalua51A8M_P1",
+    "Salsa_CQalua51A8M_P2"
+   ],
+   "floor_mm": 170.21,
+   "v4_mm": 143.47
+  },
+  "PQECS4FtWos": {
+   "held_out_clips": [
+    "Salsa_PQECS4FtWos_P18",
+    "Salsa_PQECS4FtWos_P5"
+   ],
+   "error": "FATAL [holdout]: axis-angle table failed sanity checks (max 6.177, step 0.7621, rt 8.88e-16)"
+  },
+  "VgYjOYhuKGA": {
+   "held_out_clips": [
+    "Salsa_VgYjOYhuKGA_P1"
+   ],
+   "error": "FATAL [holdout]: bone foot_l has no weighted frames in any bin"
+  },
+  "jpIJMKjxkQ0": {
+   "held_out_clips": [
+    "Salsa_jpIJMKjxkQ0_P2"
+   ],
+   "error": "FATAL [holdout]: bone foot_l has no weighted frames in any bin"
+  },
+  "sZdtybCPGqo": {
+   "held_out_clips": [
+    "Salsa_sZdtybCPGqo_P1",
+    "Salsa_sZdtybCPGqo_P2",
+    "Salsa_sZdtybCPGqo_P4",
+    "Salsa_sZdtybCPGqo_P5"
+   ],
+   "error": "FATAL [tierB]: axis-angle table failed sanity checks (max 6.215, step 5.0568, rt 1.05e-15)"
+  },
+  "wV8cDpJa2f4": {
+   "held_out_clips": [
+    "Salsa_wV8cDpJa2f4_P1"
+   ],
+   "error": "FATAL [all]: axis-angle table failed sanity checks (max 6.226, step 5.8955, rt 8.88e-16)"
+  },
+  "weS43AcE9ps": {
+   "held_out_clips": [
+    "Salsa_weS43AcE9ps_P1"
+   ],
+   "error": "FATAL [all]: axis-angle table failed sanity checks (max 6.256, step 5.1792, rt 1.05e-15)"
+  }
+ }
+}

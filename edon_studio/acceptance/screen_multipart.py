@@ -6,8 +6,14 @@ whole node hierarchy, skin, clips and BIN bytes, screens every part, and merges 
 any part is flagged, ERROR if any part errored, peak stretch = max and min compression = min.
 
 usage: python3 acceptance/screen_multipart.py QA_DIR FILE.glb OUT.json [screen options...]
+    [--pose-holds FILE.json | --no-pose-holds]
 QA_DIR holds edon_v92_qa.py and its helper modules. Screen options are passed through unchanged
 (for example: --samples 17 --reference-joint pelvis).
+
+Pose holds (V9.4): clips listed in a reviewed allowlist (default acceptance/pose_holds.json: the template's
+A_TPose and three Pistol_Aim holds) are screened as held poses, but only those whose every channel is constant
+in FILE.glb. The auditor then flags a hold if the body moves, instead of flagging it for not moving; its
+stretch and compression checks still apply. --no-pose-holds gives the auditor's own default (A_TPose only).
 """
 import copy
 import json
@@ -89,6 +95,42 @@ def merge_reports(reports):
     return {"clips": clips, "parts": sorted(reports), "counts": counts}
 
 
+POSE_HOLDS = Path(__file__).resolve().with_name("pose_holds.json")
+AUDITOR_STATIC = ("A_TPose",)     # edon_v92_qa.audit's own default static clip
+
+
+def pose_holds(data: bytes, allowed):
+    """Clips named in `allowed` whose every animation channel is constant (all keys equal within 1e-6)."""
+    g, blob = gf.read_glb(data)
+    out = []
+    for a in g.get("animations", []):
+        if a.get("name") not in allowed:
+            continue
+        still = True
+        for ch in a["channels"]:
+            o = _accessor(g, blob, a["samplers"][ch["sampler"]]["output"])
+            if len(o) > 1 and float(abs(o - o[0]).max()) > 1e-6:
+                still = False
+                break
+        if still:
+            out.append(a["name"])
+    return sorted(out)
+
+
+def _accessor(g, blob, i):
+    import numpy as np
+    a = g["accessors"][i]
+    bv = g["bufferViews"][a["bufferView"]]
+    k = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4, "MAT4": 16}[a["type"]]
+    dt = {5126: np.float32, 5125: np.uint32, 5123: np.uint16, 5121: np.uint8}[a["componentType"]]
+    start = bv.get("byteOffset", 0) + a.get("byteOffset", 0)
+    stride = bv.get("byteStride", np.dtype(dt).itemsize * k)
+    if stride == np.dtype(dt).itemsize * k:
+        return np.frombuffer(blob, dt, a["count"] * k, start).reshape(a["count"], k)
+    rows = [np.frombuffer(blob, dt, k, start + r * stride) for r in range(a["count"])]
+    return np.stack(rows)
+
+
 def main(argv):
     if len(argv) < 3:
         print(__doc__)
@@ -101,13 +143,26 @@ def main(argv):
         opts["samples"] = int(extra[extra.index("--samples") + 1])
     if "--reference-joint" in extra:
         opts["reference_joint_name"] = extra[extra.index("--reference-joint") + 1]
+    data = Path(glb).read_bytes()
+    holds_file = None if "--no-pose-holds" in extra else \
+        (extra[extra.index("--pose-holds") + 1] if "--pose-holds" in extra else str(POSE_HOLDS))
+    listed = sorted(json.loads(Path(holds_file).read_text())["clips"]) if holds_file else []
+    verified = pose_holds(data, set(listed))
+    static = tuple(sorted(set(AUDITOR_STATIC) | set(verified)))
     reports, refused = {}, {}
-    for label, blob in split_skinned_parts(Path(glb).read_bytes()):
+    for label, blob in split_skinned_parts(data):
         try:
-            reports[label] = qa["audit"](blob, samples=opts["samples"], reference_joint_name=opts["reference_joint_name"])
+            reports[label] = qa["audit"](blob, samples=opts["samples"], reference_joint_name=opts["reference_joint_name"],
+                                         static_names=static)
         except ValueError as exc:                  # the auditor refuses a part: record, never skip silently
             refused[label] = str(exc)
     merged = merge_reports(reports)
+    names = {c for rep in reports.values() for c in (x["name"] for x in rep["clips"])}
+    merged["pose_holds"] = {"allowlist": os.path.basename(holds_file) if holds_file else None,
+                            "verified_constant": verified,
+                            "listed_but_moving": sorted(c for c in listed if c in names and c not in verified),
+                            "static_names_given_to_auditor": list(static),
+                            "holds_passing": sum(1 for c in static if merged["clips"].get(c, {}).get("status") == "SCREEN_PASS")}
     merged.update({"schema": "edon.deformation_screen.multipart.1", "file": os.path.basename(glb),
                    "refused_parts": refused, "options": opts,
                    "thresholds_are_screening_not_certification": True})

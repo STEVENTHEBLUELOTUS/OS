@@ -1,0 +1,96 @@
+{
+ "h1_teacher_sha256": "f7e4354ff0aa217210108216230121b9962b6358ac24f55d62094664a1b5eef6",
+ "baseline_enmd_v4_sha256": "913dcaf95525b60ca8843448acea3e680de0a742a6b12049b5ffaac26ecc2484",
+ "runs": {
+  "E2_s876001": {
+   "argv_tail": [
+    "--suite",
+    "--out",
+    "--seed",
+    "876001",
+    "--rows-per-action",
+    "700",
+    "--salsa-rows",
+    "2700",
+    "--epochs",
+    "100",
+    "--lr",
+    "0.001",
+    "--warm-start",
+    "--extra",
+    "{\"skate_mode\": \"teacher_velocity\", \"skate_actions\": [\"idle\",\"walk\",\"run\",\"sprint\",\"talk\",\"wave\",\"interact\",\"pickup\",\"jump\",\"salsa\"]}"
+   ],
+   "seconds": 524.9,
+   "checkpoint_sha256": "ac443898a62d9b49bba1cda51ba9476972b74de4aaf3f3a85aee6127a5e19ae8",
+   "teacher_sha256": "f7e4354ff0aa217210108216230121b9962b6358ac24f55d62094664a1b5eef6",
+   "python": "3.13.18",
+   "numpy": "2.5.3"
+  },
+  "E2_s924001": {
+   "argv_tail": [
+    "--suite",
+    "--out",
+    "--seed",
+    "924001",
+    "--rows-per-action",
+    "700",
+    "--salsa-rows",
+    "2700",
+    "--epochs",
+    "100",
+    "--lr",
+    "0.001",
+    "--warm-start",
+    "--extra",
+    "{\"skate_mode\": \"teacher_velocity\", \"skate_actions\": [\"idle\",\"walk\",\"run\",\"sprint\",\"talk\",\"wave\",\"interact\",\"pickup\",\"jump\",\"salsa\"]}"
+   ],
+   "seconds": 525.1,
+   "checkpoint_sha256": "97a09237af8790c6db4b6de64b7282642f9904a31458583445dc2f53a96a7793",
+   "teacher_sha256": "f7e4354ff0aa217210108216230121b9962b6358ac24f55d62094664a1b5eef6",
+   "python": "3.13.18",
+   "numpy": "2.5.3"
+  },
+  "R_s876001": {
+   "argv_tail": [
+    "--suite",
+    "--out",
+    "--seed",
+    "876001",
+    "--rows-per-action",
+    "700",
+    "--salsa-rows",
+    "2700",
+    "--epochs",
+    "100",
+    "--lr",
+    "0.002"
+   ],
+   "seconds": 203.3,
+   "checkpoint_sha256": "c04e4fe66e77f2e1d8b1d3c60d6e8a10afa61e8af8bf08654b300c67b3195cf5",
+   "teacher_sha256": "f7e4354ff0aa217210108216230121b9962b6358ac24f55d62094664a1b5eef6",
+   "python": "3.13.18",
+   "numpy": "2.5.3"
+  },
+  "R_s924001": {
+   "argv_tail": [
+    "--suite",
+    "--out",
+    "--seed",
+    "924001",
+    "--rows-per-action",
+    "700",
+    "--salsa-rows",
+    "2700",
+    "--epochs",
+    "100",
+    "--lr",
+    "0.002"
+   ],
+   "seconds": 203.9,
+   "checkpoint_sha256": "d014833c5f9c0bf855efefd688f58a0eb81b4944e7781590fce0a9a0434a2690",
+   "teacher_sha256": "f7e4354ff0aa217210108216230121b9962b6358ac24f55d62094664a1b5eef6",
+   "python": "3.13.18",
+   "numpy": "2.5.3"
+  }
+ }
+}

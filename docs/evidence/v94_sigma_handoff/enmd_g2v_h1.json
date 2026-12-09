@@ -1,0 +1,37 @@
+{
+ "holdout_teacher": "/tmp/claude-0/s/803713629754/scratchpad/enmd_full/h1/salsa_mocap_teacher_v2.npz",
+ "phases": 240,
+ "train_vs_holdout_teacher_fk_rms_m": 0.15633284469793854,
+ "models": {
+  "v4": {
+   "checkpoint": "/tmp/claude-0/s/803713629754/scratchpad/neural/work_e2/suite/edon_core/models/enmd_v4.npz",
+   "chart_teacher": "/tmp/claude-0/s/803713629754/scratchpad/neural/work_e2/suite/edon_core/models/salsa_mocap_teacher_v2.npz",
+   "held_out_fk_rms_m": 0.1527128962064683,
+   "fit_to_own_train_teacher_fk_rms_m": 0.016930235965684333
+  },
+  "R_s876001": {
+   "checkpoint": "/tmp/claude-0/s/803713629754/scratchpad/enmd_full/runs/R_s876001/checkpoint.npz",
+   "chart_teacher": "/tmp/claude-0/s/803713629754/scratchpad/enmd_full/h1/salsa_mocap_teacher_v2.npz",
+   "held_out_fk_rms_m": 0.15685291645565091,
+   "fit_to_own_train_teacher_fk_rms_m": 0.018159192866344185
+  },
+  "R_s924001": {
+   "checkpoint": "/tmp/claude-0/s/803713629754/scratchpad/enmd_full/runs/R_s924001/checkpoint.npz",
+   "chart_teacher": "/tmp/claude-0/s/803713629754/scratchpad/enmd_full/h1/salsa_mocap_teacher_v2.npz",
+   "held_out_fk_rms_m": 0.15656189262830847,
+   "fit_to_own_train_teacher_fk_rms_m": 0.01712907181219222
+  },
+  "E2_s876001": {
+   "checkpoint": "/tmp/claude-0/s/803713629754/scratchpad/enmd_full/runs/E2_s876001/checkpoint.npz",
+   "chart_teacher": "/tmp/claude-0/s/803713629754/scratchpad/enmd_full/h1/salsa_mocap_teacher_v2.npz",
+   "held_out_fk_rms_m": 0.1573132000510511,
+   "fit_to_own_train_teacher_fk_rms_m": 0.013084448588003521
+  },
+  "E2_s924001": {
+   "checkpoint": "/tmp/claude-0/s/803713629754/scratchpad/enmd_full/runs/E2_s924001/checkpoint.npz",
+   "chart_teacher": "/tmp/claude-0/s/803713629754/scratchpad/enmd_full/h1/salsa_mocap_teacher_v2.npz",
+   "held_out_fk_rms_m": 0.1567664754685989,
+   "fit_to_own_train_teacher_fk_rms_m": 0.012461544994741532
+  }
+ }
+}

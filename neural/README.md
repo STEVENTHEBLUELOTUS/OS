@@ -36,6 +36,9 @@ python3 -I neural/tools/train_enmd_deep.py --suite SUITE --out runs/D_s926001 --
     --warm-start SUITE/edon_core/models/enmd_v4.npz
 python3 -I neural/tools/learning_curve_html.py curve.html runs/D_s926001 runs/D_s926002 [--e2 quality.json]
 ```
+V9.4 tools: `build_teacher_split.py` (salsa teacher with another holdout, Sigma's builder unchanged on disk),
+`enmd_heldout_abs.py` (held-out FK RMS in absolute positions, each model in its own teacher chart; reproduces
+v4's 151.14 mm), `salsa_lovo.py` (leave-one-video-out floors). Results: `docs/evidence/v94_sigma_handoff/`.
 Other tools: `enmd_eval.py` (the V9.2 evaluate() metrics), `encd_proxy_check.py` (ENCD proxy label
 for any GLB, no PyTorch needed), `almanac_bench.py` (NeuralMind evolve benchmark).
 Each training run takes about 2-10 minutes on one CPU core.

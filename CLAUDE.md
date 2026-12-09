@@ -1,6 +1,8 @@
 # Edon 3-D Labs & Studios — notes for Claude Code (and Ezra / Mifrenzi)
 
-Read `docs/evidence/v93_rig_fixes/README.md` (latest: V9.3 arm/knee/ankle/pocket/poncho fixes, 38 characters, compared
+Read `docs/evidence/v94_sigma_handoff/README.md` (latest: Sigma's handoff checked claim by claim, ENMD on the full
+salsa corpus with a video-grouped holdout (v4 stays default), pose holds in the screen, the UAL65 name-list mismatch),
+`docs/evidence/v93_rig_fixes/README.md` (V9.3 arm/knee/ankle/pocket/poncho fixes, 38 characters, compared
 with Codex's V9.3 rigs), `docs/evidence/v9211_rig_all/README.md` (fitted UAL65 rig for all of Steven's characters, the arm/rib fix,
 the perfected Leo with kicks), `docs/evidence/v9210/README.md` (V9.2.7-9.2.9 verification, Godot 4.4.1 playback, Leo leg candidate), `docs/evidence/v926/README.md` (deep ENMD training, fight lab, Mixamo retargets, sport lab), `docs/evidence/v925_neural/README.md` (neural training), `docs/evidence/v924/README.md` (PR Flag acceptance) and `docs/REPORT_V9_1_2.md` (current state), then `docs/REPORT_V9_1_1_EZRA_EVIDENCE.md` and
 `docs/handoffs/` for history. If the
@@ -15,7 +17,10 @@ the perfected Leo with kicks), `docs/evidence/v9210/README.md` (V9.2.7-9.2.9 ver
   Totals are de-duplicated by SHA-256. Certified only when every distinct model has a measured count
   (unmeasured = `None`, never 0) and at least one model was found.
 - Per-character role budgets are unchanged: standard characters/NPCs 1,200–2,400 triangles.
-- Skeleton: UAL65 (65 bones, `root` .. `twist_calf_r`). Look: PS2/RenderWare, samplers NEAREST (9728/9984).
+- Skeleton: UAL65, 65 bones. Two lists exist and differ in 13 names: the production template
+  (`UAL_65_Production_Template.glb`, what every rig and clip uses: finger/toe leaf joints, no twist bones) and the
+  packager's `UAL65_BONES` (`root` .. `twist_calf_r`: twist and face bones). Compare device files with the template.
+  Look: PS2/RenderWare, samplers NEAREST (9728/9984).
 - Never open, print, commit or package key files (`*Meshy_API*`, `.env`). No paid API jobs without a cost cap.
 - Keep shell commands short: use `./run_edon.sh`, not long inline scripts.
 
@@ -67,9 +72,14 @@ node tools/node/fbx_probe.mjs out.fbx # three.js FBXLoader: meshes/triangles/bon
   hands modelled in pockets there; set "pocket_lock" in the markers JSON, and "heat_allow_missing" for a hand fused
   to the body), `acceptance/glb_strip_static.py` (recover a static model from a rigged GLB).
 - `edon_studio/acceptance/screen_multipart.py` — runs the V9.2 deformation screen (needs the V9.2 QA overlay
-  folder with `edon_v92_qa.py`) on multi-part characters such as Leo.
+  folder with `edon_v92_qa.py`) on multi-part characters such as Leo. V9.4: clips in the reviewed allowlist
+  `acceptance/pose_holds.json` (A_TPose + 3 Pistol_Aim holds) are screened as held poses only when every channel is
+  constant in the file; stretch checks still apply; `--no-pose-holds` gives the old behaviour.
 - `neural/` — patches and tools for the V9.2.3 suite's networks (ENMD, ENCD, Almanac). Gates are
-  pre-registered before training; `enmd_v4.npz` stays the default until Steven promotes a candidate.
+  pre-registered before training; `enmd_v4.npz` stays the default until Steven promotes a candidate. ENMD outputs
+  are relative to its teacher's reference rotations: compare models trained on different teachers only in absolute
+  positions (`neural/tools/enmd_heldout_abs.py`). `build_teacher_split.py` rebuilds the salsa teacher with Sigma's
+  builder and another holdout; `salsa_lovo.py` runs leave-one-video-out (the builder survives 2 of 11 folds).
 - `edon_studio/tests/` — pytest suite. `edon_studio/tools/node/` — validator scripts.
 - Never commit the on-device `audit_report.json` / `AUDIT_SUMMARY.md` v1 files: they list key-file names.
 
