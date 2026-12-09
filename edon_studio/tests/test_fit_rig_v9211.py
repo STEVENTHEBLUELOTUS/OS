@@ -375,3 +375,31 @@ def test_failed_bone_heat_falls_back_to_fully_smoothed_template_weights(tmp_path
     _, _, _, Da = _skin(a)
     _, _, _, Db = _skin(b)
     assert np.allclose(Da, Db, atol=1e-6)        # same as a build without heat (not 10 passes, not empty)
+
+
+def test_strip_static_recovers_the_original_mesh_from_a_rigged_glb():
+    sys.path.insert(0, str(ROOT / "acceptance"))
+    import glb_strip_static as gs
+    glb, truth, bones, P, F = _static()
+    rig, rep, _ = fr.build(glb, TPL_BYTES, smooth=2, tpl=TPL)
+    back = gs.strip(rig)
+    g, blob, mn, P2, F2 = fr.read_static(back)          # read_static refuses anything still skinned/animated
+    assert np.array_equal(P2, P) and np.array_equal(F2, F)
+    assert "JOINTS_0" not in g["meshes"][0]["primitives"][0]["attributes"]
+
+
+def test_partial_heat_failure_is_rejected(tmp_path):
+    # Blender once returned a heat solve where calves, feet and toes had no weight at all; nearby bones
+    # covered those vertices, so nothing was "unweighted" and the old check accepted it
+    glb, truth, bones, P, F = _static()
+    base, _, _ = fr.build(glb, TPL_BYTES, smooth=6, tpl=TPL)
+    _, _, _, D = _skin(base)
+    for b in ("calf_l", "calf_r", "foot_l", "foot_r", "ball_l", "ball_r"):
+        k = TPL.k[b]
+        thigh = TPL.k["thigh_" + b[-1]]
+        D[:, thigh] += D[:, k]
+        D[:, k] = 0
+    npz = tmp_path / "partial.npz"
+    np.savez(npz, positions=P, weights=D.astype(np.float32), names=np.array(TPL.names), empty=np.array([]))
+    out, rep, _ = fr.build(glb, TPL_BYTES, smooth=6, tpl=TPL, heat=str(npz))
+    assert "bone heat failed" in rep["weight_source"] and "calf_l" in rep["weight_source"]

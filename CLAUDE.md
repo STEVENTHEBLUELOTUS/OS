@@ -1,6 +1,7 @@
 # Edon 3-D Labs & Studios — notes for Claude Code (and Ezra / Mifrenzi)
 
-Read `docs/evidence/v9211_rig_all/README.md` (latest: fitted UAL65 rig for all of Steven's characters, the arm/rib fix,
+Read `docs/evidence/v93_rig_fixes/README.md` (latest: V9.3 arm-bend/knee/pocket/poncho fixes, 38 characters, compared
+with Codex's V9.3 rigs), `docs/evidence/v9211_rig_all/README.md` (fitted UAL65 rig for all of Steven's characters, the arm/rib fix,
 the perfected Leo with kicks), `docs/evidence/v9210/README.md` (V9.2.7-9.2.9 verification, Godot 4.4.1 playback, Leo leg candidate), `docs/evidence/v926/README.md` (deep ENMD training, fight lab, Mixamo retargets, sport lab), `docs/evidence/v925_neural/README.md` (neural training), `docs/evidence/v924/README.md` (PR Flag acceptance) and `docs/REPORT_V9_1_2.md` (current state), then `docs/REPORT_V9_1_1_EZRA_EVIDENCE.md` and
 `docs/handoffs/` for history. If the
 `edon-3d-studio-engineer` skill is available, use it.
@@ -60,7 +61,10 @@ node tools/node/fbx_probe.mjs out.fbx # three.js FBXLoader: meshes/triangles/bon
   `acceptance/blender_heat_weights.py` (bone heat on a voxel proxy), `acceptance/rig_batch.py` (fit -> heat -> build ->
   Khronos -> screen for a folder; `--markers-dir` for person-placed arm markers), `acceptance/append_pose_clips.py`
   (fight/sport/Mixamo pose clips onto a fitted rig). The template must stay a T-pose; characters must be A-pose
-  (or get arm markers).
+  (or get arm markers). V9.3: elbow/wrist at human proportions, hinge blends (knee 3.2%, ankle 2.5%, toe 1.5%,
+  elbow 1.6% of height), continuous top-4 (from Codex), bone heat retried until all 24 major bones carry weight,
+  `acceptance/pocket_lock.py` (two-bone IK keeps hands modelled in pockets there; set "pocket_lock" in the
+  markers JSON), `acceptance/glb_strip_static.py` (recover a static model from a rigged GLB).
 - `edon_studio/acceptance/screen_multipart.py` — runs the V9.2 deformation screen (needs the V9.2 QA overlay
   folder with `edon_v92_qa.py`) on multi-part characters such as Leo.
 - `neural/` — patches and tools for the V9.2.3 suite's networks (ENMD, ENCD, Almanac). Gates are

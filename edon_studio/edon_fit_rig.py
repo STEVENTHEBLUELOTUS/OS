@@ -951,8 +951,14 @@ def restrict_arm_influence(D, P, F, G, tpl, H, keep=0.15, drop=0.30, seed_dist=0
     return D, int(touched.sum())
 
 
+# Bones that must carry weight in any usable skin (a partial heat failure once left calves and feet empty).
+MAJOR_BONES = ["pelvis", "spine_01", "spine_02", "spine_03", "neck_01", "Head"] + [
+    f"{b}_{s}" for b in ("clavicle", "upperarm", "lowerarm", "hand", "thigh", "calf", "foot", "ball") for s in LIMB_SIDES]
+
 # (parent bone, child bone, child's child for the axis, half-width of the blend as a fraction of height)
-HINGES = (("thigh", "calf", "foot", 0.032), ("calf", "foot", "ball", 0.012), ("foot", "ball", "ball_leaf", 0.008),
+# Widths measured on Leo's kick/crouch frames (knee) and the deformation screen (ankle/toe narrower than
+# 2.5%/1.5% stretched the shoe collar in ordinary walking: Blue Outfit 40 -> 35 of 43 clips).
+HINGES = (("thigh", "calf", "foot", 0.032), ("calf", "foot", "ball", 0.025), ("foot", "ball", "ball_leaf", 0.015),
           ("upperarm", "lowerarm", "hand", 0.016))
 
 
@@ -1013,8 +1019,9 @@ def build(static_glb: bytes, template_glb: bytes, name="EdonFittedRig", smooth=2
     if heat is not None:
         Dh = external_weights(heat, P, tpl.names)
         heat_unweighted = int((Dh.sum(1) <= 1e-6).sum())
-        if heat_unweighted > 0.5 * len(P):     # Blender's heat solve failed: do not pretend it worked
-            weight_source = "template_transfer (bone heat failed)"
+        missing = [b for b in MAJOR_BONES if b in tpl.k and Dh[:, tpl.k[b]].max() <= 1e-6]
+        if heat_unweighted > 0.5 * len(P) or missing:   # Blender's heat solve failed (fully or partly)
+            weight_source = "template_transfer (bone heat failed%s)" % (": no " + ",".join(missing) if missing else "")
             Dh, heat = None, None
     if heat is not None:
         smooth = min(int(smooth), 10)   # with heat weights these only fill the few vertices heat leaves empty

@@ -90,6 +90,10 @@ def make_proxy(vox, keep):
     return proxy, empty
 
 
+# every one of these must receive weight, or the solve counts as failed (a partial failure once left a
+# character's calves, feet and toes unweighted)
+MAJOR = ["pelvis", "spine_01", "spine_02", "spine_03", "neck_01", "Head"] + [
+    f"{b}_{s}" for b in ("clavicle", "upperarm", "lowerarm", "hand", "thigh", "calf", "foot", "ball") for s in "lr"]
 tries = [(voxel, keep_largest)] if "--voxel" in argv else \
     [(f * H, True) for f in (0.0053, 0.008, 0.011, 0.016)] + [(0.0053 * H, False)]
 proxy, empty, used_try = None, [], None
@@ -97,9 +101,11 @@ for vox, keep in tries:
     proxy, empty = make_proxy(vox, keep)
     print("HEAT try voxel %.4f keep_largest %s -> empty groups %d, proxy vertices %d"
           % (vox, keep, len(empty), len(proxy.data.vertices)))
-    if len(empty) < len(proxy.vertex_groups) - 5:
+    missing = [b for b in MAJOR if b in empty]
+    if not missing:
         used_try = (vox, keep)
         break
+    print("HEAT   rejected: major bones without weight:", ",".join(missing))
     bpy.data.objects.remove(proxy, do_unlink=True)
     proxy = None
 if proxy is None:
