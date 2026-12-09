@@ -100,3 +100,98 @@ def test_micro_cracks_are_welded_before_decimation(tmp_path):
     assert code == 0 and rep["result"] == "PASS"
     w = rep["pre_weld"]
     assert w["boundary_edges_before"] > 1000 and w["boundary_edges_after"] < w["boundary_edges_before"] // 20
+
+
+def _rough_figure_with_studs_glb(n=6):
+    """The figure roughened by +-3 mm (so no collapse on the body is free, as on a real scanned/generated surface) plus
+    n separate 1.5 mm strips of 3 triangles over 5 vertices at the waist, the shape of the piece the low-poly source
+    906200e5 lost (3 faces, 5 vertices). Without protection the decimator removes all six (measured: 6 of 6 lost)."""
+    import numpy as np
+    P = fs.character_pose()
+    V, F, _ = fs._mesh(fs._parts(P, scale=1.08))
+    V = V + np.random.default_rng(7).uniform(-0.003, 0.003, V.shape)
+    mid = 0.5 * (V[:, 1].max() + V[:, 1].min())
+    strip = 0.0015 * np.array([[0, 0, 0], [.5, .27, 0], [.5, -.27, .07], [1, .13, 0], [1, -.2, .13]])
+    vs, fl, base = [V], [F], len(V)
+    for k in range(n):
+        vs.append(np.array([0.16 * (1 if k % 2 else -1), mid + 0.02 * k, 0.16]) + strip)
+        fl.append(base + np.array([[0, 2, 1], [1, 2, 4], [1, 4, 3]]))
+        base += len(strip)
+    V2, F2 = np.vstack(vs), np.vstack(fl)
+    g = {"asset": {"version": "2.0"}, "scene": 0, "scenes": [{"nodes": [0]}], "nodes": [{"name": "C", "mesh": 0}],
+         "meshes": [], "accessors": [], "bufferViews": []}
+    chunks = []
+    pa = fs._acc(g, chunks, V2.astype("<f4"), 5126, "VEC3", 34962, True)
+    ia = fs._acc(g, chunks, F2.reshape(-1).astype("<u4"), 5125, "SCALAR", 34963)
+    g["meshes"].append({"name": "C", "primitives": [{"attributes": {"POSITION": pa}, "indices": ia}]})
+    return fs._glb(g, chunks), len(F2)
+
+
+def test_tiny_islands_survive_decimation(tmp_path):
+    glb, total = _rough_figure_with_studs_glb()
+    src = tmp_path / "studs.glb"
+    src.write_bytes(glb)
+    out, rep = tmp_path / "out.glb", tmp_path / "rep.json"
+    r = subprocess.run([BLENDER, "-b", "--factory-startup", "--python",
+                        str(ROOT / "acceptance" / "blender_region_decimate.py"), "--",
+                        str(src), str(out), str(rep), "--budget", str(total // 4)],
+                       capture_output=True, text=True, timeout=900)
+    report = json.loads(rep.read_text())
+    assert report["islands_after"] == report["islands_before"], report.get("gates")
+    assert r.returncode == 0 and report["result"] == "PASS"
+    assert report.get("islands_lost") == [] and report["islands_protected"] >= 6
+
+
+def _png(w, h, rgb):
+    import zlib
+    raw = b"".join(b"\x00" + bytes(rgb) * w for _ in range(h))
+
+    def chunk(t, d):
+        return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d) & 0xFFFFFFFF)
+    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0))
+            + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b""))
+
+
+def _normal_mapped_figure_glb():
+    """The figure with planar UVs and a material that has a (flat) normal map, as every textured Meshy source has."""
+    import numpy as np
+    V, F, _ = fs._mesh(fs._parts(fs.character_pose(), scale=1.08))
+    uv = (V[:, :2] - V[:, :2].min(0)) / np.ptp(V[:, :2], 0)
+    g = {"asset": {"version": "2.0"}, "scene": 0, "scenes": [{"nodes": [0]}], "nodes": [{"name": "C", "mesh": 0}],
+         "meshes": [], "accessors": [], "bufferViews": [], "samplers": [{"magFilter": 9728, "minFilter": 9984}],
+         "images": [], "textures": [], "materials": []}
+    chunks = []
+    pa = fs._acc(g, chunks, V.astype("<f4"), 5126, "VEC3", 34962, True)
+    ta = fs._acc(g, chunks, uv.astype("<f4"), 5126, "VEC2", 34962)
+    ia = fs._acc(g, chunks, F.reshape(-1).astype("<u4"), 5125, "SCALAR", 34963)
+    for rgb in ((200, 120, 90), (128, 128, 255)):
+        png = np.frombuffer(_png(4, 4, rgb), np.uint8)
+        chunks.append((png, None))
+        g["images"].append({"bufferView": len(chunks) - 1, "mimeType": "image/png"})
+        g["textures"].append({"source": len(g["images"]) - 1, "sampler": 0})
+    g["materials"].append({"name": "Skin", "pbrMetallicRoughness": {"baseColorTexture": {"index": 0}},
+                           "normalTexture": {"index": 1}})
+    g["meshes"].append({"name": "C", "primitives": [{"attributes": {"POSITION": pa, "TEXCOORD_0": ta},
+                                                     "indices": ia, "material": 0}]})
+    return fs._glb(g, chunks), len(F)
+
+
+def test_normal_mapped_source_keeps_tangents(tmp_path):
+    """V9.4: the decimated GLB dropped TANGENT, so every rig built from a normal-mapped source failed Khronos with
+    MESH_PRIMITIVE_GENERATED_TANGENT_SPACE (18 of 30 rigs). Tangents are exported whenever a normal map is used."""
+    glb, total = _normal_mapped_figure_glb()
+    src = tmp_path / "nm.glb"
+    src.write_bytes(glb)
+    out, rep = tmp_path / "out.glb", tmp_path / "rep.json"
+    r = subprocess.run([BLENDER, "-b", "--factory-startup", "--python",
+                        str(ROOT / "acceptance" / "blender_region_decimate.py"), "--",
+                        str(src), str(out), str(rep), "--budget", str(total // 2)],
+                       capture_output=True, text=True, timeout=900)
+    assert r.returncode == 0 and json.loads(rep.read_text())["result"] == "PASS"
+    g = _gltf(out)
+    assert "normalTexture" in g["materials"][0]
+    assert all("TANGENT" in p["attributes"] for m in g["meshes"] for p in m["primitives"])
+    validate = ROOT / "tools" / "node" / "validate.mjs"
+    if shutil.which("node") and (ROOT / "tools" / "node" / "node_modules").is_dir():
+        v = subprocess.run(["node", str(validate), str(out)], capture_output=True, text=True, timeout=120).stdout
+        assert " errors 0 warnings 0" in v, v

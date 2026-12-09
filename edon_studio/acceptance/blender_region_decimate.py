@@ -1,7 +1,7 @@
 """Fix #11 dense-source decimation, Blender stage (Sigma's design, FIX11_DESIGN_FOR_EZRA.md; planner: edon_region_alloc).
 
 blender -b --factory-startup --python acceptance/blender_region_decimate.py -- STATIC.glb OUT.glb REPORT.json
-    [--budget 4300] [--body-floor-tris N] [--no-density-normalize] [--no-pre-weld]
+    [--budget 4300] [--body-floor-tris N] [--no-density-normalize] [--no-pre-weld] [--island-protect-max 64]
 
 1. Raw region counts are recorded first (face core / hair / body, in the 1.75 m planner frame).
    Then vertices closer than a millionth of the height are welded (V9.4): some generated sources keep copies of a
@@ -38,6 +38,8 @@ BODY_FLOOR = int(argv[argv.index("--body-floor-tris") + 1]) if "--body-floor-tri
 NORMALIZE = "--no-density-normalize" not in argv
 PRE_WELD = "--no-pre-weld" not in argv
 PRE_WELD_FRACTION = 1e-6          # of the character's height
+ISLAND_PROTECT_MAX = int(argv[argv.index("--island-protect-max") + 1]) if "--island-protect-max" in argv else 64
+# islands this small (studs, buttons, eyes) are locked whole; 0 turns the protection off
 DENSITY_MULTIPLE = 12
 MAX_ATTEMPTS = 5
 
@@ -167,13 +169,15 @@ def decimate_regions(src, goals, seam):
     joined = bpy.context.view_layer.objects.active
     bm = bmesh.new()
     bm.from_mesh(joined.data)
-    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.0001)
+    sl = bm.verts.layers.int.get("edon_seam")
+    bmesh.ops.remove_doubles(bm, verts=[v for v in bm.verts if v[sl] == 2], dist=0.0001)   # weld the region seams only
     bm.to_mesh(joined.data)
     bm.free()
     return joined
 
 
 decimate_regions.report = {}
+ISLAND_SIZES = None
 
 
 def main():
@@ -231,14 +235,22 @@ def main():
     rep["normalized_counts"] = counts
     isl = islands(F, len(V))
     rep["islands_before"] = int(isl.max() + 1) if len(isl) else 0
+    global ISLAND_SIZES
+    ISLAND_SIZES = np.bincount(isl, minlength=rep["islands_before"])
     set_face_attr(src, "edon_region_id", ids)
     set_face_attr(src, "edon_island", isl)
     seam = set(ra.boundary_vertices(F, ids).tolist())
+    biggest = int(np.argmax(ISLAND_SIZES)) if len(ISLAND_SIZES) else -1
+    small = [i for i, n in enumerate(ISLAND_SIZES) if n <= ISLAND_PROTECT_MAX and i != biggest]
+    small_set = set(small)
+    protect = set(np.unique(F[np.isin(isl, list(small_set))]).tolist()) if small else set()
+    rep["islands_protected"] = len(small)
+    rep["protected_island_triangles"] = int(sum(ISLAND_SIZES[i] for i in small))
     bm = bmesh.new()
     bm.from_mesh(src.data)
     lay = bm.verts.layers.int.new("edon_seam")
     for v in bm.verts:
-        v[lay] = 1 if v.index in seam else 0
+        v[lay] = 2 if v.index in seam else (1 if v.index in protect else 0)    # 2 = region seam, 1 = small island
     bm.to_mesh(src.data)
     bm.free()
     plan = ra.plan_region_allocation(counts, BUDGET, body_floor_tris=BODY_FLOOR)
@@ -279,6 +291,8 @@ def main():
         gates = {"budget": final_tris <= BUDGET,
                  "islands": len(isl_after) == rep["islands_before"],
                  "face": achieved["face_core"] >= face_req}
+        lost = sorted(set(range(rep["islands_before"])) - isl_after)
+        rep["islands_lost"] = [{"island": int(i), "faces_before": int(ISLAND_SIZES[i])} for i in lost]
         rep.update({"achieved": achieved, "final_triangles": final_tris, "islands_after": len(isl_after),
                     "face_required": face_req, "face_rule": "dense_regime" if face_req < flat_req else "flat",
                     "face_flat_requirement": flat_req, "face_survival": achieved["face_core"] / max(1, counts["face_core"]),
@@ -300,10 +314,16 @@ def main():
         for o in list(bpy.context.scene.objects):
             if o is not final:
                 bpy.data.objects.remove(o, do_unlink=True)
+        # tangents whenever a normal map is used (Khronos MESH_PRIMITIVE_GENERATED_TANGENT_SPACE otherwise), as
+        # blender_to_static_glb.py does; without one they would be UNUSED_MESH_TANGENT
+        has_normal_map = any(n.type == "NORMAL_MAP" and n.inputs["Color"].is_linked
+                             for m in final.data.materials if m and m.node_tree for n in m.node_tree.nodes)
+        rep["tangents_exported"] = has_normal_map
         if rep["result"] == "PASS":
             bpy.ops.export_scene.gltf(filepath=OUT, export_format="GLB", use_selection=False, export_yup=True,
                                       export_apply=True, export_animations=False, export_skins=False,
-                                      export_morph=False, export_cameras=False, export_lights=False, export_extras=False)
+                                      export_morph=False, export_tangents=has_normal_map, export_cameras=False,
+                                      export_lights=False, export_extras=False)
     rep["seconds"] = round(time.time() - t0, 1)
     Path(REPORT).write_text(json.dumps(rep, indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else str(o)))
     print("REGION_DECIMATE", rep.get("result"), "final", rep.get("final_triangles"), "achieved", rep.get("achieved"))
