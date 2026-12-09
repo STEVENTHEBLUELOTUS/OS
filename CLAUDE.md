@@ -61,10 +61,11 @@ node tools/node/fbx_probe.mjs out.fbx # three.js FBXLoader: meshes/triangles/bon
   `acceptance/blender_heat_weights.py` (bone heat on a voxel proxy), `acceptance/rig_batch.py` (fit -> heat -> build ->
   Khronos -> screen for a folder; `--markers-dir` for person-placed arm markers), `acceptance/append_pose_clips.py`
   (fight/sport/Mixamo pose clips onto a fitted rig). The template must stay a T-pose; characters must be A-pose
-  (or get arm markers). V9.3: elbow/wrist at human proportions, hinge blends (knee 3.2%, ankle 2.5%, toe 1.5%,
-  elbow 1.6% of height), continuous top-4 (from Codex), bone heat retried until all 24 major bones carry weight,
-  `acceptance/pocket_lock.py` (two-bone IK keeps hands modelled in pockets there; set "pocket_lock" in the
-  markers JSON), `acceptance/glb_strip_static.py` (recover a static model from a rigged GLB).
+  (or get arm markers). V9.3: elbow/wrist at human proportions, hinge blends (knee 4.5%, ankle 2.5% centred on
+  the joint, elbow 1.6% of height), rigid shoes (no toe hinge), rigid hands under 3,000 hand vertices, continuous top-4
+  (from Codex), bone heat retried until all 24 major bones carry weight, `acceptance/pocket_lock.py` (two-bone IK keeps
+  hands modelled in pockets there; set "pocket_lock" in the markers JSON, and "heat_allow_missing" for a hand fused
+  to the body), `acceptance/glb_strip_static.py` (recover a static model from a rigged GLB).
 - `edon_studio/acceptance/screen_multipart.py` — runs the V9.2 deformation screen (needs the V9.2 QA overlay
   folder with `edon_v92_qa.py`) on multi-part characters such as Leo.
 - `neural/` — patches and tools for the V9.2.3 suite's networks (ENMD, ENCD, Almanac). Gates are

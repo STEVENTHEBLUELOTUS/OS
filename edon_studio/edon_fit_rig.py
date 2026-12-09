@@ -21,6 +21,7 @@ What this does instead (geometry is never changed or decimated; only a skin and 
 CLI: python3 -I edon_fit_rig.py TEMPLATE.glb STATIC.glb OUT.glb [--report R.json] [--png P.png]
      [--smooth N|auto] [--heat HEAT.npz] [--heat-smooth N|auto] [--markers ARMS.json] [--name NAME]
      [--heat-allow-missing bone,bone]   (bones a character may leave empty, e.g. a hand fused to the thigh)
+     [--top4 continuous|plain]           (how the four influences per vertex are kept; see top4)
 Needs NumPy and SciPy (KD-tree, sparse matrices, morphology).
 """
 import json
@@ -798,14 +799,28 @@ def smooth_weights(D, F, P, iters, lam=0.5):
     return Dw[inv]
 
 
-def top4(D):
-    """Top four influences with a continuous threshold (idea from Codex's V9.3 batch): the fifth-largest
-    weight is subtracted before normalising, so a vertex whose 4th and 5th influences swap rank does not
-    jump. Weights below 1e-4 are dropped."""
-    order = np.argsort(-D, axis=1, kind="stable")[:, :5]
-    W5 = np.take_along_axis(D, order, axis=1).astype(np.float64)
-    W = np.maximum(W5[:, :4] - W5[:, 4:5], 0.0)
-    order = order[:, :4]
+TOP4_MODES = ("continuous", "plain")
+
+
+def top4(D, mode="continuous"):
+    """Top four influences per vertex. Weights below 1e-4 are dropped.
+
+    "continuous" (default; idea from Codex's V9.3 batch): the fifth-largest weight is subtracted before
+    normalising, so a vertex whose 4th and 5th influences swap rank does not jump. Where several small weights
+    are nearly equal, continuity forces the tied bones out, which sharpens dense blends.
+    "plain" (V9.2.11): the four largest, renormalised; proportions kept, but a rank swap is a small jump.
+    Neither wins everywhere (low-poly meshes show the jumps, dense ones the sharpening), so the batch builds
+    both and keeps the one that screens better (acceptance/rig_batch.py)."""
+    if mode not in TOP4_MODES:
+        raise ValueError(f"top4 mode must be one of {TOP4_MODES}, not {mode!r}")
+    if mode == "plain":
+        order = np.argsort(-D, axis=1, kind="stable")[:, :4]
+        W = np.take_along_axis(D, order, axis=1).astype(np.float64)
+    else:
+        order = np.argsort(-D, axis=1, kind="stable")[:, :5]
+        W5 = np.take_along_axis(D, order, axis=1).astype(np.float64)
+        W = np.maximum(W5[:, :4] - W5[:, 4:5], 0.0)
+        order = order[:, :4]
     W[W < 1e-4] = 0.0
     s = W.sum(1, keepdims=True)
     if (s <= 0).any():
@@ -957,14 +972,15 @@ MAJOR_BONES = ["pelvis", "spine_01", "spine_02", "spine_03", "neck_01", "Head"] 
     f"{b}_{s}" for b in ("clavicle", "upperarm", "lowerarm", "hand", "thigh", "calf", "foot", "ball") for s in LIMB_SIDES]
 
 # (parent bone, child bone, child's child for the axis, half-width of the blend as a fraction of height)
-# Widths measured on Leo's kick/crouch frames (knee: 4.5% halves kick collapse vs none and costs no screen clip;
-# 3.2% collapsed least but flagged 3 deep-crouch clips) and the deformation screen (ankle/toe narrower than
-# 2.5%/1.5% stretched the shoe collar in ordinary walking: Blue Outfit 40 -> 35 of 43 clips).
+# Widths measured on Leo's kick/crouch frames and the deformation screen (docs/evidence/v93_rig_fixes).
+# Knee 4.5%: collapses 38% less than no hinge in chambered kicks and costs no screen clip (3.2% collapsed least,
+# but its build, made without the elbow hinge, flagged Crouch_Fwd_Loop, Jump_Start and Push_Loop).
+# Ankle 4.5%: a 2.5% blend packed a pointed foot's bend into a ring at the shoe collar (Leo + 4 kick clips:
+# 36 of 47; 4.5% and 6%: 43; no ankle blend: 43, but bone heat alone squeezed the shoe into the trouser cuff).
+# Moving the ankle blend into the shoe folded the shoe upper; moving it up dragged the cuff onto the instep.
 # Shoes are rigid (toe weight folded into the foot, see rigid_shoes), so there is no toe hinge. An optional 5th
-# value moves a blend centre along the limb (+ toward the child): moving the ankle blend 3% of height into the
-# shoe scored better on the screen (Leo 36 -> 40 of 47) but visibly folded the shoe upper with the shin, and 2%
-# above the joint dragged the trouser cuff onto the instep, so the ankle blend stays centred on the joint.
-HINGES = (("thigh", "calf", "foot", 0.045), ("calf", "foot", "ball", 0.025),
+# value moves a blend centre along the limb (fraction of height, + toward the child).
+HINGES = (("thigh", "calf", "foot", 0.045), ("calf", "foot", "ball", 0.045),
           ("upperarm", "lowerarm", "hand", 0.016))
 
 
@@ -1041,7 +1057,7 @@ def auto_smooth_iterations(P, F, H, radius_frac=0.013):
 
 def build(static_glb: bytes, template_glb: bytes, name="EdonFittedRig", smooth=2, tpl=None, heat=None,
           heat_smooth="auto", heat_mix=0.0, markers=None, hinges=True, arm_fade=True, rigid_hands_below=3000,
-          shoes_rigid=True, heat_allow_missing=()):
+          shoes_rigid=True, heat_allow_missing=(), top4_mode="continuous"):
     """Return (rigged GLB bytes, report). The source mesh bytes are kept; skin and clips appended.
 
     smooth: smoothing passes for the template-transfer weights ("auto" = resolution-aware).
@@ -1092,7 +1108,7 @@ def build(static_glb: bytes, template_glb: bytes, name="EdonFittedRig", smooth=2
     D, rigid_hands = rigid_low_poly_hands(D, tpl, rigid_hands_below)
     if shoes_rigid:
         D = rigid_shoes(D, tpl)
-    J, W = top4(D)
+    J, W = top4(D, top4_mode)
     s = retarget_translations(tpl, t_new, lm["scale_k"])
 
     parts = [bytes(blob)]
@@ -1185,7 +1201,7 @@ def build(static_glb: bytes, template_glb: bytes, name="EdonFittedRig", smooth=2
               "weight_source": weight_source, "smooth_iterations": smooth, "heat_unweighted_vertices": heat_unweighted,
               "heat_smooth_iterations": heat_smooth if heat is not None else None,
               "heat_far_influence_vertices": heat_rejected, "arm_weight_removed_far_vertices": arm_far,
-              "rigid_hands": rigid_hands,
+              "rigid_hands": rigid_hands, "top4": top4_mode,
               "clips": len(anims), "flags": lm["flags"], "scale_k": float(lm["scale_k"]),
               "height": float(lm["height"]), "crotch_h": float(lm["crotch_h"] - lm["floor"]),
               "nearest_surface_m": {"mean": float(dist.mean()), "p95": float(np.percentile(dist, 95)),
@@ -1258,7 +1274,8 @@ def main(argv):
                                       name=opt("--name", "EdonFittedRig"), smooth=sm if sm == "auto" else int(sm),
                                       heat=opt("--heat"), heat_smooth=hs if hs == "auto" else int(hs),
                                       markers=json.load(open(opt("--markers"))) if opt("--markers") else None,
-                                      heat_allow_missing=tuple(opt("--heat-allow-missing", "").split(",")) if opt("--heat-allow-missing") else ())
+                                      heat_allow_missing=tuple(opt("--heat-allow-missing", "").split(",")) if opt("--heat-allow-missing") else (),
+                                      top4_mode=opt("--top4", "continuous"))
     with open(out, "wb") as f:
         f.write(data)
     if opt("--report"):

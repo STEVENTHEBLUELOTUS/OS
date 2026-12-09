@@ -427,7 +427,9 @@ def test_shoes_are_rigid_with_no_toe_bend():
         assert D[:, TPL.k[f"ball_{s}"]].max() == 0 and D[:, TPL.k[f"ball_leaf_{s}"]].max() == 0
     H = np.ptp(P[:, 1])
     ankle = G[TPL.k["foot_l"], :3, 3]
-    shoe = (bones == "foot_l") & (P[:, 1] < ankle[1] - 0.03 * H)    # below the ankle blend
+    w = [h for h in fr.HINGES if h[0] == "calf"][0][3]             # ankle blend half-width (fraction of H)
+    shoe = (bones == "foot_l") & (P[:, 1] < ankle[1] - (w + 0.005) * H)   # below the ankle blend
+    assert shoe.sum() > 20
     assert D[shoe, TPL.k["foot_l"]].min() > 0.95                   # the shoe moves as one piece
 
 
@@ -448,3 +450,70 @@ def test_a_fused_hand_may_be_allowed_to_stay_empty(tmp_path):
                                heat_allow_missing=synthetic_gaps + ("hand_r",))
     assert "bone heat failed" in rep_strict["weight_source"]
     assert rep_allow["weight_source"] == "bone_heat_voxel_proxy"
+
+
+def _ankle_tube_stretch(hinges, theta_deg=60.0, H=1.8):
+    """Peak edge stretch of a shin->foot tube (one connected surface, ankle at the origin) when the foot
+    points by theta_deg, with bone-heat-like weights (linear over +-10 cm) passed through hinge_blend."""
+    ring, rings, r = 24, 81, 0.04
+    y = np.linspace(-0.2, 0.2, rings)
+    a = np.linspace(0, 2 * np.pi, ring, endpoint=False)
+    P = np.array([(r * np.cos(t), yy, r * np.sin(t)) for yy in y for t in a])
+    F = []
+    for i in range(rings - 1):
+        for k in range(ring):
+            p, q = i * ring + k, i * ring + (k + 1) % ring
+            F += [(p, q, p + ring), (q, q + ring, p + ring)]
+    F = np.array(F)
+    G = np.tile(np.eye(4), (len(TPL.names), 1, 1))
+    for nm, pos in (("thigh_l", (0, 0.85, 0)), ("calf_l", (0, 0.45, 0)), ("foot_l", (0, 0, 0)), ("ball_l", (0, -0.06, 0.12)),
+                    ("upperarm_l", (5, 5, 5)), ("lowerarm_l", (5, 4.7, 5)), ("hand_l", (5, 4.4, 5))):
+        G[TPL.k[nm], :3, 3] = pos
+    for nm in ("thigh", "calf", "foot", "ball", "upperarm", "lowerarm", "hand"):   # right side far away
+        G[TPL.k[f"{nm}_r"], :3, 3] = G[TPL.k[f"{nm}_l"], :3, 3] + 9
+    D = np.zeros((len(P), len(TPL.names)))
+    t = np.clip(0.5 - P[:, 1] / 0.2, 0, 1)                      # foot share: 0 at +10 cm, 1 at -10 cm
+    D[:, TPL.k["foot_l"]], D[:, TPL.k["calf_l"]] = t, 1 - t
+    D = fr.hinge_blend(D, P, G, TPL, H, hinges=hinges)
+    th = np.radians(theta_deg)
+    R = np.array([[1, 0, 0], [0, np.cos(th), -np.sin(th)], [0, np.sin(th), np.cos(th)]])
+    wf = D[:, TPL.k["foot_l"]] / (D[:, TPL.k["foot_l"]] + D[:, TPL.k["calf_l"]])
+    X = (1 - wf)[:, None] * P + wf[:, None] * (P @ R.T)          # LBS: calf still, foot rotated about the ankle
+    e = np.vstack([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]])
+    return float((np.linalg.norm(X[e[:, 0]] - X[e[:, 1]], axis=1) / np.linalg.norm(P[e[:, 0]] - P[e[:, 1]], axis=1)).max())
+
+
+def test_ankle_blend_is_wide_enough_for_pointed_feet():
+    # A 2.5%-of-height ankle blend (first V9.3 build) packed a pointed foot's bend into a narrow ring at the shoe
+    # collar: Leo's four kick clips, kneeling and landing stretched past the screen's limit (36 of 47 clips; 43
+    # with a 4.5% blend, which also keeps the shoe from being squeezed into the trouser cuff in the renders).
+    ankle = [h for h in fr.HINGES if h[0] == "calf"]
+    assert ankle and ankle[0][3] >= 0.045
+    narrow = _ankle_tube_stretch((("calf", "foot", "ball", 0.025),))
+    default = _ankle_tube_stretch(None)
+    assert default < narrow and default < 1.5, (default, narrow)
+
+
+def test_plain_top4_keeps_the_proportions_of_dense_blends():
+    # Where many small weights are nearly equal (long dreads over the shoulders, dense 3MF prints) a continuous
+    # top-4 must drop the tied bones, which sharpened the long-dread man's shoulders (screen 37 -> 30 of 43).
+    # The plain top-4 (V9.2.11) keeps the four largest in proportion; the batch keeps whichever screens better.
+    D = np.array([[0.30, 0.20, 0.10, 0.10, 0.10, 0.10, 0.10]], np.float32)
+    J, W = fr.top4(D, "plain")
+    assert J[0].tolist() == [0, 1, 2, 3] and np.allclose(W[0], np.array([0.3, 0.2, 0.1, 0.1]) / 0.7, atol=1e-6)
+    Jc, Wc = fr.top4(D, "continuous")
+    assert np.allclose(Wc[0], [2 / 3, 1 / 3, 0, 0], atol=1e-6)    # 0.1 off each: the tied bones are dropped
+    assert np.allclose(fr.top4(D)[1], Wc)                          # continuous (Codex) stays the default
+    with pytest.raises(ValueError):
+        fr.top4(D, "other")
+
+
+def test_batch_keeps_the_top4_variant_with_more_screen_passes():
+    sys.path.insert(0, str(ROOT / "acceptance"))
+    import rig_batch
+    pick = rig_batch.choose_top4
+    assert pick({"continuous": {"SCREEN_PASS": 40}, "plain": {"SCREEN_PASS": 35}}) == "continuous"
+    assert pick({"continuous": {"SCREEN_PASS": 30}, "plain": {"SCREEN_PASS": 37}}) == "plain"
+    assert pick({"continuous": {"SCREEN_PASS": 39}, "plain": {"SCREEN_PASS": 39}}) == "continuous"   # tie: Codex's
+    assert pick({"continuous": {"SCREEN_PASS": 20}, "plain": "screen failed"}) == "continuous"
+    assert pick({"continuous": "screen failed", "plain": {"SCREEN_PASS": 20}}) == "plain"
