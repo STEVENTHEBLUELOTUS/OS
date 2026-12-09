@@ -285,3 +285,93 @@ def test_hand_weight_on_a_sash_by_the_hip_is_removed():
     assert n >= 50
     assert np.allclose(out[base:, TPL.k["hand_l"]], 0) and np.allclose(out[base:].sum(1), 1)
     assert np.allclose(out[np.flatnonzero(bones == "hand_l"), TPL.k["hand_l"]], 1)   # the real hand keeps it
+
+
+def test_hinge_blend_makes_the_knee_a_narrow_ring_uniform_hinge():
+    # a knee whose thigh->calf transition is spread over +-15 cm folds like a rubber hose in a chambered kick
+    glb, truth, bones, P, F = _static()
+    lm = fr.landmarks(P, F, TPL)
+    G, _, _ = fr.fit_bind(TPL, fr.targets(TPL, lm), lm)
+    H = lm["height"]
+    knee = G[TPL.k["calf_l"], :3, 3]
+    leg = np.isin(bones, ["thigh_l", "calf_l"])
+    D = np.zeros((len(P), len(TPL.names)), np.float32)
+    D[:, TPL.k["spine_02"]] = 1.0
+    t = np.clip(0.5 - (P[:, 1] - knee[1]) / 0.30, 0, 1)        # wide linear blend: 15 cm each side
+    D[leg] = 0
+    D[leg, TPL.k["calf_l"]] = t[leg]
+    D[leg, TPL.k["thigh_l"]] = 1 - t[leg]
+    out = fr.hinge_blend(D.copy(), P, G, TPL, H, hinges=(("thigh", "calf", "foot", 0.022),))
+    above = leg & (P[:, 1] > knee[1] + 0.03 * H)
+    below = leg & (P[:, 1] < knee[1] - 0.03 * H)
+    assert D[above, TPL.k["calf_l"]].max() > 0.2                 # the wide blend reaches far up the thigh
+    assert out[above, TPL.k["calf_l"]].max() < 1e-6 and out[below, TPL.k["thigh_l"]].max() < 1e-6
+    assert np.allclose(out[leg][:, [TPL.k["thigh_l"], TPL.k["calf_l"]]].sum(1), 1)
+    ring = leg & (np.abs(P[:, 1] - knee[1]) < 0.002)               # same height -> same split, all around
+    if ring.sum() > 3:
+        assert np.ptp(out[ring, TPL.k["calf_l"]]) < 0.05
+
+
+def test_top4_is_continuous_when_the_4th_and_5th_influences_swap():
+    D = np.array([[0.30, 0.25, 0.20, 0.13, 0.12], [0.30, 0.25, 0.20, 0.12, 0.13]], np.float32)
+    J, W = fr.top4(D)
+    dense = np.zeros((2, 5))
+    for i in range(2):
+        dense[i, J[i]] += W[i]
+    assert np.abs(dense[0] - dense[1]).max() < 0.05               # a hard cut jumps by 0.13 here
+    assert np.allclose(W.sum(1), 1)
+
+
+def test_pocket_lock_keeps_the_hand_with_the_hips_and_leaves_the_other_arm():
+    sys.path.insert(0, str(ROOT / "acceptance"))
+    import pocket_lock as pl
+    glb, truth, bones, P, F = _static(drop=60.0)
+    rig, rep, _ = fr.build(glb, TPL_BYTES, smooth=2, tpl=TPL)
+    locked, report = pl.lock_hands(rig, ["l"])
+    g0, b0 = read_glb(rig)
+    g1, b1 = read_glb(locked)
+    k = TPL.k
+
+    def at(g, blob, clip, key):
+        ids = g["skins"][0]["joints"]
+        par = {c: i for i, n in enumerate(g["nodes"]) for c in n.get("children", [])}
+        an = next(a for a in g["animations"] if a["name"] == clip)
+        over = {(ch["target"]["node"], ch["target"]["path"]): fr.accessor(g, blob, an["samplers"][ch["sampler"]]["output"])[key]
+                for ch in an["channels"]}
+        memo = {}
+
+        def world(i):
+            if i in memo:
+                return memo[i]
+            n = g["nodes"][i]
+            M = np.eye(4)
+            M[:3, :3] = fr.quat_to_mat(over.get((i, "rotation"), n.get("rotation", [0, 0, 0, 1])))
+            M[:3, 3] = over.get((i, "translation"), n.get("translation", [0, 0, 0]))
+            memo[i] = (world(par[i]) @ M) if i in par else M
+            return memo[i]
+        return np.stack([world(i) for i in ids])
+    Gb = _rest_globals(g0)
+    G0, G1 = at(g0, b0, "Wave", 1), at(g1, b1, "Wave", 1)
+    rel_bind = np.linalg.inv(Gb[k["pelvis"]]) @ Gb[k["hand_l"]]
+    rel_lock = np.linalg.inv(G1[k["pelvis"]]) @ G1[k["hand_l"]]
+    rel_wave = np.linalg.inv(G0[k["pelvis"]]) @ G0[k["hand_l"]]
+    assert np.linalg.norm(rel_wave[:3, 3] - rel_bind[:3, 3]) > 0.1           # the wave lifts the free hand
+    assert np.linalg.norm(rel_lock[:3, 3] - rel_bind[:3, 3]) < 0.01          # the locked hand stays put
+    assert np.allclose(G1[k["hand_r"]], G0[k["hand_r"]], atol=1e-6)          # the other arm is untouched
+    used = {sm[x] for an in g1["animations"] for sm in an["samplers"] for x in ("input", "output")}
+    used |= {g1["skins"][0]["inverseBindMatrices"]} | set(g1["meshes"][0]["primitives"][0]["attributes"].values())
+    used.add(g1["meshes"][0]["primitives"][0]["indices"])
+    assert used == set(range(len(g1["accessors"])))                          # nothing left unused
+
+
+def test_failed_bone_heat_falls_back_to_fully_smoothed_template_weights(tmp_path):
+    glb, truth, bones, P, F = _static()
+    npz = tmp_path / "heat.npz"
+    np.savez(npz, positions=P, weights=np.zeros((len(P), len(TPL.names)), np.float32),
+             names=np.array(TPL.names), empty=np.array(TPL.names))
+    a, rep_a, _ = fr.build(glb, TPL_BYTES, smooth=6, tpl=TPL, heat=str(npz))
+    b, rep_b, _ = fr.build(glb, TPL_BYTES, smooth=6, tpl=TPL)
+    assert "bone heat failed" in rep_a["weight_source"]
+    _, _, _, Da = _skin(a)
+    _, _, _, Db = _skin(b)
+    assert np.allclose(Da, Db, atol=1e-6)        # same as a build without heat (not 10 passes, not empty)

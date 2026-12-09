@@ -43,6 +43,11 @@ class FitRigError(Exception):
 _DT = {5120: "<i1", 5121: "<u1", 5122: "<i2", 5123: "<u2", 5125: "<u4", 5126: "<f4"}
 _N = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4, "MAT4": 16}
 LIMB_SIDES = ("l", "r")
+# Elbow and wrist as fractions of the shoulder->fingertip length. Human proportions (Drillis & Contini:
+# upper arm 0.186, forearm 0.146, hand 0.108 of stature); the template's own arm has an upper arm as long as
+# its forearm, which put the elbow at the sleeve hem and made the arm fold above the real elbow.
+ARM_FRACTIONS = (0.186 / 0.440, 0.332 / 0.440)
+KNEE_FRACTION = 0.5    # knee at the middle of hip->ankle (thigh 0.245, shank 0.246 of stature)
 # Shoulder joint = the armpit point projected on the upper-arm axis, moved up the axis by this many
 # arm radii. It depends on how far the arm hangs below horizontal (degrees); measured by posing the
 # production template's own body at each angle and locating its known joint (tests/test_fit_rig_v9211.py).
@@ -456,8 +461,10 @@ def _arm(front, S, mid, side, H, tpl):
     t_wr = tpl.pos[tpl.k[f"hand_{side_c}"]]
     t_tip = tpl.fingertip(side_c)
     l1, l2, l3 = (np.linalg.norm(t_el - t_sh), np.linalg.norm(t_wr - t_el), np.linalg.norm(t_tip - t_wr))
-    elbow, L = _polyline_at(chain, l1 / (l1 + l2 + l3))
-    wrist, _ = _polyline_at(chain, (l1 + l2) / (l1 + l2 + l3))
+    f_el = ARM_FRACTIONS[0] if ARM_FRACTIONS else l1 / (l1 + l2 + l3)
+    f_wr = ARM_FRACTIONS[1] if ARM_FRACTIONS else (l1 + l2) / (l1 + l2 + l3)
+    elbow, L = _polyline_at(chain, f_el)
+    wrist, _ = _polyline_at(chain, f_wr)
     return {"shoulder": shoulder, "elbow": elbow, "wrist": wrist, "fingertip": tip,
             "armpit_h": h_ap, "armpit": ap, "arm_radius": r_arm, "arm_axis": du, "arm_axis_point": cu,
             "arm_drop_deg": drop,
@@ -554,9 +561,10 @@ def landmarks(P, F, tpl, tlm=None, markers=None):
     pelvis_slab = _slab(S, hip_h, 0.01 * H, np.abs(S[:, 0] - mid) < 0.12 * H)
     pz = pelvis_slab[:, 2].mean() + (tpl.pos[tpl.k["thigh_l"], 2] - tlm["pelvis_cz"]) * kk
     foot_t = tpl.pos[tpl.k["foot_l"], 1] - tpl.floor
-    knee_frac = np.linalg.norm(tpl.pos[tpl.k["calf_l"]] - tpl.pos[tpl.k["thigh_l"]]) / (
-        np.linalg.norm(tpl.pos[tpl.k["calf_l"]] - tpl.pos[tpl.k["thigh_l"]]) +
-        np.linalg.norm(tpl.pos[tpl.k["foot_l"]] - tpl.pos[tpl.k["calf_l"]]))
+    knee_frac = KNEE_FRACTION if KNEE_FRACTION is not None else (
+        np.linalg.norm(tpl.pos[tpl.k["calf_l"]] - tpl.pos[tpl.k["thigh_l"]]) / (
+            np.linalg.norm(tpl.pos[tpl.k["calf_l"]] - tpl.pos[tpl.k["thigh_l"]]) +
+            np.linalg.norm(tpl.pos[tpl.k["foot_l"]] - tpl.pos[tpl.k["calf_l"]])))
     for side, s in ((1, "l"), (-1, "r")):
         coef = lm[f"leg_line_{s}"]
         hip = np.array([coef[0] * hip_h + coef[1], hip_h, pz])
@@ -790,8 +798,13 @@ def smooth_weights(D, F, P, iters, lam=0.5):
 
 
 def top4(D):
-    order = np.argsort(-D, axis=1)[:, :4]
-    W = np.take_along_axis(D, order, axis=1).astype(np.float64)
+    """Top four influences with a continuous threshold (idea from Codex's V9.3 batch): the fifth-largest
+    weight is subtracted before normalising, so a vertex whose 4th and 5th influences swap rank does not
+    jump. Weights below 1e-4 are dropped."""
+    order = np.argsort(-D, axis=1, kind="stable")[:, :5]
+    W5 = np.take_along_axis(D, order, axis=1).astype(np.float64)
+    W = np.maximum(W5[:, :4] - W5[:, 4:5], 0.0)
+    order = order[:, :4]
     W[W < 1e-4] = 0.0
     s = W.sum(1, keepdims=True)
     if (s <= 0).any():
@@ -938,6 +951,39 @@ def restrict_arm_influence(D, P, F, G, tpl, H, keep=0.15, drop=0.30, seed_dist=0
     return D, int(touched.sum())
 
 
+# (parent bone, child bone, child's child for the axis, half-width of the blend as a fraction of height)
+HINGES = (("thigh", "calf", "foot", 0.032), ("calf", "foot", "ball", 0.012), ("foot", "ball", "ball_leaf", 0.008),
+          ("upperarm", "lowerarm", "hand", 0.016))
+
+
+def hinge_blend(D, P, G, tpl, H, hinges=None):
+    """Re-share each hinge's two bones as a smooth, ring-uniform function of distance along the limb.
+
+    Bone heat and smoothing spread a knee or elbow over a long stretch, so a deep bend (a chambered kick)
+    folds like a rubber hose. Near each hinge the weight already on the two bones (m) is split as
+    child = m * smoothstep(1/2 + s / (2 w)), parent = m - child, where s is the distance from the joint
+    along the bisector of the two bones and w the half-width; farther away the split is all-parent above
+    and all-child below. Other bones' weights are untouched. Only vertices within 0.12*H of the joint and
+    already carrying weight on those two bones change."""
+    pos = G[:, :3, 3]
+    for a, b, c, w in (HINGES if hinges is None else hinges):
+        for side in LIMB_SIDES:
+            ka, kb, kc = (tpl.k[f"{x}_{side}"] for x in (a, b, c))
+            j = pos[kb]
+            d1 = (j - pos[ka]) / np.linalg.norm(j - pos[ka])
+            d2 = (pos[kc] - j) / np.linalg.norm(pos[kc] - j)
+            ax = d1 + d2
+            ax /= np.linalg.norm(ax)
+            m = D[:, ka] + D[:, kb]
+            near = (m > 1e-6) & (np.linalg.norm(P - j, axis=1) < 0.12 * H)
+            sv = (P[near] - j) @ ax
+            x = np.clip(0.5 + sv / (2 * w * H), 0, 1)
+            child = m[near] * x * x * (3 - 2 * x)
+            D[near, kb] = child.astype(D.dtype)
+            D[near, ka] = (m[near] - child).astype(D.dtype)
+    return D
+
+
 def auto_smooth_iterations(P, F, H, radius_frac=0.013):
     """Smoothing passes for a ~radius_frac*H diffusion length, whatever the mesh resolution."""
     e = np.linalg.norm(P[F[:, 0]] - P[F[:, 1]], axis=1)
@@ -946,7 +992,7 @@ def auto_smooth_iterations(P, F, H, radius_frac=0.013):
 
 
 def build(static_glb: bytes, template_glb: bytes, name="EdonFittedRig", smooth=2, tpl=None, heat=None,
-          heat_smooth="auto", heat_mix=0.0, markers=None):
+          heat_smooth="auto", heat_mix=0.0, markers=None, hinges=True, arm_fade=True):
     """Return (rigged GLB bytes, report). The source mesh bytes are kept; skin and clips appended.
 
     smooth: smoothing passes for the template-transfer weights ("auto" = resolution-aware).
@@ -961,15 +1007,20 @@ def build(static_glb: bytes, template_glb: bytes, name="EdonFittedRig", smooth=2
     D, dist = nearest_surface_weights(P, BP, tpl.body_F, tpl.body_J, tpl.body_W, len(tpl.names))
     if smooth == "auto":
         smooth = auto_smooth_iterations(P, F, lm["height"])
+    weight_source = "template_transfer"
+    heat_unweighted = heat_rejected = arm_far = None
+    Dh = None
+    if heat is not None:
+        Dh = external_weights(heat, P, tpl.names)
+        heat_unweighted = int((Dh.sum(1) <= 1e-6).sum())
+        if heat_unweighted > 0.5 * len(P):     # Blender's heat solve failed: do not pretend it worked
+            weight_source = "template_transfer (bone heat failed)"
+            Dh, heat = None, None
     if heat is not None:
         smooth = min(int(smooth), 10)   # with heat weights these only fill the few vertices heat leaves empty
     D = smooth_weights(D, F, P, int(smooth))
-    weight_source = "template_transfer"
-    heat_unweighted = heat_rejected = None
     if heat is not None:
-        Dh = external_weights(heat, P, tpl.names)
         sums = Dh.sum(1)
-        heat_unweighted = int((sums <= 1e-6).sum())
         ok = sums > 1e-6
         Dh[ok] /= sums[ok, None]
         Dt = D / np.maximum(D.sum(1, keepdims=True), 1e-9)
@@ -977,12 +1028,17 @@ def build(static_glb: bytes, template_glb: bytes, name="EdonFittedRig", smooth=2
             heat_smooth = auto_smooth_iterations(P, F, lm["height"])
         Dh[~ok] = Dt[~ok]
         Dh, heat_rejected = reject_far_influences(Dh, Dt, P, G, tpl, lm["height"])
-        D, arm_far = restrict_arm_influence((1 - heat_mix) * Dh + heat_mix * Dt, P, F, G, tpl, lm["height"])
+        D = (1 - heat_mix) * Dh + heat_mix * Dt
+        if arm_fade:
+            D, arm_far = restrict_arm_influence(D, P, F, G, tpl, lm["height"])
         D = smooth_weights(D, F, P, heat_smooth)
-        D, _ = restrict_arm_influence(D, P, F, G, tpl, lm["height"])
+        if arm_fade:
+            D, _ = restrict_arm_influence(D, P, F, G, tpl, lm["height"])
         weight_source = "bone_heat_voxel_proxy"
-    else:
+    elif arm_fade:
         D, arm_far = restrict_arm_influence(D, P, F, G, tpl, lm["height"])
+    if hinges:
+        D = hinge_blend(D, P, G, tpl, lm["height"])
     J, W = top4(D)
     s = retarget_translations(tpl, t_new, lm["scale_k"])
 

@@ -171,15 +171,23 @@ def template_glb(wave_deg=60.0):
     return _glb(g, chunks)
 
 
+ELBOW_F, WRIST_F = 0.186 / 0.440, 0.332 / 0.440     # human proportions along shoulder -> fingertip
+
+
 def character_pose(drop=45.0, scale=1.08, arm_scale=1.1):
-    """Ground-truth joint positions of an A-pose figure."""
+    """Ground-truth joint positions of an A-pose figure (human arm proportions, unlike the template)."""
     P = {n: p * scale for n, p in POS.items()}
     c, s_ = math.cos(math.radians(drop)), math.sin(math.radians(drop))
     for s, sg in (("l", 1), ("r", -1)):
         sh = P[f"upperarm_{s}"]
         d = np.array([c * sg, -s_, 0.0])
-        for n in ("lowerarm", "hand", "middle_01", "middle_02", "middle_03", "middle_04_leaf"):
-            P[f"{n}_{s}"] = sh + d * abs(POS[f"{n}_{s}"][0] - POS[f"upperarm_{s}"][0]) * scale * arm_scale
+        total = abs(POS[f"middle_04_leaf_{s}"][0] - POS[f"upperarm_{s}"][0]) * scale * arm_scale
+        P[f"lowerarm_{s}"] = sh + d * total * ELBOW_F
+        P[f"hand_{s}"] = sh + d * total * WRIST_F
+        hand_t = abs(POS[f"middle_04_leaf_{s}"][0] - POS[f"hand_{s}"][0])
+        for n in ("middle_01", "middle_02", "middle_03", "middle_04_leaf"):
+            f = abs(POS[f"{n}_{s}"][0] - POS[f"hand_{s}"][0]) / hand_t
+            P[f"{n}_{s}"] = P[f"hand_{s}"] + d * total * (1 - WRIST_F) * f
     return P
 
 

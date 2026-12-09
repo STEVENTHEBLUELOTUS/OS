@@ -53,6 +53,15 @@ def one(tpl, static, out_dir, qa, markers_dir=None):
         if code:
             row["error"] = "final: " + (se.strip().splitlines() or ["?"])[-1]
             return row
+        lock = json.load(open(mk)).get("pocket_lock") if mk_args else None
+        if lock:   # hands modelled inside pockets: keep them there in every clip (acceptance/pocket_lock.py)
+            code, so, se = run([sys.executable, "-I", f"{HERE}/pocket_lock.py", final, final + ".tmp",
+                                "--sides", ",".join(lock)], 1800)
+            if code:
+                row["error"] = "pocket_lock: " + (se.strip().splitlines() or ["?"])[-1]
+                return row
+            os.replace(final + ".tmp", final)
+            row["pocket_lock"] = lock
         r = json.load(open(rep))
         row.update({k: r[k] for k in ("vertices", "triangles", "clips", "flags", "weight_source",
                                        "heat_unweighted_vertices", "heat_smooth_iterations")})
