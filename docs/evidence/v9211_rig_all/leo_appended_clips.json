@@ -1,0 +1,227 @@
+[
+ {
+  "clip": "Fight_Boxing_B",
+  "frames": 180,
+  "fps": 30.0,
+  "translation_joints": [
+   "pelvis"
+  ],
+  "hip_ratio": 1.0027
+ },
+ {
+  "clip": "Fight_Karate_B",
+  "frames": 180,
+  "fps": 30.0,
+  "translation_joints": [
+   "pelvis"
+  ],
+  "hip_ratio": 1.0027
+ },
+ {
+  "clip": "Fight_KickboxingTaekwondo_B",
+  "frames": 180,
+  "fps": 30.0,
+  "translation_joints": [
+   "pelvis"
+  ],
+  "hip_ratio": 1.0027
+ },
+ {
+  "clip": "Fight_MuayThai_B",
+  "frames": 180,
+  "fps": 30.0,
+  "translation_joints": [
+   "pelvis"
+  ],
+  "hip_ratio": 1.0027
+ },
+ {
+  "clip": "Fight_WingChun_B",
+  "frames": 180,
+  "fps": 30.0,
+  "translation_joints": [
+   "pelvis"
+  ],
+  "hip_ratio": 1.0027
+ },
+ {
+  "clip": "Mixamo_Body_Block",
+  "frames": 207,
+  "fps": 60.0,
+  "translation_joints": [
+   "pelvis"
+  ],
+  "hip_ratio": 1.0027
+ },
+ {
+  "clip": "Mixamo_Center_Block",
+  "frames": 107,
+  "fps": 60.0,
+  "translation_joints": [
+   "pelvis"
+  ],
+  "hip_ratio": 1.0027
+ },
+ {
+  "clip": "Mixamo_Drop_Kick",
+  "frames": 175,
+  "fps": 60.0,
+  "translation_joints": [
+   "pelvis"
+  ],
+  "hip_ratio": 1.0027
+ },
+ {
+  "clip": "Mixamo_Excited",
+  "frames": 394,
+  "fps": 60.0,
+  "translation_joints": [
+   "pelvis"
+  ],
+  "hip_ratio": 1.0027
+ },
+ {
+  "clip": "Mixamo_Flying_Knee_Punch_Combo",
+  "frames": 161,
+  "fps": 60.0,
+  "translation_joints": [
+   "pelvis"
+  ],
+  "hip_ratio": 1.0027
+ },
+ {
+  "clip": "Mixamo_Goalkeeper_Catch",
+  "frames": 76,
+  "fps": 60.0,
+  "translation_joints": [
+   "pelvis"
+  ],
+  "hip_ratio": 1.0027
+ },
+ {
+  "clip": "Mixamo_Goalkeeper_Catch_1",
+  "frames": 165,
+  "fps": 60.0,
+  "translation_joints": [
+   "pelvis"
+  ],
+  "hip_ratio": 1.0027
+ },
+ {
+  "clip": "Mixamo_Golf_Pre_Putt",
+  "frames": 771,
+  "fps": 60.0,
+  "translation_joints": [
+   "pelvis"
+  ],
+  "hip_ratio": 1.0027
+ },
+ {
+  "clip": "Mixamo_Illegal_Elbow_Punch",
+  "frames": 136,
+  "fps": 60.0,
+  "translation_joints": [
+   "pelvis"
+  ],
+  "hip_ratio": 1.0027
+ },
+ {
+  "clip": "Mixamo_Jump",
+  "frames": 131,
+  "fps": 60.0,
+  "translation_joints": [
+   "pelvis"
+  ],
+  "hip_ratio": 1.0027
+ },
+ {
+  "clip": "Mixamo_Opening_Door_Inwards",
+  "frames": 383,
+  "fps": 60.0,
+  "translation_joints": [
+   "pelvis"
+  ],
+  "hip_ratio": 1.0027
+ },
+ {
+  "clip": "Mixamo_Punching",
+  "frames": 76,
+  "fps": 60.0,
+  "translation_joints": [
+   "pelvis"
+  ],
+  "hip_ratio": 1.0027
+ },
+ {
+  "clip": "Mixamo_Stand_To_Cover",
+  "frames": 69,
+  "fps": 60.0,
+  "translation_joints": [
+   "pelvis"
+  ],
+  "hip_ratio": 1.0027
+ },
+ {
+  "clip": "Mixamo_Start_Walking",
+  "frames": 177,
+  "fps": 60.0,
+  "translation_joints": [
+   "pelvis"
+  ],
+  "hip_ratio": 1.0027
+ },
+ {
+  "clip": "Mixamo_Talking_On_Phone",
+  "frames": 2331,
+  "fps": 60.0,
+  "translation_joints": [
+   "pelvis"
+  ],
+  "hip_ratio": 1.0027
+ },
+ {
+  "clip": "Sport_baseball_pitch",
+  "frames": 180,
+  "fps": 60.0,
+  "translation_joints": [
+   "pelvis"
+  ],
+  "hip_ratio": 1.0027
+ },
+ {
+  "clip": "Sport_baseball_swing",
+  "frames": 150,
+  "fps": 60.0,
+  "translation_joints": [
+   "pelvis"
+  ],
+  "hip_ratio": 1.0027
+ },
+ {
+  "clip": "Sport_basketball_dribble",
+  "frames": 181,
+  "fps": 60.0,
+  "translation_joints": [
+   "pelvis"
+  ],
+  "hip_ratio": 1.0027
+ },
+ {
+  "clip": "Sport_basketball_shot",
+  "frames": 210,
+  "fps": 60.0,
+  "translation_joints": [
+   "pelvis"
+  ],
+  "hip_ratio": 1.0027
+ },
+ {
+  "clip": "Sport_soccer_kick",
+  "frames": 150,
+  "fps": 60.0,
+  "translation_joints": [
+   "pelvis"
+  ],
+  "hip_ratio": 1.0027
+ }
+]
