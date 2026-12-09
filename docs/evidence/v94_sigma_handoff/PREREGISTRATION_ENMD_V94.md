@@ -46,3 +46,11 @@ This shows how much of the held-out error is dancer-to-dancer variation and how 
 ## Rules
 Originals read-only (the suite's teacher and enmd_v4.npz are never overwritten; every build goes to a new
 folder); enmd_v4.npz stays the default unless Steven promotes a candidate that passes every gate.
+
+## Amendment 1 (2026-12-09, before any candidate was trained or evaluated)
+Building the H1 teacher as written failed the builder's own sanity check: with 4Yl8rDUqW0Y_P3 and
+sZdtybCPGqo_P2 back in training, the right foot's mean rotation winds past the axis-angle limit
+("FATAL [all]: axis-angle table failed sanity checks", max |omega| 7.14 rad). Both clips stay out of every
+teacher instead (neither trained on nor held out), exactly as they were outside v4's training teacher. The
+held-out set is unchanged (jpIJMKjxkQ0_P2, CQalua51A8M_P1, CQalua51A8M_P2); training is v4's 20 training clips
+minus CQalua51A8M_P1 (19 clips). Gates and candidates unchanged.
