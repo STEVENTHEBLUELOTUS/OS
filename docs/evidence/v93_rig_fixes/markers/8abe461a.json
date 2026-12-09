@@ -1,0 +1,44 @@
+{
+ "_note": "Patterned Poncho Male (low poly): A-pose arms under the poncho, forearms and hands visible. Placed by Ezra from gridded front/side views.",
+ "shoulder_r": [
+  -0.095,
+  0.16,
+  0.0
+ ],
+ "elbow_r": [
+  -0.1943,
+  0.048,
+  0.0
+ ],
+ "wrist_r": [
+  -0.27,
+  -0.06,
+  0.0
+ ],
+ "fingertip_r": [
+  -0.33,
+  -0.105,
+  0.0
+ ],
+ "shoulder_l": [
+  0.095,
+  0.16,
+  0.0
+ ],
+ "elbow_l": [
+  0.1956,
+  0.0459,
+  0.0
+ ],
+ "wrist_l": [
+  0.27,
+  -0.06,
+  0.0
+ ],
+ "fingertip_l": [
+  0.333,
+  -0.11,
+  0.0
+ ],
+ "_proportions": "elbow (and wrist where not measured) at human proportions along shoulder->fingertip (V9.3)"
+}

@@ -1,0 +1,767 @@
+{
+ "clips": {
+  "A_TPose": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.2234861780760597,
+   "min_edge_compression_p01": 0.8243052954108238,
+   "worst_samples": {}
+  },
+  "Crouch_Fwd_Loop": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.9216917850910504,
+   "min_edge_compression_p01": 0.458345194256263,
+   "worst_samples": {}
+  },
+  "Crouch_Idle_Loop": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.9125592563827594,
+   "min_edge_compression_p01": 0.4695270347593843,
+   "worst_samples": {}
+  },
+  "Dance_Loop": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.4952354153474459,
+   "min_edge_compression_p01": 0.7258391421964133,
+   "worst_samples": {}
+  },
+  "Death01": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.8353438274566316,
+   "min_edge_compression_p01": 0.5717486970362167,
+   "worst_samples": {}
+  },
+  "Driving_Loop": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.721507065571287,
+   "min_edge_compression_p01": 0.6040084206519667,
+   "worst_samples": {}
+  },
+  "Fixing_Kneeling": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.95713955067377,
+   "min_edge_compression_p01": 0.4908224628689918,
+   "worst_samples": {}
+  },
+  "Hit_Chest": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.44245161006058,
+   "min_edge_compression_p01": 0.7540714884462135,
+   "worst_samples": {}
+  },
+  "Hit_Head": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.442844771147695,
+   "min_edge_compression_p01": 0.7486761820932514,
+   "worst_samples": {}
+  },
+  "Idle_Loop": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.4590360577703836,
+   "min_edge_compression_p01": 0.7723659040485354,
+   "worst_samples": {}
+  },
+  "Idle_Talking_Loop": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.3658257214226386,
+   "min_edge_compression_p01": 0.7746877258662447,
+   "worst_samples": {}
+  },
+  "Idle_Torch_Loop": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.4905709614162457,
+   "min_edge_compression_p01": 0.7524538241759158,
+   "worst_samples": {}
+  },
+  "Interact": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.5170914410473835,
+   "min_edge_compression_p01": 0.726058779510238,
+   "worst_samples": {}
+  },
+  "Jog_Fwd_Loop": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.840562284484522,
+   "min_edge_compression_p01": 0.5890441966640094,
+   "worst_samples": {}
+  },
+  "Jump_Land": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.9439266664342436,
+   "min_edge_compression_p01": 0.4901445068660017,
+   "worst_samples": {}
+  },
+  "Jump_Loop": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.5612919089908992,
+   "min_edge_compression_p01": 0.6770157978348676,
+   "worst_samples": {}
+  },
+  "Jump_Start": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.924287029318577,
+   "min_edge_compression_p01": 0.5525024648377906,
+   "worst_samples": {}
+  },
+  "PickUp_Table": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.5204305605999155,
+   "min_edge_compression_p01": 0.7191167579290367,
+   "worst_samples": {}
+  },
+  "Pistol_Aim_Down": {
+   "status": "FLAGGED",
+   "flagged_parts": [
+    "C_82d42b1e#0"
+   ],
+   "error_parts": [],
+   "flags": [
+    "no_detected_body_local_temporal_motion"
+   ],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.6600254093492897,
+   "min_edge_compression_p01": 0.6642244615436149,
+   "worst_samples": {}
+  },
+  "Pistol_Aim_Neutral": {
+   "status": "FLAGGED",
+   "flagged_parts": [
+    "C_82d42b1e#0"
+   ],
+   "error_parts": [],
+   "flags": [
+    "no_detected_body_local_temporal_motion"
+   ],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.5303052317884043,
+   "min_edge_compression_p01": 0.6683081145638924,
+   "worst_samples": {}
+  },
+  "Pistol_Aim_Up": {
+   "status": "FLAGGED",
+   "flagged_parts": [
+    "C_82d42b1e#0"
+   ],
+   "error_parts": [],
+   "flags": [
+    "no_detected_body_local_temporal_motion"
+   ],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.6549905272772902,
+   "min_edge_compression_p01": 0.604184044007757,
+   "worst_samples": {}
+  },
+  "Pistol_Idle_Loop": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.535110213092598,
+   "min_edge_compression_p01": 0.6679673296947564,
+   "worst_samples": {}
+  },
+  "Pistol_Reload": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.530305231788474,
+   "min_edge_compression_p01": 0.6683081145638924,
+   "worst_samples": {}
+  },
+  "Pistol_Shoot": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.5314079964812315,
+   "min_edge_compression_p01": 0.6654928980977294,
+   "worst_samples": {}
+  },
+  "Punch_Cross": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.743993376898894,
+   "min_edge_compression_p01": 0.6571463795855632,
+   "worst_samples": {}
+  },
+  "Punch_Jab": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.7040381010562122,
+   "min_edge_compression_p01": 0.6799877544847615,
+   "worst_samples": {}
+  },
+  "Push_Loop": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.8868888134470898,
+   "min_edge_compression_p01": 0.49226705082516764,
+   "worst_samples": {}
+  },
+  "Roll": {
+   "status": "FLAGGED",
+   "flagged_parts": [
+    "C_82d42b1e#0"
+   ],
+   "error_parts": [],
+   "flags": [
+    "edge_stretch_p99_above_2x"
+   ],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 2.0273515422105635,
+   "min_edge_compression_p01": 0.3679602238248738,
+   "worst_samples": {
+    "C_82d42b1e#0": {
+     "max_stretch_time_s": 0.7291666865348816,
+     "max_stretch": 2.0273515422105635,
+     "min_compression_time_s": 0.7291666865348816,
+     "min_compression": 0.3679602238248738
+    }
+   }
+  },
+  "Sitting_Enter": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.7599445248675918,
+   "min_edge_compression_p01": 0.5232296542902584,
+   "worst_samples": {}
+  },
+  "Sitting_Exit": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.8789281280942658,
+   "min_edge_compression_p01": 0.4744927945690725,
+   "worst_samples": {}
+  },
+  "Sitting_Idle_Loop": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.7151130715244935,
+   "min_edge_compression_p01": 0.5438074011136339,
+   "worst_samples": {}
+  },
+  "Sitting_Talking_Loop": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.772259675528235,
+   "min_edge_compression_p01": 0.5329289645196226,
+   "worst_samples": {}
+  },
+  "Spell_Simple_Enter": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.43059417724807,
+   "min_edge_compression_p01": 0.7181837330098706,
+   "worst_samples": {}
+  },
+  "Spell_Simple_Exit": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.4327204306519938,
+   "min_edge_compression_p01": 0.7177801052303943,
+   "worst_samples": {}
+  },
+  "Spell_Simple_Idle_Loop": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.4516608398306554,
+   "min_edge_compression_p01": 0.7052757086461834,
+   "worst_samples": {}
+  },
+  "Spell_Simple_Shoot": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.4448135641997013,
+   "min_edge_compression_p01": 0.7068623874855857,
+   "worst_samples": {}
+  },
+  "Sprint_Loop": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.8472010185862395,
+   "min_edge_compression_p01": 0.5558569250097244,
+   "worst_samples": {}
+  },
+  "Swim_Fwd_Loop": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.7662549464389998,
+   "min_edge_compression_p01": 0.5492611926838449,
+   "worst_samples": {}
+  },
+  "Swim_Idle_Loop": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.2965184751655,
+   "min_edge_compression_p01": 0.7188593983822192,
+   "worst_samples": {}
+  },
+  "Sword_Attack": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.9950758026953905,
+   "min_edge_compression_p01": 0.5390485831076582,
+   "worst_samples": {}
+  },
+  "Sword_Idle": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.6462984056045298,
+   "min_edge_compression_p01": 0.680490458314999,
+   "worst_samples": {}
+  },
+  "Walk_Formal_Loop": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.5539444674796175,
+   "min_edge_compression_p01": 0.6927438036137876,
+   "worst_samples": {}
+  },
+  "Walk_Loop": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.5519411835869816,
+   "min_edge_compression_p01": 0.6934995469038102,
+   "worst_samples": {}
+  },
+  "Fight_Boxing_B": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.4322436210070717,
+   "min_edge_compression_p01": 0.7092275375497239,
+   "worst_samples": {}
+  },
+  "Fight_Karate_B": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.647989608698766,
+   "min_edge_compression_p01": 0.6278485483429549,
+   "worst_samples": {}
+  },
+  "Fight_KickboxingTaekwondo_B": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.932345898989045,
+   "min_edge_compression_p01": 0.3815280531012267,
+   "worst_samples": {}
+  },
+  "Fight_MuayThai_B": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.8842131745043362,
+   "min_edge_compression_p01": 0.43323400670661427,
+   "worst_samples": {}
+  },
+  "Fight_WingChun_B": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.9567106236836724,
+   "min_edge_compression_p01": 0.372482749412118,
+   "worst_samples": {}
+  },
+  "Mixamo_Body_Block": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.8656118370294184,
+   "min_edge_compression_p01": 0.6520094746250615,
+   "worst_samples": {}
+  },
+  "Mixamo_Center_Block": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.847109772297645,
+   "min_edge_compression_p01": 0.5683444389123188,
+   "worst_samples": {}
+  },
+  "Mixamo_Drop_Kick": {
+   "status": "FLAGGED",
+   "flagged_parts": [
+    "C_82d42b1e#0"
+   ],
+   "error_parts": [],
+   "flags": [
+    "edge_stretch_p99_above_2x"
+   ],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 2.119733153972585,
+   "min_edge_compression_p01": 0.35435784714381163,
+   "worst_samples": {
+    "C_82d42b1e#0": {
+     "max_stretch_time_s": 1.0875000357627869,
+     "max_stretch": 2.119733153972585,
+     "min_compression_time_s": 1.0875000357627869,
+     "min_compression": 0.35435784714381163
+    }
+   }
+  },
+  "Mixamo_Excited": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.767815961035305,
+   "min_edge_compression_p01": 0.6721755997173939,
+   "worst_samples": {}
+  },
+  "Mixamo_Flying_Knee_Punch_Combo": {
+   "status": "FLAGGED",
+   "flagged_parts": [
+    "C_82d42b1e#0"
+   ],
+   "error_parts": [],
+   "flags": [
+    "edge_stretch_p99_above_2x"
+   ],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 2.257324889694163,
+   "min_edge_compression_p01": 0.4426661199009893,
+   "worst_samples": {
+    "C_82d42b1e#0": {
+     "max_stretch_time_s": 2.3333334028720856,
+     "max_stretch": 2.257324889694163,
+     "min_compression_time_s": 2.166666731238365,
+     "min_compression": 0.4426661199009893
+    }
+   }
+  },
+  "Mixamo_Goalkeeper_Catch": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.7179387177293828,
+   "min_edge_compression_p01": 0.6541860452945742,
+   "worst_samples": {}
+  },
+  "Mixamo_Goalkeeper_Catch_1": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.8304999965364432,
+   "min_edge_compression_p01": 0.5677743835151721,
+   "worst_samples": {}
+  },
+  "Mixamo_Golf_Pre_Putt": {
+   "status": "FLAGGED",
+   "flagged_parts": [
+    "C_82d42b1e#0"
+   ],
+   "error_parts": [],
+   "flags": [
+    "edge_stretch_p99_above_2x"
+   ],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 2.066611624255868,
+   "min_edge_compression_p01": 0.4442345384888393,
+   "worst_samples": {
+    "C_82d42b1e#0": {
+     "max_stretch_time_s": 4.8124998807907104,
+     "max_stretch": 2.066611624255868,
+     "min_compression_time_s": 5.614583194255829,
+     "min_compression": 0.4442345384888393
+    }
+   }
+  },
+  "Mixamo_Illegal_Elbow_Punch": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.8205927255827186,
+   "min_edge_compression_p01": 0.6261699725694853,
+   "worst_samples": {}
+  },
+  "Mixamo_Jump": {
+   "status": "FLAGGED",
+   "flagged_parts": [
+    "C_82d42b1e#0"
+   ],
+   "error_parts": [],
+   "flags": [
+    "edge_stretch_p99_above_2x"
+   ],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 2.067792056619414,
+   "min_edge_compression_p01": 0.4571059203217054,
+   "worst_samples": {
+    "C_82d42b1e#0": {
+     "max_stretch_time_s": 1.0833333730697632,
+     "max_stretch": 2.067792056619414,
+     "min_compression_time_s": 1.0833333730697632,
+     "min_compression": 0.4571059203217054
+    }
+   }
+  },
+  "Mixamo_Opening_Door_Inwards": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.7273186149716029,
+   "min_edge_compression_p01": 0.6219228307325321,
+   "worst_samples": {}
+  },
+  "Mixamo_Punching": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.8455198483337312,
+   "min_edge_compression_p01": 0.6747539070388469,
+   "worst_samples": {}
+  },
+  "Mixamo_Stand_To_Cover": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.7164197252060929,
+   "min_edge_compression_p01": 0.6350451242154134,
+   "worst_samples": {}
+  },
+  "Mixamo_Start_Walking": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.5619040200083283,
+   "min_edge_compression_p01": 0.7355889321954523,
+   "worst_samples": {}
+  },
+  "Mixamo_Talking_On_Phone": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.6839695279671407,
+   "min_edge_compression_p01": 0.7183505889705534,
+   "worst_samples": {}
+  },
+  "Sport_baseball_pitch": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.6490548639127771,
+   "min_edge_compression_p01": 0.6069599611248176,
+   "worst_samples": {}
+  },
+  "Sport_baseball_swing": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.5480547414365078,
+   "min_edge_compression_p01": 0.6351651228832529,
+   "worst_samples": {}
+  },
+  "Sport_basketball_dribble": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.392638234692995,
+   "min_edge_compression_p01": 0.7303715374268281,
+   "worst_samples": {}
+  },
+  "Sport_basketball_shot": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.3854956787870638,
+   "min_edge_compression_p01": 0.6863532420359594,
+   "worst_samples": {}
+  },
+  "Sport_soccer_kick": {
+   "status": "SCREEN_PASS",
+   "flagged_parts": [],
+   "error_parts": [],
+   "flags": [],
+   "parts_seen": 1,
+   "peak_edge_stretch_p99": 1.959160832446792,
+   "min_edge_compression_p01": 0.36553176947618665,
+   "worst_samples": {}
+  }
+ },
+ "parts": [
+  "C_82d42b1e#0"
+ ],
+ "counts": {
+  "SCREEN_PASS": 60,
+  "FLAGGED": 8,
+  "ERROR": 0
+ },
+ "schema": "edon.deformation_screen.multipart.1",
+ "file": "LEO_PLAID_CARGO_UAL65_68CLIPS.glb",
+ "refused_parts": {},
+ "options": {
+  "samples": 17,
+  "reference_joint_name": "pelvis"
+ },
+ "thresholds_are_screening_not_certification": true
+}

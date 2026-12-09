@@ -1,0 +1,497 @@
+{
+ "1e197bb8_noankle": {
+  "character": "1e197bb8",
+  "variant": "noankle",
+  "setting": "no ankle blend",
+  "clips": 43,
+  "kick_clips_added": false,
+  "screen_pass": 40,
+  "flagged_moving_clips": []
+ },
+ "1e197bb8_noknee": {
+  "character": "1e197bb8",
+  "variant": "noknee",
+  "setting": "no knee blend",
+  "clips": 43,
+  "kick_clips_added": false,
+  "screen_pass": 39,
+  "flagged_moving_clips": [
+   "Roll"
+  ]
+ },
+ "4689a989_noelbow": {
+  "character": "4689a989",
+  "variant": "noelbow",
+  "setting": "no elbow blend",
+  "clips": 43,
+  "kick_clips_added": false,
+  "screen_pass": 29,
+  "flagged_moving_clips": [
+   "Crouch_Fwd_Loop",
+   "Crouch_Idle_Loop",
+   "Death01",
+   "Fixing_Kneeling",
+   "Jump_Land",
+   "Jump_Start",
+   "Punch_Cross",
+   "Push_Loop",
+   "Roll",
+   "Swim_Fwd_Loop",
+   "Sword_Attack"
+  ]
+ },
+ "4689a989_nohinge": {
+  "character": "4689a989",
+  "variant": "nohinge",
+  "setting": "no hinge blends",
+  "clips": 43,
+  "kick_clips_added": false,
+  "screen_pass": 30,
+  "flagged_moving_clips": [
+   "Crouch_Fwd_Loop",
+   "Crouch_Idle_Loop",
+   "Death01",
+   "Fixing_Kneeling",
+   "Jump_Land",
+   "Punch_Cross",
+   "Push_Loop",
+   "Roll",
+   "Swim_Fwd_Loop",
+   "Sword_Attack"
+  ]
+ },
+ "4689a989_noknee": {
+  "character": "4689a989",
+  "variant": "noknee",
+  "setting": "no knee blend",
+  "clips": 43,
+  "kick_clips_added": false,
+  "screen_pass": 28,
+  "flagged_moving_clips": [
+   "Crouch_Fwd_Loop",
+   "Crouch_Idle_Loop",
+   "Death01",
+   "Fixing_Kneeling",
+   "Jump_Land",
+   "Jump_Start",
+   "Punch_Cross",
+   "Push_Loop",
+   "Roll",
+   "Sitting_Exit",
+   "Swim_Fwd_Loop",
+   "Sword_Attack"
+  ]
+ },
+ "82d42b1e_final": {
+  "character": "82d42b1e",
+  "variant": "final",
+  "setting": "as built by the first V9.3 batch (knee 4.5%, ankle 2.5%, elbow 1.6%, rigid shoes, Codex top-4)",
+  "clips": 43,
+  "kick_clips_added": false,
+  "screen_pass": 36,
+  "flagged_moving_clips": [
+   "Fixing_Kneeling",
+   "Jump_Land",
+   "Roll",
+   "Sword_Attack"
+  ]
+ },
+ "82d42b1e_noelbow": {
+  "character": "82d42b1e",
+  "variant": "noelbow",
+  "setting": "no elbow blend",
+  "clips": 43,
+  "kick_clips_added": false,
+  "screen_pass": 37,
+  "flagged_moving_clips": [
+   "Fixing_Kneeling",
+   "Jump_Land",
+   "Roll"
+  ]
+ },
+ "82d42b1e_nohinge": {
+  "character": "82d42b1e",
+  "variant": "nohinge",
+  "setting": "no hinge blends",
+  "clips": 43,
+  "kick_clips_added": false,
+  "screen_pass": 39,
+  "flagged_moving_clips": [
+   "Roll"
+  ]
+ },
+ "82d42b1e_noknee": {
+  "character": "82d42b1e",
+  "variant": "noknee",
+  "setting": "no knee blend",
+  "clips": 43,
+  "kick_clips_added": false,
+  "screen_pass": 36,
+  "flagged_moving_clips": [
+   "Fixing_Kneeling",
+   "Jump_Land",
+   "Roll",
+   "Sword_Attack"
+  ]
+ },
+ "863e5b59_noelbow": {
+  "character": "863e5b59",
+  "variant": "noelbow",
+  "setting": "no elbow blend",
+  "clips": 43,
+  "kick_clips_added": false,
+  "screen_pass": 30,
+  "flagged_moving_clips": [
+   "Fixing_Kneeling",
+   "Pistol_Idle_Loop",
+   "Pistol_Reload",
+   "Pistol_Shoot",
+   "Punch_Cross",
+   "Punch_Jab",
+   "Push_Loop",
+   "Roll",
+   "Swim_Fwd_Loop",
+   "Sword_Attack"
+  ]
+ },
+ "863e5b59_nohinge": {
+  "character": "863e5b59",
+  "variant": "nohinge",
+  "setting": "no hinge blends",
+  "clips": 43,
+  "kick_clips_added": false,
+  "screen_pass": 30,
+  "flagged_moving_clips": [
+   "Fixing_Kneeling",
+   "Pistol_Idle_Loop",
+   "Pistol_Reload",
+   "Pistol_Shoot",
+   "Punch_Cross",
+   "Punch_Jab",
+   "Push_Loop",
+   "Roll",
+   "Swim_Fwd_Loop",
+   "Sword_Attack"
+  ]
+ },
+ "863e5b59_noknee": {
+  "character": "863e5b59",
+  "variant": "noknee",
+  "setting": "no knee blend",
+  "clips": 43,
+  "kick_clips_added": false,
+  "screen_pass": 30,
+  "flagged_moving_clips": [
+   "Fixing_Kneeling",
+   "Pistol_Idle_Loop",
+   "Pistol_Reload",
+   "Pistol_Shoot",
+   "Punch_Cross",
+   "Punch_Jab",
+   "Push_Loop",
+   "Roll",
+   "Swim_Fwd_Loop",
+   "Sword_Attack"
+  ]
+ },
+ "9acb89cd_noankle": {
+  "character": "9acb89cd",
+  "variant": "noankle",
+  "setting": "no ankle blend",
+  "clips": 43,
+  "kick_clips_added": false,
+  "screen_pass": 39,
+  "flagged_moving_clips": [
+   "Sword_Attack"
+  ]
+ },
+ "9acb89cd_noknee": {
+  "character": "9acb89cd",
+  "variant": "noknee",
+  "setting": "no knee blend",
+  "clips": 43,
+  "kick_clips_added": false,
+  "screen_pass": 38,
+  "flagged_moving_clips": [
+   "Fixing_Kneeling",
+   "Sword_Attack"
+  ]
+ },
+ "mf_9b7c07_noelbow": {
+  "character": "mf_9b7c07",
+  "variant": "noelbow",
+  "setting": "no elbow blend",
+  "clips": 43,
+  "kick_clips_added": false,
+  "screen_pass": 30,
+  "flagged_moving_clips": [
+   "Death01",
+   "Fixing_Kneeling",
+   "Pistol_Idle_Loop",
+   "Pistol_Reload",
+   "Pistol_Shoot",
+   "Punch_Cross",
+   "Push_Loop",
+   "Roll",
+   "Swim_Fwd_Loop",
+   "Sword_Attack"
+  ]
+ },
+ "mf_9b7c07_nohinge": {
+  "character": "mf_9b7c07",
+  "variant": "nohinge",
+  "setting": "no hinge blends",
+  "clips": 43,
+  "kick_clips_added": false,
+  "screen_pass": 30,
+  "flagged_moving_clips": [
+   "Death01",
+   "Fixing_Kneeling",
+   "Pistol_Idle_Loop",
+   "Pistol_Reload",
+   "Pistol_Shoot",
+   "Punch_Cross",
+   "Push_Loop",
+   "Roll",
+   "Swim_Fwd_Loop",
+   "Sword_Attack"
+  ]
+ },
+ "mf_9b7c07_noknee": {
+  "character": "mf_9b7c07",
+  "variant": "noknee",
+  "setting": "no knee blend",
+  "clips": 43,
+  "kick_clips_added": false,
+  "screen_pass": 30,
+  "flagged_moving_clips": [
+   "Death01",
+   "Fixing_Kneeling",
+   "Pistol_Idle_Loop",
+   "Pistol_Reload",
+   "Pistol_Shoot",
+   "Punch_Cross",
+   "Push_Loop",
+   "Roll",
+   "Swim_Fwd_Loop",
+   "Sword_Attack"
+  ]
+ },
+ "mf_9b7c07_plaintop4": {
+  "character": "mf_9b7c07",
+  "variant": "plaintop4",
+  "setting": "plain top-4 (V9.2.11) instead of Codex's continuous top-4",
+  "clips": 43,
+  "kick_clips_added": false,
+  "screen_pass": 37,
+  "flagged_moving_clips": [
+   "Fixing_Kneeling",
+   "Swim_Fwd_Loop",
+   "Sword_Attack"
+  ]
+ },
+ "mf_9b7c07_softtop4": {
+  "character": "mf_9b7c07",
+  "variant": "softtop4",
+  "setting": "continuous top-4 subtracting w5*w5/w4 instead of w5",
+  "clips": 43,
+  "kick_clips_added": false,
+  "screen_pass": 29,
+  "flagged_moving_clips": [
+   "Death01",
+   "Fixing_Kneeling",
+   "Jump_Land",
+   "Pistol_Idle_Loop",
+   "Pistol_Reload",
+   "Pistol_Shoot",
+   "Punch_Cross",
+   "Push_Loop",
+   "Roll",
+   "Swim_Fwd_Loop",
+   "Sword_Attack"
+  ]
+ },
+ "82d42b1e_ankle35_k": {
+  "character": "82d42b1e",
+  "variant": "ankle35",
+  "setting": "ankle blend 3.5%",
+  "clips": 47,
+  "kick_clips_added": true,
+  "screen_pass": 41,
+  "flagged_moving_clips": [
+   "Fight_WingChun_B",
+   "Roll",
+   "Sport_soccer_kick"
+  ]
+ },
+ "82d42b1e_ankle45_k": {
+  "character": "82d42b1e",
+  "variant": "ankle45",
+  "setting": "ankle blend 4.5%",
+  "clips": 47,
+  "kick_clips_added": true,
+  "screen_pass": 43,
+  "flagged_moving_clips": [
+   "Roll"
+  ]
+ },
+ "82d42b1e_ankle60_k": {
+  "character": "82d42b1e",
+  "variant": "ankle60",
+  "setting": "ankle blend 6.0%",
+  "clips": 47,
+  "kick_clips_added": true,
+  "screen_pass": 43,
+  "flagged_moving_clips": [
+   "Roll"
+  ]
+ },
+ "82d42b1e_final_k": {
+  "character": "82d42b1e",
+  "variant": "final",
+  "setting": "as built by the first V9.3 batch (knee 4.5%, ankle 2.5%, elbow 1.6%, rigid shoes, Codex top-4)",
+  "clips": 47,
+  "kick_clips_added": true,
+  "screen_pass": 36,
+  "flagged_moving_clips": [
+   "Fight_KickboxingTaekwondo_B",
+   "Fight_MuayThai_B",
+   "Fight_WingChun_B",
+   "Fixing_Kneeling",
+   "Jump_Land",
+   "Roll",
+   "Sport_soccer_kick",
+   "Sword_Attack"
+  ]
+ },
+ "82d42b1e_noankle+noelbow_k": {
+  "character": "82d42b1e",
+  "variant": "noankle+noelbow",
+  "setting": "knee blend only",
+  "clips": 47,
+  "kick_clips_added": true,
+  "screen_pass": 43,
+  "flagged_moving_clips": [
+   "Roll"
+  ]
+ },
+ "82d42b1e_noankle_k": {
+  "character": "82d42b1e",
+  "variant": "noankle",
+  "setting": "no ankle blend",
+  "clips": 47,
+  "kick_clips_added": true,
+  "screen_pass": 43,
+  "flagged_moving_clips": [
+   "Roll"
+  ]
+ },
+ "82d42b1e_nohinge_k": {
+  "character": "82d42b1e",
+  "variant": "nohinge",
+  "setting": "no hinge blends",
+  "clips": 47,
+  "kick_clips_added": true,
+  "screen_pass": 42,
+  "flagged_moving_clips": [
+   "Fight_WingChun_B",
+   "Roll"
+  ]
+ },
+ "82d42b1e_noknee_k": {
+  "character": "82d42b1e",
+  "variant": "noknee",
+  "setting": "no knee blend",
+  "clips": 47,
+  "kick_clips_added": true,
+  "screen_pass": 36,
+  "flagged_moving_clips": [
+   "Fight_KickboxingTaekwondo_B",
+   "Fight_MuayThai_B",
+   "Fight_WingChun_B",
+   "Fixing_Kneeling",
+   "Jump_Land",
+   "Roll",
+   "Sport_soccer_kick",
+   "Sword_Attack"
+  ]
+ },
+ "82d42b1e_plaintop4+softshoes_k": {
+  "character": "82d42b1e",
+  "variant": "plaintop4+softshoes",
+  "setting": "plain top-4 and soft shoes",
+  "clips": 47,
+  "kick_clips_added": true,
+  "screen_pass": 34,
+  "flagged_moving_clips": [
+   "Fight_KickboxingTaekwondo_B",
+   "Fight_MuayThai_B",
+   "Fight_WingChun_B",
+   "Fixing_Kneeling",
+   "Jump_Land",
+   "Jump_Start",
+   "Push_Loop",
+   "Roll",
+   "Sport_soccer_kick",
+   "Sword_Attack"
+  ]
+ },
+ "82d42b1e_plaintop4_k": {
+  "character": "82d42b1e",
+  "variant": "plaintop4",
+  "setting": "plain top-4 (V9.2.11) instead of Codex's continuous top-4",
+  "clips": 47,
+  "kick_clips_added": true,
+  "screen_pass": 34,
+  "flagged_moving_clips": [
+   "Fight_KickboxingTaekwondo_B",
+   "Fight_MuayThai_B",
+   "Fight_WingChun_B",
+   "Fixing_Kneeling",
+   "Jump_Land",
+   "Jump_Start",
+   "Push_Loop",
+   "Roll",
+   "Sport_soccer_kick",
+   "Sword_Attack"
+  ]
+ },
+ "82d42b1e_softshoes_k": {
+  "character": "82d42b1e",
+  "variant": "softshoes",
+  "setting": "toe weight not folded into the foot",
+  "clips": 47,
+  "kick_clips_added": true,
+  "screen_pass": 36,
+  "flagged_moving_clips": [
+   "Fight_KickboxingTaekwondo_B",
+   "Fight_MuayThai_B",
+   "Fight_WingChun_B",
+   "Fixing_Kneeling",
+   "Jump_Land",
+   "Roll",
+   "Sport_soccer_kick",
+   "Sword_Attack"
+  ]
+ },
+ "82d42b1e_softtop4_k": {
+  "character": "82d42b1e",
+  "variant": "softtop4",
+  "setting": "continuous top-4 subtracting w5*w5/w4 instead of w5",
+  "clips": 47,
+  "kick_clips_added": true,
+  "screen_pass": 34,
+  "flagged_moving_clips": [
+   "Crouch_Fwd_Loop",
+   "Fight_KickboxingTaekwondo_B",
+   "Fight_MuayThai_B",
+   "Fight_WingChun_B",
+   "Fixing_Kneeling",
+   "Jump_Land",
+   "Jump_Start",
+   "Roll",
+   "Sport_soccer_kick",
+   "Sword_Attack"
+  ]
+ }
+}

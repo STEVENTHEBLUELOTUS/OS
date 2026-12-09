@@ -1,0 +1,6 @@
+knee half-width none: collapsed 2.30%  over-stretched 0.09% of knee triangles (avg over 8 kick/crouch frames)
+knee half-width 0.012: collapsed 0.57%  over-stretched 3.38% of knee triangles (avg over 8 kick/crouch frames)
+knee half-width 0.022: collapsed 1.18%  over-stretched 0.98% of knee triangles (avg over 8 kick/crouch frames)
+knee half-width 0.032: collapsed 1.07%  over-stretched 0.02% of knee triangles (avg over 8 kick/crouch frames)
+knee half-width 0.045: collapsed 1.43%  over-stretched 0.00% of knee triangles (avg over 8 kick/crouch frames)
+knee half-width 0.06: collapsed 2.16%  over-stretched 0.00% of knee triangles (avg over 8 kick/crouch frames)

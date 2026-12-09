@@ -1,6 +1,6 @@
 # Edon 3-D Labs & Studios — notes for Claude Code (and Ezra / Mifrenzi)
 
-Read `docs/evidence/v93_rig_fixes/README.md` (latest: V9.3 arm-bend/knee/pocket/poncho fixes, 38 characters, compared
+Read `docs/evidence/v93_rig_fixes/README.md` (latest: V9.3 arm/knee/ankle/pocket/poncho fixes, 38 characters, compared
 with Codex's V9.3 rigs), `docs/evidence/v9211_rig_all/README.md` (fitted UAL65 rig for all of Steven's characters, the arm/rib fix,
 the perfected Leo with kicks), `docs/evidence/v9210/README.md` (V9.2.7-9.2.9 verification, Godot 4.4.1 playback, Leo leg candidate), `docs/evidence/v926/README.md` (deep ENMD training, fight lab, Mixamo retargets, sport lab), `docs/evidence/v925_neural/README.md` (neural training), `docs/evidence/v924/README.md` (PR Flag acceptance) and `docs/REPORT_V9_1_2.md` (current state), then `docs/REPORT_V9_1_1_EZRA_EVIDENCE.md` and
 `docs/handoffs/` for history. If the
@@ -61,9 +61,9 @@ node tools/node/fbx_probe.mjs out.fbx # three.js FBXLoader: meshes/triangles/bon
   `acceptance/blender_heat_weights.py` (bone heat on a voxel proxy), `acceptance/rig_batch.py` (fit -> heat -> build ->
   Khronos -> screen for a folder; `--markers-dir` for person-placed arm markers), `acceptance/append_pose_clips.py`
   (fight/sport/Mixamo pose clips onto a fitted rig). The template must stay a T-pose; characters must be A-pose
-  (or get arm markers). V9.3: elbow/wrist at human proportions, hinge blends (knee 4.5%, ankle 2.5% centred on
-  the joint, elbow 1.6% of height), rigid shoes (no toe hinge), rigid hands under 3,000 hand vertices, continuous top-4
-  (from Codex), bone heat retried until all 24 major bones carry weight, `acceptance/pocket_lock.py` (two-bone IK keeps
+  (or get arm markers). V9.3: elbow/wrist at human proportions, hinge blends (knee 4.5%, ankle 4.5% centred on
+  the joint, elbow 1.6% of height), rigid shoes (no toe hinge), rigid hands under 3,000 hand vertices, top-4 weights
+  continuous (from Codex) or plain, whichever screens better per character (`rig_batch.py --top4 auto`), bone heat retried until all 24 major bones carry weight, `acceptance/pocket_lock.py` (two-bone IK keeps
   hands modelled in pockets there; set "pocket_lock" in the markers JSON, and "heat_allow_missing" for a hand fused
   to the body), `acceptance/glb_strip_static.py` (recover a static model from a rigged GLB).
 - `edon_studio/acceptance/screen_multipart.py` — runs the V9.2 deformation screen (needs the V9.2 QA overlay
@@ -74,9 +74,10 @@ node tools/node/fbx_probe.mjs out.fbx # three.js FBXLoader: meshes/triangles/bon
 - Never commit the on-device `audit_report.json` / `AUDIT_SUMMARY.md` v1 files: they list key-file names.
 
 ## Next work, in order
-0. Steven's 36 Meshy characters are rigged with `edon_fit_rig.py` (see the V9.2.11 evidence). Tier 2 (human visual
-   sign-off) is open for all of them; two low-poly models have hands fused into pockets and should be re-generated
-   in an A-pose. Wrist "flick" pendulum physics and MAREA renames are queued for later.
+0. Steven's 38 characters are rigged with `edon_fit_rig.py` + `rig_batch.py` (see the V9.3 evidence: 25 at 40 of 43,
+   Leo 60 of 68). Tier 2 (human visual sign-off) is open for all of them. The poncho man needs Steven's call (cloth
+   over the arms); the two pocket characters keep their hands locked (re-generate in an A-pose to free the arms).
+   Wrist "flick" pendulum physics and MAREA renames are queued for later.
 1. On-device audit of the 458 unmeasured FBX files (`docs/evidence/v911/unmeasured_fbx_manifest.csv`):
    `audit --scan <folder>`, then `reaudit OLD.json --fresh <new>.json`; certify with `--strict`.
 2. FaceCore-protected decimation of the static characters (235k-1.27M tris) to role budgets.

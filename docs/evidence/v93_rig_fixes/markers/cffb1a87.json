@@ -1,0 +1,51 @@
+{
+ "_note": "Teal Shirt Male (low poly): right arm hangs at the side, left hand in the front trouser pocket. Placed by Ezra from gridded front/side views (units: model units, 1.0 tall).",
+ "shoulder_r": [
+  -0.105,
+  0.265,
+  0.0
+ ],
+ "elbow_r": [
+  -0.125,
+  0.12,
+  -0.005
+ ],
+ "wrist_r": [
+  -0.118,
+  0.01,
+  0.01
+ ],
+ "fingertip_r": [
+  -0.1,
+  -0.055,
+  0.02
+ ],
+ "shoulder_l": [
+  0.105,
+  0.265,
+  0.0
+ ],
+ "elbow_l": [
+  0.135,
+  0.115,
+  -0.01
+ ],
+ "wrist_l": [
+  0.095,
+  0.055,
+  0.03
+ ],
+ "fingertip_l": [
+  0.06,
+  0.03,
+  0.05
+ ],
+ "pocket_lock": [
+  "l",
+  "r"
+ ],
+ "_pocket_lock_note": "left hand in the trouser pocket; the right hand rests against the thigh and is fused to the jeans (bone heat cannot separate it), so both stay put",
+ "heat_allow_missing": [
+  "hand_r"
+ ]
+}

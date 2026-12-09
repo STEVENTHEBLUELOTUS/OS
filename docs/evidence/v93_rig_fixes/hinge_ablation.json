@@ -1,0 +1,173 @@
+{
+ "note": "V9.2 deformation screen (17 samples per clip, every triangle) on hinge-blend variants; built from the same heat solve per character. The 4 kick clips are Fight_KickboxingTaekwondo_B, Fight_MuayThai_B, Fight_WingChun_B, Sport_soccer_kick. Screen counts alone did not decide: rejected variants are marked with the visual reason.",
+ "variants": {
+  "all": {
+   "character": "Blue Outfit Male 0a646a6c",
+   "setting": "all hinges at the first widths: knee 3.2%, ankle 1.2%, toe 0.8%, elbow 1.6%",
+   "file": "all.glb",
+   "clips": 43,
+   "screen_pass": 34,
+   "flagged": 9
+  },
+  "h2_0a646a6c": {
+   "character": "Blue Outfit Male 0a646a6c",
+   "setting": "knee 3.2%, ankle 2.5%, toe 1.5%, elbow 1.6%",
+   "file": "h2_0a646a6c.glb",
+   "clips": 43,
+   "screen_pass": 40,
+   "flagged": 3
+  },
+  "h2_2a1240f5": {
+   "character": "White Tee Grey Sweats 2a1240f5",
+   "setting": "knee 3.2%, ankle 2.5%, toe 1.5%, elbow 1.6%",
+   "file": "h2_2a1240f5.glb",
+   "clips": 43,
+   "screen_pass": 40,
+   "flagged": 3
+  },
+  "h2_35ef6652": {
+   "character": "Boricua Jeans Male 35ef6652",
+   "setting": "knee 3.2%, ankle 2.5%, toe 1.5%, elbow 1.6%",
+   "file": "h2_35ef6652.glb",
+   "clips": 43,
+   "screen_pass": 40,
+   "flagged": 3
+  },
+  "knee_ankle25_ball15": {
+   "character": "Blue Outfit Male 0a646a6c",
+   "setting": "knee 3.2%, ankle 2.5%, toe 1.5%",
+   "file": "knee_ankle25_ball15.glb",
+   "clips": 43,
+   "screen_pass": 40,
+   "flagged": 3
+  },
+  "knee_elbow16": {
+   "character": "Blue Outfit Male 0a646a6c",
+   "setting": "knee 3.2%, elbow 1.6%",
+   "file": "knee_elbow16.glb",
+   "clips": 43,
+   "screen_pass": 40,
+   "flagged": 3
+  },
+  "knee_elbow24": {
+   "character": "Blue Outfit Male 0a646a6c",
+   "setting": "knee 3.2%, elbow 2.4%",
+   "file": "knee_elbow24.glb",
+   "clips": 43,
+   "screen_pass": 40,
+   "flagged": 3
+  },
+  "knee_only": {
+   "character": "Blue Outfit Male 0a646a6c",
+   "setting": "knee 3.2% only",
+   "file": "knee_only.glb",
+   "clips": 43,
+   "screen_pass": 40,
+   "flagged": 3
+  },
+  "leo_base": {
+   "character": "Leo Plaid Cargo 82d42b1e + 4 kick clips",
+   "setting": "knee 4.5%, ankle 2.5%, toe 1.5%, elbow 1.6% of height, shoes not rigid",
+   "file": "leo_base.glb",
+   "clips": 47,
+   "screen_pass": 36,
+   "flagged": 11
+  },
+  "leo_k32_noelbow": {
+   "character": "Leo Plaid Cargo 82d42b1e",
+   "setting": "knee 3.2%, ankle 2.5%, toe 1.5%, no elbow",
+   "file": "leo_k32_noelbow.glb",
+   "clips": 43,
+   "screen_pass": 33,
+   "flagged": 10
+  },
+  "leo_k40": {
+   "character": "Leo Plaid Cargo 82d42b1e",
+   "setting": "knee 4.0%, ankle 2.5%, toe 1.5%, elbow 1.6%",
+   "file": "leo_k40.glb",
+   "clips": 43,
+   "screen_pass": 35,
+   "flagged": 8
+  },
+  "leo_k45": {
+   "character": "Leo Plaid Cargo 82d42b1e",
+   "setting": "knee 4.5%, ankle 2.5%, toe 1.5%, elbow 1.6%",
+   "file": "leo_k45.glb",
+   "clips": 43,
+   "screen_pass": 36,
+   "flagged": 7
+  },
+  "leo_noknee": {
+   "character": "Leo Plaid Cargo 82d42b1e",
+   "setting": "no knee hinge, ankle 2.5%, toe 1.5%, elbow 1.6%",
+   "file": "leo_noknee.glb",
+   "clips": 43,
+   "screen_pass": 36,
+   "flagged": 7
+  },
+  "leo_rigidshoe": {
+   "character": "Leo Plaid Cargo 82d42b1e + 4 kick clips",
+   "setting": "rigid shoes, no toe hinge, ankle blend at the joint",
+   "file": "leo_rigidshoe.glb",
+   "clips": 47,
+   "screen_pass": 36,
+   "flagged": 11
+  },
+  "leo_rigidshoe_up": {
+   "character": "Leo Plaid Cargo 82d42b1e + 4 kick clips",
+   "setting": "rigid shoes, ankle blend 2% of height into the shoe (rejected: shoe upper folds)",
+   "file": "leo_rigidshoe_up.glb",
+   "clips": 47,
+   "screen_pass": 39,
+   "flagged": 8
+  },
+  "leo_rs_dn20": {
+   "character": "Leo Plaid Cargo 82d42b1e + 4 kick clips",
+   "setting": "rigid shoes, ankle blend 2% above the joint (rejected: cuff dragged onto the instep)",
+   "file": "leo_rs_dn20.glb",
+   "clips": 47,
+   "screen_pass": 37,
+   "flagged": 10
+  },
+  "leo_rs_mid": {
+   "character": "Leo Plaid Cargo 82d42b1e + 4 kick clips",
+   "setting": "rigid shoes, no toe hinge, ankle blend at the joint (build option; the committed default)",
+   "file": "leo_rs_mid.glb",
+   "clips": 47,
+   "screen_pass": 36,
+   "flagged": 11
+  },
+  "leo_up30": {
+   "character": "Leo Plaid Cargo 82d42b1e + 4 kick clips",
+   "setting": "rigid shoes, ankle blend 3% into the shoe (rejected: shoe upper folds)",
+   "file": "leo_up30.glb",
+   "clips": 47,
+   "screen_pass": 40,
+   "flagged": 7
+  },
+  "leo_up40": {
+   "character": "Leo Plaid Cargo 82d42b1e + 4 kick clips",
+   "setting": "rigid shoes, ankle blend 4% into the shoe (rejected: shoe upper folds)",
+   "file": "leo_up40.glb",
+   "clips": 47,
+   "screen_pass": 39,
+   "flagged": 8
+  },
+  "no_elbow": {
+   "character": "Blue Outfit Male 0a646a6c",
+   "setting": "knee 3.2%, ankle 1.2%, toe 0.8%, no elbow",
+   "file": "no_elbow.glb",
+   "clips": 43,
+   "screen_pass": 35,
+   "flagged": 8
+  },
+  "none": {
+   "character": "Blue Outfit Male 0a646a6c",
+   "setting": "no hinge blends",
+   "file": "none.glb",
+   "clips": 43,
+   "screen_pass": 40,
+   "flagged": 3
+  }
+ }
+}

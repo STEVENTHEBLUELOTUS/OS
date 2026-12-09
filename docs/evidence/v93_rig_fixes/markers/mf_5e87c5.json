@@ -1,0 +1,44 @@
+{
+ "_note": "3MF print model 5e87c5 (spiky dreads, T-pose), scaled to 1.8 m. Arms horizontal; placed by Ezra from gridded front/side views; elbow and wrist at the template's arm proportions along shoulder->fingertip.",
+ "shoulder_l": [
+  0.18,
+  1.285,
+  -0.02
+ ],
+ "elbow_l": [
+  0.4717,
+  1.2702,
+  -0.02
+ ],
+ "wrist_l": [
+  0.7006,
+  1.2586,
+  -0.02
+ ],
+ "fingertip_l": [
+  0.87,
+  1.25,
+  -0.02
+ ],
+ "shoulder_r": [
+  -0.18,
+  1.285,
+  -0.02
+ ],
+ "elbow_r": [
+  -0.47,
+  1.2702,
+  -0.02
+ ],
+ "wrist_r": [
+  -0.6976,
+  1.2586,
+  -0.02
+ ],
+ "fingertip_r": [
+  -0.866,
+  1.25,
+  -0.02
+ ],
+ "_proportions": "elbow (and wrist where not measured) at human proportions along shoulder->fingertip (V9.3)"
+}
