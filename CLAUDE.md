@@ -1,6 +1,7 @@
 # Edon 3-D Labs & Studios — notes for Claude Code (and Ezra / Mifrenzi)
 
-Read `docs/evidence/v9210/README.md` (latest: V9.2.7-9.2.9 verification, Godot 4.4.1 playback, Leo leg candidate), `docs/evidence/v926/README.md` (deep ENMD training, fight lab, Mixamo retargets, sport lab), `docs/evidence/v925_neural/README.md` (neural training), `docs/evidence/v924/README.md` (PR Flag acceptance) and `docs/REPORT_V9_1_2.md` (current state), then `docs/REPORT_V9_1_1_EZRA_EVIDENCE.md` and
+Read `docs/evidence/v9211_rig_all/README.md` (latest: fitted UAL65 rig for all of Steven's characters, the arm/rib fix,
+the perfected Leo with kicks), `docs/evidence/v9210/README.md` (V9.2.7-9.2.9 verification, Godot 4.4.1 playback, Leo leg candidate), `docs/evidence/v926/README.md` (deep ENMD training, fight lab, Mixamo retargets, sport lab), `docs/evidence/v925_neural/README.md` (neural training), `docs/evidence/v924/README.md` (PR Flag acceptance) and `docs/REPORT_V9_1_2.md` (current state), then `docs/REPORT_V9_1_1_EZRA_EVIDENCE.md` and
 `docs/handoffs/` for history. If the
 `edon-3d-studio-engineer` skill is available, use it.
 
@@ -52,6 +53,14 @@ node tools/node/fbx_probe.mjs out.fbx # three.js FBXLoader: meshes/triangles/bon
   every clip, compared with Blender joint by joint. Editor import must use `animation/fps=60` and the
   AnimationPlayer optimizer off (defaults are lossy: up to 3.4 cm). `weight_lab.py` / `leg_blend.py` — per-part
   deformation diagnosis and gated weight repair (knee/ankle blend).
+- `edon_studio/edon_fit_rig.py` — fitted UAL65 rig (V9.2.11): finds joints on an A-pose character (calibrated
+  shoulder table), poses/resizes the T-pose template skeleton onto them, copies weights from the posed template body
+  or from bone heat, fades arm weight by surface distance from the arm, keeps clip rotations and rescales
+  translations. `acceptance/blender_to_static_glb.py` (any FBX/OBJ/GLB -> one static GLB, no decimation),
+  `acceptance/blender_heat_weights.py` (bone heat on a voxel proxy), `acceptance/rig_batch.py` (fit -> heat -> build ->
+  Khronos -> screen for a folder; `--markers-dir` for person-placed arm markers), `acceptance/append_pose_clips.py`
+  (fight/sport/Mixamo pose clips onto a fitted rig). The template must stay a T-pose; characters must be A-pose
+  (or get arm markers).
 - `edon_studio/acceptance/screen_multipart.py` — runs the V9.2 deformation screen (needs the V9.2 QA overlay
   folder with `edon_v92_qa.py`) on multi-part characters such as Leo.
 - `neural/` — patches and tools for the V9.2.3 suite's networks (ENMD, ENCD, Almanac). Gates are
@@ -60,6 +69,9 @@ node tools/node/fbx_probe.mjs out.fbx # three.js FBXLoader: meshes/triangles/bon
 - Never commit the on-device `audit_report.json` / `AUDIT_SUMMARY.md` v1 files: they list key-file names.
 
 ## Next work, in order
+0. Steven's 36 Meshy characters are rigged with `edon_fit_rig.py` (see the V9.2.11 evidence). Tier 2 (human visual
+   sign-off) is open for all of them; two low-poly models have hands fused into pockets and should be re-generated
+   in an A-pose. Wrist "flick" pendulum physics and MAREA renames are queued for later.
 1. On-device audit of the 458 unmeasured FBX files (`docs/evidence/v911/unmeasured_fbx_manifest.csv`):
    `audit --scan <folder>`, then `reaudit OLD.json --fresh <new>.json`; certify with `--strict`.
 2. FaceCore-protected decimation of the static characters (235k-1.27M tris) to role budgets.
