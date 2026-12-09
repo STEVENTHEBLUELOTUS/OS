@@ -95,7 +95,7 @@ def test_old_tpose_transfer_reproduces_ribs_on_arms_and_fitted_rig_fixes_it():
                (P[:, 2] - (lo[2] + hi[2]) / 2) * k + (tlo[2] + thi[2]) / 2]
     old, _ = fr.nearest_surface_weights(Pf, TPL.body_P, TPL.body_F, TPL.body_J, TPL.body_W, len(TPL.names))
     assert old[arm][:, ARM_IDX].sum(1).mean() < 0.5      # the bug: arm skin follows the ribs
-    rig, rep, _ = fr.build(glb, TPL_BYTES, smooth=0, tpl=TPL)
+    rig, rep, _ = fr.build(glb, TPL_BYTES, smooth=0, tpl=TPL, rigid_hands_below=0)
     _, _, _, D = _skin(rig)
     assert D[arm][:, ARM_IDX].sum(1).mean() > 0.95
     correct = np.array([TPL.k[b] for b in bones])
@@ -403,3 +403,16 @@ def test_partial_heat_failure_is_rejected(tmp_path):
     np.savez(npz, positions=P, weights=D.astype(np.float32), names=np.array(TPL.names), empty=np.array([]))
     out, rep, _ = fr.build(glb, TPL_BYTES, smooth=6, tpl=TPL, heat=str(npz))
     assert "bone heat failed" in rep["weight_source"] and "calf_l" in rep["weight_source"]
+
+
+def test_low_poly_hands_become_rigid_and_detailed_hands_keep_fingers():
+    # low-poly fingers are a few long triangles that tear when clips curl them (two characters flagged
+    # in nearly every clip); the synthetic figure's hands are small, so the default makes them rigid
+    glb, truth, bones, P, F = _static()
+    fingers = [TPL.k[n] for n in TPL.names if n.split("_")[0] in ("index", "middle", "ring", "pinky", "thumb")]
+    rig, rep, _ = fr.build(glb, TPL_BYTES, smooth=2, tpl=TPL)
+    _, _, _, D = _skin(rig)
+    assert rep["rigid_hands"] == ["l", "r"] and D[:, fingers].max() == 0
+    rig2, rep2, _ = fr.build(glb, TPL_BYTES, smooth=2, tpl=TPL, rigid_hands_below=0)
+    _, _, _, D2 = _skin(rig2)
+    assert rep2["rigid_hands"] == [] and D2[:, fingers].max() > 0.5

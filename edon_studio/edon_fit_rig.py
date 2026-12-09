@@ -956,9 +956,10 @@ MAJOR_BONES = ["pelvis", "spine_01", "spine_02", "spine_03", "neck_01", "Head"] 
     f"{b}_{s}" for b in ("clavicle", "upperarm", "lowerarm", "hand", "thigh", "calf", "foot", "ball") for s in LIMB_SIDES]
 
 # (parent bone, child bone, child's child for the axis, half-width of the blend as a fraction of height)
-# Widths measured on Leo's kick/crouch frames (knee) and the deformation screen (ankle/toe narrower than
+# Widths measured on Leo's kick/crouch frames (knee: 4.5% halves kick collapse vs none and costs no screen clip;
+# 3.2% collapsed least but flagged 3 deep-crouch clips) and the deformation screen (ankle/toe narrower than
 # 2.5%/1.5% stretched the shoe collar in ordinary walking: Blue Outfit 40 -> 35 of 43 clips).
-HINGES = (("thigh", "calf", "foot", 0.032), ("calf", "foot", "ball", 0.025), ("foot", "ball", "ball_leaf", 0.015),
+HINGES = (("thigh", "calf", "foot", 0.045), ("calf", "foot", "ball", 0.025), ("foot", "ball", "ball_leaf", 0.015),
           ("upperarm", "lowerarm", "hand", 0.016))
 
 
@@ -990,6 +991,29 @@ def hinge_blend(D, P, G, tpl, H, hinges=None):
     return D
 
 
+FINGER_PARTS = ("index", "middle", "ring", "pinky", "thumb")
+
+
+def rigid_low_poly_hands(D, tpl, below=3000):
+    """Fold finger weights into the hand bone for hands modelled with few vertices.
+
+    Low-poly Meshy hands are a handful of long triangles; the template clips curl the fingers, which
+    stretches them (the screen flags the fingers of two low-poly characters in nearly every clip). Hands
+    with fewer than `below` vertices (low-poly: 229-1,013; full resolution: 6,800-12,000) become rigid
+    mittens, the PS2-era look; detailed hands keep their finger animation. Returns (D, sides folded)."""
+    dom = np.argmax(D, axis=1)
+    folded = []
+    for side in LIMB_SIDES:
+        hk = tpl.k[f"hand_{side}"]
+        cols = [k for k, nm in enumerate(tpl.names) if nm.endswith(f"_{side}") and nm.split("_")[0] in FINGER_PARTS]
+        count = int(np.isin(dom, cols + [hk]).sum())
+        if count < below:
+            D[:, hk] += D[:, cols].sum(1)
+            D[:, cols] = 0
+            folded.append(side)
+    return D, folded
+
+
 def auto_smooth_iterations(P, F, H, radius_frac=0.013):
     """Smoothing passes for a ~radius_frac*H diffusion length, whatever the mesh resolution."""
     e = np.linalg.norm(P[F[:, 0]] - P[F[:, 1]], axis=1)
@@ -998,7 +1022,7 @@ def auto_smooth_iterations(P, F, H, radius_frac=0.013):
 
 
 def build(static_glb: bytes, template_glb: bytes, name="EdonFittedRig", smooth=2, tpl=None, heat=None,
-          heat_smooth="auto", heat_mix=0.0, markers=None, hinges=True, arm_fade=True):
+          heat_smooth="auto", heat_mix=0.0, markers=None, hinges=True, arm_fade=True, rigid_hands_below=3000):
     """Return (rigged GLB bytes, report). The source mesh bytes are kept; skin and clips appended.
 
     smooth: smoothing passes for the template-transfer weights ("auto" = resolution-aware).
@@ -1046,6 +1070,7 @@ def build(static_glb: bytes, template_glb: bytes, name="EdonFittedRig", smooth=2
         D, arm_far = restrict_arm_influence(D, P, F, G, tpl, lm["height"])
     if hinges:
         D = hinge_blend(D, P, G, tpl, lm["height"])
+    D, rigid_hands = rigid_low_poly_hands(D, tpl, rigid_hands_below)
     J, W = top4(D)
     s = retarget_translations(tpl, t_new, lm["scale_k"])
 
@@ -1139,6 +1164,7 @@ def build(static_glb: bytes, template_glb: bytes, name="EdonFittedRig", smooth=2
               "weight_source": weight_source, "smooth_iterations": smooth, "heat_unweighted_vertices": heat_unweighted,
               "heat_smooth_iterations": heat_smooth if heat is not None else None,
               "heat_far_influence_vertices": heat_rejected, "arm_weight_removed_far_vertices": arm_far,
+              "rigid_hands": rigid_hands,
               "clips": len(anims), "flags": lm["flags"], "scale_k": float(lm["scale_k"]),
               "height": float(lm["height"]), "crotch_h": float(lm["crotch_h"] - lm["floor"]),
               "nearest_surface_m": {"mean": float(dist.mean()), "p95": float(np.percentile(dist, 95)),
