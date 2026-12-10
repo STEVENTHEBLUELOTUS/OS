@@ -49,8 +49,8 @@ tries). If even the largest body fails, the build fails. Measured:
 | 10a2a406 | body 1,910, face 2,030: 16.8 cm closed, 6.6 cm lost | body 2,058, face 1,840: 4.4 cm closed, 6.1 cm lost, PASS |
 
 The synthetic test figures (two legs joined at the hip with surface noise, thin horns) did not fuse in the full
-pipeline. The regression evidence for the shape gate is these two real runs; the gate's arithmetic has 10 unit
-tests and the Blender stage reports it on the synthetic figure.
+pipeline. The regression evidence for the shape gate is these two real runs. The gate has 7 unit tests, the
+re-plan arithmetic 4, and the Blender stage reports the gate on the synthetic figure.
 
 ## 3. Results at 4,300 (all 38, `fix11_results_4300.json`)
 
@@ -69,7 +69,17 @@ tests and the Blender stage reports it on the synthetic figure.
 
 ## 4. Results at 2,400
 
-RESULTS_2400
+All 38 on the final code (`fix11_results_2400.json`, after the 2-triangle slack fix):
+
+- 26 PASS, 8 INFEASIBLE, 4 FAIL. Final triangles 2,354 to 2,399.
+- The shape re-plan repaired six more bodies here (4349400e, 437b28fe, 4ef0512c, 51142062, 810b5b0e, 906200e5).
+- 12 PASSes use the dense face rule; none would fail the flat rule.
+- FAIL, honestly: 10a2a406 and 1443b1db fail the shape gate even with the largest body the face gate allows (their
+  limbs cannot stay apart at 2,400). 1fab24 and 97741a11 fail the floor re-plan: their measured collapse floors
+  plus the gate minimums exceed 2,400.
+- INFEASIBLE: 8 sources need 2,439 to 2,746 under the flat minimums. All eight have face cores larger than 2,400,
+  and under the dense rule each would need 1,545 to 2,316 (the same planning question as at 4,300).
+- Before the slack fix, 00ede9e9 and 0f91004e failed the budget at 2,401 (the earlier run is not used here).
 
 ## 5. The decimated characters rigged (fitted UAL65 rig, `rig_results_4300.json`)
 
@@ -116,12 +126,20 @@ only outside the poncho, so the upper arm stays pinned while the forearm moves. 
 monogram resembling a luxury fashion brand's print, plus a red cartoon graphic: it must be retextured before
 anything ships.** Sigma flagged this too.
 
+The teal characters, three ways (ours with the hands locked, our fitted rig with the lock removed, Sigma's
+freed hands). Removing the lock in our rig scores 0/43 (Teal Jacket Female) and 5/43 (Teal Shirt Male): the arm
+drags a sheet of shirt and jeans out of the pocket. Sigma's freed hands come out shredded. The hands are modelled
+inside the pockets, so no weighting can free them cleanly. Keep them locked until the models are re-generated
+in an A-pose.
+
+![teal](teal_locked_vs_unlocked.jpg)
+
 **Cuff/shoe fix renders** (Leo, 43-clip roster copy). The fixed GLB is not in the zip, so Sigma's numbers stay
 Sigma's: cuff hem 63.4 to 0.0 mm and shoe 31.3 to 0.0 mm off rigid at 55° plantarflexion, screen 28 to 29 of 43.
 I confirmed the problem on our 68-clip Leo at the real Muay Thai kick peak (Fight_MuayThai_B frame 120, right
 foot at a 156° shin-foot angle): the cuff wraps the shoe heel. Sigma's after renders show a frayed seam where
 the surface was cut, plus a fan-shaped plug in the collar. I tried the same separation with weights only
-(`leo_shoe_cuff_experiment.json`, below). The shoe becomes rigid (8.4 to 0.0 mm) and the hem drag falls from
+(`edon_studio/acceptance/shoe_cuff.py`, kept as an experiment; `leo_shoe_cuff_experiment.json`, below). The shoe becomes rigid (8.4 to 0.0 mm) and the hem drag falls from
 27.6 to 9.6 mm mean, but the join frays at the kick peak. A wider blend drags the cuff over the heel again (hem
 42.1 mm). Not shipped. A clean fix needs either a smooth cut with a proper cap or separately modelled shoes:
 Steven's call.
@@ -146,8 +164,9 @@ delta list matches what the renders show.
 
 1. Which 65-bone list is the standard (template vs packager `UAL65_BONES`, 13 names differ)?
 2. The poncho man: re-generate, cloth simulation later, or pin (Sigma's pin plus our arms, with the stretch zone)?
-3. The teal pocket characters: keep the hands locked (43/43, arms barely move) or free them (1/43, seams tear)?
-   A re-generated A-pose model fixes both properly.
+3. The teal pocket characters: I recommend keeping the hands locked (43/43). Freeing them tears the mesh in our rig
+   (0/43, 5/43) and in Sigma's (1/43). Re-generating them in an A-pose is the real fix.
 4. Leo's shoes: smooth cut with a cap, or separately modelled shoes?
-5. Should the planner use the dense face rule when a face core exceeds the budget (6 more characters fit at 4,300)?
+5. Should the planner use the dense face rule when a face core exceeds the budget (6 more characters fit at 4,300,
+   8 more at 2,400)?
 6. Texture size and NEAREST samplers for game builds.

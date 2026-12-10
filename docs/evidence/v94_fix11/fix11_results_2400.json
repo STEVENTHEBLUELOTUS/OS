@@ -1,0 +1,824 @@
+[
+ {
+  "id": "00ede9e9",
+  "result": "PASS",
+  "raw_triangles": 13626,
+  "final_triangles": 2399,
+  "achieved": {
+   "face_core": 1166,
+   "hair": 76,
+   "body": 1157
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "dense_regime",
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0175,
+  "shape_lost_m": 0.0022,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "seconds": 3.4
+ },
+ {
+  "id": "0a646a6c",
+  "result": "PASS",
+  "raw_triangles": 234904,
+  "final_triangles": 2354,
+  "achieved": {
+   "face_core": 1177,
+   "hair": 121,
+   "body": 1056
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "flat",
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0,
+  "shape_lost_m": 0.0044,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "seconds": 22.8
+ },
+ {
+  "id": "0e946acf",
+  "result": "INFEASIBLE",
+  "raw_triangles": 707820,
+  "final_triangles": null,
+  "achieved": null,
+  "gates": null,
+  "face_rule": null,
+  "face_flat_rule_would_pass": null,
+  "shape_closed_m": null,
+  "shape_lost_m": null,
+  "shape_replan_tries": 0,
+  "required_budget": 2520,
+  "seconds": 76.4
+ },
+ {
+  "id": "0f91004e",
+  "result": "PASS",
+  "raw_triangles": 15668,
+  "final_triangles": 2399,
+  "achieved": {
+   "face_core": 1017,
+   "hair": 334,
+   "body": 1048
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "dense_regime",
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0394,
+  "shape_lost_m": 0.0525,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "seconds": 3.4
+ },
+ {
+  "id": "10a2a406",
+  "result": "FAIL",
+  "raw_triangles": 1272992,
+  "final_triangles": 2398,
+  "achieved": {
+   "face_core": 641,
+   "hair": 246,
+   "body": 1511
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": false
+  },
+  "face_rule": "dense_regime",
+  "face_flat_rule_would_pass": false,
+  "shape_closed_m": 0.8728,
+  "shape_lost_m": 0.3413,
+  "shape_replan_tries": 2,
+  "required_budget": null,
+  "seconds": 206.4
+ },
+ {
+  "id": "1443b1db",
+  "result": "FAIL",
+  "raw_triangles": 13710,
+  "final_triangles": 2398,
+  "achieved": {
+   "face_core": 794,
+   "hair": 83,
+   "body": 1521
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": false
+  },
+  "face_rule": "flat",
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.4616,
+  "shape_lost_m": 1.0763,
+  "shape_replan_tries": 1,
+  "required_budget": null,
+  "seconds": 7.6
+ },
+ {
+  "id": "1e197bb8",
+  "result": "PASS",
+  "raw_triangles": 682744,
+  "final_triangles": 2398,
+  "achieved": {
+   "face_core": 1019,
+   "hair": 257,
+   "body": 1122
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "dense_regime",
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0,
+  "shape_lost_m": 0.0394,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "seconds": 86.1
+ },
+ {
+  "id": "1fab24",
+  "result": "FAIL: measured region floors + gate minimums exceed the budget; gates are not lowered",
+  "raw_triangles": 975722,
+  "final_triangles": null,
+  "achieved": null,
+  "gates": null,
+  "face_rule": null,
+  "face_flat_rule_would_pass": null,
+  "shape_closed_m": null,
+  "shape_lost_m": null,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "seconds": 128.5
+ },
+ {
+  "id": "2852fefd",
+  "result": "INFEASIBLE",
+  "raw_triangles": 14688,
+  "final_triangles": null,
+  "achieved": null,
+  "gates": null,
+  "face_rule": null,
+  "face_flat_rule_would_pass": null,
+  "shape_closed_m": null,
+  "shape_lost_m": null,
+  "shape_replan_tries": 0,
+  "required_budget": 2439,
+  "seconds": 0.9
+ },
+ {
+  "id": "2a1240f5",
+  "result": "PASS",
+  "raw_triangles": 322004,
+  "final_triangles": 2378,
+  "achieved": {
+   "face_core": 1203,
+   "hair": 170,
+   "body": 1005
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "dense_regime",
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0022,
+  "shape_lost_m": 0.0022,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "seconds": 27.5
+ },
+ {
+  "id": "35ef6652",
+  "result": "PASS",
+  "raw_triangles": 322872,
+  "final_triangles": 2392,
+  "achieved": {
+   "face_core": 1177,
+   "hair": 97,
+   "body": 1118
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "flat",
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0044,
+  "shape_lost_m": 0.0022,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "seconds": 25.0
+ },
+ {
+  "id": "4349400e",
+  "result": "PASS",
+  "raw_triangles": 707006,
+  "final_triangles": 2372,
+  "achieved": {
+   "face_core": 962,
+   "hair": 176,
+   "body": 1234
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "flat",
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0394,
+  "shape_lost_m": 0.0766,
+  "shape_replan_tries": 4,
+  "required_budget": null,
+  "seconds": 72.4
+ },
+ {
+  "id": "434d8f07",
+  "result": "PASS",
+  "raw_triangles": 13518,
+  "final_triangles": 2398,
+  "achieved": {
+   "face_core": 1158,
+   "hair": 122,
+   "body": 1118
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "dense_regime",
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0044,
+  "shape_lost_m": 0.0,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "seconds": 2.2
+ },
+ {
+  "id": "437b28fe",
+  "result": "PASS",
+  "raw_triangles": 551790,
+  "final_triangles": 2366,
+  "achieved": {
+   "face_core": 547,
+   "hair": 225,
+   "body": 1594
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "flat",
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0284,
+  "shape_lost_m": 0.0569,
+  "shape_replan_tries": 4,
+  "required_budget": null,
+  "seconds": 53.5
+ },
+ {
+  "id": "4689a989",
+  "result": "PASS",
+  "raw_triangles": 429380,
+  "final_triangles": 2398,
+  "achieved": {
+   "face_core": 857,
+   "hair": 86,
+   "body": 1455
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "flat",
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0066,
+  "shape_lost_m": 0.0109,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "seconds": 29.3
+ },
+ {
+  "id": "46b155c3",
+  "result": "INFEASIBLE",
+  "raw_triangles": 850420,
+  "final_triangles": null,
+  "achieved": null,
+  "gates": null,
+  "face_rule": null,
+  "face_flat_rule_would_pass": null,
+  "shape_closed_m": null,
+  "shape_lost_m": null,
+  "shape_replan_tries": 0,
+  "required_budget": 2468,
+  "seconds": 72.4
+ },
+ {
+  "id": "4ef0512c",
+  "result": "PASS",
+  "raw_triangles": 936228,
+  "final_triangles": 2374,
+  "achieved": {
+   "face_core": 865,
+   "hair": 351,
+   "body": 1158
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "dense_regime",
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.035,
+  "shape_lost_m": 0.0634,
+  "shape_replan_tries": 4,
+  "required_budget": null,
+  "seconds": 96.3
+ },
+ {
+  "id": "4fe38d21",
+  "result": "PASS",
+  "raw_triangles": 499938,
+  "final_triangles": 2370,
+  "achieved": {
+   "face_core": 1176,
+   "hair": 67,
+   "body": 1127
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "flat",
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0,
+  "shape_lost_m": 0.0263,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "seconds": 34.8
+ },
+ {
+  "id": "51142062",
+  "result": "PASS",
+  "raw_triangles": 14206,
+  "final_triangles": 2367,
+  "achieved": {
+   "face_core": 631,
+   "hair": 222,
+   "body": 1514
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "flat",
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0175,
+  "shape_lost_m": 0.0438,
+  "shape_replan_tries": 4,
+  "required_budget": null,
+  "seconds": 7.8
+ },
+ {
+  "id": "563ec8ab",
+  "result": "INFEASIBLE",
+  "raw_triangles": 622618,
+  "final_triangles": null,
+  "achieved": null,
+  "gates": null,
+  "face_rule": null,
+  "face_flat_rule_would_pass": null,
+  "shape_closed_m": null,
+  "shape_lost_m": null,
+  "shape_replan_tries": 0,
+  "required_budget": 2569,
+  "seconds": 44.2
+ },
+ {
+  "id": "6d900c15",
+  "result": "PASS",
+  "raw_triangles": 772966,
+  "final_triangles": 2366,
+  "achieved": {
+   "face_core": 686,
+   "hair": 130,
+   "body": 1550
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "flat",
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0,
+  "shape_lost_m": 0.0284,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "seconds": 67.5
+ },
+ {
+  "id": "739516bc",
+  "result": "INFEASIBLE",
+  "raw_triangles": 904614,
+  "final_triangles": null,
+  "achieved": null,
+  "gates": null,
+  "face_rule": null,
+  "face_flat_rule_would_pass": null,
+  "shape_closed_m": null,
+  "shape_lost_m": null,
+  "shape_replan_tries": 0,
+  "required_budget": 2708,
+  "seconds": 86.6
+ },
+ {
+  "id": "7a6a2903",
+  "result": "INFEASIBLE",
+  "raw_triangles": 14868,
+  "final_triangles": null,
+  "achieved": null,
+  "gates": null,
+  "face_rule": null,
+  "face_flat_rule_would_pass": null,
+  "shape_closed_m": null,
+  "shape_lost_m": null,
+  "shape_replan_tries": 0,
+  "required_budget": 2746,
+  "seconds": 0.7
+ },
+ {
+  "id": "810b5b0e",
+  "result": "PASS",
+  "raw_triangles": 948240,
+  "final_triangles": 2372,
+  "achieved": {
+   "face_core": 886,
+   "hair": 205,
+   "body": 1281
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "flat",
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0481,
+  "shape_lost_m": 0.0438,
+  "shape_replan_tries": 4,
+  "required_budget": null,
+  "seconds": 106.1
+ },
+ {
+  "id": "82d42b1e",
+  "result": "PASS",
+  "raw_triangles": 404630,
+  "final_triangles": 2388,
+  "achieved": {
+   "face_core": 1177,
+   "hair": 91,
+   "body": 1120
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "flat",
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0109,
+  "shape_lost_m": 0.0109,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "seconds": 28.8
+ },
+ {
+  "id": "85985cd4",
+  "result": "PASS",
+  "raw_triangles": 13534,
+  "final_triangles": 2390,
+  "achieved": {
+   "face_core": 1375,
+   "hair": 103,
+   "body": 912
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "dense_regime",
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0263,
+  "shape_lost_m": 0.0022,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "seconds": 2.1
+ },
+ {
+  "id": "863e5b59",
+  "result": "PASS",
+  "raw_triangles": 628756,
+  "final_triangles": 2398,
+  "achieved": {
+   "face_core": 1143,
+   "hair": 141,
+   "body": 1114
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "dense_regime",
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0044,
+  "shape_lost_m": 0.0241,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "seconds": 47.3
+ },
+ {
+  "id": "8abe461a",
+  "result": "PASS",
+  "raw_triangles": 13834,
+  "final_triangles": 2391,
+  "achieved": {
+   "face_core": 230,
+   "hair": 60,
+   "body": 2101
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "flat",
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0197,
+  "shape_lost_m": 0.0066,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "seconds": 2.3
+ },
+ {
+  "id": "8d1926",
+  "result": "INFEASIBLE",
+  "raw_triangles": 476666,
+  "final_triangles": null,
+  "achieved": null,
+  "gates": null,
+  "face_rule": null,
+  "face_flat_rule_would_pass": null,
+  "shape_closed_m": null,
+  "shape_lost_m": null,
+  "shape_replan_tries": 0,
+  "required_budget": 2555,
+  "seconds": 28.4
+ },
+ {
+  "id": "906200e5",
+  "result": "PASS",
+  "raw_triangles": 13093,
+  "final_triangles": 2370,
+  "achieved": {
+   "face_core": 505,
+   "hair": 502,
+   "body": 1363
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "flat",
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0438,
+  "shape_lost_m": 0.0394,
+  "shape_replan_tries": 4,
+  "required_budget": null,
+  "seconds": 5.8
+ },
+ {
+  "id": "909f751f",
+  "result": "PASS",
+  "raw_triangles": 325154,
+  "final_triangles": 2398,
+  "achieved": {
+   "face_core": 1284,
+   "hair": 274,
+   "body": 840
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "dense_regime",
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0066,
+  "shape_lost_m": 0.0,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "seconds": 19.1
+ },
+ {
+  "id": "97741a11",
+  "result": "FAIL: measured region floors + gate minimums exceed the budget; gates are not lowered",
+  "raw_triangles": 889004,
+  "final_triangles": null,
+  "achieved": null,
+  "gates": null,
+  "face_rule": null,
+  "face_flat_rule_would_pass": null,
+  "shape_closed_m": null,
+  "shape_lost_m": null,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "seconds": 78.5
+ },
+ {
+  "id": "9acb89cd",
+  "result": "PASS",
+  "raw_triangles": 983826,
+  "final_triangles": 2398,
+  "achieved": {
+   "face_core": 1146,
+   "hair": 111,
+   "body": 1141
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "dense_regime",
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0284,
+  "shape_lost_m": 0.0175,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "seconds": 93.6
+ },
+ {
+  "id": "cffb1a87",
+  "result": "PASS",
+  "raw_triangles": 15010,
+  "final_triangles": 2388,
+  "achieved": {
+   "face_core": 1177,
+   "hair": 61,
+   "body": 1150
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "dense_regime",
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0,
+  "shape_lost_m": 0.0022,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "seconds": 2.0
+ },
+ {
+  "id": "d1994f43",
+  "result": "INFEASIBLE",
+  "raw_triangles": 765276,
+  "final_triangles": null,
+  "achieved": null,
+  "gates": null,
+  "face_rule": null,
+  "face_flat_rule_would_pass": null,
+  "shape_closed_m": null,
+  "shape_lost_m": null,
+  "shape_replan_tries": 0,
+  "required_budget": 2606,
+  "seconds": 56.5
+ },
+ {
+  "id": "e5a9ce0d",
+  "result": "PASS",
+  "raw_triangles": 424786,
+  "final_triangles": 2368,
+  "achieved": {
+   "face_core": 1176,
+   "hair": 67,
+   "body": 1125
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "flat",
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0022,
+  "shape_lost_m": 0.0044,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "seconds": 28.1
+ },
+ {
+  "id": "mf_5e87c5",
+  "result": "PASS",
+  "raw_triangles": 725354,
+  "final_triangles": 2398,
+  "achieved": {
+   "face_core": 1123,
+   "hair": 189,
+   "body": 1086
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "flat",
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0066,
+  "shape_lost_m": 0.0175,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "seconds": 108.3
+ },
+ {
+  "id": "mf_9b7c07",
+  "result": "PASS",
+  "raw_triangles": 1174182,
+  "final_triangles": 2398,
+  "achieved": {
+   "face_core": 1216,
+   "hair": 343,
+   "body": 839
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "dense_regime",
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0088,
+  "shape_lost_m": 0.0569,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "seconds": 163.5
+ }
+]
