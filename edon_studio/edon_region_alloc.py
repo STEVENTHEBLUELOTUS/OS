@@ -13,6 +13,16 @@ One gate-semantics change is carried over from production and is FLAGGED whereve
 `face_core_required_tris`): when a source's face core alone has more triangles than the whole budget, the face
 requirement becomes max(300, 10% of the face core) instead of 30% (which would exceed the budget). It is never
 larger than the flat rule, so it can only turn an arithmetically impossible requirement into a possible one.
+
+V9.4 additions (Ezra, after the first 38-character run; FLAGGED as gate additions, nothing is lowered):
+- a shape gate (`front_silhouette`, `limb_gap_check`): budget, island and face gates passed a body whose arms and
+  legs had fused (source 1fab24, body collapsed to its measured floor) and one whose legs had webbed together
+  (10a2a406). In the front view of the source, gaps at least 1.5 cm wide (between the legs, between arm and torso)
+  may close over at most 5 cm of body height, and parts at least 2 cm wide may vanish over at most 8 cm;
+- a shape re-plan (`body_allocation`): when the shape gate fails, the body takes triangles from the face, never
+  below the face gate (dense rule where it applies) plus the decimator tolerance;
+- `search_ratio(at_least=True)` for the face: landing one triangle under the face goal failed the face gate
+  (577 of 578).
 """
 from __future__ import annotations
 
@@ -254,3 +264,158 @@ def global_ratio_baseline(counts, budget):
     ratio = min(1.0, budget / max(1, sum(raw.values())))
     return {"ratio": ratio, "face_core": math.floor(raw["face_core"] * ratio),
             "face_survival": ratio, "face_gate_pass": ratio >= FACE_CORE_SURVIVAL_MIN}
+
+
+# ---- V9.4 shape gate -------------------------------------------------------------------------------------------
+SHAPE_PX = NORMALIZED_HEIGHT / 800            # 2.19 mm pixels in the planner frame
+SHAPE_BOX = (-1.0, 1.0, -0.02, 1.80)          # front view x0, x1, z0, z1 (m, planner frame)
+SHAPE_BODY_TOP = 1.42                          # m; rows above are the head (face and hair have their own gates)
+SHAPE_GAP_MIN = 0.015                          # m; narrower source gaps (between fingers) are not checked
+SHAPE_PART_MIN = 0.02                          # m; narrower source parts are not checked
+SHAPE_CLOSED_MAX = 0.05                        # m of body height over which a checked gap may close
+SHAPE_LOST_MAX = 0.08                          # m of body height over which a checked part may vanish (~half a hand)
+SHAPE_REPLAN_STEPS = 4                         # decimations tried by the shape re-plan
+
+
+def planner_frame(P):
+    """(scale, offset) that takes +Z-up positions to the planner frame (1.75 m, feet at 0, bounding box centred in
+    x and y), so a decimated copy can be put in exactly the frame of its source."""
+    P = np.asarray(P, np.float64)
+    h = np.ptp(P[:, 2])
+    if h <= 0:
+        raise ValueError("degenerate mesh: zero height")
+    off = np.array([0.5 * (P[:, 0].min() + P[:, 0].max()), 0.5 * (P[:, 1].min() + P[:, 1].max()), P[:, 2].min()])
+    return NORMALIZED_HEIGHT / h, off
+
+
+def to_planner_frame(P, frame):
+    scale, off = frame
+    return (np.asarray(P, np.float64) - off) * scale
+
+
+def front_silhouette(P, F, px=SHAPE_PX, box=SHAPE_BOX, max_points=2_000_000):
+    """Filled front view (x across, z up; row 0 at z0) of a triangle mesh in the planner frame. Each triangle is
+    sampled on a barycentric grid finer than half a pixel, so every pixel lying inside a triangle is filled."""
+    x0, x1, z0, z1 = box
+    W, H = int(round((x1 - x0) / px)), int(round((z1 - z0) / px))
+    mask = np.zeros((H, W), bool)
+    F = np.asarray(F, np.int64).reshape(-1, 3)
+    if len(F) == 0:
+        return mask
+    P2 = np.asarray(P, np.float64)[:, [0, 2]]
+    A, B, C = P2[F[:, 0]], P2[F[:, 1]], P2[F[:, 2]]
+    L = np.max([np.linalg.norm(B - A, axis=1), np.linalg.norm(C - B, axis=1), np.linalg.norm(A - C, axis=1)], axis=0)
+    k = np.clip(np.ceil(L / (0.5 * px)).astype(np.int64), 1, 4000)
+    for kk in np.unique(k):
+        sel = np.nonzero(k == kk)[0]
+        i, j = np.meshgrid(np.arange(kk + 1), np.arange(kk + 1), indexing="ij")
+        keep = (i + j) <= kk
+        u, v = (i[keep] / kk)[None, :, None], (j[keep] / kk)[None, :, None]
+        step = max(1, max_points // u.shape[1])
+        for c0 in range(0, len(sel), step):
+            s = sel[c0:c0 + step]
+            a, b, c = A[s][:, None, :], B[s][:, None, :], C[s][:, None, :]
+            pts = (a + u * (b - a) + v * (c - a)).reshape(-1, 2)
+            ix = np.floor((pts[:, 0] - x0) / px).astype(np.int64)
+            iz = np.floor((pts[:, 1] - z0) / px).astype(np.int64)
+            ok = (ix >= 0) & (ix < W) & (iz >= 0) & (iz < H)
+            mask[iz[ok], ix[ok]] = True
+    return mask
+
+
+def _runs(row):
+    d = np.diff(np.r_[0, row.astype(np.int8), 0])
+    return np.nonzero(d == 1)[0], np.nonzero(d == -1)[0]
+
+
+def limb_gap_check(src, res, px=SHAPE_PX, z0=SHAPE_BOX[2], top=SHAPE_BODY_TOP, gap_min=SHAPE_GAP_MIN,
+                   part_min=SHAPE_PART_MIN, closed_max=SHAPE_CLOSED_MAX, lost_max=SHAPE_LOST_MAX):
+    """Compare front silhouettes (source, result; same frame) row by row below `top`. A row counts as closed when a
+    source gap at least gap_min wide is more than half filled in the result, and as lost when a source part at least
+    part_min wide is less than half covered. Fused legs or arms close tens of cm (measured: 16.8 and 59.9 cm);
+    rounding at the crotch top and a filled thumb web close at most 3.3 cm on the V9.4 characters."""
+    rows = min(src.shape[0], res.shape[0], int(round((top - z0) / px)))
+    closed, lost, gap_rows, part_rows = [], [], 0, 0
+    for z in range(rows):
+        row = src[z]
+        if not row.any():
+            continue
+        s, e = _runs(row)
+        r = res[z]
+        gaps = [(g0, g1) for g0, g1 in zip(e[:-1], s[1:]) if (g1 - g0) * px >= gap_min]
+        if gaps:
+            gap_rows += 1
+            if any(r[g0:g1].mean() > 0.5 for g0, g1 in gaps):
+                closed.append(z)
+        parts = [(a, b) for a, b in zip(s, e) if (b - a) * px >= part_min]
+        if parts:
+            part_rows += 1
+            if any(r[a:b].mean() < 0.5 for a, b in parts):
+                lost.append(z)
+    closed_m, lost_m = len(closed) * px, len(lost) * px
+
+    def span(z):
+        return [round(z0 + z[0] * px, 3), round(z0 + (z[-1] + 1) * px, 3)] if z else None
+    return {"closed_m": round(closed_m, 4), "lost_m": round(lost_m, 4), "closed_span_m": span(closed),
+            "lost_span_m": span(lost), "gap_rows_checked": gap_rows, "part_rows_checked": part_rows,
+            "thresholds_m": {"closed_max": closed_max, "lost_max": lost_max, "gap_min": gap_min,
+                             "part_min": part_min, "body_top": top, "pixel": px},
+            "passed": bool(closed_m <= closed_max + 1e-9 and lost_m <= lost_max + 1e-9)}
+
+
+def body_allocation(counts, budget, body, floors=None):
+    """Shape re-plan: a plan with the body fixed at `body` triangles, hair at its gate minimum (or measured floor)
+    and the face given the rest. None when the face would fall below its gate (the flagged dense rule where it
+    applies) plus the decimator tolerance, or below a measured face floor. Gates are never lowered."""
+    raw = {r: int(counts.get(r, 0)) for r in REGIONS}
+    budget = int(budget)
+    mins = gate_minimums(raw)
+    floors = floors or {}
+    hair = min(raw["hair"], max(mins["hair"], int(floors.get("hair", 0))))
+    body = min(raw["body"], max(int(body), int(floors.get("body", 0))))
+    body_goal = body if body >= raw["body"] else max(mins["body"], math.floor(body * (1 - DECIMATOR_TOLERANCE)))
+    face_need = min(raw["face_core"], max(math.ceil(face_core_required_tris(raw["face_core"], budget)
+                                                    * (1 + DECIMATOR_TOLERANCE)), int(floors.get("face_core", 0))))
+    face = min(raw["face_core"], budget - hair - body)
+    if face < face_need or body_goal < mins["body"]:
+        return None
+    goals = {"face_core": face, "hair": hair, "body": body_goal}
+    return {"status": "PLANNED", "feasible": True, "budget": budget, "raw": raw, "gate_minimums": mins,
+            "seam_locks_required": True, "targets": {"face_core": face, "hair": hair, "body": body},
+            "decimator_goals": goals, "goal_floors": {"face_core": face_need, "hair": mins["hair"], "body": mins["body"]},
+            "ratios": {r: (goals[r] / raw[r] if raw[r] else 1.0) for r in REGIONS},
+            "predicted_total": sum(goals.values()),
+            "predicted_face_survival": face / raw["face_core"] if raw["face_core"] else 1.0,
+            "predicted_face_gate_pass": face >= face_need, "body_floor_tris": body, "body_floor_applied": True,
+            "shape_replan": True, "measured_floors": dict(floors)}
+
+
+def max_shape_body(counts, budget, floors=None):
+    """The largest body the shape re-plan may give (face at its need, hair at its minimum or floor)."""
+    raw = {r: int(counts.get(r, 0)) for r in REGIONS}
+    floors = floors or {}
+    mins = gate_minimums(raw)
+    hair = min(raw["hair"], max(mins["hair"], int(floors.get("hair", 0))))
+    face_need = min(raw["face_core"], max(math.ceil(face_core_required_tris(raw["face_core"], int(budget))
+                                                    * (1 + DECIMATOR_TOLERANCE)), int(floors.get("face_core", 0))))
+    return min(raw["body"], int(budget) - hair - face_need)
+
+
+def search_ratio(count_at, goal, at_least=False, lo=0.002, hi=1.0, steps=24):
+    """Bisection over a collapse ratio, count_at(ratio) -> triangles (non-decreasing in ratio). at_least=False: the
+    largest ratio whose count is <= goal (hair, body). at_least=True: the smallest ratio whose count is >= goal
+    (the face, which must not land under its goal)."""
+    best = hi if at_least else lo
+    for _ in range(steps):
+        mid = 0.5 * (lo + hi)
+        n = count_at(mid)
+        if at_least:
+            if n >= goal:
+                best, hi = mid, mid
+            else:
+                lo = mid
+        elif n <= goal:
+            best, lo = mid, mid
+        else:
+            hi = mid
+    return best

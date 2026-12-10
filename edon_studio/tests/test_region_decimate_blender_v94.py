@@ -44,6 +44,9 @@ def test_dense_figure_is_decimated_to_budget_with_every_island_and_the_face_kept
     assert report["final_triangles"] <= budget
     assert report["islands_after"] == report["islands_before"] >= 5    # touching capsules merge on import (7)
     assert report["achieved"]["face_core"] >= report["face_required"] > 0
+    shape = report["shape"]["check"]                                    # V9.4: limbs neither fused nor lost
+    assert report["gates"]["shape"] and shape["gap_rows_checked"] > 100
+    assert shape["closed_m"] <= shape["thresholds_m"]["closed_max"] and shape["lost_m"] <= shape["thresholds_m"]["lost_max"]
     g = _gltf(out)
     tris = sum(g["accessors"][p["indices"]]["count"] for m in g["meshes"] for p in m["primitives"]) // 3
     assert tris == report["final_triangles"]

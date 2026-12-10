@@ -10,12 +10,18 @@ blender -b --factory-startup --python acceptance/blender_region_decimate.py -- S
 2. Density normalization: above 12 x budget, one uniform collapse to 12 x budget (fail-soft).
 3. Regions and islands are tagged on the normalized mesh; the planner decides each region's triangle goal
    (face priority, body floor 35% of the budget, waterfill, or an honest INFEASIBLE).
-4. Each region is collapsed on its own with its seam vertices locked (SEAM_LOCK weight 0), the largest ratio in
-   [0.002, 1] whose triangle count fits the goal (24 bisection steps). A region that cannot reach its goal
+4. Each region is collapsed on its own with its seam vertices locked (SEAM_LOCK weight 0), and islands of at most
+   64 triangles locked whole (V9.4): hair and body take the largest ratio in [0.002, 1] whose triangle count fits
+   the goal, the face the smallest whose count reaches it (24 bisection steps). A region that cannot reach its goal
    reports its measured floor; the planner re-plans around it (at most 5 attempts) or the build fails honestly.
-5. The regions are joined and welded (0.0001), and the same gates as any build apply: every island survives,
-   the face gate (flat 30%, or the flagged dense-regime rule when the face core alone exceeds the budget), and
-   the hard budget. Any failure exits 3; the instruments (vertex group, attributes) never ship.
+5. The regions are joined and their seams welded (0.0001).
+6. Shape gate (V9.4 addition, edon_region_alloc.limb_gap_check): the front silhouette of the welded source and of
+   the result, in the source's frame. If gaps between legs or between arm and torso closed, or parts vanished,
+   the body takes triangles from the face (never below the face gate) and the regions are collapsed again: the
+   largest body first, then a bisection toward the smallest body that passes (at most 4 tries).
+7. The gates: every island survives, the face gate (flat 30%, or the flagged dense-regime rule when the face core
+   alone exceeds the budget), the shape gate and the hard budget. Any failure exits 3; the instruments (vertex
+   group, attributes) never ship. Tangents are exported when a material uses a normal map.
 There is no older graded decimator in this suite, so this is the decimator (Sigma's "force" mode).
 """
 import json
@@ -146,14 +152,10 @@ def decimate_regions(src, goals, seam):
                 for o in parts + [obj]:
                     bpy.data.objects.remove(o, do_unlink=True)
                 raise AllocatorFloorError(rname, goal, floor, raw)
-            lo, hi, best = 0.002, 1.0, 0.002
-            for _ in range(24):
-                mid = 0.5 * (lo + hi)
-                mod.ratio = mid
-                if tri_count(obj) <= goal:
-                    best, lo = mid, mid
-                else:
-                    hi = mid
+            def count_at(r):
+                mod.ratio = r
+                return tri_count(obj)
+            best = ra.search_ratio(count_at, goal, at_least=(rname == "face_core"))   # the face never lands under
             mod.ratio = best
             rep["ratio"] = best
             apply_modifiers(obj)
@@ -178,6 +180,67 @@ def decimate_regions(src, goals, seam):
 
 decimate_regions.report = {}
 ISLAND_SIZES = None
+
+
+def _drop(obj):
+    me = obj.data
+    bpy.data.objects.remove(obj, do_unlink=True)
+    if me.users == 0:
+        bpy.data.meshes.remove(me)
+
+
+def shape_replan(src, seam, final, plan, floors, attempts, shape_of, counts, rep):
+    """V9.4 shape gate (edon_region_alloc.limb_gap_check). When the first result fails it, the body takes triangles
+    from the face (never below the face gate plus the decimator tolerance): the largest body first, then a
+    bisection toward the smallest body that passes. If even the largest body fails, the first result is kept and
+    the shape gate fails it; nothing is lowered."""
+    shape = shape_of(final)
+    body0 = plan["decimator_goals"]["body"]
+    tries = [{"body_goal": body0, "achieved": dict((r, v.get("achieved")) for r, v in decimate_regions.report.items()),
+              **{k: shape[k] for k in ("closed_m", "lost_m", "closed_span_m", "lost_span_m", "passed")}}]
+    if not shape["passed"]:
+        b_fail, b_pass, best = body0, None, None
+        b_try = ra.max_shape_body(counts, BUDGET, floors)
+        for _ in range(ra.SHAPE_REPLAN_STEPS):
+            if b_try is None or b_try <= b_fail:
+                break
+            p2 = ra.body_allocation(counts, BUDGET, b_try, floors)
+            if p2 is None:
+                break
+            decimate_regions.report = {}
+            try:
+                obj = decimate_regions(src, p2["decimator_goals"], seam)
+            except AllocatorFloorError as e:
+                floors[e.region] = e.floor
+                tries.append({"body_goal": p2["decimator_goals"]["body"], "floor_error": str(e)})
+                b_try = min(b_try, ra.max_shape_body(counts, BUDGET, floors))
+                continue
+            s2 = shape_of(obj)
+            attempts.append({"attempt": len(attempts) + 1, "shape_replan": True, "goals": p2["decimator_goals"],
+                             "regions": decimate_regions.report})
+            tries.append({"body_goal": p2["decimator_goals"]["body"],
+                          "achieved": dict((r, v.get("achieved")) for r, v in decimate_regions.report.items()),
+                          **{k: s2[k] for k in ("closed_m", "lost_m", "closed_span_m", "lost_span_m", "passed")}})
+            if s2["passed"]:
+                if best:
+                    _drop(best[0])
+                best, b_pass = (obj, p2, s2), b_try
+            else:
+                _drop(obj)
+                b_fail = b_try
+            if best is None:
+                break                         # the largest body the face gate allows still fails
+            if b_pass - b_fail <= max(20, BUDGET // 100):
+                break
+            b_try = (b_fail + b_pass) // 2
+        if best:
+            _drop(final)
+            final, plan, shape = best
+    rep["shape"] = {"check": shape, "tries": tries,
+                    "rule": "front view of the welded source vs the result in the source's planner frame; gaps >= "
+                            f"{ra.SHAPE_GAP_MIN} m may close over <= {ra.SHAPE_CLOSED_MAX} m of body height, parts >= "
+                            f"{ra.SHAPE_PART_MIN} m may vanish over <= {ra.SHAPE_LOST_MAX} m (V9.4 gate addition)"}
+    return final, plan
 
 
 def main():
@@ -217,6 +280,12 @@ def main():
         V, F = arrays(src)
     else:
         rep["pre_weld"] = {"applied": False}
+    frame = ra.planner_frame(V)                    # the result is compared in the SOURCE's frame, never its own
+    src_mask = ra.front_silhouette(ra.to_planner_frame(V, frame), F)
+
+    def shape_of(obj):
+        Vr, Fr = arrays(obj)
+        return ra.limb_gap_check(src_mask, ra.front_silhouette(ra.to_planner_frame(Vr, frame), Fr))
     norm = {"applied": False, "input": int(len(F)), "target": DENSITY_MULTIPLE * BUDGET, "method": "uniform COLLAPSE"}
     if NORMALIZE and len(F) > DENSITY_MULTIPLE * BUDGET:
         try:
@@ -275,6 +344,8 @@ def main():
                 plan = ra.replan_with_floors(plan, floors, BUDGET)
                 if plan is None:
                     break
+        if plan is not None and final is not src:
+            final, plan = shape_replan(src, seam, final, plan, floors, attempts, shape_of, counts, rep)
         rep["attempts"] = attempts
         if plan is None or final is src:
             rep["result"] = "FAIL: measured region floors + gate minimums exceed the budget; gates are not lowered"
@@ -288,9 +359,12 @@ def main():
         final_tris = tri_count(final)
         face_req = ra.face_core_required_tris(counts["face_core"], budget=BUDGET)
         flat_req = ra.face_core_required_tris(counts["face_core"])
+        if "shape" not in rep:                         # no decimation: the source itself
+            rep["shape"] = {"check": {"passed": True, "note": "no decimation needed"}, "tries": []}
         gates = {"budget": final_tris <= BUDGET,
                  "islands": len(isl_after) == rep["islands_before"],
-                 "face": achieved["face_core"] >= face_req}
+                 "face": achieved["face_core"] >= face_req,
+                 "shape": bool(rep["shape"]["check"]["passed"])}
         lost = sorted(set(range(rep["islands_before"])) - isl_after)
         rep["islands_lost"] = [{"island": int(i), "faces_before": int(ISLAND_SIZES[i])} for i in lost]
         rep.update({"achieved": achieved, "final_triangles": final_tris, "islands_after": len(isl_after),

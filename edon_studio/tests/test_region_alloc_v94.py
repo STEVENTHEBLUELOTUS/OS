@@ -146,3 +146,110 @@ def test_blender_frame_and_gltf_frame_normalize_to_the_same_points():
     P = np.array([[0.0, 0.0, 0.0], [0.05, 1.9, 0.12], [0.4, 1.0, -0.05]])       # glTF
     B = np.c_[P[:, 0], -P[:, 2], P[:, 1]]                                        # what Blender's importer makes
     assert np.allclose(ra.normalize_gltf_positions(P), ra.normalize_zup_positions(B))
+
+
+# ---- V9.4 shape gate ---------------------------------------------------------------------------------------------
+def _boxes(rects, depth=0.1):
+    """Front-facing rectangles (x0, x1, z0, z1) in the planner frame as triangles (two per rectangle)."""
+    V, F = [], []
+    for x0, x1, z0, z1 in rects:
+        b = len(V)
+        V += [(x0, 0.0, z0), (x1, 0.0, z0), (x1, 0.0, z1), (x0, 0.0, z1)]
+        F += [(b, b + 1, b + 2), (b, b + 2, b + 3)]
+    return np.array(V, float), np.array(F, np.int64)
+
+
+LEGS = [(-0.15, -0.03, 0.0, 0.85), (0.03, 0.15, 0.0, 0.85), (-0.15, 0.15, 0.85, 1.40)]   # 6 cm gap, hip, torso
+
+
+def _check(src_rects, res_rects):
+    return ra.limb_gap_check(ra.front_silhouette(*_boxes(src_rects)), ra.front_silhouette(*_boxes(res_rects)))
+
+
+def test_front_silhouette_fills_every_pixel_inside_a_triangle():
+    m = ra.front_silhouette(*_boxes([(-0.25, 0.25, 0.2, 0.7)]))
+    px, (x0, _, z0, _) = ra.SHAPE_PX, ra.SHAPE_BOX
+    inner = m[int((0.2 - z0) / px) + 1:int((0.7 - z0) / px) - 1, int((-0.25 - x0) / px) + 1:int((0.25 - x0) / px) - 1]
+    assert inner.all()
+    assert abs(m.sum() * px * px - 0.25) < 0.01
+
+
+def test_identical_shapes_pass_with_nothing_closed_or_lost():
+    r = _check(LEGS, LEGS)
+    assert r["passed"] and r["closed_m"] == 0 and r["lost_m"] == 0 and r["gap_rows_checked"] > 300
+
+
+def test_legs_webbed_together_fail_the_shape_gate():
+    """10a2a406 at 4,300: the legs webbed together from the crotch down (16.8 cm of gap closed)."""
+    r = _check(LEGS, LEGS + [(-0.03, 0.03, 0.30, 0.85)])
+    assert not r["passed"] and r["closed_m"] == pytest.approx(0.55, abs=0.01)
+    assert r["closed_span_m"][0] == pytest.approx(0.30, abs=0.01)
+
+
+def test_crotch_rounding_and_finger_gaps_are_tolerated():
+    rounded = _check(LEGS, LEGS + [(-0.03, 0.03, 0.82, 0.85)])            # 3 cm of the gap top filled
+    assert rounded["passed"] and 0.02 < rounded["closed_m"] < 0.04
+    fingers = [(-0.15, -0.03, 0.0, 0.85), (-0.025, -0.015, 0.0, 0.85), (0.03, 0.15, 0.0, 0.85),
+               (-0.15, 0.15, 0.85, 1.40)]                                    # gaps of 1.2 cm only: not checked
+    r = _check([(-0.15, -0.025, 0.4, 0.6), (-0.013, 0.0, 0.4, 0.6), (-0.15, 0.15, 0.6, 1.4)],
+               [(-0.15, 0.0, 0.4, 0.6), (-0.15, 0.15, 0.6, 1.4)])
+    assert r["passed"] and r["closed_m"] == 0
+    assert _check(fingers, fingers)["passed"]
+
+
+def test_a_lost_hand_fails_and_a_thinned_arm_passes():
+    hand = LEGS + [(0.30, 0.36, 0.70, 0.88)]                               # 6 cm wide, 18 cm long, beside the hip
+    lost = _check(hand, LEGS)
+    assert not lost["passed"] and lost["lost_m"] == pytest.approx(0.18, abs=0.01)
+    thinned = _check(hand, LEGS + [(0.31, 0.35, 0.70, 0.88)])             # 4 of 6 cm kept: covered
+    assert thinned["passed"] and thinned["lost_m"] == 0
+
+
+def test_rows_above_the_body_top_are_left_to_the_face_and_hair_gates():
+    head = LEGS + [(-0.10, 0.10, 1.40, 1.75)]
+    assert _check(head, LEGS)["passed"]
+
+
+def test_result_is_compared_in_the_source_frame_not_its_own():
+    """A result whose head top lost 20 cm (left to the face/hair gates) must not be stretched back to 1.75 m: the
+    hand beside the hip would move up 9 cm and read as lost."""
+    hand = [(0.30, 0.36, 0.70, 0.88)]
+    V, F = _boxes(LEGS + hand + [(-0.10, 0.10, 1.40, 1.75)])
+    Vr, Fr = _boxes(LEGS + hand + [(-0.10, 0.10, 1.40, 1.55)])
+    frame = ra.planner_frame(V)
+    same = ra.limb_gap_check(ra.front_silhouette(ra.to_planner_frame(V, frame), F),
+                             ra.front_silhouette(ra.to_planner_frame(Vr, frame), Fr))
+    own = ra.limb_gap_check(ra.front_silhouette(ra.normalize_zup_positions(V), F),
+                            ra.front_silhouette(ra.normalize_zup_positions(Vr), Fr))
+    assert same["closed_m"] == 0 and same["lost_m"] == 0
+    assert own["closed_m"] + own["lost_m"] > 0
+
+
+def test_body_allocation_gives_the_face_the_rest_and_never_breaks_its_gate():
+    counts = {"face_core": 1925, "hair": 1176, "body": 48499}            # 1fab24 after density normalization
+    floors = {"hair": 210}
+    need = math.ceil(ra.face_core_required_tris(1925, 4300) * (1 + ra.DECIMATOR_TOLERANCE))
+    assert need == 590
+    assert ra.max_shape_body(counts, 4300, floors) == 4300 - 210 - 590
+    p = ra.body_allocation(counts, 4300, 3000, floors)
+    assert p["targets"] == {"face_core": 1090, "hair": 210, "body": 3000}
+    assert p["decimator_goals"]["body"] == 2940 and sum(p["decimator_goals"].values()) <= 4300
+    assert ra.body_allocation(counts, 4300, 3501, floors) is None
+
+
+def test_body_allocation_uses_the_flagged_dense_face_rule():
+    counts = {"face_core": 4928, "hair": 2480, "body": 44192}            # 10a2a406: face core denser than the budget
+    assert ra.face_core_required_tris(4928, 4300) == 493
+    assert ra.max_shape_body(counts, 4300, {"hair": 360}) == 4300 - 360 - math.ceil(493 * 1.02)
+
+
+def test_face_ratio_search_never_lands_under_its_goal():
+    """1fab24: the face goal was 578 and the largest ratio with count <= 578 gave 577 (one collapse removes two
+    triangles), failing the face gate."""
+    def count(r):
+        n = int(r * 1000)
+        return n - 1 if n == 578 else n
+    under = ra.search_ratio(count, 578)
+    assert count(under) == 577
+    at_least = ra.search_ratio(count, 578, at_least=True)
+    assert count(at_least) >= 578
