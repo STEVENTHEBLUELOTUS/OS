@@ -230,17 +230,17 @@ def test_body_allocation_gives_the_face_the_rest_and_never_breaks_its_gate():
     floors = {"hair": 210}
     need = math.ceil(ra.face_core_required_tris(1925, 4300) * (1 + ra.DECIMATOR_TOLERANCE))
     assert need == 590
-    assert ra.max_shape_body(counts, 4300, floors) == 4300 - 210 - 590
+    assert ra.max_shape_body(counts, 4300, floors) == 4300 - 210 - 590 - ra.FACE_OVERSHOOT_SLACK
     p = ra.body_allocation(counts, 4300, 3000, floors)
-    assert p["targets"] == {"face_core": 1090, "hair": 210, "body": 3000}
+    assert p["targets"] == {"face_core": 1088, "hair": 210, "body": 3000}
     assert p["decimator_goals"]["body"] == 2940 and sum(p["decimator_goals"].values()) <= 4300
-    assert ra.body_allocation(counts, 4300, 3501, floors) is None
+    assert ra.body_allocation(counts, 4300, 3499, floors) is None and ra.body_allocation(counts, 4300, 3498, floors)
 
 
 def test_body_allocation_uses_the_flagged_dense_face_rule():
     counts = {"face_core": 4928, "hair": 2480, "body": 44192}            # 10a2a406: face core denser than the budget
     assert ra.face_core_required_tris(4928, 4300) == 493
-    assert ra.max_shape_body(counts, 4300, {"hair": 360}) == 4300 - 360 - math.ceil(493 * 1.02)
+    assert ra.max_shape_body(counts, 4300, {"hair": 360}) == 4300 - 360 - math.ceil(493 * 1.02) - ra.FACE_OVERSHOOT_SLACK
 
 
 def test_face_ratio_search_never_lands_under_its_goal():
@@ -253,3 +253,19 @@ def test_face_ratio_search_never_lands_under_its_goal():
     assert count(under) == 577
     at_least = ra.search_ratio(count, 578, at_least=True)
     assert count(at_least) >= 578
+
+
+def test_plans_leave_room_for_the_face_landing_one_collapse_over():
+    """2,400 run: after a hair floor re-plan the goals summed to exactly 2,400, the face (searched to reach its goal)
+    landed one triangle over and the build failed the budget at 2,401 (sources 00ede9e9 and 0f91004e)."""
+    counts = {"face_core": 3106, "hair": 162, "body": 10358}                # 00ede9e9 normalized at 2,400
+    plan = ra.plan_region_allocation(counts, 2400)
+    assert plan["predicted_total"] <= 2400 - ra.FACE_OVERSHOOT_SLACK
+    re = ra.replan_with_floors(plan, {"hair": 76}, 2400)
+    assert sum(re["decimator_goals"].values()) <= 2400 - ra.FACE_OVERSHOOT_SLACK
+    assert re["decimator_goals"]["hair"] == 76
+    counts2 = {"face_core": 3099, "hair": 1361, "body": 11208}             # 0f91004e
+    re2 = ra.replan_with_floors(ra.plan_region_allocation(counts2, 2400), {"hair": 334}, 2400)
+    assert sum(re2["decimator_goals"].values()) <= 2400 - ra.FACE_OVERSHOOT_SLACK
+    p = ra.body_allocation(counts2, 2400, 1500, {"hair": 334})
+    assert p is None or sum(p["decimator_goals"].values()) <= 2400 - ra.FACE_OVERSHOOT_SLACK

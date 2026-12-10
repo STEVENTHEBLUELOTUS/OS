@@ -45,6 +45,7 @@ FACE_MARGIN = 1.10
 FACE_KEEP_SHARE = 0.50
 DECIMATOR_TOLERANCE = 0.02
 BODY_POSEMATCH_FLOOR_SHARE = 0.35
+FACE_OVERSHOOT_SLACK = 2           # V9.4: the face is searched to REACH its goal; one collapse moves the count by 2
 # normalized frame for region classification: 1.75 m tall, +Z up, facing -Y, feet at z = 0
 NORMALIZED_HEIGHT = 1.75
 
@@ -193,12 +194,28 @@ def plan_region_allocation(counts, budget, body_floor_tris=None):
     floors = {"face_core": mins["face_core"], "hair": mins["hair"], "body": body_lower}
     goals = {r: (raw[r] if targets[r] >= raw[r] else max(floors[r], math.floor(targets[r] * (1 - DECIMATOR_TOLERANCE))))
              for r in REGIONS}
+    goals = _fit_goals(goals, {r: min(raw[r], floors[r]) for r in REGIONS}, budget - FACE_OVERSHOOT_SLACK) or goals
     surv = goals["face_core"] / raw["face_core"] if raw["face_core"] else 1.0
     return {**base, "status": "PLANNED", "feasible": True, "targets": targets, "decimator_goals": goals,
             "goal_floors": floors, "ratios": {r: (goals[r] / raw[r] if raw[r] else 1.0) for r in REGIONS},
             "predicted_total": sum(goals.values()), "predicted_face_survival": surv,
             "predicted_face_gate_pass": goals["face_core"] >= mins["face_core"],
             "body_floor_tris": body_floor, "body_floor_applied": body_lower > mins["body"]}
+
+
+def _fit_goals(goals, bound, limit):
+    """Cut the goals with the most room above their bound until they sum to at most `limit`; None if impossible."""
+    goals = dict(goals)
+    over = sum(goals.values()) - int(limit)
+    while over > 0:
+        slack = {r: goals[r] - bound[r] for r in REGIONS}
+        r = max(slack, key=slack.get)
+        if slack[r] <= 0:
+            return None
+        cut = min(over, slack[r])
+        goals[r] -= cut
+        over -= cut
+    return goals
 
 
 def effective_minimums(plan):
@@ -219,7 +236,7 @@ def replan_with_floors(plan, floors, budget):
         goals[r] = min(raw[r], max(goals[r], int(f)))
     eff = effective_minimums(plan)
     bound = {r: max(eff[r], int(floors.get(r, 0))) for r in REGIONS}
-    over = sum(goals.values()) - int(budget)
+    over = sum(goals.values()) - (int(budget) - FACE_OVERSHOOT_SLACK)
     while over > 0:
         slack = {r: goals[r] - bound[r] for r in REGIONS}
         r = max(slack, key=slack.get)
@@ -376,7 +393,7 @@ def body_allocation(counts, budget, body, floors=None):
     body_goal = body if body >= raw["body"] else max(mins["body"], math.floor(body * (1 - DECIMATOR_TOLERANCE)))
     face_need = min(raw["face_core"], max(math.ceil(face_core_required_tris(raw["face_core"], budget)
                                                     * (1 + DECIMATOR_TOLERANCE)), int(floors.get("face_core", 0))))
-    face = min(raw["face_core"], budget - hair - body)
+    face = min(raw["face_core"], budget - hair - body - FACE_OVERSHOOT_SLACK)
     if face < face_need or body_goal < mins["body"]:
         return None
     goals = {"face_core": face, "hair": hair, "body": body_goal}
@@ -398,7 +415,7 @@ def max_shape_body(counts, budget, floors=None):
     hair = min(raw["hair"], max(mins["hair"], int(floors.get("hair", 0))))
     face_need = min(raw["face_core"], max(math.ceil(face_core_required_tris(raw["face_core"], int(budget))
                                                     * (1 + DECIMATOR_TOLERANCE)), int(floors.get("face_core", 0))))
-    return min(raw["body"], int(budget) - hair - face_need)
+    return min(raw["body"], int(budget) - hair - face_need - FACE_OVERSHOOT_SLACK)
 
 
 def search_ratio(count_at, goal, at_least=False, lo=0.002, hi=1.0, steps=24):
