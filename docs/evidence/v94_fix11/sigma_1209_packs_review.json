@@ -1,0 +1,70 @@
+{
+ "pack": "PONCHO_TEAL_FIX_PACK (Sigma, 2026-12-09)",
+ "sha256sums_file": "all 3 OK",
+ "khronos": {
+  "Patterned_Poncho_Male": "errors 0 warnings 44 (ACCESSOR_JOINTS_USED_ZERO_WEIGHT)",
+  "Teal_Jacket_Female": "errors 0 warnings 0",
+  "Teal_Shirt_Male": "errors 0 warnings 0"
+ },
+ "structure": "65 joints in the production template's order, 43 clips, triangles equal to our sources (13,834 / 13,093 / 15,010), one mesh, no samplers",
+ "sigma_claimed_sampled_screen": {
+  "poncho": "20/43 (samples 5, max 3,000 vertices)",
+  "teal_male": "1/43",
+  "teal_female": "1/43"
+ },
+ "measured": [
+  {
+   "sigma_file": "Patterned_Poncho_Male_PONCHOFIX_65J_43CLIPS.glb",
+   "our_id": "8abe461a",
+   "sha256": "40e7dc711101dcfc0dc3f7358be3d92a40b23f660517911e1fe813d620258f3e",
+   "our_screen_17_samples_all_vertices_pose_holds": {
+    "SCREEN_PASS": 11,
+    "FLAGGED": 32,
+    "ERROR": 0
+   },
+   "holds_passing": 1,
+   "ezra_v93_same_screen": {
+    "SCREEN_PASS": 9,
+    "FLAGGED": 34,
+    "ERROR": 0
+   }
+  },
+  {
+   "sigma_file": "Teal_Jacket_Female_POCKETFIX_65J_43CLIPS.glb",
+   "our_id": "906200e5",
+   "sha256": "b79dfdb4343a04a776a571bdabed12ad42cf998e1fc7706e200cb0772325a61c",
+   "our_screen_17_samples_all_vertices_pose_holds": {
+    "SCREEN_PASS": 1,
+    "FLAGGED": 42,
+    "ERROR": 0
+   },
+   "holds_passing": 1,
+   "ezra_v93_same_screen": {
+    "SCREEN_PASS": 43,
+    "FLAGGED": 0,
+    "ERROR": 0
+   }
+  },
+  {
+   "sigma_file": "Teal_Shirt_Male_POCKETFIX_65J_43CLIPS.glb",
+   "our_id": "cffb1a87",
+   "sha256": "9714bb02e7cf815d5ae5c06063d28b0afd1620d7c518b5b8312f97775d82cec5",
+   "our_screen_17_samples_all_vertices_pose_holds": {
+    "SCREEN_PASS": 1,
+    "FLAGGED": 42,
+    "ERROR": 0
+   },
+   "holds_passing": 1,
+   "ezra_v93_same_screen": {
+    "SCREEN_PASS": 43,
+    "FLAGGED": 0,
+    "ERROR": 0
+   }
+  }
+ ],
+ "poncho_visual": "Blender import (our scorecard) and Sigma's own software-skinned renders both show stretched, spiky forearms and hands in Punch_Jab / Sprint_Loop; our V9.3 arms stay clean, our poncho panel stretches instead",
+ "poncho_texture": "repeating letter-and-star monogram resembling a luxury fashion brand's print, plus a red cartoon graphic: retexture before any ship (Sigma flagged it too)",
+ "teal_note": "Sigma's teals free the hands from the pockets; the fused pocket/shirt seams then stretch (1/43). Our V9.3 teals keep the hands locked in the pockets (43/43).",
+ "cuff_shoe_pack": "renders, report and evidence only; the fixed GLB is not in the zip, so its numbers are recorded as Sigma's, not re-measured",
+ "era_recreate_pack": "renders and reports only (no GLBs or module code); composites viewed: faces softer and eyes fainter than the originals, cap a smooth shell, kick tiles are placeholders (~8 KB) because the 43-clip contract has no kick; Sigma's own delta list matches what the renders show"
+}

@@ -1,6 +1,8 @@
 # Edon 3-D Labs & Studios — notes for Claude Code (and Ezra / Mifrenzi)
 
-Read `docs/evidence/v94_sigma_handoff/README.md` (latest: Sigma's handoff checked claim by claim, ENMD on the full
+Read `docs/evidence/v94_fix11/README.md` (latest: Sigma's Fix #11 dense-source decimation on all 38 characters at
+4,300 and 2,400, the shape gate that stops fused limbs, the decimated characters rigged, Sigma's 12-09 poncho/teal,
+cuff/shoe and era packs checked), `docs/evidence/v94_sigma_handoff/README.md` (Sigma's handoff checked claim by claim, ENMD on the full
 salsa corpus with a video-grouped holdout (v4 stays default), pose holds in the screen, the UAL65 name-list mismatch),
 `docs/evidence/v93_rig_fixes/README.md` (V9.3 arm/knee/ankle/pocket/poncho fixes, 38 characters, compared
 with Codex's V9.3 rigs), `docs/evidence/v9211_rig_all/README.md` (fitted UAL65 rig for all of Steven's characters, the arm/rib fix,
@@ -75,6 +77,13 @@ node tools/node/fbx_probe.mjs out.fbx # three.js FBXLoader: meshes/triangles/bon
   folder with `edon_v92_qa.py`) on multi-part characters such as Leo. V9.4: clips in the reviewed allowlist
   `acceptance/pose_holds.json` (A_TPose + 3 Pistol_Aim holds) are screened as held poses only when every channel is
   constant in the file; stretch checks still apply; `--no-pose-holds` gives the old behaviour.
+- `edon_studio/edon_region_alloc.py` + `acceptance/blender_region_decimate.py` — Fix #11 (Sigma's design): regions
+  (face core / hair / body), weld, density normalization, planner (face priority, 35% body floor, waterfill,
+  honest INFEASIBLE), per-region collapse with locked seams and small islands, floor re-plan, then the gates:
+  islands, face (flagged dense rule), budget and the V9.4 shape gate (front silhouette vs the source: fused limbs
+  fail; the body then takes triangles from the face). `blender -b --factory-startup --python
+  acceptance/blender_region_decimate.py -- STATIC.glb OUT.glb REPORT.json --budget 4300`; exit 3 unless PASS.
+  `acceptance/scorecard.py` (render scorecard), `acceptance/limb_census.py` (forearm/hand census of a rig).
 - `neural/` — patches and tools for the V9.2.3 suite's networks (ENMD, ENCD, Almanac). Gates are
   pre-registered before training; `enmd_v4.npz` stays the default until Steven promotes a candidate. ENMD outputs
   are relative to its teacher's reference rotations: compare models trained on different teachers only in absolute
@@ -90,7 +99,9 @@ node tools/node/fbx_probe.mjs out.fbx # three.js FBXLoader: meshes/triangles/bon
    Wrist "flick" pendulum physics and MAREA renames are queued for later.
 1. On-device audit of the 458 unmeasured FBX files (`docs/evidence/v911/unmeasured_fbx_manifest.csv`):
    `audit --scan <folder>`, then `reaudit OLD.json --fresh <new>.json`; certify with `--strict`.
-2. FaceCore-protected decimation of the static characters (235k-1.27M tris) to role budgets.
+2. Fix #11 decimation is in (V9.4 evidence): 32 of 38 PASS at 4,300, 6 INFEASIBLE by the design's flat minimums
+   (Steven/Sigma decide whether planning may use the dense face rule). Next: joint-aware density (knees/elbows),
+   texture size + NEAREST samplers for game builds, Tier 2 visual sign-off of the decimated rigs.
 3. UAL65 rigging (Blender or template weight transfer) with a pose-deformation gate. 157 distinct
    files on the device already have exactly 65 joints: compare their bone names with `UAL65_BONES`.
 4. Real keyframed clips; cutscene plans wired to rigs; Godot 4.4.1 / 4.7.2 import tests.

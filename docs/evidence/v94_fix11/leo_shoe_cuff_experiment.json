@@ -1,0 +1,81 @@
+{
+ "what": "our 68-clip Leo (V9.3 final), weights-only shoe/cuff separation experiment (acceptance/shoe_cuff.py, scratch, not shipped)",
+ "kick_peak": "Fight_MuayThai_B frame 120, right foot, shin-foot angle 156.1 degrees: the cuff wraps the shoe heel (renders)",
+ "plantarflexion_55deg_numpy_skinning": [
+  {
+   "file": "LEO_PLAID_CARGO_UAL65_68CLIPS.glb",
+   "l": {
+    "shoe_n": 7920,
+    "shoe_off_rigid_mean_mm": 8.39,
+    "shoe_off_rigid_p95_mm": 43.1,
+    "hem_n": 940,
+    "hem_moved_mean_mm": 27.56,
+    "hem_moved_p95_mm": 46.89
+   },
+   "r": {
+    "shoe_n": 7565,
+    "shoe_off_rigid_mean_mm": 7.51,
+    "shoe_off_rigid_p95_mm": 38.18,
+    "hem_n": 1006,
+    "hem_moved_mean_mm": 29.44,
+    "hem_moved_p95_mm": 49.42
+   },
+   "label": "V9.3 final Leo (68 clips)"
+  },
+  {
+   "file": "LEO_SHOECUFF.glb",
+   "l": {
+    "shoe_n": 7920,
+    "shoe_off_rigid_mean_mm": 0.0,
+    "shoe_off_rigid_p95_mm": 0.0,
+    "hem_n": 940,
+    "hem_moved_mean_mm": 9.55,
+    "hem_moved_p95_mm": 44.93
+   },
+   "r": {
+    "shoe_n": 7565,
+    "shoe_off_rigid_mean_mm": 0.0,
+    "shoe_off_rigid_p95_mm": 0.0,
+    "hem_n": 1006,
+    "hem_moved_mean_mm": 8.95,
+    "hem_moved_p95_mm": 43.01
+   },
+   "label": "shoe_cuff.py band 0.007 of height"
+  },
+  {
+   "file": "LEO_SHOECUFF_b25.glb",
+   "l": {
+    "shoe_n": 7920,
+    "shoe_off_rigid_mean_mm": 0.0,
+    "shoe_off_rigid_p95_mm": 0.0,
+    "hem_n": 940,
+    "hem_moved_mean_mm": 42.12,
+    "hem_moved_p95_mm": 112.56
+   },
+   "r": {
+    "shoe_n": 7565,
+    "shoe_off_rigid_mean_mm": 0.0,
+    "shoe_off_rigid_p95_mm": 0.0,
+    "hem_n": 1006,
+    "hem_moved_mean_mm": 45.31,
+    "hem_moved_p95_mm": 110.21
+   },
+   "label": "shoe_cuff.py band 0.025 of height"
+  }
+ ],
+ "classifier_counts_band_0p007": {
+  "l": {
+   "shoe_vertices": 7920,
+   "trouser_vertices_below_mid_shin": 8010,
+   "band_vertices": 2174,
+   "foot_weight_moved_to_calf": 2350.74
+  },
+  "r": {
+   "shoe_vertices": 7565,
+   "trouser_vertices_below_mid_shin": 7688,
+   "band_vertices": 2063,
+   "foot_weight_moved_to_calf": 2203.21
+  }
+ },
+ "verdict": "numbers improve with the narrow band (shoe rigid, hem drag 27.6/29.4 -> 9.6/9.0 mm mean) but the join frays at the kick peak; the wide band drags the cuff again (hem 42.1/45.3 mm). Not shipped: a clean fix needs a smooth cut with a proper cap, or separately modelled shoes."
+}

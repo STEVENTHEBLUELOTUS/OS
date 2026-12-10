@@ -1,0 +1,450 @@
+[
+ {
+  "id": "00ede9e9",
+  "khronos": "errors 0 warnings 0",
+  "screen_4300": "43/43",
+  "screen_full_res": "43/43",
+  "delta": 0,
+  "census": {
+   "forearm_l": 34,
+   "forearm_r": 35,
+   "hand_chain_l": 241,
+   "hand_chain_r": 272
+  },
+  "census_passed": true
+ },
+ {
+  "id": "0a646a6c",
+  "khronos": "errors 0 warnings 0",
+  "screen_4300": "35/43",
+  "screen_full_res": "43/43",
+  "delta": -8,
+  "census": {
+   "forearm_l": 35,
+   "forearm_r": 42,
+   "hand_chain_l": 222,
+   "hand_chain_r": 198
+  },
+  "census_passed": true
+ },
+ {
+  "id": "0f91004e",
+  "khronos": "errors 0 warnings 0",
+  "screen_4300": "43/43",
+  "screen_full_res": "42/43",
+  "delta": 1,
+  "census": {
+   "forearm_l": 54,
+   "forearm_r": 95,
+   "hand_chain_l": 182,
+   "hand_chain_r": 141
+  },
+  "census_passed": true
+ },
+ {
+  "id": "10a2a406",
+  "khronos": "errors 0 warnings 0",
+  "screen_4300": "42/43",
+  "screen_full_res": "43/43",
+  "delta": -1,
+  "census": {
+   "forearm_l": 39,
+   "forearm_r": 45,
+   "hand_chain_l": 31,
+   "hand_chain_r": 110
+  },
+  "census_passed": true
+ },
+ {
+  "id": "1443b1db",
+  "khronos": "errors 0 warnings 0",
+  "screen_4300": "43/43",
+  "screen_full_res": "43/43",
+  "delta": 0,
+  "census": {
+   "forearm_l": 26,
+   "forearm_r": 8,
+   "hand_chain_l": 96,
+   "hand_chain_r": 68
+  },
+  "census_passed": true
+ },
+ {
+  "id": "1e197bb8",
+  "khronos": "errors 0 warnings 0",
+  "screen_4300": "43/43",
+  "screen_full_res": "43/43",
+  "delta": 0,
+  "census": {
+   "forearm_l": 35,
+   "forearm_r": 41,
+   "hand_chain_l": 107,
+   "hand_chain_r": 89
+  },
+  "census_passed": true
+ },
+ {
+  "id": "1fab24",
+  "khronos": "errors 0 warnings 0",
+  "screen_4300": "36/43",
+  "screen_full_res": "39/43",
+  "delta": -3,
+  "census": {
+   "forearm_l": 84,
+   "forearm_r": 165,
+   "hand_chain_l": 25,
+   "hand_chain_r": 32
+  },
+  "census_passed": true
+ },
+ {
+  "id": "2852fefd",
+  "khronos": "errors 0 warnings 0",
+  "screen_4300": "43/43",
+  "screen_full_res": "43/43",
+  "delta": 0,
+  "census": {
+   "forearm_l": 99,
+   "forearm_r": 107,
+   "hand_chain_l": 219,
+   "hand_chain_r": 206
+  },
+  "census_passed": true
+ },
+ {
+  "id": "2a1240f5",
+  "khronos": "errors 0 warnings 0",
+  "screen_4300": "43/43",
+  "screen_full_res": "43/43",
+  "delta": 0,
+  "census": {
+   "forearm_l": 38,
+   "forearm_r": 37,
+   "hand_chain_l": 184,
+   "hand_chain_r": 190
+  },
+  "census_passed": true
+ },
+ {
+  "id": "35ef6652",
+  "khronos": "errors 0 warnings 0",
+  "screen_4300": "43/43",
+  "screen_full_res": "43/43",
+  "delta": 0,
+  "census": {
+   "forearm_l": 111,
+   "forearm_r": 35,
+   "hand_chain_l": 183,
+   "hand_chain_r": 175
+  },
+  "census_passed": true
+ },
+ {
+  "id": "4349400e",
+  "khronos": "errors 0 warnings 0",
+  "screen_4300": "43/43",
+  "screen_full_res": "43/43",
+  "delta": 0,
+  "census": {
+   "forearm_l": 46,
+   "forearm_r": 88,
+   "hand_chain_l": 68,
+   "hand_chain_r": 49
+  },
+  "census_passed": true
+ },
+ {
+  "id": "434d8f07",
+  "khronos": "errors 0 warnings 0",
+  "screen_4300": "43/43",
+  "screen_full_res": "43/43",
+  "delta": 0,
+  "census": {
+   "forearm_l": 63,
+   "forearm_r": 54,
+   "hand_chain_l": 214,
+   "hand_chain_r": 210
+  },
+  "census_passed": true
+ },
+ {
+  "id": "437b28fe",
+  "khronos": "errors 0 warnings 0",
+  "screen_4300": "43/43",
+  "screen_full_res": "43/43",
+  "delta": 0,
+  "census": {
+   "forearm_l": 36,
+   "forearm_r": 29,
+   "hand_chain_l": 96,
+   "hand_chain_r": 99
+  },
+  "census_passed": true
+ },
+ {
+  "id": "4689a989",
+  "khronos": "errors 0 warnings 0",
+  "screen_4300": "42/43",
+  "screen_full_res": "32/43",
+  "delta": 10,
+  "census": {
+   "forearm_l": 22,
+   "forearm_r": 32,
+   "hand_chain_l": 119,
+   "hand_chain_r": 108
+  },
+  "census_passed": true
+ },
+ {
+  "id": "4ef0512c",
+  "khronos": "errors 0 warnings 0",
+  "screen_4300": "43/43",
+  "screen_full_res": "43/43",
+  "delta": 0,
+  "census": {
+   "forearm_l": 25,
+   "forearm_r": 30,
+   "hand_chain_l": 96,
+   "hand_chain_r": 118
+  },
+  "census_passed": true
+ },
+ {
+  "id": "4fe38d21",
+  "khronos": "errors 0 warnings 0",
+  "screen_4300": "43/43",
+  "screen_full_res": "43/43",
+  "delta": 0,
+  "census": {
+   "forearm_l": 105,
+   "forearm_r": 30,
+   "hand_chain_l": 111,
+   "hand_chain_r": 131
+  },
+  "census_passed": true
+ },
+ {
+  "id": "51142062",
+  "khronos": "errors 0 warnings 0",
+  "screen_4300": "43/43",
+  "screen_full_res": "43/43",
+  "delta": 0,
+  "census": {
+   "forearm_l": 13,
+   "forearm_r": 15,
+   "hand_chain_l": 78,
+   "hand_chain_r": 78
+  },
+  "census_passed": true
+ },
+ {
+  "id": "6d900c15",
+  "khronos": "errors 0 warnings 0",
+  "screen_4300": "43/43",
+  "screen_full_res": "43/43",
+  "delta": 0,
+  "census": {
+   "forearm_l": 130,
+   "forearm_r": 111,
+   "hand_chain_l": 122,
+   "hand_chain_r": 160
+  },
+  "census_passed": true
+ },
+ {
+  "id": "7a6a2903",
+  "khronos": "errors 0 warnings 0",
+  "screen_4300": "43/43",
+  "screen_full_res": "43/43",
+  "delta": 0,
+  "census": {
+   "forearm_l": 23,
+   "forearm_r": 94,
+   "hand_chain_l": 120,
+   "hand_chain_r": 126
+  },
+  "census_passed": true
+ },
+ {
+  "id": "810b5b0e",
+  "khronos": "errors 0 warnings 0",
+  "screen_4300": "43/43",
+  "screen_full_res": "41/43",
+  "delta": 2,
+  "census": {
+   "forearm_l": 40,
+   "forearm_r": 19,
+   "hand_chain_l": 105,
+   "hand_chain_r": 80
+  },
+  "census_passed": true
+ },
+ {
+  "id": "82d42b1e",
+  "khronos": "errors 0 warnings 0",
+  "screen_4300": "43/43",
+  "screen_full_res": "42/43",
+  "delta": 1,
+  "census": {
+   "forearm_l": 31,
+   "forearm_r": 19,
+   "hand_chain_l": 174,
+   "hand_chain_r": 130
+  },
+  "census_passed": true
+ },
+ {
+  "id": "85985cd4",
+  "khronos": "errors 0 warnings 0",
+  "screen_4300": "43/43",
+  "screen_full_res": "42/43",
+  "delta": 1,
+  "census": {
+   "forearm_l": 37,
+   "forearm_r": 29,
+   "hand_chain_l": 156,
+   "hand_chain_r": 156
+  },
+  "census_passed": true
+ },
+ {
+  "id": "863e5b59",
+  "khronos": "errors 0 warnings 0",
+  "screen_4300": "43/43",
+  "screen_full_res": "42/43",
+  "delta": 1,
+  "census": {
+   "forearm_l": 217,
+   "forearm_r": 16,
+   "hand_chain_l": 106,
+   "hand_chain_r": 97
+  },
+  "census_passed": true
+ },
+ {
+  "id": "8abe461a",
+  "khronos": "errors 0 warnings 0",
+  "screen_4300": "22/43",
+  "screen_full_res": "9/43",
+  "delta": 13,
+  "census": {
+   "forearm_l": 69,
+   "forearm_r": 63,
+   "hand_chain_l": 178,
+   "hand_chain_r": 191
+  },
+  "census_passed": true
+ },
+ {
+  "id": "906200e5",
+  "khronos": "errors 0 warnings 0",
+  "screen_4300": "39/43",
+  "screen_full_res": "43/43",
+  "delta": -4,
+  "census": {
+   "forearm_l": 21,
+   "forearm_r": 53,
+   "hand_chain_l": 182,
+   "hand_chain_r": 158
+  },
+  "census_passed": true
+ },
+ {
+  "id": "909f751f",
+  "khronos": "errors 0 warnings 0",
+  "screen_4300": "43/43",
+  "screen_full_res": "41/43",
+  "delta": 2,
+  "census": {
+   "forearm_l": 55,
+   "forearm_r": 67,
+   "hand_chain_l": 148,
+   "hand_chain_r": 166
+  },
+  "census_passed": true
+ },
+ {
+  "id": "97741a11",
+  "khronos": "errors 0 warnings 0",
+  "screen_4300": "43/43",
+  "screen_full_res": "43/43",
+  "delta": 0,
+  "census": {
+   "forearm_l": 15,
+   "forearm_r": 14,
+   "hand_chain_l": 34,
+   "hand_chain_r": 22
+  },
+  "census_passed": true
+ },
+ {
+  "id": "9acb89cd",
+  "khronos": "errors 0 warnings 0",
+  "screen_4300": "43/43",
+  "screen_full_res": "42/43",
+  "delta": 1,
+  "census": {
+   "forearm_l": 32,
+   "forearm_r": 35,
+   "hand_chain_l": 158,
+   "hand_chain_r": 166
+  },
+  "census_passed": true
+ },
+ {
+  "id": "cffb1a87",
+  "khronos": "errors 0 warnings 0",
+  "screen_4300": "43/43",
+  "screen_full_res": "43/43",
+  "delta": 0,
+  "census": {
+   "forearm_l": 107,
+   "forearm_r": 36,
+   "hand_chain_l": 61,
+   "hand_chain_r": 272
+  },
+  "census_passed": true
+ },
+ {
+  "id": "e5a9ce0d",
+  "khronos": "errors 0 warnings 0",
+  "screen_4300": "43/43",
+  "screen_full_res": "43/43",
+  "delta": 0,
+  "census": {
+   "forearm_l": 363,
+   "forearm_r": 198,
+   "hand_chain_l": 154,
+   "hand_chain_r": 150
+  },
+  "census_passed": true
+ },
+ {
+  "id": "mf_5e87c5",
+  "khronos": "errors 0 warnings 0",
+  "screen_4300": "43/43",
+  "screen_full_res": "35/43",
+  "delta": 8,
+  "census": {
+   "forearm_l": 15,
+   "forearm_r": 14,
+   "hand_chain_l": 98,
+   "hand_chain_r": 95
+  },
+  "census_passed": true
+ },
+ {
+  "id": "mf_9b7c07",
+  "khronos": "errors 0 warnings 0",
+  "screen_4300": "41/43",
+  "screen_full_res": "40/43",
+  "delta": 1,
+  "census": {
+   "forearm_l": 10,
+   "forearm_r": 22,
+   "hand_chain_l": 58,
+   "hand_chain_r": 42
+  },
+  "census_passed": true
+ }
+]

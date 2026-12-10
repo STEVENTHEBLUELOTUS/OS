@@ -1,0 +1,1506 @@
+[
+ {
+  "id": "00ede9e9",
+  "result": "PASS",
+  "raw_triangles": 13626,
+  "normalized": {
+   "face_core": 3106,
+   "hair": 162,
+   "body": 10358
+  },
+  "pre_weld_boundary_edges": [
+   52,
+   52
+  ],
+  "islands": [
+   6,
+   6
+  ],
+  "islands_protected": 0,
+  "final_triangles": 4256,
+  "achieved": {
+   "face_core": 2108,
+   "hair": 76,
+   "body": 2072
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "flat",
+  "face_required": 932,
+  "face_flat_requirement": 932,
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0,
+  "shape_lost_m": 0.0,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "infeasible_note": null,
+  "seconds": 3.9
+ },
+ {
+  "id": "0a646a6c",
+  "result": "PASS",
+  "raw_triangles": 234904,
+  "normalized": {
+   "face_core": 2500,
+   "hair": 2667,
+   "body": 46433
+  },
+  "pre_weld_boundary_edges": [
+   0,
+   0
+  ],
+  "islands": [
+   1,
+   1
+  ],
+  "islands_protected": 0,
+  "final_triangles": 4216,
+  "achieved": {
+   "face_core": 2108,
+   "hair": 213,
+   "body": 1895
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "flat",
+  "face_required": 750,
+  "face_flat_requirement": 750,
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0,
+  "shape_lost_m": 0.0022,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "infeasible_note": null,
+  "seconds": 19.0
+ },
+ {
+  "id": "0e946acf",
+  "result": "INFEASIBLE",
+  "raw_triangles": 707820,
+  "normalized": {
+   "face_core": 5805,
+   "hair": 25630,
+   "body": 20165
+  },
+  "pre_weld_boundary_edges": [
+   0,
+   0
+  ],
+  "islands": [
+   1,
+   null
+  ],
+  "islands_protected": 0,
+  "final_triangles": null,
+  "achieved": null,
+  "gates": null,
+  "face_rule": null,
+  "face_required": null,
+  "face_flat_requirement": null,
+  "face_flat_rule_would_pass": null,
+  "shape_closed_m": null,
+  "shape_lost_m": null,
+  "shape_replan_tries": 0,
+  "required_budget": 5298,
+  "infeasible_note": "face minimum + hair minimum + body floor exceed the budget; gates are not lowered",
+  "seconds": 51.4
+ },
+ {
+  "id": "0f91004e",
+  "result": "PASS",
+  "raw_triangles": 15668,
+  "normalized": {
+   "face_core": 3099,
+   "hair": 1361,
+   "body": 11208
+  },
+  "pre_weld_boundary_edges": [
+   67,
+   60
+  ],
+  "islands": [
+   20,
+   20
+  ],
+  "islands_protected": 2,
+  "final_triangles": 4300,
+  "achieved": {
+   "face_core": 2088,
+   "hair": 334,
+   "body": 1878
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "flat",
+  "face_required": 930,
+  "face_flat_requirement": 930,
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0284,
+  "shape_lost_m": 0.0197,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "infeasible_note": null,
+  "seconds": 2.8
+ },
+ {
+  "id": "10a2a406",
+  "result": "PASS",
+  "raw_triangles": 1272992,
+  "normalized": {
+   "face_core": 4928,
+   "hair": 2480,
+   "body": 44192
+  },
+  "pre_weld_boundary_edges": [
+   0,
+   0
+  ],
+  "islands": [
+   2,
+   2
+  ],
+  "islands_protected": 0,
+  "final_triangles": 4258,
+  "achieved": {
+   "face_core": 1840,
+   "hair": 360,
+   "body": 2058
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "dense_regime",
+  "face_required": 493,
+  "face_flat_requirement": 1479,
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0438,
+  "shape_lost_m": 0.0613,
+  "shape_replan_tries": 4,
+  "required_budget": null,
+  "infeasible_note": null,
+  "seconds": 178.0
+ },
+ {
+  "id": "1443b1db",
+  "result": "PASS",
+  "raw_triangles": 13710,
+  "normalized": {
+   "face_core": 2104,
+   "hair": 275,
+   "body": 11331
+  },
+  "pre_weld_boundary_edges": [
+   582,
+   555
+  ],
+  "islands": [
+   13,
+   13
+  ],
+  "islands_protected": 2,
+  "final_triangles": 4287,
+  "achieved": {
+   "face_core": 2104,
+   "hair": 83,
+   "body": 2100
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "flat",
+  "face_required": 632,
+  "face_flat_requirement": 632,
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0328,
+  "shape_lost_m": 0.0328,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "infeasible_note": null,
+  "seconds": 2.7
+ },
+ {
+  "id": "1e197bb8",
+  "result": "PASS",
+  "raw_triangles": 682744,
+  "normalized": {
+   "face_core": 5076,
+   "hair": 1175,
+   "body": 45349
+  },
+  "pre_weld_boundary_edges": [
+   0,
+   0
+  ],
+  "islands": [
+   1,
+   1
+  ],
+  "islands_protected": 0,
+  "final_triangles": 4300,
+  "achieved": {
+   "face_core": 1978,
+   "hair": 309,
+   "body": 2013
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "dense_regime",
+  "face_required": 508,
+  "face_flat_requirement": 1523,
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0,
+  "shape_lost_m": 0.0066,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "infeasible_note": null,
+  "seconds": 57.8
+ },
+ {
+  "id": "1fab24",
+  "result": "PASS",
+  "raw_triangles": 975722,
+  "normalized": {
+   "face_core": 1925,
+   "hair": 1176,
+   "body": 48499
+  },
+  "pre_weld_boundary_edges": [
+   86316,
+   0
+  ],
+  "islands": [
+   1,
+   1
+  ],
+  "islands_protected": 0,
+  "final_triangles": 4240,
+  "achieved": {
+   "face_core": 1053,
+   "hair": 210,
+   "body": 2977
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "flat",
+  "face_required": 578,
+  "face_flat_requirement": 578,
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0153,
+  "shape_lost_m": 0.0372,
+  "shape_replan_tries": 4,
+  "required_budget": null,
+  "infeasible_note": null,
+  "seconds": 136.2
+ },
+ {
+  "id": "2852fefd",
+  "result": "PASS",
+  "raw_triangles": 14688,
+  "normalized": {
+   "face_core": 6543,
+   "hair": 947,
+   "body": 7198
+  },
+  "pre_weld_boundary_edges": [
+   414,
+   413
+  ],
+  "islands": [
+   11,
+   11
+  ],
+  "islands_protected": 4,
+  "final_triangles": 4212,
+  "achieved": {
+   "face_core": 2116,
+   "hair": 243,
+   "body": 1853
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "dense_regime",
+  "face_required": 655,
+  "face_flat_requirement": 1963,
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0,
+  "shape_lost_m": 0.0,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "infeasible_note": null,
+  "seconds": 2.3
+ },
+ {
+  "id": "2a1240f5",
+  "result": "PASS",
+  "raw_triangles": 322004,
+  "normalized": {
+   "face_core": 6571,
+   "hair": 3217,
+   "body": 41812
+  },
+  "pre_weld_boundary_edges": [
+   0,
+   0
+  ],
+  "islands": [
+   1,
+   1
+  ],
+  "islands_protected": 0,
+  "final_triangles": 4216,
+  "achieved": {
+   "face_core": 2125,
+   "hair": 257,
+   "body": 1834
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "dense_regime",
+  "face_required": 658,
+  "face_flat_requirement": 1972,
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0,
+  "shape_lost_m": 0.0022,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "infeasible_note": null,
+  "seconds": 22.9
+ },
+ {
+  "id": "35ef6652",
+  "result": "PASS",
+  "raw_triangles": 322872,
+  "normalized": {
+   "face_core": 3806,
+   "hair": 1301,
+   "body": 46493
+  },
+  "pre_weld_boundary_edges": [
+   0,
+   0
+  ],
+  "islands": [
+   1,
+   1
+  ],
+  "islands_protected": 0,
+  "final_triangles": 4238,
+  "achieved": {
+   "face_core": 2108,
+   "hair": 127,
+   "body": 2003
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "flat",
+  "face_required": 1142,
+  "face_flat_requirement": 1142,
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0022,
+  "shape_lost_m": 0.0022,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "infeasible_note": null,
+  "seconds": 22.5
+ },
+ {
+  "id": "4349400e",
+  "result": "PASS",
+  "raw_triangles": 707006,
+  "normalized": {
+   "face_core": 2540,
+   "hair": 2061,
+   "body": 46999
+  },
+  "pre_weld_boundary_edges": [
+   62394,
+   0
+  ],
+  "islands": [
+   1,
+   1
+  ],
+  "islands_protected": 0,
+  "final_triangles": 4272,
+  "achieved": {
+   "face_core": 2108,
+   "hair": 221,
+   "body": 1943
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "flat",
+  "face_required": 762,
+  "face_flat_requirement": 762,
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0,
+  "shape_lost_m": 0.0088,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "infeasible_note": null,
+  "seconds": 69.2
+ },
+ {
+  "id": "434d8f07",
+  "result": "PASS",
+  "raw_triangles": 13518,
+  "normalized": {
+   "face_core": 2958,
+   "hair": 512,
+   "body": 10048
+  },
+  "pre_weld_boundary_edges": [
+   66,
+   66
+  ],
+  "islands": [
+   7,
+   7
+  ],
+  "islands_protected": 0,
+  "final_triangles": 4233,
+  "achieved": {
+   "face_core": 2108,
+   "hair": 122,
+   "body": 2003
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "flat",
+  "face_required": 888,
+  "face_flat_requirement": 888,
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0,
+  "shape_lost_m": 0.0,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "infeasible_note": null,
+  "seconds": 2.4
+ },
+ {
+  "id": "437b28fe",
+  "result": "PASS",
+  "raw_triangles": 551790,
+  "normalized": {
+   "face_core": 2866,
+   "hair": 2573,
+   "body": 46161
+  },
+  "pre_weld_boundary_edges": [
+   0,
+   0
+  ],
+  "islands": [
+   1,
+   1
+  ],
+  "islands_protected": 0,
+  "final_triangles": 4276,
+  "achieved": {
+   "face_core": 2108,
+   "hair": 265,
+   "body": 1903
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "flat",
+  "face_required": 860,
+  "face_flat_requirement": 860,
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0066,
+  "shape_lost_m": 0.0066,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "infeasible_note": null,
+  "seconds": 47.9
+ },
+ {
+  "id": "4689a989",
+  "result": "PASS",
+  "raw_triangles": 429380,
+  "normalized": {
+   "face_core": 1541,
+   "hair": 752,
+   "body": 49307
+  },
+  "pre_weld_boundary_edges": [
+   29526,
+   0
+  ],
+  "islands": [
+   1,
+   1
+  ],
+  "islands_protected": 0,
+  "final_triangles": 4300,
+  "achieved": {
+   "face_core": 1541,
+   "hair": 118,
+   "body": 2641
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "flat",
+  "face_required": 463,
+  "face_flat_requirement": 463,
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0022,
+  "shape_lost_m": 0.0022,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "infeasible_note": null,
+  "seconds": 34.8
+ },
+ {
+  "id": "46b155c3",
+  "result": "INFEASIBLE",
+  "raw_triangles": 850420,
+  "normalized": {
+   "face_core": 8307,
+   "hair": 6786,
+   "body": 36507
+  },
+  "pre_weld_boundary_edges": [
+   0,
+   0
+  ],
+  "islands": [
+   1,
+   null
+  ],
+  "islands_protected": 0,
+  "final_triangles": null,
+  "achieved": null,
+  "gates": null,
+  "face_rule": null,
+  "face_required": null,
+  "face_flat_requirement": null,
+  "face_flat_rule_would_pass": null,
+  "shape_closed_m": null,
+  "shape_lost_m": null,
+  "shape_replan_tries": 0,
+  "required_budget": 4541,
+  "infeasible_note": "face minimum + hair minimum + body floor exceed the budget; gates are not lowered",
+  "seconds": 73.3
+ },
+ {
+  "id": "4ef0512c",
+  "result": "PASS",
+  "raw_triangles": 936228,
+  "normalized": {
+   "face_core": 5112,
+   "hair": 3054,
+   "body": 43434
+  },
+  "pre_weld_boundary_edges": [
+   0,
+   0
+  ],
+  "islands": [
+   1,
+   1
+  ],
+  "islands_protected": 0,
+  "final_triangles": 4300,
+  "achieved": {
+   "face_core": 2036,
+   "hair": 398,
+   "body": 1866
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "dense_regime",
+  "face_required": 512,
+  "face_flat_requirement": 1534,
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0,
+  "shape_lost_m": 0.0153,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "infeasible_note": null,
+  "seconds": 93.3
+ },
+ {
+  "id": "4fe38d21",
+  "result": "PASS",
+  "raw_triangles": 499938,
+  "normalized": {
+   "face_core": 2763,
+   "hair": 1182,
+   "body": 47655
+  },
+  "pre_weld_boundary_edges": [
+   0,
+   0
+  ],
+  "islands": [
+   1,
+   1
+  ],
+  "islands_protected": 0,
+  "final_triangles": 4214,
+  "achieved": {
+   "face_core": 2107,
+   "hair": 94,
+   "body": 2013
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "flat",
+  "face_required": 829,
+  "face_flat_requirement": 829,
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0,
+  "shape_lost_m": 0.0,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "infeasible_note": null,
+  "seconds": 39.4
+ },
+ {
+  "id": "51142062",
+  "result": "PASS",
+  "raw_triangles": 14206,
+  "normalized": {
+   "face_core": 1498,
+   "hair": 1546,
+   "body": 11162
+  },
+  "pre_weld_boundary_edges": [
+   156,
+   156
+  ],
+  "islands": [
+   8,
+   8
+  ],
+  "islands_protected": 1,
+  "final_triangles": 4241,
+  "achieved": {
+   "face_core": 1498,
+   "hair": 332,
+   "body": 2411
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "flat",
+  "face_required": 450,
+  "face_flat_requirement": 450,
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0,
+  "shape_lost_m": 0.0,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "infeasible_note": null,
+  "seconds": 2.3
+ },
+ {
+  "id": "563ec8ab",
+  "result": "INFEASIBLE",
+  "raw_triangles": 622618,
+  "normalized": {
+   "face_core": 9005,
+   "hair": 4755,
+   "body": 37839
+  },
+  "pre_weld_boundary_edges": [
+   0,
+   1
+  ],
+  "islands": [
+   1,
+   null
+  ],
+  "islands_protected": 0,
+  "final_triangles": null,
+  "achieved": null,
+  "gates": null,
+  "face_rule": null,
+  "face_required": null,
+  "face_flat_requirement": null,
+  "face_flat_rule_would_pass": null,
+  "shape_closed_m": null,
+  "shape_lost_m": null,
+  "shape_replan_tries": 0,
+  "required_budget": 4588,
+  "infeasible_note": "face minimum + hair minimum + body floor exceed the budget; gates are not lowered",
+  "seconds": 46.0
+ },
+ {
+  "id": "6d900c15",
+  "result": "PASS",
+  "raw_triangles": 772966,
+  "normalized": {
+   "face_core": 1188,
+   "hair": 2726,
+   "body": 47686
+  },
+  "pre_weld_boundary_edges": [
+   0,
+   0
+  ],
+  "islands": [
+   1,
+   1
+  ],
+  "islands_protected": 0,
+  "final_triangles": 4240,
+  "achieved": {
+   "face_core": 1188,
+   "hair": 218,
+   "body": 2834
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "flat",
+  "face_required": 357,
+  "face_flat_requirement": 357,
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0,
+  "shape_lost_m": 0.0044,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "infeasible_note": null,
+  "seconds": 70.2
+ },
+ {
+  "id": "739516bc",
+  "result": "INFEASIBLE",
+  "raw_triangles": 904614,
+  "normalized": {
+   "face_core": 11312,
+   "hair": 9518,
+   "body": 30770
+  },
+  "pre_weld_boundary_edges": [
+   85540,
+   0
+  ],
+  "islands": [
+   1,
+   null
+  ],
+  "islands_protected": 0,
+  "final_triangles": null,
+  "achieved": null,
+  "gates": null,
+  "face_rule": null,
+  "face_required": null,
+  "face_flat_requirement": null,
+  "face_flat_rule_would_pass": null,
+  "shape_closed_m": null,
+  "shape_lost_m": null,
+  "shape_replan_tries": 0,
+  "required_budget": 4772,
+  "infeasible_note": "gate minimums exceed the budget; gates are not lowered: re-generate or re-topologize the source, or raise the budget",
+  "seconds": 78.9
+ },
+ {
+  "id": "7a6a2903",
+  "result": "PASS",
+  "raw_triangles": 14868,
+  "normalized": {
+   "face_core": 6005,
+   "hair": 1300,
+   "body": 7563
+  },
+  "pre_weld_boundary_edges": [
+   116,
+   98
+  ],
+  "islands": [
+   13,
+   13
+  ],
+  "islands_protected": 0,
+  "final_triangles": 4284,
+  "achieved": {
+   "face_core": 2107,
+   "hair": 380,
+   "body": 1797
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "dense_regime",
+  "face_required": 601,
+  "face_flat_requirement": 1802,
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0,
+  "shape_lost_m": 0.0022,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "infeasible_note": null,
+  "seconds": 3.0
+ },
+ {
+  "id": "810b5b0e",
+  "result": "PASS",
+  "raw_triangles": 948240,
+  "normalized": {
+   "face_core": 3806,
+   "hair": 2059,
+   "body": 45735
+  },
+  "pre_weld_boundary_edges": [
+   0,
+   0
+  ],
+  "islands": [
+   2,
+   2
+  ],
+  "islands_protected": 0,
+  "final_triangles": 4300,
+  "achieved": {
+   "face_core": 2104,
+   "hair": 253,
+   "body": 1943
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "flat",
+  "face_required": 1142,
+  "face_flat_requirement": 1142,
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0088,
+  "shape_lost_m": 0.0263,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "infeasible_note": null,
+  "seconds": 94.3
+ },
+ {
+  "id": "82d42b1e",
+  "result": "PASS",
+  "raw_triangles": 404630,
+  "normalized": {
+   "face_core": 2904,
+   "hair": 1264,
+   "body": 47432
+  },
+  "pre_weld_boundary_edges": [
+   0,
+   0
+  ],
+  "islands": [
+   2,
+   2
+  ],
+  "islands_protected": 0,
+  "final_triangles": 4232,
+  "achieved": {
+   "face_core": 2108,
+   "hair": 118,
+   "body": 2006
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "flat",
+  "face_required": 872,
+  "face_flat_requirement": 872,
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0,
+  "shape_lost_m": 0.0022,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "infeasible_note": null,
+  "seconds": 29.6
+ },
+ {
+  "id": "85985cd4",
+  "result": "PASS",
+  "raw_triangles": 13534,
+  "normalized": {
+   "face_core": 4254,
+   "hair": 587,
+   "body": 8693
+  },
+  "pre_weld_boundary_edges": [
+   3032,
+   110
+  ],
+  "islands": [
+   16,
+   16
+  ],
+  "islands_protected": 1,
+  "final_triangles": 4210,
+  "achieved": {
+   "face_core": 2107,
+   "hair": 131,
+   "body": 1972
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "flat",
+  "face_required": 1277,
+  "face_flat_requirement": 1277,
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0,
+  "shape_lost_m": 0.0,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "infeasible_note": null,
+  "seconds": 2.4
+ },
+ {
+  "id": "863e5b59",
+  "result": "PASS",
+  "raw_triangles": 628756,
+  "normalized": {
+   "face_core": 4465,
+   "hair": 1395,
+   "body": 45740
+  },
+  "pre_weld_boundary_edges": [
+   0,
+   0
+  ],
+  "islands": [
+   1,
+   1
+  ],
+  "islands_protected": 0,
+  "final_triangles": 4298,
+  "achieved": {
+   "face_core": 2107,
+   "hair": 195,
+   "body": 1996
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "dense_regime",
+  "face_required": 447,
+  "face_flat_requirement": 1340,
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0,
+  "shape_lost_m": 0.0,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "infeasible_note": null,
+  "seconds": 54.8
+ },
+ {
+  "id": "8abe461a",
+  "result": "PASS",
+  "raw_triangles": 13834,
+  "normalized": {
+   "face_core": 230,
+   "hair": 156,
+   "body": 13448
+  },
+  "pre_weld_boundary_edges": [
+   552,
+   552
+  ],
+  "islands": [
+   11,
+   11
+  ],
+  "islands_protected": 4,
+  "final_triangles": 4231,
+  "achieved": {
+   "face_core": 230,
+   "hair": 60,
+   "body": 3941
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "flat",
+  "face_required": 69,
+  "face_flat_requirement": 69,
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0,
+  "shape_lost_m": 0.0,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "infeasible_note": null,
+  "seconds": 2.2
+ },
+ {
+  "id": "8d1926",
+  "result": "INFEASIBLE",
+  "raw_triangles": 476666,
+  "normalized": {
+   "face_core": 5909,
+   "hair": 15903,
+   "body": 29788
+  },
+  "pre_weld_boundary_edges": [
+   47392,
+   0
+  ],
+  "islands": [
+   1,
+   null
+  ],
+  "islands_protected": 0,
+  "final_triangles": null,
+  "achieved": null,
+  "gates": null,
+  "face_rule": null,
+  "face_required": null,
+  "face_flat_requirement": null,
+  "face_flat_rule_would_pass": null,
+  "shape_closed_m": null,
+  "shape_lost_m": null,
+  "shape_replan_tries": 0,
+  "required_budget": 4551,
+  "infeasible_note": "face minimum + hair minimum + body floor exceed the budget; gates are not lowered",
+  "seconds": 34.6
+ },
+ {
+  "id": "906200e5",
+  "result": "PASS",
+  "raw_triangles": 13093,
+  "normalized": {
+   "face_core": 1236,
+   "hair": 953,
+   "body": 10904
+  },
+  "pre_weld_boundary_edges": [
+   1411,
+   1411
+  ],
+  "islands": [
+   61,
+   61
+  ],
+  "islands_protected": 53,
+  "final_triangles": 4299,
+  "achieved": {
+   "face_core": 1236,
+   "hair": 502,
+   "body": 2561
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "flat",
+  "face_required": 371,
+  "face_flat_requirement": 371,
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0,
+  "shape_lost_m": 0.0022,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "infeasible_note": null,
+  "seconds": 1.6
+ },
+ {
+  "id": "909f751f",
+  "result": "PASS",
+  "raw_triangles": 325154,
+  "normalized": {
+   "face_core": 7526,
+   "hair": 3655,
+   "body": 40419
+  },
+  "pre_weld_boundary_edges": [
+   0,
+   0
+  ],
+  "islands": [
+   2,
+   2
+  ],
+  "islands_protected": 0,
+  "final_triangles": 4280,
+  "achieved": {
+   "face_core": 2434,
+   "hair": 341,
+   "body": 1505
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "dense_regime",
+  "face_required": 753,
+  "face_flat_requirement": 2258,
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0022,
+  "shape_lost_m": 0.0,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "infeasible_note": null,
+  "seconds": 30.1
+ },
+ {
+  "id": "97741a11",
+  "result": "PASS",
+  "raw_triangles": 889004,
+  "normalized": {
+   "face_core": 5813,
+   "hair": 3334,
+   "body": 42453
+  },
+  "pre_weld_boundary_edges": [
+   88596,
+   0
+  ],
+  "islands": [
+   1,
+   1
+  ],
+  "islands_protected": 0,
+  "final_triangles": 4300,
+  "achieved": {
+   "face_core": 1917,
+   "hair": 538,
+   "body": 1845
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "dense_regime",
+  "face_required": 582,
+  "face_flat_requirement": 1744,
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0044,
+  "shape_lost_m": 0.0459,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "infeasible_note": null,
+  "seconds": 102.5
+ },
+ {
+  "id": "9acb89cd",
+  "result": "PASS",
+  "raw_triangles": 983826,
+  "normalized": {
+   "face_core": 4352,
+   "hair": 765,
+   "body": 46483
+  },
+  "pre_weld_boundary_edges": [
+   0,
+   0
+  ],
+  "islands": [
+   1,
+   1
+  ],
+  "islands_protected": 0,
+  "final_triangles": 4296,
+  "achieved": {
+   "face_core": 2108,
+   "hair": 143,
+   "body": 2045
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "dense_regime",
+  "face_required": 436,
+  "face_flat_requirement": 1306,
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0,
+  "shape_lost_m": 0.0,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "infeasible_note": null,
+  "seconds": 115.5
+ },
+ {
+  "id": "cffb1a87",
+  "result": "PASS",
+  "raw_triangles": 15010,
+  "normalized": {
+   "face_core": 3171,
+   "hair": 237,
+   "body": 11602
+  },
+  "pre_weld_boundary_edges": [
+   14,
+   14
+  ],
+  "islands": [
+   1,
+   1
+  ],
+  "islands_protected": 0,
+  "final_triangles": 4230,
+  "achieved": {
+   "face_core": 2107,
+   "hair": 61,
+   "body": 2062
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "flat",
+  "face_required": 952,
+  "face_flat_requirement": 952,
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0,
+  "shape_lost_m": 0.0,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "infeasible_note": null,
+  "seconds": 2.6
+ },
+ {
+  "id": "d1994f43",
+  "result": "INFEASIBLE",
+  "raw_triangles": 765276,
+  "normalized": {
+   "face_core": 11359,
+   "hair": 7156,
+   "body": 33085
+  },
+  "pre_weld_boundary_edges": [
+   0,
+   0
+  ],
+  "islands": [
+   1,
+   null
+  ],
+  "islands_protected": 0,
+  "final_triangles": null,
+  "achieved": null,
+  "gates": null,
+  "face_rule": null,
+  "face_required": null,
+  "face_flat_requirement": null,
+  "face_flat_rule_would_pass": null,
+  "shape_closed_m": null,
+  "shape_lost_m": null,
+  "shape_replan_tries": 0,
+  "required_budget": 4643,
+  "infeasible_note": "gate minimums exceed the budget; gates are not lowered: re-generate or re-topologize the source, or raise the budget",
+  "seconds": 69.2
+ },
+ {
+  "id": "e5a9ce0d",
+  "result": "PASS",
+  "raw_triangles": 424786,
+  "normalized": {
+   "face_core": 3982,
+   "hair": 1081,
+   "body": 46537
+  },
+  "pre_weld_boundary_edges": [
+   0,
+   0
+  ],
+  "islands": [
+   1,
+   1
+  ],
+  "islands_protected": 0,
+  "final_triangles": 4220,
+  "achieved": {
+   "face_core": 2108,
+   "hair": 91,
+   "body": 2021
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "flat",
+  "face_required": 1195,
+  "face_flat_requirement": 1195,
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0,
+  "shape_lost_m": 0.0,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "infeasible_note": null,
+  "seconds": 38.3
+ },
+ {
+  "id": "mf_5e87c5",
+  "result": "PASS",
+  "raw_triangles": 725354,
+  "normalized": {
+   "face_core": 3303,
+   "hair": 1929,
+   "body": 46368
+  },
+  "pre_weld_boundary_edges": [
+   2168384,
+   0
+  ],
+  "islands": [
+   1,
+   1
+  ],
+  "islands_protected": 0,
+  "final_triangles": 4300,
+  "achieved": {
+   "face_core": 2101,
+   "hair": 245,
+   "body": 1954
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "flat",
+  "face_required": 991,
+  "face_flat_requirement": 991,
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0022,
+  "shape_lost_m": 0.0066,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "infeasible_note": null,
+  "seconds": 124.5
+ },
+ {
+  "id": "mf_9b7c07",
+  "result": "PASS",
+  "raw_triangles": 1174182,
+  "normalized": {
+   "face_core": 7194,
+   "hair": 4687,
+   "body": 39719
+  },
+  "pre_weld_boundary_edges": [
+   3515274,
+   0
+  ],
+  "islands": [
+   1,
+   1
+  ],
+  "islands_protected": 0,
+  "final_triangles": 4282,
+  "achieved": {
+   "face_core": 2328,
+   "hair": 435,
+   "body": 1519
+  },
+  "gates": {
+   "budget": true,
+   "islands": true,
+   "face": true,
+   "shape": true
+  },
+  "face_rule": "dense_regime",
+  "face_required": 720,
+  "face_flat_requirement": 2159,
+  "face_flat_rule_would_pass": true,
+  "shape_closed_m": 0.0,
+  "shape_lost_m": 0.0219,
+  "shape_replan_tries": 0,
+  "required_budget": null,
+  "infeasible_note": null,
+  "seconds": 217.1
+ }
+]
