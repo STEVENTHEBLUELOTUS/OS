@@ -9,7 +9,9 @@ blender -b --factory-startup --python acceptance/blender_region_decimate.py -- S
    (the SEIS model: 62,394 boundary edges, all closed by this weld; without it the body stalled at 25,084 triangles).
 2. Density normalization: above 12 x budget, one uniform collapse to 12 x budget (fail-soft).
 3. Regions and islands are tagged on the normalized mesh; the planner decides each region's triangle goal
-   (face priority, body floor 35% of the budget, waterfill, or an honest INFEASIBLE).
+   (face priority, body floor 35% of the budget, waterfill, or an honest INFEASIBLE; when the face core alone
+   exceeds the budget and the flat plan is INFEASIBLE, the flagged dense face rule plans it, Steven 2026-12-12).
+   acceptance/decimate_fit.py raises a failing character's budget until every gate passes.
 4. Each region is collapsed on its own with its seam vertices locked (SEAM_LOCK weight 0), and islands of at most
    64 triangles locked whole (V9.4): hair and body take the largest ratio in [0.002, 1] whose triangle count fits
    the goal, the face the smallest whose count reaches it (24 bisection steps). A region that cannot reach its goal

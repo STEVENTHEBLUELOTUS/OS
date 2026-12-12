@@ -39,15 +39,23 @@ def test_no_decimation_needed():
 
 
 def test_infeasible_minimums_are_reported_never_lowered():
-    p = ra.plan_region_allocation({"face_core": 20000, "hair": 1000, "body": 1000}, 4300)
+    p = ra.plan_region_allocation({"face_core": 3000, "hair": 60000, "body": 1000}, 4300)
     assert p["status"] == "INFEASIBLE" and not p["feasible"]
-    assert p["required_budget"] == 6000 + 80 + 400                     # the gate minimums' sum
+    assert p["required_budget"] == 900 + 4800 + 400                    # the gate minimums' sum
     assert "not lowered" in p["note"]
+    # a face core larger than the budget plans with the flagged dense rule (Steven, 2026-12-12), but a hair
+    # minimum alone above the budget stays INFEASIBLE under both rules
+    q = ra.plan_region_allocation({"face_core": 20000, "hair": 60000, "body": 1000}, 4300)
+    assert q["status"] == "INFEASIBLE" and q["required_budget"] == 2000 + 4800 + 400
+    assert q["flat_plan"]["required_budget"] == 6000 + 4800 + 400
 
 
 def test_body_floor_share_040_is_infeasible_and_035_fits_on_the_hunyuan_case():
     p40 = ra.plan_region_allocation(HUNYUAN, 4300, body_floor_tris=round(0.40 * 4300))
-    assert p40["status"] == "INFEASIBLE" and "body floor" in p40["note"]   # 2,281 + 369 + 1,720 = 4,370 > 4,300
+    flat40 = p40["flat_plan"]                     # Sigma's design: 2,281 + 369 + 1,720 = 4,370 > 4,300
+    assert flat40["status"] == "INFEASIBLE" and "body floor" in flat40["note"]
+    assert p40["status"] == "PLANNED" and p40["face_rule"] == "dense_regime"   # Steven 2026-12-12: plan anyway
+    assert p40["decimator_goals"]["face_core"] >= ra.face_core_required_tris(HUNYUAN["face_core"], 4300) == 761
     p35 = ra.plan_region_allocation(HUNYUAN, 4300)
     assert p35["status"] == "PLANNED" and p35["body_floor_tris"] == 1505
     assert p35["targets"]["face_core"] == 2281                         # face yields to exactly its gate minimum
@@ -269,3 +277,27 @@ def test_plans_leave_room_for_the_face_landing_one_collapse_over():
     assert sum(re2["decimator_goals"].values()) <= 2400 - ra.FACE_OVERSHOOT_SLACK
     p = ra.body_allocation(counts2, 2400, 1500, {"hair": 334})
     assert p is None or sum(p["decimator_goals"].values()) <= 2400 - ra.FACE_OVERSHOOT_SLACK
+
+
+# the six sources INFEASIBLE at 4,300 under the flat planning rule (normalized counts from the V9.4 run)
+DENSE_SIX = {"0e946acf": {"face_core": 5805, "hair": 25630, "body": 20165},
+             "46b155c3": {"face_core": 8307, "hair": 6786, "body": 36507},
+             "563ec8ab": {"face_core": 9005, "hair": 4755, "body": 37839},
+             "739516bc": {"face_core": 11312, "hair": 9518, "body": 30770},
+             "8d1926": {"face_core": 5909, "hair": 15903, "body": 29788},
+             "d1994f43": {"face_core": 11359, "hair": 7156, "body": 33085}}
+
+
+def test_faces_larger_than_the_budget_plan_with_the_dense_rule_after_the_flat_plan_fails():
+    """Steven, 2026-12-12: 'we can do whatever we need to do to fit them all'. When Sigma's flat-minimum plan is
+    INFEASIBLE and the face core alone exceeds the budget, planning uses the same flagged dense rule the face gate
+    already accepts. Plans the flat rule can make are unchanged."""
+    for name, counts in DENSE_SIX.items():
+        p = ra.plan_region_allocation(counts, 4300)
+        assert p["status"] == "PLANNED", name
+        assert p["flat_plan"]["status"] == "INFEASIBLE", name
+        need = ra.face_core_required_tris(counts["face_core"], 4300)
+        assert p["decimator_goals"]["face_core"] >= need and p["face_rule"] == "dense_regime", name
+        assert sum(p["decimator_goals"].values()) <= 4300 - ra.FACE_OVERSHOOT_SLACK, name
+    flat = ra.plan_region_allocation(HUNYUAN, 4300)
+    assert "flat_plan" not in flat and flat["targets"]["face_core"] == 2281

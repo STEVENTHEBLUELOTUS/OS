@@ -22,7 +22,10 @@ V9.4 additions (Ezra, after the first 38-character run; FLAGGED as gate addition
 - a shape re-plan (`body_allocation`): when the shape gate fails, the body takes triangles from the face, never
   below the face gate (dense rule where it applies) plus the decimator tolerance;
 - `search_ratio(at_least=True)` for the face: landing one triangle under the face goal failed the face gate
-  (577 of 578).
+  (577 of 578);
+- planning with the dense face rule (Steven, 2026-12-12, FLAGGED): when Sigma's flat-minimum plan is INFEASIBLE
+  and the face core alone exceeds the budget, the plan is made with the dense requirement the face gate already
+  accepts. Plans the flat rule can make are unchanged (see `plan_region_allocation`).
 """
 from __future__ import annotations
 
@@ -157,12 +160,31 @@ def _waterfill(total, lower, upper, weight, iters=80):
     return at(b) if sum(at(b).values()) <= total + 1e-9 else at(a)
 
 
-def plan_region_allocation(counts, budget, body_floor_tris=None):
-    """The production planner. Returns a plan dict (status PLANNED / INFEASIBLE / NO_DECIMATION_NEEDED)."""
+def plan_region_allocation(counts, budget, body_floor_tris=None, dense_fallback=True):
+    """The production planner. Returns a plan dict (status PLANNED / INFEASIBLE / NO_DECIMATION_NEEDED).
+
+    Sigma's design plans with the flat gate minimums. V9.4 (Steven, 2026-12-12: "do whatever we need to do to fit
+    them all"; FLAGGED): when that plan is INFEASIBLE and the face core alone exceeds the budget, the plan is made
+    again with the dense face requirement the face gate already accepts (`face_core_required_tris`). The flat plan
+    is kept under "flat_plan"; plans the flat rule can make are unchanged."""
     raw = {r: int(counts.get(r, 0)) for r in REGIONS}
     budget = int(budget)
-    total = sum(raw.values())
     mins = gate_minimums(raw)
+    plan = _plan_with_minimums(raw, budget, body_floor_tris, mins, dense=False)
+    if plan["status"] != "INFEASIBLE" or not dense_fallback or raw["face_core"] <= budget:
+        return plan
+    dense_mins = dict(mins)
+    dense_mins["face_core"] = face_core_required_tris(raw["face_core"], budget)
+    dense = _plan_with_minimums(raw, budget, body_floor_tris, dense_mins, dense=True)
+    dense["flat_plan"] = {k: plan.get(k) for k in ("status", "required_budget", "note", "gate_minimums")}
+    dense["face_rule"] = "dense_regime"
+    dense["planning_note"] = ("flat-minimum plan INFEASIBLE and the face core exceeds the budget: planned with the "
+                              "flagged dense face rule (Steven, 2026-12-12)")
+    return dense
+
+
+def _plan_with_minimums(raw, budget, body_floor_tris, mins, dense=False):
+    total = sum(raw.values())
     base = {"budget": budget, "raw": raw, "gate_minimums": mins, "seam_locks_required": True}
     if total <= budget:
         return {**base, "status": "NO_DECIMATION_NEEDED", "feasible": True, "targets": dict(raw),
@@ -173,7 +195,10 @@ def plan_region_allocation(counts, budget, body_floor_tris=None):
         return {**base, "status": "INFEASIBLE", "feasible": False, "required_budget": sum(mins.values()),
                 "note": "gate minimums exceed the budget; gates are not lowered: re-generate or re-topologize "
                         "the source, or raise the budget"}
-    face_gate_plan = math.ceil(FACE_CORE_SURVIVAL_MIN * raw["face_core"] * FACE_MARGIN)
+    if dense:      # the margin is planned over the requirement that applies (Sigma's 30% x 1.10 in the flat rule)
+        face_gate_plan = math.ceil(mins["face_core"] * FACE_MARGIN)
+    else:
+        face_gate_plan = math.ceil(FACE_CORE_SURVIVAL_MIN * raw["face_core"] * FACE_MARGIN)
     face_comfort = math.floor(FACE_KEEP_SHARE * budget)
     face_target = min(raw["face_core"], max(face_gate_plan, mins["face_core"], face_comfort))
     remaining = budget - face_target

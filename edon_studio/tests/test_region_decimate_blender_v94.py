@@ -198,3 +198,20 @@ def test_normal_mapped_source_keeps_tangents(tmp_path):
     if shutil.which("node") and (ROOT / "tools" / "node" / "node_modules").is_dir():
         v = subprocess.run(["node", str(validate), str(out)], capture_output=True, text=True, timeout=120).stdout
         assert " errors 0 warnings 0" in v, v
+
+
+def test_fit_driver_raises_an_impossible_budget_until_every_gate_passes(tmp_path):
+    """Steven, 2026-12-12: fit them all. At 300 the figure is INFEASIBLE (see above); the driver raises the budget
+    to the plan's own requirement and the build passes with every gate."""
+    glb, *_ = fs.character_glb()
+    src = tmp_path / "figure.glb"
+    src.write_bytes(glb)
+    out, rep = tmp_path / "out.glb", tmp_path / "rep.json"
+    r = subprocess.run([sys.executable, "-I", str(ROOT / "acceptance" / "decimate_fit.py"), str(src), str(out), str(rep),
+                        "--budget", "300"], capture_output=True, text=True, timeout=1800)
+    report = json.loads(rep.read_text())
+    assert r.returncode == 0 and report["result"] == "PASS" and all(report["gates"].values())
+    assert report["requested_budget"] == 300 and report["fitted_budget"] > 300
+    assert report["final_triangles"] <= report["fitted_budget"]
+    assert report["fit_attempts"][0]["result"] == "INFEASIBLE" and report["fit_attempts"][-1]["result"] == "PASS"
+    assert out.exists()
