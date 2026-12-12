@@ -150,6 +150,47 @@ def add_tangents(data: bytes, mesh_index: int, prim_index: int, tangents: bytes)
     return write_glb(gltf, new_bin)
 
 
+def repair_degenerate_tangents(data: bytes, tol: float = 1e-3):
+    """Replace zero or non-unit TANGENT vectors (Blender's MikkTSpace leaves (0,0,0) on degenerate UV triangles; Khronos:
+    ACCESSOR_VECTOR3_NON_UNIT) with a unit vector perpendicular to the vertex normal, handedness +1.
+
+    Float32 VEC4 tangents with a float32 NORMAL only. Returns (bytes, number of vertices changed). Only those
+    tangent bytes change; the JSON and every other byte are kept, and a file with nothing to repair comes back
+    identical."""
+    gltf, blob = read_glb(data)
+    blob = bytearray(blob or b"")
+    changed = 0
+    for mesh in gltf.get("meshes", []):
+        for prim in mesh.get("primitives", []):
+            at = prim.get("attributes", {})
+            if "TANGENT" not in at or "NORMAL" not in at:
+                continue
+            ta, na = gltf["accessors"][at["TANGENT"]], gltf["accessors"][at["NORMAL"]]
+            if ta.get("componentType") != 5126 or na.get("componentType") != 5126 or ta["type"] != "VEC4" \
+                    or na["type"] != "VEC3" or ta["count"] != na["count"]:
+                continue
+            tv, nv = gltf["bufferViews"][ta["bufferView"]], gltf["bufferViews"][na["bufferView"]]
+            tb = tv.get("byteOffset", 0) + ta.get("byteOffset", 0)
+            nb = nv.get("byteOffset", 0) + na.get("byteOffset", 0)
+            ts, ns = tv.get("byteStride") or 16, nv.get("byteStride") or 12
+            for i in range(ta["count"]):
+                t = struct.unpack_from("<4f", blob, tb + i * ts)
+                ln = (t[0] * t[0] + t[1] * t[1] + t[2] * t[2]) ** 0.5
+                if abs(ln - 1.0) <= tol:
+                    continue
+                n = struct.unpack_from("<3f", blob, nb + i * ns)
+                # the world axis least aligned with the normal, made perpendicular to it
+                axis = min(range(3), key=lambda k: abs(n[k]))
+                a = [0.0, 0.0, 0.0]
+                a[axis] = 1.0
+                d = a[0] * n[0] + a[1] * n[1] + a[2] * n[2]
+                v = [a[k] - d * n[k] for k in range(3)]
+                m = (v[0] * v[0] + v[1] * v[1] + v[2] * v[2]) ** 0.5 or 1.0
+                struct.pack_into("<4f", blob, tb + i * ts, v[0] / m, v[1] / m, v[2] / m, 1.0)
+                changed += 1
+    return (write_glb(gltf, bytes(blob)) if changed else data), changed
+
+
 def _read_components(gltf: dict, blob: bytes, index: int):
     """Flat list of an accessor's components (handles byteStride and normalised integers)."""
     acc = gltf["accessors"][index]

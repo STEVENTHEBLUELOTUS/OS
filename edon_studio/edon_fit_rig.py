@@ -35,7 +35,7 @@ import numpy as np
 
 if __name__ == "__main__":  # python3 -I does not put the script's own (trusted) folder on sys.path
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from edon_gltf_fix import read_glb, write_glb  # noqa: E402
+from edon_gltf_fix import read_glb, repair_degenerate_tangents, write_glb  # noqa: E402
 
 
 class FitRigError(Exception):
@@ -1064,6 +1064,7 @@ def build(static_glb: bytes, template_glb: bytes, name="EdonFittedRig", smooth=2
     heat: optional .npz from acceptance/blender_heat_weights.py; vertices it leaves unweighted keep
     the template-transfer weights. Two light passes then blend the seams."""
     tpl = tpl or Template(template_glb)
+    static_glb, tangents_repaired = repair_degenerate_tangents(static_glb)   # V9.4: Khronos NON_UNIT
     g, blob, mesh_node, P, F = read_static(static_glb)
     lm = landmarks(P, F, tpl, markers=markers)
     T = targets(tpl, lm)
@@ -1201,7 +1202,7 @@ def build(static_glb: bytes, template_glb: bytes, name="EdonFittedRig", smooth=2
               "weight_source": weight_source, "smooth_iterations": smooth, "heat_unweighted_vertices": heat_unweighted,
               "heat_smooth_iterations": heat_smooth if heat is not None else None,
               "heat_far_influence_vertices": heat_rejected, "arm_weight_removed_far_vertices": arm_far,
-              "rigid_hands": rigid_hands, "top4": top4_mode,
+              "rigid_hands": rigid_hands, "top4": top4_mode, "tangents_repaired": int(tangents_repaired),
               "clips": len(anims), "flags": lm["flags"], "scale_k": float(lm["scale_k"]),
               "height": float(lm["height"]), "crotch_h": float(lm["crotch_h"] - lm["floor"]),
               "nearest_surface_m": {"mean": float(dist.mean()), "p95": float(np.percentile(dist, 95)),
