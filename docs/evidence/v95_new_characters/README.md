@@ -102,3 +102,33 @@ bioluminescent bay, Flamenco Beach, Cueva Ventana, Toro Negro) and 7 highways (P
 PR-53, PR-10, PR-100). Top view, vertex colours, sea plane hidden:
 
 ![map](boriken_map_top.png)
+
+## 7. Delivered: the rigged set the Council listed as missing
+
+The Council V2 package (Codex, 12-10) lists "Ezra V9.3/V9.4 38-GLB extracted set: NOT on disk" and "PACK_08_1
+Dancer rigged delivery: absent" first among missing items. Delivered to Steven on 12-12
+(`delivery_manifest.json` / `.csv`: sha256, triangles, joints, clips, Khronos, screen per file):
+
+- `EDON_V9_5_GAME_BUILDS_4300.zip` (121.6 MB): all 76 characters (38 originals including the PACK_08_1 Dancer =
+  4fe38d21 and the two Codex-pack characters, plus the 38 uploads of 12-12) at 4,300 with the fitted rig and 43
+  clips, textures capped at 512 with NEAREST. Khronos 0 errors, 0 warnings on all 76.
+- Masters at full source resolution (77 files incl. the 68-clip Leo, 3.0 GB) in nine zips under the 400 MiB
+  upload limit (`EDON_V9_5_MASTERS_PART07of07.zip` + `EDON_V9_5_MASTERS_B01..B08of08.zip`), all CRC-tested.
+
+## 8. The Council V2 package, checked
+
+- **Rig-all runtimes** (19 files, vertex-clustering decimation + an older copy of the V9.3 transfer), on our
+  screen (17 samples, every vertex): 174 of 817 clips, Khronos clean. Same characters through Fix #11 + the
+  current rig (`council_rig_all_vs_ours.json`): Dragon Suit 0 vs 43, Dreadlock Black Tee 3 vs 43, Dreadlock Jeans
+  5 vs 43, Leather Jacket Female 29 vs 43, Tech Vest Crocs 0 vs 41, Female Mini Dress 34 vs 43, Female Cargo Pants
+  16 vs 43, Red Shirt Hat Male 0 vs 43, PACK_08_1 Dancer 0 vs 43, Chef NPC 37 vs 43, Boricua Sofía 0 vs 43.
+- **Anatomy-300**: the three GLBs are valid (Khronos 0/0): Leo master r11 300 joints / 43 clips / 5,931 triangles,
+  Leo runtime r11 65 joints / 43 clips / 4,259 triangles (the report's table shows 6,498 for an earlier build),
+  Wicks master r10 300 joints. Our screen on the Leo runtime: 42 of 43 (Fixing_Kneeling). The master uses
+  anatomical names (3 of 65 runtime names shared); the bake map (build_stats.json) is not in the package, so the
+  0.001 mm round-trip claim is not re-verified here.
+- **Construction waves 17-19** (reports read): joint-weighted triangle budget D_extreme (hands and neck x8, head
+  x3; hands about 210 triangles each), the neck height guard (+60% neck triangles), "UV-aware decimator" in the
+  Council's scratch. These are the next fix for big3's paddle hands and UV-seam triangles (section 3). The
+  production suite 8.2.0 Fix #11 matches our port (region decimation with locked seams; no seam-preserving
+  collapse). The Council rule stands: Rockstar material is study-only; names with GTA_SA must change before ship.

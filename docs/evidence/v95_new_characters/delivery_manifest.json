@@ -1,0 +1,2150 @@
+{
+ "delivery": "EDON V9.5 rigged characters (Ezra, Claude Code)",
+ "rig": "fitted UAL65 (65 joints, production template order), 43 clips",
+ "game_4300": "Fix #11 decimation at 4,300 (dense-rule planning + fit driver), fitted rig, textures capped at 512 with NEAREST samplers",
+ "masters": "full source resolution, fitted rig, full textures",
+ "characters": [
+  {
+   "name": "GTA_SA_Leo_Brown_Shirt_3D_20261206",
+   "set": "original (Meshy texture export, 12-03..12-06)",
+   "id": "810b5b0e",
+   "source_file": "Meshy_AI_GTA_SA_Leo_Brown_Shirt_3D_20261206_image-to-3d-texture.fbx",
+   "master": {
+    "file": "GTA_SA_Leo_Brown_Shirt_3D_20261206__orig__FULL_UAL65.glb",
+    "sha256": "2e4383c61c83fff8e88352f0c430fb7bd8338ce9e3c4c3a92a8bce6c8c2aa2fb",
+    "bytes": 70466180,
+    "triangles": 948240,
+    "vertices": 558091,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "38/43"
+   },
+   "game_4300": {
+    "file": "GTA_SA_Leo_Brown_Shirt_3D_20261206__orig__4300_UAL65_tex512.glb",
+    "sha256": "8e0e4367659196a93829f79589d67b1c4bdb603c35476f4228eaff43649acaa3",
+    "bytes": 3754252,
+    "triangles": 4300,
+    "vertices": 6041,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "GTA_SA_Leo_Plaid_Cargo_3D_20261206",
+   "set": "original (Meshy texture export, 12-03..12-06)",
+   "id": "82d42b1e",
+   "source_file": "Meshy_AI_GTA_SA_Leo_Plaid_Cargo_3D_20261206_image-to-3d-texture.fbx",
+   "master": {
+    "file": "GTA_SA_Leo_Plaid_Cargo_3D_20261206__orig__FULL_UAL65.glb",
+    "sha256": "9099170bae6f2b674184144453b29be3a214a4c9c091ee4b5f0bce8b28f06554",
+    "bytes": 45676752,
+    "triangles": 404630,
+    "vertices": 238458,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "39/43"
+   },
+   "game_4300": {
+    "file": "GTA_SA_Leo_Plaid_Cargo_3D_20261206__orig__4300_UAL65_tex512.glb",
+    "sha256": "80611512f1402d5a12ca3d08d5447f1e6b014b741561040362583b4869cfefed",
+    "bytes": 3734420,
+    "triangles": 4232,
+    "vertices": 4842,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "2026_12_04_d910e4",
+   "set": "original (Meshy texture export, 12-03..12-06)",
+   "id": "4689a989",
+   "source_file": "export_Meshy_AI_2026-12-04_d910e4.glb",
+   "master": {
+    "file": "2026_12_04_d910e4__orig__FULL_UAL65.glb",
+    "sha256": "977bb9be88ccc033a3251f7b87ebcddc6ac96a2b59ec6ad0cc343b5a9cd9c69e",
+    "bytes": 47785064,
+    "triangles": 429380,
+    "vertices": 247398,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "31/43"
+   },
+   "game_4300": {
+    "file": "2026_12_04_d910e4__orig__4300_UAL65_tex512.glb",
+    "sha256": "580f761c6d5c876d8da5f96ac3d3de9eedca9ea252d7d0f527198b3db5db8dee",
+    "bytes": 3751448,
+    "triangles": 4300,
+    "vertices": 4627,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "42/43"
+   }
+  },
+  {
+   "name": "2026_12_03_158c8f",
+   "set": "original (Meshy texture export, 12-03..12-06)",
+   "id": "4349400e",
+   "source_file": "export_Meshy_AI_2026-12-03_158c8f.glb",
+   "master": {
+    "file": "2026_12_03_158c8f__orig__FULL_UAL65.glb",
+    "sha256": "0bc191dbb447c5c0aa67d6b32b0a6d97425f057e759a686c7a63ff7e2f9c1deb",
+    "bytes": 65762652,
+    "triangles": 707006,
+    "vertices": 419731,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "40/43"
+   },
+   "game_4300": {
+    "file": "2026_12_03_158c8f__orig__4300_UAL65_tex512.glb",
+    "sha256": "db7b7d77ecf13fe3f3bb93e8c7a4de263c6fc61c9060e3f5d0ff7467733d53a7",
+    "bytes": 3907856,
+    "triangles": 4272,
+    "vertices": 5800,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "2026_12_04_5e87c5",
+   "set": "original (Meshy texture export, 12-03..12-06)",
+   "id": "mf_5e87c5",
+   "source_file": "export_Meshy_AI_2026-12-04_5e87c5.3mf",
+   "master": {
+    "file": "2026_12_04_5e87c5__orig__FULL_UAL65.glb",
+    "sha256": "fabb64a8a0349782cf965c51bcac2643917a7ef6e15783fc4486450cea432644",
+    "bytes": 106812196,
+    "triangles": 725354,
+    "vertices": 2168544,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "33/43"
+   },
+   "game_4300": {
+    "file": "2026_12_04_5e87c5__orig__4300_UAL65_tex512.glb",
+    "sha256": "ec2b2fc553189538ce1df1caea55270a6e9a4af839a36448441fb106bf5138e0",
+    "bytes": 2815468,
+    "triangles": 4300,
+    "vertices": 2690,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "2026_12_04_9b7c07",
+   "set": "original (Meshy texture export, 12-03..12-06)",
+   "id": "mf_9b7c07",
+   "source_file": "export_Meshy_AI_2026-12-04_9b7c07.3mf",
+   "master": {
+    "file": "2026_12_04_9b7c07__orig__FULL_UAL65.glb",
+    "sha256": "d7d5413f4611fb532627d12850ffc0dcaa0dc62672b2396a003dd1b1469ed220",
+    "bytes": 171446576,
+    "triangles": 1174182,
+    "vertices": 3515099,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "37/43"
+   },
+   "game_4300": {
+    "file": "2026_12_04_9b7c07__orig__4300_UAL65_tex512.glb",
+    "sha256": "6d9fd95794419f695646b399d5bd7a45d3f46b6bc81e48e13d56e29e39b86f6b",
+    "bytes": 2828628,
+    "triangles": 4282,
+    "vertices": 2991,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "41/43"
+   }
+  },
+  {
+   "name": "GTA_SA_Shirtless_Tattoo_Wicks_3D_20261206",
+   "set": "original (Meshy texture export, 12-03..12-06)",
+   "id": "46b155c3",
+   "source_file": "Meshy_AI_GTA_SA_Shirtless_Tattoo_Wicks_3D_20261206_image-to-3d-texture.fbx",
+   "master": {
+    "file": "GTA_SA_Shirtless_Tattoo_Wicks_3D_20261206__orig__FULL_UAL65.glb",
+    "sha256": "6cb32305a8e982d8cba3e1cb4a0b86e10447a292706542999a6bd40c16911fad",
+    "bytes": 73461844,
+    "triangles": 850420,
+    "vertices": 510548,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "40/43"
+   },
+   "game_4300": {
+    "file": "GTA_SA_Shirtless_Tattoo_Wicks_3D_20261206__orig__4300_UAL65_tex512.glb",
+    "sha256": "c876e46e36b6eca2ecd793fc11cf0bc2935b6d2ec1febe09a0949c2eee117d54",
+    "bytes": 3898892,
+    "triangles": 4254,
+    "vertices": 6642,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "2026_12_06_4a28d8",
+   "set": "original (Meshy texture export, 12-03..12-06)",
+   "id": "739516bc",
+   "source_file": "export_Meshy_AI_2026-12-06_4a28d8.glb",
+   "master": {
+    "file": "2026_12_06_4a28d8__orig__FULL_UAL65.glb",
+    "sha256": "71e34579725a47f1ceb719ec68ddf0d1eb743bf92c884a48119ef5f4a486ebeb",
+    "bytes": 75896952,
+    "triangles": 904614,
+    "vertices": 547095,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "34/43"
+   },
+   "game_4300": {
+    "file": "2026_12_06_4a28d8__orig__4300_UAL65_tex512.glb",
+    "sha256": "a052a7e9b24345e8e3aa4693b9cb876516b2462d4afa251e22cbbf23988520c4",
+    "bytes": 4050968,
+    "triangles": 4298,
+    "vertices": 7745,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "42/43"
+   }
+  },
+  {
+   "name": "2026_12_06_762cb3",
+   "set": "original (Meshy texture export, 12-03..12-06)",
+   "id": "97741a11",
+   "source_file": "export_Meshy_AI_2026-12-06_762cb3.glb",
+   "master": {
+    "file": "2026_12_06_762cb3__orig__FULL_UAL65.glb",
+    "sha256": "d5a86bb64942f3bc498e037bb35bc9ec4dd06576e61a2c218373454c8aaa45bd",
+    "bytes": 71923880,
+    "triangles": 889004,
+    "vertices": 539956,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "40/43"
+   },
+   "game_4300": {
+    "file": "2026_12_06_762cb3__orig__4300_UAL65_tex512.glb",
+    "sha256": "14ae3efee6cd3ff366630bfc72ca85fcdb75cb6353d69b874dac47d929b70616",
+    "bytes": 3891556,
+    "triangles": 4300,
+    "vertices": 6891,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "GTA_SA_Wicks_Chains_Male_3D_20261206",
+   "set": "original (Meshy texture export, 12-03..12-06)",
+   "id": "563ec8ab",
+   "source_file": "Meshy_AI_GTA_SA_Wicks_Chains_Male_3D_20261206_image-to-3d-texture.fbx",
+   "master": {
+    "file": "GTA_SA_Wicks_Chains_Male_3D_20261206__orig__FULL_UAL65.glb",
+    "sha256": "ec043d0ae6eeb1cda35c1ddd8681ceedff64e769959814eef10e12e358b75665",
+    "bytes": 61756768,
+    "triangles": 622618,
+    "vertices": 373085,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "40/43"
+   },
+   "game_4300": {
+    "file": "GTA_SA_Wicks_Chains_Male_3D_20261206__orig__4300_UAL65_tex512.glb",
+    "sha256": "6a25218a149be1d2226918e4b5083d59803f87ede011f08cee86914b6f5e749d",
+    "bytes": 3829312,
+    "triangles": 4291,
+    "vertices": 6075,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "GTA_SA_Boricua_Male_Dancer_3D_20261204",
+   "set": "original (Meshy texture export, 12-03..12-06)",
+   "id": "4fe38d21",
+   "source_file": "Meshy_AI_GTA_SA_Boricua_Male_Dancer_3D_20261204_image-to-3d-texture.fbx",
+   "master": {
+    "file": "GTA_SA_Boricua_Male_Dancer_3D_20261204__orig__FULL_UAL65.glb",
+    "sha256": "743d45ca657b1064c829bc23d0d7bdd3d8d3d179c6f3ee9a6cad48d08dadce8c",
+    "bytes": 53857936,
+    "triangles": 499938,
+    "vertices": 297105,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "40/43"
+   },
+   "game_4300": {
+    "file": "GTA_SA_Boricua_Male_Dancer_3D_20261204__orig__4300_UAL65_tex512.glb",
+    "sha256": "5b05b234b1ee15b7c8a4c036615428f5dec708120835470a4bb64c34a934b2dc",
+    "bytes": 3727884,
+    "triangles": 4214,
+    "vertices": 5076,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "GTA_SA_Elderly_Female_3D_20261204",
+   "set": "original (Meshy texture export, 12-03..12-06)",
+   "id": "e5a9ce0d",
+   "source_file": "Meshy_AI_GTA_SA_Elderly_Female_3D_20261204_image-to-3d-texture.fbx",
+   "master": {
+    "file": "GTA_SA_Elderly_Female_3D_20261204__orig__FULL_UAL65.glb",
+    "sha256": "1adf62c633f9964cbd1354e4288550bad17b9a110373d1db39ccd0bcdc44c017",
+    "bytes": 54140204,
+    "triangles": 424786,
+    "vertices": 256279,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "40/43"
+   },
+   "game_4300": {
+    "file": "GTA_SA_Elderly_Female_3D_20261204__orig__4300_UAL65_tex512.glb",
+    "sha256": "ba0abf1eaa6f1eb67746b43473cc2f1ecdf20a2dd427e24724f3827674e93187",
+    "bytes": 3837780,
+    "triangles": 4220,
+    "vertices": 4809,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "GTA_SA_Female_Beige_Mini_Dress_3D_20261206",
+   "set": "original (Meshy texture export, 12-03..12-06)",
+   "id": "d1994f43",
+   "source_file": "Meshy_AI_GTA_SA_Female_Beige_Mini_Dress_3D_20261206_image-to-3d-texture.fbx",
+   "master": {
+    "file": "GTA_SA_Female_Beige_Mini_Dress_3D_20261206__orig__FULL_UAL65.glb",
+    "sha256": "913d31248e3329f9cdb2d706b638ee00a8b810f932d595de9fdbf20256ae136c",
+    "bytes": 72014916,
+    "triangles": 765276,
+    "vertices": 459757,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "40/43"
+   },
+   "game_4300": {
+    "file": "GTA_SA_Female_Beige_Mini_Dress_3D_20261206__orig__4300_UAL65_tex512.glb",
+    "sha256": "8bb018b98f2a20ed3838c51eb1f5f8d1219f602d2dd4b61c407238920aca2b67",
+    "bytes": 3938716,
+    "triangles": 4222,
+    "vertices": 6991,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "GTA_SA_Red_Shirt_Hat_Male_3D_20261206",
+   "set": "original (Meshy texture export, 12-03..12-06)",
+   "id": "437b28fe",
+   "source_file": "Meshy_AI_GTA_SA_Red_Shirt_Hat_Male_3D_20261206_image-to-3d-texture.fbx",
+   "master": {
+    "file": "GTA_SA_Red_Shirt_Hat_Male_3D_20261206__orig__FULL_UAL65.glb",
+    "sha256": "d2b79e9f9e1359b228678c47e7d439f3578ff70f3cbd685f235cb23ac6e96867",
+    "bytes": 55280080,
+    "triangles": 551790,
+    "vertices": 334902,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "40/43"
+   },
+   "game_4300": {
+    "file": "GTA_SA_Red_Shirt_Hat_Male_3D_20261206__orig__4300_UAL65_tex512.glb",
+    "sha256": "ab9325d98eb6a2459e1df43b8d9d91453fb3af16e978dc0bc834905d2d173bf5",
+    "bytes": 3808840,
+    "triangles": 4276,
+    "vertices": 6098,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "GTA_SA_Elderly_Man_Guayabera_3D_20261204",
+   "set": "original (Meshy texture export, 12-03..12-06)",
+   "id": "909f751f",
+   "source_file": "Meshy_AI_GTA_SA_Elderly_Man_Guayabera_3D_20261204_image-to-3d-texture.fbx",
+   "master": {
+    "file": "GTA_SA_Elderly_Man_Guayabera_3D_20261204__orig__FULL_UAL65.glb",
+    "sha256": "4e02424d6c0f041d9c3d76e1c2760e80e55b4b8a8da364b9d5101e65ceee8d62",
+    "bytes": 44049992,
+    "triangles": 325154,
+    "vertices": 191471,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "38/43"
+   },
+   "game_4300": {
+    "file": "GTA_SA_Elderly_Man_Guayabera_3D_20261204__orig__4300_UAL65_tex512.glb",
+    "sha256": "d9129f12015aa8d94a016c2388de894a44c92fb3b2942cb048da4c8d9c897676",
+    "bytes": 3669156,
+    "triangles": 4280,
+    "vertices": 4475,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "GTA_SA_Female_Bandeau_Flares_3D_20261206",
+   "set": "original (Meshy texture export, 12-03..12-06)",
+   "id": "863e5b59",
+   "source_file": "Meshy_AI_GTA_SA_Female_Bandeau_Flares_3D_20261206_image-to-3d-texture.fbx",
+   "master": {
+    "file": "GTA_SA_Female_Bandeau_Flares_3D_20261206__orig__FULL_UAL65.glb",
+    "sha256": "5372e7841aa2fb5d4cc3d1d3fd267c6bb5cf9f9091e48600c3073e3e40444c41",
+    "bytes": 57196972,
+    "triangles": 628756,
+    "vertices": 381574,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "39/43"
+   },
+   "game_4300": {
+    "file": "GTA_SA_Female_Bandeau_Flares_3D_20261206__orig__4300_UAL65_tex512.glb",
+    "sha256": "311ba95b10b9db6b9ae2d18a992bfca8ead1c5cf439ba54a1f7dc81665701839",
+    "bytes": 3725324,
+    "triangles": 4298,
+    "vertices": 5430,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "GTA_SA_White_Tee_Grey_Sweats_3D_20261206",
+   "set": "original (Meshy texture export, 12-03..12-06)",
+   "id": "2a1240f5",
+   "source_file": "Meshy_AI_GTA_SA_White_Tee_Grey_Sweats_3D_20261206_image-to-3d-texture.fbx",
+   "master": {
+    "file": "GTA_SA_White_Tee_Grey_Sweats_3D_20261206__orig__FULL_UAL65.glb",
+    "sha256": "da1f1caf16df9ff28514f5017f8e9a836b16686035b66a4261c404c71eaa53aa",
+    "bytes": 43938624,
+    "triangles": 322004,
+    "vertices": 188790,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "40/43"
+   },
+   "game_4300": {
+    "file": "GTA_SA_White_Tee_Grey_Sweats_3D_20261206__orig__4300_UAL65_tex512.glb",
+    "sha256": "3c9fca53554dc4424f8ba81aed25b03d4d13f1eb67bfa593eeb6024d7427842e",
+    "bytes": 3728524,
+    "triangles": 4216,
+    "vertices": 5062,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "GTA_SA_PR_Baseball_Blue_Male_3D_20261206",
+   "set": "original (Meshy texture export, 12-03..12-06)",
+   "id": "1e197bb8",
+   "source_file": "Meshy_AI_GTA_SA_PR_Baseball_Blue_Male_3D_20261206_image-to-3d-texture.fbx",
+   "master": {
+    "file": "GTA_SA_PR_Baseball_Blue_Male_3D_20261206__orig__FULL_UAL65.glb",
+    "sha256": "5348500047d7e66b3e5e31b700101102e4c6967634b1ad6a7c130bade183f54f",
+    "bytes": 57186940,
+    "triangles": 682744,
+    "vertices": 409303,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "40/43"
+   },
+   "game_4300": {
+    "file": "GTA_SA_PR_Baseball_Blue_Male_3D_20261206__orig__4300_UAL65_tex512.glb",
+    "sha256": "bf53b91c1772a0e50f9e9ee9c6996693f20b62d60ebc4f409cda565548a656bf",
+    "bytes": 3660876,
+    "triangles": 4300,
+    "vertices": 5494,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "GTA_SA_Blue_Outfit_Male_3D_20261206",
+   "set": "original (Meshy texture export, 12-03..12-06)",
+   "id": "0a646a6c",
+   "source_file": "Meshy_AI_GTA_SA_Blue_Outfit_Male_3D_20261206_image-to-3d-texture.fbx",
+   "master": {
+    "file": "GTA_SA_Blue_Outfit_Male_3D_20261206__orig__FULL_UAL65.glb",
+    "sha256": "2baabfa636dba454c1be4e6992b15486ce1bbe03d91db472db9d26dbbcb45f6b",
+    "bytes": 39259064,
+    "triangles": 234904,
+    "vertices": 138353,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "40/43"
+   },
+   "game_4300": {
+    "file": "GTA_SA_Blue_Outfit_Male_3D_20261206__orig__4300_UAL65_tex512.glb",
+    "sha256": "239ac9b145ebc68265eede73573592e2eb4411a70d5e0a27d18f563543be5902",
+    "bytes": 3556576,
+    "triangles": 4216,
+    "vertices": 3958,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "35/43"
+   }
+  },
+  {
+   "name": "GTA_SA_Boricua_Jeans_Male_3D_20261206",
+   "set": "original (Meshy texture export, 12-03..12-06)",
+   "id": "35ef6652",
+   "source_file": "Meshy_AI_GTA_SA_Boricua_Jeans_Male_3D_20261206_image-to-3d-texture.fbx",
+   "master": {
+    "file": "GTA_SA_Boricua_Jeans_Male_3D_20261206__orig__FULL_UAL65.glb",
+    "sha256": "00eb2a3729631432e7e6f5ddd3d8ec121b85d8084b6b01b9dec9f49269475e0b",
+    "bytes": 43776520,
+    "triangles": 322872,
+    "vertices": 191671,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "40/43"
+   },
+   "game_4300": {
+    "file": "GTA_SA_Boricua_Jeans_Male_3D_20261206__orig__4300_UAL65_tex512.glb",
+    "sha256": "5a3e6e6a96cdbcb9af2b19b19689ebb445b7a846f4411747e5c7b20c248b55b3",
+    "bytes": 3706480,
+    "triangles": 4238,
+    "vertices": 4635,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "GTA_SA_Brown_Tracksuit_Wicks_3D_20261206",
+   "set": "original (Meshy texture export, 12-03..12-06)",
+   "id": "10a2a406",
+   "source_file": "Meshy_AI_GTA_SA_Brown_Tracksuit_Wicks_3D_20261206_image-to-3d-texture.fbx",
+   "master": {
+    "file": "GTA_SA_Brown_Tracksuit_Wicks_3D_20261206__orig__FULL_UAL65.glb",
+    "sha256": "f1e1c2907668f94aa5abb07fdd698c44a6e8b94b64da80a6443f5c6653efbab6",
+    "bytes": 89491828,
+    "triangles": 1272992,
+    "vertices": 747594,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "40/43"
+   },
+   "game_4300": {
+    "file": "GTA_SA_Brown_Tracksuit_Wicks_3D_20261206__orig__4300_UAL65_tex512.glb",
+    "sha256": "64bd38e7277d2c76afce7ee06658625ca6be203b7207a5a18c986e17047580e1",
+    "bytes": 3918876,
+    "triangles": 4258,
+    "vertices": 7063,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "42/43"
+   }
+  },
+  {
+   "name": "Crop_Tank_Cargo_Female_LowPoly_Meshy_AI_2026_12_04_b6a268",
+   "set": "original (Meshy texture export, 12-03..12-06)",
+   "id": "85985cd4",
+   "source_file": "Crop Tank Cargo Female LowPoly_Meshy_AI_2026-12-04_b6a268.glb",
+   "master": {
+    "file": "Crop_Tank_Cargo_Female_LowPoly_Meshy_AI_2026_12_04_b6a268__orig__FULL_UAL65.glb",
+    "sha256": "a2b5f378a53775b9daa6be7756bd4047103b600ca138ed9f3489caf300a6f0d5",
+    "bytes": 5998268,
+    "triangles": 13534,
+    "vertices": 9589,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "39/43"
+   },
+   "game_4300": {
+    "file": "Crop_Tank_Cargo_Female_LowPoly_Meshy_AI_2026_12_04_b6a268__orig__4300_UAL65_tex512.glb",
+    "sha256": "3f2394e946a561581f369a4cba04c9caf79074c3936b6fcc7f76664dc9b3bd2f",
+    "bytes": 3173272,
+    "triangles": 4210,
+    "vertices": 4024,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "Dragon_Suit_Male_LowPoly_20261204",
+   "set": "original (Meshy texture export, 12-03..12-06)",
+   "id": "2852fefd",
+   "source_file": "Meshy_AI_Dragon_Suit_Male_LowPoly_20261204_texture.obj",
+   "master": {
+    "file": "Dragon_Suit_Male_LowPoly_20261204__orig__FULL_UAL65.glb",
+    "sha256": "8c9cfcfa710e2246beed9909695b12366f90c280aa50e9b15f730e0fe1981c55",
+    "bytes": 4491672,
+    "triangles": 14688,
+    "vertices": 10440,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "40/43"
+   },
+   "game_4300": {
+    "file": "Dragon_Suit_Male_LowPoly_20261204__orig__4300_UAL65_tex512.glb",
+    "sha256": "94e1b21cffecc64b9659746820e34a79b2ef2e612a391db08a09960054a30ff7",
+    "bytes": 3023420,
+    "triangles": 4212,
+    "vertices": 4073,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "Dreadlock_Male_Black_Tee_LowPoly_20261204",
+   "set": "original (Meshy texture export, 12-03..12-06)",
+   "id": "7a6a2903",
+   "source_file": "Meshy_AI_Dreadlock_Male_Black_Tee_LowPoly_20261204_texture.obj",
+   "master": {
+    "file": "Dreadlock_Male_Black_Tee_LowPoly_20261204__orig__FULL_UAL65.glb",
+    "sha256": "93a28a2dd47b4ff2c472436ca5d2671ca23fcf718bf45805502968e2484b23b5",
+    "bytes": 6276144,
+    "triangles": 14868,
+    "vertices": 11646,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "40/43"
+   },
+   "game_4300": {
+    "file": "Dreadlock_Male_Black_Tee_LowPoly_20261204__orig__4300_UAL65_tex512.glb",
+    "sha256": "9b48ca7d191a958a0dc18127b14bb8de9e9345a4c618dcfd11e447f68dae183b",
+    "bytes": 3216512,
+    "triangles": 4284,
+    "vertices": 4698,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "Dreadlock_Male_Jeans_LowPoly_20261204",
+   "set": "original (Meshy texture export, 12-03..12-06)",
+   "id": "1443b1db",
+   "source_file": "Meshy_AI_Dreadlock_Male_Jeans_LowPoly_20261204_texture.obj",
+   "master": {
+    "file": "Dreadlock_Male_Jeans_LowPoly_20261204__orig__FULL_UAL65.glb",
+    "sha256": "6ef1553c4b4ea3d5f03b4cab1bd4550413f97377049949f5e032e12e4e905244",
+    "bytes": 7222952,
+    "triangles": 13710,
+    "vertices": 11644,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "40/43"
+   },
+   "game_4300": {
+    "file": "Dreadlock_Male_Jeans_LowPoly_20261204__orig__4300_UAL65_tex512.glb",
+    "sha256": "a04aaf45c8764c285a8085a0096945469644bc277b89d86604637d94c7b51ba0",
+    "bytes": 3404824,
+    "triangles": 4286,
+    "vertices": 6739,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "Leather_Jacket_Female_LowPoly_20261204",
+   "set": "original (Meshy texture export, 12-03..12-06)",
+   "id": "0f91004e",
+   "source_file": "Meshy_AI_Leather_Jacket_Female_LowPoly_20261204_texture.obj",
+   "master": {
+    "file": "Leather_Jacket_Female_LowPoly_20261204__orig__FULL_UAL65.glb",
+    "sha256": "e11012a38b5d5cfde07ba34ee24a0ef649088624abd2ea2db288270fc312d674",
+    "bytes": 7631968,
+    "triangles": 15668,
+    "vertices": 12820,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "39/43"
+   },
+   "game_4300": {
+    "file": "Leather_Jacket_Female_LowPoly_20261204__orig__4300_UAL65_tex512.glb",
+    "sha256": "5cfd8bace3b15aa9c71fe6efe513e11288f31c75719551bea74e98d26e48f738",
+    "bytes": 3384852,
+    "triangles": 4299,
+    "vertices": 6074,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "Patterned_Poncho_Male_LowPoly_20261204",
+   "set": "original (Meshy texture export, 12-03..12-06)",
+   "id": "8abe461a",
+   "source_file": "Meshy_AI_Patterned_Poncho_Male_LowPoly_20261204_texture.obj",
+   "master": {
+    "file": "Patterned_Poncho_Male_LowPoly_20261204__orig__FULL_UAL65.glb",
+    "sha256": "dbfac1880d9af4c6e71ffd36da1d344a7ca841b2ed87774d33b276dab41a1546",
+    "bytes": 6899124,
+    "triangles": 13834,
+    "vertices": 9518,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "9/43"
+   },
+   "game_4300": {
+    "file": "Patterned_Poncho_Male_LowPoly_20261204__orig__4300_UAL65_tex512.glb",
+    "sha256": "1447a1c22554f29f1e7ce55a82c7db68686ff9bf0520e10a19ced4d830f58a43",
+    "bytes": 3239724,
+    "triangles": 4231,
+    "vertices": 3992,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "22/43"
+   }
+  },
+  {
+   "name": "Spiked_Hair_Male_Cargo_LowPoly_20261204",
+   "set": "original (Meshy texture export, 12-03..12-06)",
+   "id": "51142062",
+   "source_file": "Meshy_AI_Spiked_Hair_Male_Cargo_LowPoly_20261204_texture.obj",
+   "master": {
+    "file": "Spiked_Hair_Male_Cargo_LowPoly_20261204__orig__FULL_UAL65.glb",
+    "sha256": "92b94f5c4fc464adddbc45a15959fc779a9ebbaa31ca9e5f131b128cf438b36d",
+    "bytes": 6624220,
+    "triangles": 14206,
+    "vertices": 11020,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "40/43"
+   },
+   "game_4300": {
+    "file": "Spiked_Hair_Male_Cargo_LowPoly_20261204__orig__4300_UAL65_tex512.glb",
+    "sha256": "2443c2163c68be800d70ba2ce17f285b0c08948c53a167ae02cdffd6ade4355c",
+    "bytes": 3184880,
+    "triangles": 4241,
+    "vertices": 4328,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "Black_Tee_Cargo_Boots_Male_LowPoly_20261204",
+   "set": "original (Meshy texture export, 12-03..12-06)",
+   "id": "434d8f07",
+   "source_file": "Meshy_AI_Black_Tee_Cargo_Boots_Male_LowPoly_20261204_texture.fbx",
+   "master": {
+    "file": "Black_Tee_Cargo_Boots_Male_LowPoly_20261204__orig__FULL_UAL65.glb",
+    "sha256": "34c0c94e1809de991665b80d86d344af9d86271bc96ca300793ff013ed05b073",
+    "bytes": 6404500,
+    "triangles": 13518,
+    "vertices": 9427,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "40/43"
+   },
+   "game_4300": {
+    "file": "Black_Tee_Cargo_Boots_Male_LowPoly_20261204__orig__4300_UAL65_tex512.glb",
+    "sha256": "db92f3a0651e2c6fe5e27361ed29b9155f162877191b6a08742e7171b2933071",
+    "bytes": 3123380,
+    "triangles": 4233,
+    "vertices": 3681,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "Teal_Jacket_Female_LowPoly_20261204",
+   "set": "original (Meshy texture export, 12-03..12-06)",
+   "id": "906200e5",
+   "source_file": "Meshy_AI_Teal_Jacket_Female_LowPoly_20261204_texture.fbx",
+   "master": {
+    "file": "Teal_Jacket_Female_LowPoly_20261204__orig__FULL_UAL65.glb",
+    "sha256": "65eaf0da2fcc98fe049fa753074401047bd47f43a513046710e54bfcbbe348bd",
+    "bytes": 7226928,
+    "triangles": 13093,
+    "vertices": 10118,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "40/43"
+   },
+   "game_4300": {
+    "file": "Teal_Jacket_Female_LowPoly_20261204__orig__4300_UAL65_tex512.glb",
+    "sha256": "4c70073b9bc9165cd0229cca2c2bebd065d384d171b681f8eb5f4f4fa9266981",
+    "bytes": 3869756,
+    "triangles": 4299,
+    "vertices": 4711,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "39/43"
+   }
+  },
+  {
+   "name": "Teal_Shirt_Male_LowPoly_20261204",
+   "set": "original (Meshy texture export, 12-03..12-06)",
+   "id": "cffb1a87",
+   "source_file": "Meshy_AI_Teal_Shirt_Male_LowPoly_20261204_texture.fbx",
+   "master": {
+    "file": "Teal_Shirt_Male_LowPoly_20261204__orig__FULL_UAL65.glb",
+    "sha256": "78c980d1ac2d7753705ce9e004120894270fe5439a5c4c014fdedfbe796fbe71",
+    "bytes": 7401736,
+    "triangles": 15010,
+    "vertices": 10149,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "40/43"
+   },
+   "game_4300": {
+    "file": "Teal_Shirt_Male_LowPoly_20261204__orig__4300_UAL65_tex512.glb",
+    "sha256": "0e9e324d183f9ff8fcbd8e667df21a09ec3d0d4aed34a30d1150f86c9f0ebe44",
+    "bytes": 3812168,
+    "triangles": 4230,
+    "vertices": 3670,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "White_Tee_Male_Jeans_LowPoly_20261204",
+   "set": "original (Meshy texture export, 12-03..12-06)",
+   "id": "00ede9e9",
+   "source_file": "Meshy_AI_White_Tee_Male_Jeans_LowPoly_20261204_texture.fbx",
+   "master": {
+    "file": "White_Tee_Male_Jeans_LowPoly_20261204__orig__FULL_UAL65.glb",
+    "sha256": "cf3638fe0f38188d22ae794502cb8571239224509366da50dc17ba307d1cec03",
+    "bytes": 6268524,
+    "triangles": 13626,
+    "vertices": 9321,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "40/43"
+   },
+   "game_4300": {
+    "file": "White_Tee_Male_Jeans_LowPoly_20261204__orig__4300_UAL65_tex512.glb",
+    "sha256": "87f412c2ca9c130b1f2fdf1fca0e97af99a4c792ddb99b1824f99361a6ccfc9c",
+    "bytes": 3182800,
+    "triangles": 4256,
+    "vertices": 3654,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "GTA_SA_Chef_NPC_3D_20261204",
+   "set": "original (Meshy texture export, 12-03..12-06)",
+   "id": "4ef0512c",
+   "source_file": "Meshy_AI_GTA_SA_Chef_NPC_3D_20261204_image-to-3d-texture.obj",
+   "master": {
+    "file": "GTA_SA_Chef_NPC_3D_20261204__orig__FULL_UAL65.glb",
+    "sha256": "3e47b9ec19f46f97d5605c887191571cc799b0ee7c86f3fb3f7aa3354073940b",
+    "bytes": 60556404,
+    "triangles": 936228,
+    "vertices": 561931,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "40/43"
+   },
+   "game_4300": {
+    "file": "GTA_SA_Chef_NPC_3D_20261204__orig__4300_UAL65_tex512.glb",
+    "sha256": "7dc6714ff3b5523929c12703be65fa8b0c5e6badfc661374fd309d98cc07bce0",
+    "bytes": 3393696,
+    "triangles": 4300,
+    "vertices": 6184,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "GTA_SA_Female_Floral_Blouse_3D_20261204",
+   "set": "original (Meshy texture export, 12-03..12-06)",
+   "id": "0e946acf",
+   "source_file": "Meshy_AI_GTA_SA_Female_Floral_Blouse_3D_20261204_image-to-3d-texture.obj",
+   "master": {
+    "file": "GTA_SA_Female_Floral_Blouse_3D_20261204__orig__FULL_UAL65.glb",
+    "sha256": "517fe1071af25913e5a0e5114a8a212eb929f55554cd0dcb69d05fb1cf1fe521",
+    "bytes": 62248188,
+    "triangles": 707820,
+    "vertices": 431538,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "40/43"
+   },
+   "game_4300": {
+    "file": "GTA_SA_Female_Floral_Blouse_3D_20261204__orig__4300_UAL65_tex512.glb",
+    "sha256": "3d080e1450334b5ff3e820ae216f31f851e92b863b6d6716a99632d3ed583343",
+    "bytes": 3529908,
+    "triangles": 4234,
+    "vertices": 7738,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "ps2_gta_wick_locs_character_20261204",
+   "set": "original (Meshy texture export, 12-03..12-06)",
+   "id": "9acb89cd",
+   "source_file": "Meshy_AI_ps2_gta_wick_locs_character_20261204_texture.fbx",
+   "master": {
+    "file": "ps2_gta_wick_locs_character_20261204__orig__FULL_UAL65.glb",
+    "sha256": "08318ac22ab10dfe7d75739e371e218bb8e3482ae3a61ee1aa872653bfd6e2e6",
+    "bytes": 46407824,
+    "triangles": 983826,
+    "vertices": 536985,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "39/43"
+   },
+   "game_4300": {
+    "file": "ps2_gta_wick_locs_character_20261204__orig__4300_UAL65_tex512.glb",
+    "sha256": "77ced2ab63c4b37ee7f298bf946f09998ea633c796f7750590e3719667aa7018",
+    "bytes": 3352288,
+    "triangles": 4296,
+    "vertices": 4723,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "GTA_SA_Boricua_Sofia_3D_20261204",
+   "set": "original (Meshy texture export, 12-03..12-06)",
+   "id": "6d900c15",
+   "source_file": "Meshy_AI_GTA_SA_Boricua_Sofia_3D_20261204_image-to-3d-texture.obj",
+   "master": {
+    "file": "GTA_SA_Boricua_Sofia_3D_20261204__orig__FULL_UAL65.glb",
+    "sha256": "f79e321eed2a3d1abbb4fe82a364ef3d63bcbd1ba1f1072a9dffd8c67186532d",
+    "bytes": 59948876,
+    "triangles": 772966,
+    "vertices": 452145,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "40/43"
+   },
+   "game_4300": {
+    "file": "GTA_SA_Boricua_Sofia_3D_20261204__orig__4300_UAL65_tex512.glb",
+    "sha256": "69773d6c7d1f38b88b8abf26c734eeb990ca39056cb4e6f6a3e64e8915dc8403",
+    "bytes": 3448584,
+    "triangles": 4240,
+    "vertices": 5872,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "Hoodie_Crossbody_Male_from_Codex_pack",
+   "set": "original (Meshy texture export, 12-03..12-06)",
+   "id": "1fab24",
+   "source_file": "Codex pack (inv1fab24)",
+   "master": {
+    "file": "Hoodie_Crossbody_Male_from_Codex_pack__orig__FULL_UAL65.glb",
+    "sha256": "c81e7c564d82127028e1b380a3a287b04f522e8f7db685f0656e14a263082c89",
+    "bytes": 72897796,
+    "triangles": 975722,
+    "vertices": 579626,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "36/43"
+   },
+   "game_4300": {
+    "file": "Hoodie_Crossbody_Male_from_Codex_pack__orig__4300_UAL65_tex512.glb",
+    "sha256": "37738c6600ce72f6327b501705bcf39fa4dbf58d4d0125a06c7016bb59f43e20",
+    "bytes": 3867120,
+    "triangles": 4240,
+    "vertices": 6844,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "36/43"
+   }
+  },
+  {
+   "name": "Tuxedo_Male_from_Codex_pack",
+   "set": "original (Meshy texture export, 12-03..12-06)",
+   "id": "8d1926",
+   "source_file": "Codex pack (inv8d1926)",
+   "master": {
+    "file": "Tuxedo_Male_from_Codex_pack__orig__FULL_UAL65.glb",
+    "sha256": "2b85520a321a560813a1520250d80b598a9141e9be7a96d91784368e94cde4b9",
+    "bytes": 47881276,
+    "triangles": 476666,
+    "vertices": 289472,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "40/43"
+   },
+   "game_4300": {
+    "file": "Tuxedo_Male_from_Codex_pack__orig__4300_UAL65_tex512.glb",
+    "sha256": "902ec8e935c0507790df358b712801aa1c43f803d771b1dc28ccde30e3ae0a77",
+    "bytes": 3697692,
+    "triangles": 4298,
+    "vertices": 6268,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "Black_Tee_Cargo_Boots_Male",
+   "set": "12-12 upload (Meshy animated Mixamo export, 12-06..12-11)",
+   "id": "Black_Tee_Cargo_Boots_Male",
+   "source_file": "new1212/Black_Tee_Cargo_Boots_Male/char.fbx",
+   "master": {
+    "file": "Black_Tee_Cargo_Boots_Male__1212__FULL_UAL65.glb",
+    "sha256": "123fe7664262cb796a4de5e2e9a8ea11aad05cc9dc7d3e58e66aad31ba08705b",
+    "bytes": 6405400,
+    "triangles": 13518,
+    "vertices": 9427,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "43/43"
+   },
+   "game_4300": {
+    "file": "Black_Tee_Cargo_Boots_Male__1212__4300_UAL65_tex512.glb",
+    "sha256": "b8d3ab0a7ca349ef3d0b77abd76988d50c3cb4f412bc495dc4cbaf4ffc997662",
+    "bytes": 3123428,
+    "triangles": 4233,
+    "vertices": 3681,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "Crop_Tank_Cargo_Female",
+   "set": "12-12 upload (Meshy animated Mixamo export, 12-06..12-11)",
+   "id": "Crop_Tank_Cargo_Female",
+   "source_file": "new1212/Crop_Tank_Cargo_Female/char.fbx",
+   "master": {
+    "file": "Crop_Tank_Cargo_Female__1212__FULL_UAL65.glb",
+    "sha256": "763b94d84aaabd90d40b450514702e4f17b2decc7bbeb3631182d962cf8f5c1f",
+    "bytes": 5999168,
+    "triangles": 13534,
+    "vertices": 9589,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "42/43"
+   },
+   "game_4300": {
+    "file": "Crop_Tank_Cargo_Female__1212__4300_UAL65_tex512.glb",
+    "sha256": "f02a2d6958e824f5a46ea43358ef56222270ffaa90268633b08dc4986864e6c3",
+    "bytes": 3173248,
+    "triangles": 4210,
+    "vertices": 4023,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "Dragon_Suit_Male",
+   "set": "12-12 upload (Meshy animated Mixamo export, 12-06..12-11)",
+   "id": "Dragon_Suit_Male",
+   "source_file": "new1212/Dragon_Suit_Male/char.fbx",
+   "master": {
+    "file": "Dragon_Suit_Male__1212__FULL_UAL65.glb",
+    "sha256": "06758763354690cd127f6660732002d07a243bfb8ecbe6c0dd8c4409a2de07c0",
+    "bytes": 4491652,
+    "triangles": 14688,
+    "vertices": 10441,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "43/43"
+   },
+   "game_4300": {
+    "file": "Dragon_Suit_Male__1212__4300_UAL65_tex512.glb",
+    "sha256": "c6c412975f7e24357f4f1c7da005bf762b46624c27afcde076d92f32e10e9daa",
+    "bytes": 3023268,
+    "triangles": 4212,
+    "vertices": 4071,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "Dreadlock_Male_Black_Tee",
+   "set": "12-12 upload (Meshy animated Mixamo export, 12-06..12-11)",
+   "id": "Dreadlock_Male_Black_Tee",
+   "source_file": "new1212/Dreadlock_Male_Black_Tee/char.fbx",
+   "master": {
+    "file": "Dreadlock_Male_Black_Tee__1212__FULL_UAL65.glb",
+    "sha256": "98c462c41ba770d71763563e70f4fdc66e2daa8ba9e0eab20096bf021d437d97",
+    "bytes": 6275788,
+    "triangles": 14869,
+    "vertices": 11641,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "43/43"
+   },
+   "game_4300": {
+    "file": "Dreadlock_Male_Black_Tee__1212__4300_UAL65_tex512.glb",
+    "sha256": "f1afa8f29563a15ba559e5b404cc55c240549edcf64e8741afcdb0270f9c0d8a",
+    "bytes": 3216432,
+    "triangles": 4284,
+    "vertices": 4698,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "Leather_Jacket_Female",
+   "set": "12-12 upload (Meshy animated Mixamo export, 12-06..12-11)",
+   "id": "Leather_Jacket_Female",
+   "source_file": "new1212/Leather_Jacket_Female/char.fbx",
+   "master": {
+    "file": "Leather_Jacket_Female__1212__FULL_UAL65.glb",
+    "sha256": "df41cf158db1396481bdc5f199e24e78d94fc86378d56b55a4c375b1333bd0e1",
+    "bytes": 7631920,
+    "triangles": 15669,
+    "vertices": 12821,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "42/43"
+   },
+   "game_4300": {
+    "file": "Leather_Jacket_Female__1212__4300_UAL65_tex512.glb",
+    "sha256": "94e23d940a2621789499ff47d0df52f00333b35a00c26075e05948c86b613ced",
+    "bytes": 3384684,
+    "triangles": 4297,
+    "vertices": 6073,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "White_Tee_Male_Jeans",
+   "set": "12-12 upload (Meshy animated Mixamo export, 12-06..12-11)",
+   "id": "White_Tee_Male_Jeans",
+   "source_file": "new1212/White_Tee_Male_Jeans/char.fbx",
+   "master": {
+    "file": "White_Tee_Male_Jeans__1212__FULL_UAL65.glb",
+    "sha256": "5fafa7477aeb0f86b854cc08f753cd41c9a4072105ea2e058fb6117653384db7",
+    "bytes": 6269404,
+    "triangles": 13626,
+    "vertices": 9321,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "43/43"
+   },
+   "game_4300": {
+    "file": "White_Tee_Male_Jeans__1212__4300_UAL65_tex512.glb",
+    "sha256": "2a9b4f6a7e56300fd948ec2d2c2891ee6fdd475e79e6805fcc79f3501189c195",
+    "bytes": 3182736,
+    "triangles": 4256,
+    "vertices": 3653,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "big5",
+   "set": "12-12 upload (Meshy animated Mixamo export, 12-06..12-11)",
+   "id": "big5",
+   "source_file": "new1212/big5/char.fbx",
+   "master": {
+    "file": "big5__1212__FULL_UAL65.glb",
+    "sha256": "445d2b75a56d3da3a226466cef510af120d3a1460d6eef0519c987f77cf338a4",
+    "bytes": 46882080,
+    "triangles": 100000,
+    "vertices": 71290,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "43/43"
+   },
+   "game_4300": {
+    "file": "big5__1212__4300_UAL65_tex512.glb",
+    "sha256": "a83c93cb14d7e19162a288fbf1c6750150b43f1b95b25cbfc61345e9c9e237af",
+    "bytes": 4014788,
+    "triangles": 4242,
+    "vertices": 5841,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "big6",
+   "set": "12-12 upload (Meshy animated Mixamo export, 12-06..12-11)",
+   "id": "big6",
+   "source_file": "new1212/big6/char.fbx",
+   "master": {
+    "file": "big6__1212__FULL_UAL65.glb",
+    "sha256": "a7451e05b6f2ba9007bbd4b763c8990e395731148e0c404b76a27525d4d2edc3",
+    "bytes": 48936656,
+    "triangles": 102061,
+    "vertices": 89059,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "42/43"
+   },
+   "game_4300": {
+    "file": "big6__1212__4300_UAL65_tex512.glb",
+    "sha256": "93c624118c04cf6a1a972e180884b42720dac61cbf652bfa8cb2bb1b8d2fd0e5",
+    "bytes": 4099604,
+    "triangles": 4213,
+    "vertices": 6274,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "big7",
+   "set": "12-12 upload (Meshy animated Mixamo export, 12-06..12-11)",
+   "id": "big7",
+   "source_file": "new1212/big7/char.fbx",
+   "master": {
+    "file": "big7__1212__FULL_UAL65.glb",
+    "sha256": "63e1545590e144f3f7a5306d28865a529bbc1b4f7d7f1d171a7017d00e5e9f89",
+    "bytes": 48727248,
+    "triangles": 100000,
+    "vertices": 68476,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "43/43"
+   },
+   "game_4300": {
+    "file": "big7__1212__4300_UAL65_tex512.glb",
+    "sha256": "2e9c0a5c1c046396ff3d1b482e1b4c8679cc5f84bcbf3241fa61dbe4e6ee0f20",
+    "bytes": 3914180,
+    "triangles": 4226,
+    "vertices": 4618,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "Dreadlock_Male_Jeans",
+   "set": "12-12 upload (Meshy animated Mixamo export, 12-06..12-11)",
+   "id": "Dreadlock_Male_Jeans",
+   "source_file": "new1212b/Dreadlock_Male_Jeans/char.fbx",
+   "master": {
+    "file": "Dreadlock_Male_Jeans__1212__FULL_UAL65.glb",
+    "sha256": "a35715df8fa1c694827c77a0d48d3b5325e922259d97569dcf3daa05a1ba1f09",
+    "bytes": 7222896,
+    "triangles": 13712,
+    "vertices": 11644,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "43/43"
+   },
+   "game_4300": {
+    "file": "Dreadlock_Male_Jeans__1212__4300_UAL65_tex512.glb",
+    "sha256": "357c57a472a77a67f9ccb7f6923e27f642e2e2a6a86ab6de80af51287a5bf58a",
+    "bytes": 3404780,
+    "triangles": 4286,
+    "vertices": 6739,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "big1",
+   "set": "12-12 upload (Meshy animated Mixamo export, 12-06..12-11)",
+   "id": "big1",
+   "source_file": "new1212b/big1/char.fbx",
+   "master": {
+    "file": "big1__1212__FULL_UAL65.glb",
+    "sha256": "686bdffb824ec064a2ca87bdf4519739e234513104337af7a91a13314382a6d3",
+    "bytes": 41050856,
+    "triangles": 100000,
+    "vertices": 69543,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "42/43"
+   },
+   "game_4300": {
+    "file": "big1__1212__4300_UAL65_tex512.glb",
+    "sha256": "42c0d3c718f2c052d95b20d9260abafb41a68925b2257435eb35463797b41904",
+    "bytes": 3810284,
+    "triangles": 4298,
+    "vertices": 5671,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "big2",
+   "set": "12-12 upload (Meshy animated Mixamo export, 12-06..12-11)",
+   "id": "big2",
+   "source_file": "new1212b/big2/char.fbx",
+   "master": {
+    "file": "big2__1212__FULL_UAL65.glb",
+    "sha256": "a5673d7674a75840fd900cc620ac46f3589740c75ff594d2cbf6385fb086bc64",
+    "bytes": 44050220,
+    "triangles": 325154,
+    "vertices": 191474,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "41/43"
+   },
+   "game_4300": {
+    "file": "big2__1212__4300_UAL65_tex512.glb",
+    "sha256": "58c520cadc0c0597ed6d6a3a3c3733f0cbc030d5605b36f5fe1c4e9ad3579719",
+    "bytes": 3668544,
+    "triangles": 4282,
+    "vertices": 4465,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "big3",
+   "set": "12-12 upload (Meshy animated Mixamo export, 12-06..12-11)",
+   "id": "big3",
+   "source_file": "new1212b/big3/char.fbx",
+   "master": {
+    "file": "big3__1212__FULL_UAL65.glb",
+    "sha256": "4e0fe06613cee8aa93006a3014d712be685189c08042a86b3150f64599590b68",
+    "bytes": 43002296,
+    "triangles": 100000,
+    "vertices": 77025,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "39/43"
+   },
+   "game_4300": {
+    "file": "big3__1212__4300_UAL65_tex512.glb",
+    "sha256": "b9eb6bf08269cc41c62702abc31e00ea915a62dbbab4b950fe979951a7e433f0",
+    "bytes": 4009124,
+    "triangles": 4246,
+    "vertices": 6128,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "20/43"
+   }
+  },
+  {
+   "name": "big4",
+   "set": "12-12 upload (Meshy animated Mixamo export, 12-06..12-11)",
+   "id": "big4",
+   "source_file": "new1212b/big4/char.fbx",
+   "master": {
+    "file": "big4__1212__FULL_UAL65.glb",
+    "sha256": "f91047515de06bc4b29502c541c230b56758a45cf3407050e9c1eda25f15dc7c",
+    "bytes": 42010732,
+    "triangles": 100000,
+    "vertices": 76657,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "43/43"
+   },
+   "game_4300": {
+    "file": "big4__1212__4300_UAL65_tex512.glb",
+    "sha256": "6682b994ce7d609dfc3f9cf7b7e9656d18caeb96483cd2e15566068212ca62ad",
+    "bytes": 3966968,
+    "triangles": 4298,
+    "vertices": 5950,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "GTA_SA_Brown_Tracksuit_Wicks",
+   "set": "12-12 upload (Meshy animated Mixamo export, 12-06..12-11)",
+   "id": "GTA_SA_Brown_Tracksuit_Wicks",
+   "source_file": "new1212c/GTA_SA_Brown_Tracksuit_Wicks/char.fbx",
+   "master": {
+    "file": "GTA_SA_Brown_Tracksuit_Wicks__1212__FULL_UAL65.glb",
+    "sha256": "f5cd070059e40825c2fd300a6c706170cca46077846ad35e0040ec4ec6dbef58",
+    "bytes": 40386220,
+    "triangles": 30000,
+    "vertices": 26792,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "43/43"
+   },
+   "game_4300": {
+    "file": "GTA_SA_Brown_Tracksuit_Wicks__1212__4300_UAL65_tex512.glb",
+    "sha256": "9cdf6be47af70d1eedb0da9dbc0ec63f50d9887731fad4c282aac29fae2fa32e",
+    "bytes": 4086248,
+    "triangles": 4298,
+    "vertices": 6079,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "42/43"
+   }
+  },
+  {
+   "name": "GTA_SA_Female_Cargo_Pants",
+   "set": "12-12 upload (Meshy animated Mixamo export, 12-06..12-11)",
+   "id": "GTA_SA_Female_Cargo_Pants",
+   "source_file": "new1212c/GTA_SA_Female_Cargo_Pants/char.fbx",
+   "master": {
+    "file": "GTA_SA_Female_Cargo_Pants__1212__FULL_UAL65.glb",
+    "sha256": "567f2e5ccb8f1acd632af346122a9b5ba1c016189d4eeb1fcb53ada39aff2411",
+    "bytes": 42032676,
+    "triangles": 10000,
+    "vertices": 9712,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "43/43"
+   },
+   "game_4300": {
+    "file": "GTA_SA_Female_Cargo_Pants__1212__4300_UAL65_tex512.glb",
+    "sha256": "8cca2387eae1c2a293342c34deec7eca9d815ba1a81cb66ab45ea9c77e3d099e",
+    "bytes": 4017128,
+    "triangles": 4236,
+    "vertices": 5357,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "GTA_SA_Female_Maxi_Skirt",
+   "set": "12-12 upload (Meshy animated Mixamo export, 12-06..12-11)",
+   "id": "GTA_SA_Female_Maxi_Skirt",
+   "source_file": "new1212c/GTA_SA_Female_Maxi_Skirt/char.fbx",
+   "master": {
+    "file": "GTA_SA_Female_Maxi_Skirt__1212__FULL_UAL65.glb",
+    "sha256": "06b17664a380d12f434284178927f2ccb8f5e63a3e8145d706d11d26c22bf589",
+    "bytes": 49124272,
+    "triangles": 100000,
+    "vertices": 76101,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "29/43"
+   },
+   "game_4300": {
+    "file": "GTA_SA_Female_Maxi_Skirt__1212__4300_UAL65_tex512.glb",
+    "sha256": "98cb3b34e51b71878037067f6f42cd688acd551195678ac6d854d1cf338530cb",
+    "bytes": 4132380,
+    "triangles": 4298,
+    "vertices": 7165,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "big0_1206",
+   "set": "12-12 upload (Meshy animated Mixamo export, 12-06..12-11)",
+   "id": "big0_1206",
+   "source_file": "new1212c/big0_1206/char.fbx",
+   "master": {
+    "file": "big0_1206__1212__FULL_UAL65.glb",
+    "sha256": "0ac09d528a612eca760bcb22d4dce6da802fcfad6a0d1ebf917d620519db092f",
+    "bytes": 52518584,
+    "triangles": 100000,
+    "vertices": 74256,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "43/43"
+   },
+   "game_4300": {
+    "file": "big0_1206__1212__4300_UAL65_tex512.glb",
+    "sha256": "5fe0446236adf4fd9a354a19c3751b32d1459b5c18035ecd9462d628ae3b270f",
+    "bytes": 4133716,
+    "triangles": 4240,
+    "vertices": 7475,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "big_1211_2",
+   "set": "12-12 upload (Meshy animated Mixamo export, 12-06..12-11)",
+   "id": "big_1211_2",
+   "source_file": "new1212c/big_1211_2/char.fbx",
+   "master": {
+    "file": "big_1211_2__1212__FULL_UAL65.glb",
+    "sha256": "ae469e038d2bb3947a1d73ef61d64631eafbf91cc0622c2de025936cc3a2691a",
+    "bytes": 41493860,
+    "triangles": 100000,
+    "vertices": 64382,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "33/43"
+   },
+   "game_4300": {
+    "file": "big_1211_2__1212__4300_UAL65_tex512.glb",
+    "sha256": "d78abb0dfceabf08405bc5b0c2d02cb9571963b77e854fe5dc46e73a258b0cb5",
+    "bytes": 3819000,
+    "triangles": 4284,
+    "vertices": 4355,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "42/43"
+   }
+  },
+  {
+   "name": "GTA_SA_Boricua_Jeans_Male",
+   "set": "12-12 upload (Meshy animated Mixamo export, 12-06..12-11)",
+   "id": "GTA_SA_Boricua_Jeans_Male",
+   "source_file": "new1212d/GTA_SA_Boricua_Jeans_Male/char.fbx",
+   "master": {
+    "file": "GTA_SA_Boricua_Jeans_Male__1212__FULL_UAL65.glb",
+    "sha256": "93b2a0219e8907b124939d307fdbc169c6671519375071b6cee8b6a410d14600",
+    "bytes": 37259248,
+    "triangles": 10000,
+    "vertices": 8236,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "40/43"
+   },
+   "game_4300": {
+    "file": "GTA_SA_Boricua_Jeans_Male__1212__4300_UAL65_tex512.glb",
+    "sha256": "82759a36264d33c5d2a3aca8cf15bb39f978a6b9a0c56c98c641aa736756148a",
+    "bytes": 3818568,
+    "triangles": 4226,
+    "vertices": 4218,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "GTA_SA_Female_Asymmetrical_Skirt",
+   "set": "12-12 upload (Meshy animated Mixamo export, 12-06..12-11)",
+   "id": "GTA_SA_Female_Asymmetrical_Skirt",
+   "source_file": "new1212d/GTA_SA_Female_Asymmetrical_Skirt/char.fbx",
+   "master": {
+    "file": "GTA_SA_Female_Asymmetrical_Skirt__1212__FULL_UAL65.glb",
+    "sha256": "03e744170b3e61b551e377bc3f35ee5a91817c0ef89330f5ef48c176c9ca294e",
+    "bytes": 38552968,
+    "triangles": 10000,
+    "vertices": 12029,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "42/43"
+   },
+   "game_4300": {
+    "file": "GTA_SA_Female_Asymmetrical_Skirt__1212__4300_UAL65_tex512.glb",
+    "sha256": "a6e8043f687492887ba04d7bd9df28d99958d27c9e6298e84076a48b7451625d",
+    "bytes": 4036996,
+    "triangles": 4288,
+    "vertices": 5815,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "42/43"
+   }
+  },
+  {
+   "name": "GTA_SA_PR_Baseball_Blue_Male",
+   "set": "12-12 upload (Meshy animated Mixamo export, 12-06..12-11)",
+   "id": "GTA_SA_PR_Baseball_Blue_Male",
+   "source_file": "new1212d/GTA_SA_PR_Baseball_Blue_Male/char.fbx",
+   "master": {
+    "file": "GTA_SA_PR_Baseball_Blue_Male__1212__FULL_UAL65.glb",
+    "sha256": "30ad1994756ab82899cdc0761cbe05f80d59d24e414bc1d08907256e71d22271",
+    "bytes": 31287672,
+    "triangles": 3000,
+    "vertices": 3963,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "42/43"
+   },
+   "game_4300": {
+    "file": "GTA_SA_PR_Baseball_Blue_Male__1212__4300_UAL65_tex512.glb",
+    "sha256": "6e1b0104229fab3613841e63269b499bb481f5590c9ff5973c60af10e2287a01",
+    "bytes": 3661060,
+    "triangles": 3000,
+    "vertices": 3103,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "42/43"
+   }
+  },
+  {
+   "name": "GTA_SA_Shirtless_Tattoo_Wicks",
+   "set": "12-12 upload (Meshy animated Mixamo export, 12-06..12-11)",
+   "id": "GTA_SA_Shirtless_Tattoo_Wicks",
+   "source_file": "new1212d/GTA_SA_Shirtless_Tattoo_Wicks/char.fbx",
+   "master": {
+    "file": "GTA_SA_Shirtless_Tattoo_Wicks__1212__FULL_UAL65.glb",
+    "sha256": "4bb14f715be279e739cedc5a6fa395d53fd7800e644e1aae74e9cf40fcf4ff1a",
+    "bytes": 43010120,
+    "triangles": 30808,
+    "vertices": 39436,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "43/43"
+   },
+   "game_4300": {
+    "file": "GTA_SA_Shirtless_Tattoo_Wicks__1212__4300_UAL65_tex512.glb",
+    "sha256": "905403d6478972308d5dede6b3c0049a5f084b73d92f254808c71916a53ce3a7",
+    "bytes": 4103652,
+    "triangles": 4298,
+    "vertices": 6574,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "big_1211_1",
+   "set": "12-12 upload (Meshy animated Mixamo export, 12-06..12-11)",
+   "id": "big_1211_1",
+   "source_file": "new1212d/big_1211_1/char.fbx",
+   "master": {
+    "file": "big_1211_1__1212__FULL_UAL65.glb",
+    "sha256": "75c99145ec28f35bf6beff31aa9fabe51dd55edd3aa36eafc4c4485514809878",
+    "bytes": 39260800,
+    "triangles": 234904,
+    "vertices": 138353,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "43/43"
+   },
+   "game_4300": {
+    "file": "big_1211_1__1212__4300_UAL65_tex512.glb",
+    "sha256": "aa6c1f2b0358f92b67f943dc0af27294980d57ecf6c0fa5540ec9d33ad955c1b",
+    "bytes": 3556932,
+    "triangles": 4216,
+    "vertices": 3963,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "35/43"
+   }
+  },
+  {
+   "name": "GTA_SA_Female_Mini_Dress",
+   "set": "12-12 upload (Meshy animated Mixamo export, 12-06..12-11)",
+   "id": "GTA_SA_Female_Mini_Dress",
+   "source_file": "new1212e/GTA_SA_Female_Mini_Dress/char.fbx",
+   "master": {
+    "file": "GTA_SA_Female_Mini_Dress__1212__FULL_UAL65.glb",
+    "sha256": "b9743521e179efc4f9227303fd7769283226b2f21f44bc22e63be6fe7eba9e32",
+    "bytes": 35867168,
+    "triangles": 10000,
+    "vertices": 8810,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "42/43"
+   },
+   "game_4300": {
+    "file": "GTA_SA_Female_Mini_Dress__1212__4300_UAL65_tex512.glb",
+    "sha256": "0c6004afd639dbbef50174c517bc47b8c02362b251e1538f1ae392a355c82a1f",
+    "bytes": 3751140,
+    "triangles": 4242,
+    "vertices": 4170,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "GTA_SA_Leo_Brown_Shirt",
+   "set": "12-12 upload (Meshy animated Mixamo export, 12-06..12-11)",
+   "id": "GTA_SA_Leo_Brown_Shirt",
+   "source_file": "new1212e/GTA_SA_Leo_Brown_Shirt/char.fbx",
+   "master": {
+    "file": "GTA_SA_Leo_Brown_Shirt__1212__FULL_UAL65.glb",
+    "sha256": "c699c9b9152c50ba49aaf38371c9c5c4cb61640a24fbcde6796a15701763ce35",
+    "bytes": 35785080,
+    "triangles": 10000,
+    "vertices": 10422,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "43/43"
+   },
+   "game_4300": {
+    "file": "GTA_SA_Leo_Brown_Shirt__1212__4300_UAL65_tex512.glb",
+    "sha256": "d713869c1b51fe235da212169688830e7fbd8f40c6c97b08324dba421b89968c",
+    "bytes": 3923428,
+    "triangles": 4228,
+    "vertices": 4890,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "GTA_SA_Red_Shirt_Hat_Male",
+   "set": "12-12 upload (Meshy animated Mixamo export, 12-06..12-11)",
+   "id": "GTA_SA_Red_Shirt_Hat_Male",
+   "source_file": "new1212e/GTA_SA_Red_Shirt_Hat_Male/char.fbx",
+   "master": {
+    "file": "GTA_SA_Red_Shirt_Hat_Male__1212__FULL_UAL65.glb",
+    "sha256": "b6d13b69321a39c2e8f86f6bf9be4db1d9f347e7006e1e3b13980c04feb5257a",
+    "bytes": 38029916,
+    "triangles": 10000,
+    "vertices": 11990,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "43/43"
+   },
+   "game_4300": {
+    "file": "GTA_SA_Red_Shirt_Hat_Male__1212__4300_UAL65_tex512.glb",
+    "sha256": "d0c7b77d49258146f9c38336d828997135358ebe50a89cbe596487b98e74e6f8",
+    "bytes": 3936188,
+    "triangles": 4224,
+    "vertices": 5221,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "GTA_SA_Tech_Vest_Crocs",
+   "set": "12-12 upload (Meshy animated Mixamo export, 12-06..12-11)",
+   "id": "GTA_SA_Tech_Vest_Crocs",
+   "source_file": "new1212e/GTA_SA_Tech_Vest_Crocs/char.fbx",
+   "master": {
+    "file": "GTA_SA_Tech_Vest_Crocs__1212__FULL_UAL65.glb",
+    "sha256": "4d29a2d5fb65b60448f950112bb60b2f34e79ed6aea78b6037712258d1219c40",
+    "bytes": 41471052,
+    "triangles": 10000,
+    "vertices": 10173,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "34/43"
+   },
+   "game_4300": {
+    "file": "GTA_SA_Tech_Vest_Crocs__1212__4300_UAL65_tex512.glb",
+    "sha256": "1e8725f5560a84ee65501f6f9787f781a82f5f39625c71ab4e7a2e9fca20ccae",
+    "bytes": 4037156,
+    "triangles": 4218,
+    "vertices": 5166,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "41/43"
+   }
+  },
+  {
+   "name": "big_1211_0",
+   "set": "12-12 upload (Meshy animated Mixamo export, 12-06..12-11)",
+   "id": "big_1211_0",
+   "source_file": "new1212e/big_1211_0/char.fbx",
+   "master": {
+    "file": "big_1211_0__1212__FULL_UAL65.glb",
+    "sha256": "e6140737ddb0a8238233f32976b2a331c9679b785038876ac07b6246091c54a1",
+    "bytes": 35639316,
+    "triangles": 10000,
+    "vertices": 9802,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "42/43"
+   },
+   "game_4300": {
+    "file": "big_1211_0__1212__4300_UAL65_tex512.glb",
+    "sha256": "078c998386bbabbfed78188e8543a8da8d168076174dfc0b77e263fe3ab0ec8c",
+    "bytes": 3855616,
+    "triangles": 4230,
+    "vertices": 4661,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "42/43"
+   }
+  },
+  {
+   "name": "GTA_SA_Wicks_Chains_Male",
+   "set": "12-12 upload (Meshy animated Mixamo export, 12-06..12-11)",
+   "id": "GTA_SA_Wicks_Chains_Male",
+   "source_file": "new1212f/GTA_SA_Wicks_Chains_Male/char.fbx",
+   "master": {
+    "file": "GTA_SA_Wicks_Chains_Male__1212__FULL_UAL65.glb",
+    "sha256": "99b744f01cf1351bb0ffead0c676763012f0e53ab3f8309ecd0a8f1e4d84049a",
+    "bytes": 43884780,
+    "triangles": 30000,
+    "vertices": 24461,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "43/43"
+   },
+   "game_4300": {
+    "file": "GTA_SA_Wicks_Chains_Male__1212__4300_UAL65_tex512.glb",
+    "sha256": "e639841bbecf5ec44e561672c49a4c29302fe5a47b8a6e28525ec3b97a8cfd45",
+    "bytes": 3993636,
+    "triangles": 4298,
+    "vertices": 5550,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "Sandro_Baez",
+   "set": "12-12 upload (Meshy animated Mixamo export, 12-06..12-11)",
+   "id": "Sandro_Baez",
+   "source_file": "new1212f/Sandro_Baez/char.fbx",
+   "master": {
+    "file": "Sandro_Baez__1212__FULL_UAL65.glb",
+    "sha256": "c524f4110b2ec486d3f657ed67be2cbbbdb6703d9ef1916589085fa149380979",
+    "bytes": 46019152,
+    "triangles": 10000,
+    "vertices": 7911,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "43/43"
+   },
+   "game_4300": {
+    "file": "Sandro_Baez__1212__4300_UAL65_tex512.glb",
+    "sha256": "46d8f16531ecb290fbb0c648af517bc1688a96f6d73415a81cf5b2d86b6ae535",
+    "bytes": 4002460,
+    "triangles": 4228,
+    "vertices": 4333,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "Spiked_Hair_Male_Cargo",
+   "set": "12-12 upload (Meshy animated Mixamo export, 12-06..12-11)",
+   "id": "Spiked_Hair_Male_Cargo",
+   "source_file": "new1212f/Spiked_Hair_Male_Cargo/char.fbx",
+   "master": {
+    "file": "Spiked_Hair_Male_Cargo__1212__FULL_UAL65.glb",
+    "sha256": "83c281ce8800c1fdf90572ddc5fb592610758aee80e8f8289eb1b6b5e35a774f",
+    "bytes": 6577740,
+    "triangles": 14206,
+    "vertices": 11025,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "43/43"
+   },
+   "game_4300": {
+    "file": "Spiked_Hair_Male_Cargo__1212__4300_UAL65_tex512.glb",
+    "sha256": "972edd41cf54c64427884a4db81c12b16cac0b92859fb63ae0bdc7e8e2d24283",
+    "bytes": 3194528,
+    "triangles": 4241,
+    "vertices": 4327,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "Teal_Jacket_Female_A_Pose",
+   "set": "12-12 upload (Meshy animated Mixamo export, 12-06..12-11)",
+   "id": "Teal_Jacket_Female_A_Pose",
+   "source_file": "new1212f/Teal_Jacket_Female_A_Pose/char.fbx",
+   "master": {
+    "file": "Teal_Jacket_Female_A_Pose__1212__FULL_UAL65.glb",
+    "sha256": "d6ef712a5041e0ba3dc8493d7e395402da83bfec7cb6c8064b3e6722446cff7d",
+    "bytes": 46977484,
+    "triangles": 10000,
+    "vertices": 9548,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "43/43"
+   },
+   "game_4300": {
+    "file": "Teal_Jacket_Female_A_Pose__1212__4300_UAL65_tex512.glb",
+    "sha256": "6de83bff12c65fc1836c8f54b078da24ac65540b43b9502fec463eec046c4d05",
+    "bytes": 4013492,
+    "triangles": 4220,
+    "vertices": 5609,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "Teal_Shirt_Male_A_Pose",
+   "set": "12-12 upload (Meshy animated Mixamo export, 12-06..12-11)",
+   "id": "Teal_Shirt_Male_A_Pose",
+   "source_file": "new1212f/Teal_Shirt_Male_A_Pose/char.fbx",
+   "master": {
+    "file": "Teal_Shirt_Male_A_Pose__1212__FULL_UAL65.glb",
+    "sha256": "d7d4331b76936a9f686ddb6b03c7b1764d83649abeb0b55e1e4043f396ab50ad",
+    "bytes": 40478480,
+    "triangles": 10000,
+    "vertices": 7392,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "43/43"
+   },
+   "game_4300": {
+    "file": "Teal_Shirt_Male_A_Pose__1212__4300_UAL65_tex512.glb",
+    "sha256": "bef4f2ef336568ab03be19023f50d4583cea92b67ad5dadc4b84c4687d2f5755",
+    "bytes": 3798964,
+    "triangles": 4222,
+    "vertices": 4006,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "Generic_Female_Base_Mannequin",
+   "set": "12-12 upload (Meshy animated Mixamo export, 12-06..12-11)",
+   "id": "Generic_Female_Base_Mannequin",
+   "source_file": "new1212g/Generic_Female_Base_Mannequin/char.fbx",
+   "master": {
+    "file": "Generic_Female_Base_Mannequin__1212__FULL_UAL65.glb",
+    "sha256": "ca327692de19268e791cd340da18e87453148d1b6b9512f2bd2de7853338e884",
+    "bytes": 2787020,
+    "triangles": 4136,
+    "vertices": 2070,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "43/43"
+   },
+   "game_4300": {
+    "file": "Generic_Female_Base_Mannequin__1212__4300_UAL65_tex512.glb",
+    "sha256": "8c0100ce1ad88f01f56b675eb7f894936a1eb390976e84f2b18c748a3a282f53",
+    "bytes": 2797948,
+    "triangles": 4136,
+    "vertices": 2316,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "Generic_Male_Base_Mannequin",
+   "set": "12-12 upload (Meshy animated Mixamo export, 12-06..12-11)",
+   "id": "Generic_Male_Base_Mannequin",
+   "source_file": "new1212g/Generic_Male_Base_Mannequin/char.fbx",
+   "master": {
+    "file": "Generic_Male_Base_Mannequin__1212__FULL_UAL65.glb",
+    "sha256": "b9fc91097641962191282b2e0b45b0f951c5a811499dbea94110c9b157706600",
+    "bytes": 2778420,
+    "triangles": 3832,
+    "vertices": 1918,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "43/43"
+   },
+   "game_4300": {
+    "file": "Generic_Male_Base_Mannequin__1212__4300_UAL65_tex512.glb",
+    "sha256": "1a794dd72c5e35fe59f89d8693e113d2342552b4027f50ad4f5d821682e42cd4",
+    "bytes": 2795276,
+    "triangles": 3832,
+    "vertices": 2297,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "Horned_Wicks_Male_No_Cape",
+   "set": "12-12 upload (Meshy animated Mixamo export, 12-06..12-11)",
+   "id": "Horned_Wicks_Male_No_Cape",
+   "source_file": "new1212g/Horned_Wicks_Male_No_Cape/char.fbx",
+   "master": {
+    "file": "Horned_Wicks_Male_No_Cape__1212__FULL_UAL65.glb",
+    "sha256": "888ce61baca286ed852a95fe606a3df0102fb95951e05ca5e8b6310e7dc7c3de",
+    "bytes": 40818280,
+    "triangles": 10000,
+    "vertices": 7357,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "43/43"
+   },
+   "game_4300": {
+    "file": "Horned_Wicks_Male_No_Cape__1212__4300_UAL65_tex512.glb",
+    "sha256": "dba4e129ef0ca6a0bb5cb2070ce2996ffec91241297875007b8a53385aaaadfa",
+    "bytes": 3819852,
+    "triangles": 4214,
+    "vertices": 3952,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "Kiko_A_Pose",
+   "set": "12-12 upload (Meshy animated Mixamo export, 12-06..12-11)",
+   "id": "Kiko_A_Pose",
+   "source_file": "new1212g/Kiko_A_Pose/char.fbx",
+   "master": {
+    "file": "Kiko_A_Pose__1212__FULL_UAL65.glb",
+    "sha256": "8398eaa072424532d4c58d174a08def6fb4fe19a59282fc9fe2a7954d3544316",
+    "bytes": 47833212,
+    "triangles": 100000,
+    "vertices": 65766,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen": "42/43"
+   },
+   "game_4300": {
+    "file": "Kiko_A_Pose__1212__4300_UAL65_tex512.glb",
+    "sha256": "d635d7bcfae1a8e349f80d2c977c993f6becf683568b4310951c7ec674b0ede4",
+    "bytes": 3939476,
+    "triangles": 4292,
+    "vertices": 5056,
+    "joints": 65,
+    "clips": 43,
+    "khronos": "errors 0 warnings 0",
+    "screen_before_texture_cap": "43/43"
+   }
+  },
+  {
+   "name": "GTA_SA_Leo_Plaid_Cargo (68 clips: 43 + fight, sport, Mixamo)",
+   "set": "original",
+   "id": "82d42b1e",
+   "master": {
+    "file": "GTA_SA_Leo_Plaid_Cargo__orig__FULL_UAL65_68CLIPS.glb",
+    "sha256": "9d3b56dc37bb424ce5f9838ff6358f4739aa7e894afe9a2039c5761556075798",
+    "bytes": 53587188,
+    "triangles": 404630,
+    "vertices": 238458,
+    "joints": 65,
+    "clips": 68
+   }
+  }
+ ]
+}

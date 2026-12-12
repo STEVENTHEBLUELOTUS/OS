@@ -1,0 +1,205 @@
+{
+ "council_runtime_screens_our_settings": {
+  "boricua_sofia": {
+   "screen_pass": 0,
+   "of": 43,
+   "khronos": "errors 0 warnings 0"
+  },
+  "chef_npc": {
+   "screen_pass": 37,
+   "of": 43,
+   "khronos": "errors 0 warnings 0"
+  },
+  "boricua_male_dancer": {
+   "screen_pass": 0,
+   "of": 43,
+   "khronos": "errors 0 warnings 0"
+  },
+  "Brown_Outfit_Male": {
+   "screen_pass": 5,
+   "of": 43,
+   "khronos": "errors 0 warnings 1"
+  },
+  "female_floral_blouse": {
+   "screen_pass": 40,
+   "of": 43,
+   "khronos": "errors 0 warnings 0"
+  },
+  "Female_Cargo_Pants": {
+   "screen_pass": 16,
+   "of": 43,
+   "khronos": "errors 0 warnings 1"
+  },
+  "Red_Shirt_Hat_Male_alt": {
+   "screen_pass": 0,
+   "of": 43,
+   "khronos": "errors 0 warnings 1"
+  },
+  "Female_Mini_Dress": {
+   "screen_pass": 34,
+   "of": 43,
+   "khronos": "errors 0 warnings 1"
+  },
+  "PR_Flag_Shirt_Hat_Male": {
+   "screen_pass": 0,
+   "of": 43,
+   "khronos": "errors 0 warnings 1"
+  },
+  "Shirtless_Wick_Dreads": {
+   "screen_pass": 4,
+   "of": 43,
+   "khronos": "errors 0 warnings 1"
+  },
+  "Tech_Vest_Crocs": {
+   "screen_pass": 0,
+   "of": 43,
+   "khronos": "errors 0 warnings 1"
+  },
+  "Wick_Dreads_Male": {
+   "screen_pass": 0,
+   "of": 43,
+   "khronos": "errors 0 warnings 1"
+  },
+  "Dragon_Suit": {
+   "screen_pass": 0,
+   "of": 43,
+   "khronos": "errors 0 warnings 0"
+  },
+  "Dreadlock_Black_Tee": {
+   "screen_pass": 3,
+   "of": 43,
+   "khronos": "errors 0 warnings 0"
+  },
+  "Afro_Caribbean": {
+   "screen_pass": 0,
+   "of": 43,
+   "khronos": "errors 0 warnings 0"
+  },
+  "Leather_Jacket_Female": {
+   "screen_pass": 29,
+   "of": 43,
+   "khronos": "errors 0 warnings 0"
+  },
+  "Patterned_Poncho": {
+   "screen_pass": 0,
+   "of": 43,
+   "khronos": "errors 0 warnings 0"
+  },
+  "Dreadlock_Jeans": {
+   "screen_pass": 5,
+   "of": 43,
+   "khronos": "errors 0 warnings 0"
+  },
+  "Spiked_Hair_Cargo": {
+   "screen_pass": 1,
+   "of": 43,
+   "khronos": "errors 0 warnings 0"
+  }
+ },
+ "same_character_pairs": [
+  {
+   "council": "Dragon_Suit",
+   "council_screen": "0/43",
+   "ours": "Dragon_Suit_Male",
+   "ours_4300_rig": "43/43",
+   "ours_full_res": "43/43",
+   "ours_4300_triangles": 4212
+  },
+  {
+   "council": "Dreadlock_Black_Tee",
+   "council_screen": "3/43",
+   "ours": "Dreadlock_Male_Black_Tee",
+   "ours_4300_rig": "43/43",
+   "ours_full_res": "43/43",
+   "ours_4300_triangles": 4284
+  },
+  {
+   "council": "Dreadlock_Jeans",
+   "council_screen": "5/43",
+   "ours": "Dreadlock_Male_Jeans",
+   "ours_4300_rig": "43/43",
+   "ours_full_res": "43/43",
+   "ours_4300_triangles": 4287
+  },
+  {
+   "council": "Leather_Jacket_Female",
+   "council_screen": "29/43",
+   "ours": "Leather_Jacket_Female",
+   "ours_4300_rig": "43/43",
+   "ours_full_res": "42/43",
+   "ours_4300_triangles": 4298
+  },
+  {
+   "council": "Spiked_Hair_Cargo",
+   "council_screen": "1/43",
+   "ours": "Spiked_Hair_Male_Cargo",
+   "ours_4300_rig": null,
+   "ours_full_res": "43/43",
+   "ours_4300_triangles": 4241
+  },
+  {
+   "council": "Tech_Vest_Crocs",
+   "council_screen": "0/43",
+   "ours": "GTA_SA_Tech_Vest_Crocs",
+   "ours_4300_rig": "41/43",
+   "ours_full_res": "34/43",
+   "ours_4300_triangles": 4218
+  },
+  {
+   "council": "Female_Mini_Dress",
+   "council_screen": "34/43",
+   "ours": "GTA_SA_Female_Mini_Dress",
+   "ours_4300_rig": "43/43",
+   "ours_full_res": "42/43",
+   "ours_4300_triangles": 4242
+  },
+  {
+   "council": "Female_Cargo_Pants",
+   "council_screen": "16/43",
+   "ours": "GTA_SA_Female_Cargo_Pants",
+   "ours_4300_rig": "43/43",
+   "ours_full_res": "43/43",
+   "ours_4300_triangles": 4236
+  },
+  {
+   "council": "Red_Shirt_Hat_Male_alt",
+   "council_screen": "0/43",
+   "ours": "GTA_SA_Red_Shirt_Hat_Male",
+   "ours_4300_rig": "43/43",
+   "ours_full_res": "43/43",
+   "ours_4300_triangles": 4224
+  },
+  {
+   "council": "boricua_male_dancer",
+   "council_screen": "0/43",
+   "ours": "4fe38d21",
+   "label": "PACK_08_1 Dancer, 499,938 tris",
+   "ours_4300_rig": "43/43",
+   "ours_full_res": "43/43"
+  },
+  {
+   "council": "chef_npc",
+   "council_screen": "37/43",
+   "ours": "4ef0512c",
+   "label": "Chef NPC, 936,228",
+   "ours_4300_rig": "43/43",
+   "ours_full_res": "43/43"
+  },
+  {
+   "council": "boricua_sofia",
+   "council_screen": "0/43",
+   "ours": "6d900c15",
+   "label": "Boricua Sofia, 772,966",
+   "ours_4300_rig": "43/43",
+   "ours_full_res": "43/43"
+  },
+  {
+   "council": "female_floral_blouse",
+   "council_screen": "40/43",
+   "ours": "0e946acf",
+   "label": "Floral Blouse, 707,820",
+   "ours_4300_rig": null,
+   "ours_full_res": "43/43"
+  }
+ ]
+}
