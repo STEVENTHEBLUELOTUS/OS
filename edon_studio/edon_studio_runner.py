@@ -8,6 +8,7 @@
     ./run_edon.sh fixture [--out FILE.glb]               # 65-joint UAL65 test rig
     ./run_edon.sh convert model.3mf --target-height 1.75 # 3MF -> OBJ / GLB / FBX
     ./run_edon.sh package --scan DIR --out build         # workspace + release zip + MANIFEST
+    ./run_edon.sh textures IN.glb OUT.glb --max-texture 256 [--nearest] [--no-pillow]
 
 Measurement goes through edon_audit (GLB, glTF, OBJ, 3MF, and FBX via edon_fbx_reader). Totals
 are de-duplicated by SHA-256; a model that cannot be measured has triangles=None, never 0; the
@@ -36,6 +37,7 @@ import edon_audit as au  # noqa: E402
 import edon_fbx_reader as fbxr  # noqa: E402
 import edon_fixtures as fx  # noqa: E402
 import edon_mesh_convert as conv  # noqa: E402
+import edon_textures as tex  # noqa: E402
 
 RUNNER_VERSION = "9.1.2"
 
@@ -269,6 +271,11 @@ def cmd_package(a: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_textures(a: argparse.Namespace) -> int:
+    """Cap embedded textures (PS2 look). Exit 3 when an over-cap image could not be resized."""
+    return tex.run(a.input, a.output, a.max_texture, a.nearest, a.no_pillow, a.report)
+
+
 # ---------------------------------------------------------------------------- CLI
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="edon_studio_runner", description="Edon 3-D Labs & Studio runner")
@@ -319,6 +326,15 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--target-height", type=float, default=None)
     s.add_argument("--timestamp", default=None, help=argparse.SUPPRESS)
     s.set_defaults(func=cmd_package)
+
+    s = sub.add_parser("textures", help="cap GLB textures (box filter, PNG out); JPEG needs Pillow")
+    s.add_argument("input")
+    s.add_argument("output")
+    s.add_argument("--max-texture", type=int, required=True, help="longer side in pixels (256 or 512)")
+    s.add_argument("--nearest", action="store_true", help="also set samplers to NEAREST (9728/9984)")
+    s.add_argument("--no-pillow", action="store_true", help="stdlib only; JPEG is reported, not resized")
+    s.add_argument("--report", default=None, help="JSON report (default OUTPUT.textures.json)")
+    s.set_defaults(func=cmd_textures)
     return p
 
 

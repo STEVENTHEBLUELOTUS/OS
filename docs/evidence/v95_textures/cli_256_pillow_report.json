@@ -1,0 +1,90 @@
+{
+  "max_texture": 256,
+  "images": [
+    {
+      "index": 0,
+      "name": null,
+      "mime_in": "image/jpeg",
+      "mime_detected": "image/jpeg",
+      "before": {
+        "size": [
+          2048,
+          2048
+        ],
+        "bytes": 448835
+      },
+      "after": {
+        "size": [
+          256,
+          256
+        ],
+        "bytes": 51155
+      },
+      "method": "pillow",
+      "action": "resized",
+      "reason": null,
+      "mime_out": "image/png"
+    },
+    {
+      "index": 1,
+      "name": null,
+      "mime_in": "image/png",
+      "mime_detected": "image/png",
+      "before": {
+        "size": [
+          2048,
+          2048
+        ],
+        "bytes": 945501
+      },
+      "after": {
+        "size": [
+          256,
+          256
+        ],
+        "bytes": 27176
+      },
+      "method": "pillow",
+      "action": "resized",
+      "reason": null,
+      "mime_out": "image/png"
+    },
+    {
+      "index": 2,
+      "name": null,
+      "mime_in": "image/png",
+      "mime_detected": "image/png",
+      "before": {
+        "size": [
+          2048,
+          2048
+        ],
+        "bytes": 1282257
+      },
+      "after": {
+        "size": [
+          256,
+          256
+        ],
+        "bytes": 37755
+      },
+      "method": "pillow",
+      "action": "resized",
+      "reason": null,
+      "mime_out": "image/png"
+    }
+  ],
+  "images_total": 3,
+  "images_resized": 3,
+  "images_not_resized": 0,
+  "textures_resized": true,
+  "samplers_set_nearest": 1,
+  "pillow_available": true,
+  "pillow_used": true,
+  "bytes_before": 2677888,
+  "bytes_after": 117364,
+  "input": "meshy_shaped_2048.glb",
+  "output": "cli_256_pillow.glb",
+  "input_sha256": "4ca1e0ffec6ddace6c9c5bbd5ca6e1148ca10d3ea6d2e8809ad100709c0e293f",
+  "output_sha256": "87232d5327f7184d5709b2e2a168c9afc0fb7006d3d09ca28485d92db41aab76"
+}

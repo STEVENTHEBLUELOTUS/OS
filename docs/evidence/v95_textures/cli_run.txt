@@ -1,0 +1,21 @@
+$ ./run_edon.sh textures meshy_shaped_2048.glb out_256.glb --max-texture 256 --nearest --no-pillow
+image 0: [2048, 2048] image/jpeg -> None not resized (JPEG: the Python standard library cannot decode JPEG; install Pillow (optional) to resize it)
+image 1: [2048, 2048] image/png -> [256, 256] resized
+image 2: [2048, 2048] image/png -> [256, 256] resized
+textures_resized: False; 2,677,888 -> 514,392 bytes; report ./docs/evidence/v95_textures/cli_256_stdlib_report.json
+exit 3
+
+$ ./run_edon.sh textures meshy_shaped_2048.glb out_256.glb --max-texture 256 --nearest   # Pillow installed
+image 0: [2048, 2048] image/jpeg -> [256, 256] resized
+image 1: [2048, 2048] image/png -> [256, 256] resized
+image 2: [2048, 2048] image/png -> [256, 256] resized
+textures_resized: True; 2,677,888 -> 117,364 bytes; report ./docs/evidence/v95_textures/cli_256_pillow_report.json
+exit 0
+
+$ node tools/node/validate.mjs cli_256_stdlib.glb cli_256_pillow.glb
+cli_256_stdlib.glb errors 0 warnings 0
+  W UNUSED_OBJECT /textures/1 This object may be unused.
+  W UNUSED_OBJECT /textures/2 This object may be unused.
+cli_256_pillow.glb errors 0 warnings 0
+  W UNUSED_OBJECT /textures/1 This object may be unused.
+  W UNUSED_OBJECT /textures/2 This object may be unused.

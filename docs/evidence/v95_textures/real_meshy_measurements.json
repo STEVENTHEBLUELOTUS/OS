@@ -1,0 +1,391 @@
+{
+ "verified_by": "Ezra (Claude Code), 2026-12-12, with Pillow, Blender 4.0.2 and Node validators installed",
+ "khronos": "errors 0 warnings 0 on all 10 outputs (node tools/node/validate.mjs)",
+ "seconds": "0.3 to 3.0 per file (Pillow path)",
+ "runs": [
+  {
+   "file": "9acb89cd_UAL65.glb",
+   "max_texture": 256,
+   "bytes_before": 6942960,
+   "bytes_after": 3069768,
+   "textures_resized": true,
+   "pillow_used": true,
+   "samplers_set_nearest": 1,
+   "images": [
+    [
+     "image/png",
+     [
+      2048,
+      2048
+     ],
+     [
+      256,
+      256
+     ],
+     "resized"
+    ]
+   ],
+   "input_sha256": "faac49b74e0d8c07"
+  },
+  {
+   "file": "9acb89cd_UAL65.glb",
+   "max_texture": 512,
+   "bytes_before": 6942960,
+   "bytes_after": 3352288,
+   "textures_resized": true,
+   "pillow_used": true,
+   "samplers_set_nearest": 1,
+   "images": [
+    [
+     "image/png",
+     [
+      2048,
+      2048
+     ],
+     [
+      512,
+      512
+     ],
+     "resized"
+    ]
+   ],
+   "input_sha256": "faac49b74e0d8c07"
+  },
+  {
+   "file": "LEO_PLAID_CARGO_UAL65_68CLIPS.glb",
+   "max_texture": 256,
+   "bytes_before": 53587188,
+   "bytes_after": 31865128,
+   "textures_resized": true,
+   "pillow_used": true,
+   "samplers_set_nearest": 1,
+   "images": [
+    [
+     "image/png",
+     [
+      4096,
+      4096
+     ],
+     [
+      256,
+      256
+     ],
+     "resized"
+    ],
+    [
+     "image/jpeg",
+     [
+      4096,
+      4096
+     ],
+     [
+      256,
+      256
+     ],
+     "resized"
+    ],
+    [
+     "image/png",
+     [
+      2048,
+      2048
+     ],
+     [
+      256,
+      256
+     ],
+     "resized"
+    ]
+   ],
+   "input_sha256": "9d3b56dc37bb424c"
+  },
+  {
+   "file": "LEO_PLAID_CARGO_UAL65_68CLIPS.glb",
+   "max_texture": 512,
+   "bytes_before": 53587188,
+   "bytes_after": 32368060,
+   "textures_resized": true,
+   "pillow_used": true,
+   "samplers_set_nearest": 1,
+   "images": [
+    [
+     "image/png",
+     [
+      4096,
+      4096
+     ],
+     [
+      512,
+      512
+     ],
+     "resized"
+    ],
+    [
+     "image/jpeg",
+     [
+      4096,
+      4096
+     ],
+     [
+      512,
+      512
+     ],
+     "resized"
+    ],
+    [
+     "image/png",
+     [
+      2048,
+      2048
+     ],
+     [
+      512,
+      512
+     ],
+     "resized"
+    ]
+   ],
+   "input_sha256": "9d3b56dc37bb424c"
+  },
+  {
+   "file": "Leather_Jacket_Female_UAL65.glb",
+   "max_texture": 256,
+   "bytes_before": 7631920,
+   "bytes_after": 3552460,
+   "textures_resized": true,
+   "pillow_used": true,
+   "samplers_set_nearest": 1,
+   "images": [
+    [
+     "image/png",
+     [
+      2048,
+      2048
+     ],
+     [
+      256,
+      256
+     ],
+     "resized"
+    ]
+   ],
+   "input_sha256": "df41cf158db13964"
+  },
+  {
+   "file": "Leather_Jacket_Female_UAL65.glb",
+   "max_texture": 512,
+   "bytes_before": 7631920,
+   "bytes_after": 3805484,
+   "textures_resized": true,
+   "pillow_used": true,
+   "samplers_set_nearest": 1,
+   "images": [
+    [
+     "image/png",
+     [
+      2048,
+      2048
+     ],
+     [
+      512,
+      512
+     ],
+     "resized"
+    ]
+   ],
+   "input_sha256": "df41cf158db13964"
+  },
+  {
+   "file": "Teal_Shirt_Male_A_Pose_UAL65.glb",
+   "max_texture": 256,
+   "bytes_before": 40478480,
+   "bytes_after": 3485708,
+   "textures_resized": true,
+   "pillow_used": true,
+   "samplers_set_nearest": 1,
+   "images": [
+    [
+     "image/png",
+     [
+      4096,
+      4096
+     ],
+     [
+      256,
+      256
+     ],
+     "resized"
+    ],
+    [
+     "image/png",
+     [
+      4096,
+      4096
+     ],
+     [
+      256,
+      256
+     ],
+     "resized"
+    ],
+    [
+     "image/png",
+     [
+      2048,
+      2048
+     ],
+     [
+      256,
+      256
+     ],
+     "resized"
+    ]
+   ],
+   "input_sha256": "d7d4331b76936a9f"
+  },
+  {
+   "file": "Teal_Shirt_Male_A_Pose_UAL65.glb",
+   "max_texture": 512,
+   "bytes_before": 40478480,
+   "bytes_after": 4063856,
+   "textures_resized": true,
+   "pillow_used": true,
+   "samplers_set_nearest": 1,
+   "images": [
+    [
+     "image/png",
+     [
+      4096,
+      4096
+     ],
+     [
+      512,
+      512
+     ],
+     "resized"
+    ],
+    [
+     "image/png",
+     [
+      4096,
+      4096
+     ],
+     [
+      512,
+      512
+     ],
+     "resized"
+    ],
+    [
+     "image/png",
+     [
+      2048,
+      2048
+     ],
+     [
+      512,
+      512
+     ],
+     "resized"
+    ]
+   ],
+   "input_sha256": "d7d4331b76936a9f"
+  },
+  {
+   "file": "big5_UAL65.glb",
+   "max_texture": 256,
+   "bytes_before": 46882080,
+   "bytes_after": 8993220,
+   "textures_resized": true,
+   "pillow_used": true,
+   "samplers_set_nearest": 1,
+   "images": [
+    [
+     "image/png",
+     [
+      4096,
+      4096
+     ],
+     [
+      256,
+      256
+     ],
+     "resized"
+    ],
+    [
+     "image/png",
+     [
+      4096,
+      4096
+     ],
+     [
+      256,
+      256
+     ],
+     "resized"
+    ],
+    [
+     "image/png",
+     [
+      2048,
+      2048
+     ],
+     [
+      256,
+      256
+     ],
+     "resized"
+    ]
+   ],
+   "input_sha256": "445d2b75a56d3da3"
+  },
+  {
+   "file": "big5_UAL65.glb",
+   "max_texture": 512,
+   "bytes_before": 46882080,
+   "bytes_after": 9639852,
+   "textures_resized": true,
+   "pillow_used": true,
+   "samplers_set_nearest": 1,
+   "images": [
+    [
+     "image/png",
+     [
+      4096,
+      4096
+     ],
+     [
+      512,
+      512
+     ],
+     "resized"
+    ],
+    [
+     "image/png",
+     [
+      4096,
+      4096
+     ],
+     [
+      512,
+      512
+     ],
+     "resized"
+    ],
+    [
+     "image/png",
+     [
+      2048,
+      2048
+     ],
+     [
+      512,
+      512
+     ],
+     "resized"
+    ]
+   ],
+   "input_sha256": "445d2b75a56d3da3"
+  }
+ ]
+}

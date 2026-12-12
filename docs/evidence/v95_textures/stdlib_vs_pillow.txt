@@ -1,0 +1,3 @@
+image 1 stdlib vs Pillow BOX: max diff 1 mean 0.0185
+image 2 stdlib vs Pillow BOX: max diff 1 mean 0.0285
+noisy 2048^2 RGBA PNG (16794121 bytes): decode 1.17s, box 0.38s, encode 0.01s, exact=True

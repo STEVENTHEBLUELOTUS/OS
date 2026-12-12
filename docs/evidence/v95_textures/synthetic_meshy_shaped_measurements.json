@@ -1,0 +1,266 @@
+{
+ "256_stdlib": {
+  "seconds": 4.75,
+  "bytes_before": 2677888,
+  "bytes_after": 514392,
+  "textures_resized": false,
+  "khronos": "out_256_stdlib.glb errors 0 warnings 0",
+  "images": [
+   {
+    "mime_in": "image/jpeg",
+    "before": {
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 448835
+    },
+    "after": null,
+    "method": null,
+    "action": "not resized",
+    "reason": "JPEG: the Python standard library cannot decode JPEG; install Pillow (optional) to resize it"
+   },
+   {
+    "mime_in": "image/png",
+    "before": {
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 945501
+    },
+    "after": {
+     "size": [
+      256,
+      256
+     ],
+     "bytes": 29789
+    },
+    "method": "stdlib",
+    "action": "resized",
+    "reason": null
+   },
+   {
+    "mime_in": "image/png",
+    "before": {
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 1282257
+    },
+    "after": {
+     "size": [
+      256,
+      256
+     ],
+     "bytes": 34481
+    },
+    "method": "stdlib",
+    "action": "resized",
+    "reason": null
+   }
+  ]
+ },
+ "256_pillow": {
+  "seconds": 0.22,
+  "bytes_before": 2677888,
+  "bytes_after": 117364,
+  "textures_resized": true,
+  "khronos": "out_256_pillow.glb errors 0 warnings 0",
+  "images": [
+   {
+    "mime_in": "image/jpeg",
+    "before": {
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 448835
+    },
+    "after": {
+     "size": [
+      256,
+      256
+     ],
+     "bytes": 51155
+    },
+    "method": "pillow",
+    "action": "resized",
+    "reason": null
+   },
+   {
+    "mime_in": "image/png",
+    "before": {
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 945501
+    },
+    "after": {
+     "size": [
+      256,
+      256
+     ],
+     "bytes": 27176
+    },
+    "method": "pillow",
+    "action": "resized",
+    "reason": null
+   },
+   {
+    "mime_in": "image/png",
+    "before": {
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 1282257
+    },
+    "after": {
+     "size": [
+      256,
+      256
+     ],
+     "bytes": 37755
+    },
+    "method": "pillow",
+    "action": "resized",
+    "reason": null
+   }
+  ]
+ },
+ "512_stdlib": {
+  "seconds": 5.04,
+  "bytes_before": 2677888,
+  "bytes_after": 654264,
+  "textures_resized": false,
+  "khronos": "out_512_stdlib.glb errors 0 warnings 0",
+  "images": [
+   {
+    "mime_in": "image/jpeg",
+    "before": {
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 448835
+    },
+    "after": null,
+    "method": null,
+    "action": "not resized",
+    "reason": "JPEG: the Python standard library cannot decode JPEG; install Pillow (optional) to resize it"
+   },
+   {
+    "mime_in": "image/png",
+    "before": {
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 945501
+    },
+    "after": {
+     "size": [
+      512,
+      512
+     ],
+     "bytes": 93441
+    },
+    "method": "stdlib",
+    "action": "resized",
+    "reason": null
+   },
+   {
+    "mime_in": "image/png",
+    "before": {
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 1282257
+    },
+    "after": {
+     "size": [
+      512,
+      512
+     ],
+     "bytes": 110703
+    },
+    "method": "stdlib",
+    "action": "resized",
+    "reason": null
+   }
+  ]
+ },
+ "512_pillow": {
+  "seconds": 0.36,
+  "bytes_before": 2677888,
+  "bytes_after": 379044,
+  "textures_resized": true,
+  "khronos": "out_512_pillow.glb errors 0 warnings 0",
+  "images": [
+   {
+    "mime_in": "image/jpeg",
+    "before": {
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 448835
+    },
+    "after": {
+     "size": [
+      512,
+      512
+     ],
+     "bytes": 172695
+    },
+    "method": "pillow",
+    "action": "resized",
+    "reason": null
+   },
+   {
+    "mime_in": "image/png",
+    "before": {
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 945501
+    },
+    "after": {
+     "size": [
+      512,
+      512
+     ],
+     "bytes": 87073
+    },
+    "method": "pillow",
+    "action": "resized",
+    "reason": null
+   },
+   {
+    "mime_in": "image/png",
+    "before": {
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 1282257
+    },
+    "after": {
+     "size": [
+      512,
+      512
+     ],
+     "bytes": 117991
+    },
+    "method": "pillow",
+    "action": "resized",
+    "reason": null
+   }
+  ]
+ }
+}

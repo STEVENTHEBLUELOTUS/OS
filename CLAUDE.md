@@ -36,6 +36,7 @@ the perfected Leo with kicks), `docs/evidence/v9210/README.md` (V9.2.7-9.2.9 ver
 ./run_edon.sh fixture                                    # 65-joint UAL65 test rig GLB
 ./run_edon.sh convert model.3mf --target-height 1.75     # 3MF -> OBJ/GLB/FBX in build/converted/
 ./run_edon.sh package --scan DIR --out build             # workspace, HUD, release zip, MANIFEST.json
+./run_edon.sh textures IN.glb OUT.glb --max-texture 256 --nearest   # cap textures (PS2 look); exit 3 if any left
 ```
 Independent validators (the two Node tests run automatically once installed):
 ```
@@ -52,6 +53,9 @@ node tools/node/fbx_probe.mjs out.fbx # three.js FBXLoader: meshes/triangles/bon
 - `edon_studio/edon_3d_studio_packager.py` — manifest, plans (plan_only), HUD + streaming server, pack.
 - `edon_studio/edon_studio_runner.py` + `run_edon.sh` — the short-command CLI.
 - `edon_studio/edon_gltf_fix.py` — neutral GLB fixes (reroot skinned meshes, append TANGENT); BIN bytes kept.
+- `edon_studio/edon_textures.py` — V9.5 texture cap: stdlib PNG decode/encode, box filter, GLB BIN re-lay
+  (geometry bytes kept), optional NEAREST samplers. JPEG needs Pillow (optional); without it the report says
+  `textures_resized: false` with the reason. See `docs/REPORT_V9_5_TEXTURES.md`.
 - `edon_studio/edon_blender_tangents.py` — MikkTSpace tangents via Blender, fail-closed checks.
 - `edon_studio/acceptance/` — validators, Blender acceptance + cross-file equivalence, contact sheets
   (Cycles on CPU; EEVEE/Workbench need OpenGL), Godot, Android.
@@ -101,7 +105,7 @@ node tools/node/fbx_probe.mjs out.fbx # three.js FBXLoader: meshes/triangles/bon
    `audit --scan <folder>`, then `reaudit OLD.json --fresh <new>.json`; certify with `--strict`.
 2. Fix #11 decimation is in (V9.4 evidence): 32 of 38 PASS at 4,300, 6 INFEASIBLE by the design's flat minimums
    (Steven/Sigma decide whether planning may use the dense face rule). Next: joint-aware density (knees/elbows),
-   texture size + NEAREST samplers for game builds, Tier 2 visual sign-off of the decimated rigs.
+   texture size + NEAREST samplers are in (V9.5 `textures`; check one real Meshy GLB on the device), Tier 2 visual sign-off of the decimated rigs.
 3. UAL65 rigging (Blender or template weight transfer) with a pose-deformation gate. 157 distinct
    files on the device already have exactly 65 joints: compare their bone names with `UAL65_BONES`.
 4. Real keyframed clips; cutscene plans wired to rigs; Godot 4.4.1 / 4.7.2 import tests.

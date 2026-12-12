@@ -1,0 +1,84 @@
+{
+  "max_texture": 256,
+  "images": [
+    {
+      "index": 0,
+      "name": null,
+      "mime_in": "image/jpeg",
+      "mime_detected": "image/jpeg",
+      "before": {
+        "size": [
+          2048,
+          2048
+        ],
+        "bytes": 448835
+      },
+      "after": null,
+      "method": null,
+      "action": "not resized",
+      "reason": "JPEG: the Python standard library cannot decode JPEG; install Pillow (optional) to resize it",
+      "mime_out": "image/jpeg"
+    },
+    {
+      "index": 1,
+      "name": null,
+      "mime_in": "image/png",
+      "mime_detected": "image/png",
+      "before": {
+        "size": [
+          2048,
+          2048
+        ],
+        "bytes": 945501
+      },
+      "after": {
+        "size": [
+          256,
+          256
+        ],
+        "bytes": 29789
+      },
+      "method": "stdlib",
+      "action": "resized",
+      "reason": null,
+      "mime_out": "image/png"
+    },
+    {
+      "index": 2,
+      "name": null,
+      "mime_in": "image/png",
+      "mime_detected": "image/png",
+      "before": {
+        "size": [
+          2048,
+          2048
+        ],
+        "bytes": 1282257
+      },
+      "after": {
+        "size": [
+          256,
+          256
+        ],
+        "bytes": 34481
+      },
+      "method": "stdlib",
+      "action": "resized",
+      "reason": null,
+      "mime_out": "image/png"
+    }
+  ],
+  "images_total": 3,
+  "images_resized": 2,
+  "images_not_resized": 1,
+  "textures_resized": false,
+  "samplers_set_nearest": 1,
+  "pillow_available": true,
+  "pillow_used": false,
+  "bytes_before": 2677888,
+  "bytes_after": 514392,
+  "input": "meshy_shaped_2048.glb",
+  "output": "cli_256_stdlib.glb",
+  "input_sha256": "4ca1e0ffec6ddace6c9c5bbd5ca6e1148ca10d3ea6d2e8809ad100709c0e293f",
+  "output_sha256": "d3ff61bc1f54b3b06bee22074e9bed6fcbd22fec0db67379a45ef812f221e2b8"
+}
