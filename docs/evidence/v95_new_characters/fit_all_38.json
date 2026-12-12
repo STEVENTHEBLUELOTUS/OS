@@ -1,0 +1,710 @@
+{
+ "4300": {
+  "8d1926": {
+   "result": "PASS",
+   "requested": 4300,
+   "fitted": 4300,
+   "final": 4298,
+   "route": "dense-rule plan",
+   "attempts": [
+    [
+     4300,
+     "PASS"
+    ]
+   ]
+  },
+  "35ef6652": {
+   "result": "PASS",
+   "requested": 4300,
+   "fitted": 4300,
+   "final": 4238,
+   "route": "first run"
+  },
+  "mf_5e87c5": {
+   "result": "PASS",
+   "requested": 4300,
+   "fitted": 4300,
+   "final": 4300,
+   "route": "first run"
+  },
+  "7a6a2903": {
+   "result": "PASS",
+   "requested": 4300,
+   "fitted": 4300,
+   "final": 4284,
+   "route": "first run"
+  },
+  "437b28fe": {
+   "result": "PASS",
+   "requested": 4300,
+   "fitted": 4300,
+   "final": 4276,
+   "route": "first run"
+  },
+  "1fab24": {
+   "result": "PASS",
+   "requested": 4300,
+   "fitted": 4300,
+   "final": 4240,
+   "route": "first run"
+  },
+  "4fe38d21": {
+   "result": "PASS",
+   "requested": 4300,
+   "fitted": 4300,
+   "final": 4214,
+   "route": "first run"
+  },
+  "51142062": {
+   "result": "PASS",
+   "requested": 4300,
+   "fitted": 4300,
+   "final": 4241,
+   "route": "first run"
+  },
+  "97741a11": {
+   "result": "PASS",
+   "requested": 4300,
+   "fitted": 4300,
+   "final": 4300,
+   "route": "first run"
+  },
+  "9acb89cd": {
+   "result": "PASS",
+   "requested": 4300,
+   "fitted": 4300,
+   "final": 4296,
+   "route": "first run"
+  },
+  "e5a9ce0d": {
+   "result": "PASS",
+   "requested": 4300,
+   "fitted": 4300,
+   "final": 4220,
+   "route": "first run"
+  },
+  "810b5b0e": {
+   "result": "PASS",
+   "requested": 4300,
+   "fitted": 4300,
+   "final": 4300,
+   "route": "first run"
+  },
+  "00ede9e9": {
+   "result": "PASS",
+   "requested": 4300,
+   "fitted": 4300,
+   "final": 4256,
+   "route": "first run"
+  },
+  "0f91004e": {
+   "result": "PASS",
+   "requested": 4300,
+   "fitted": 4300,
+   "final": 4300,
+   "route": "first run"
+  },
+  "8abe461a": {
+   "result": "PASS",
+   "requested": 4300,
+   "fitted": 4300,
+   "final": 4231,
+   "route": "first run"
+  },
+  "46b155c3": {
+   "result": "PASS",
+   "requested": 4300,
+   "fitted": 4300,
+   "final": 4254,
+   "route": "dense-rule plan",
+   "attempts": [
+    [
+     4300,
+     "PASS"
+    ]
+   ]
+  },
+  "1e197bb8": {
+   "result": "PASS",
+   "requested": 4300,
+   "fitted": 4300,
+   "final": 4300,
+   "route": "first run"
+  },
+  "d1994f43": {
+   "result": "PASS",
+   "requested": 4300,
+   "fitted": 4300,
+   "final": 4222,
+   "route": "dense-rule plan",
+   "attempts": [
+    [
+     4300,
+     "PASS"
+    ]
+   ]
+  },
+  "4689a989": {
+   "result": "PASS",
+   "requested": 4300,
+   "fitted": 4300,
+   "final": 4300,
+   "route": "first run"
+  },
+  "cffb1a87": {
+   "result": "PASS",
+   "requested": 4300,
+   "fitted": 4300,
+   "final": 4230,
+   "route": "first run"
+  },
+  "909f751f": {
+   "result": "PASS",
+   "requested": 4300,
+   "fitted": 4300,
+   "final": 4280,
+   "route": "first run"
+  },
+  "0e946acf": {
+   "result": "PASS",
+   "requested": 4300,
+   "fitted": 4300,
+   "final": 4234,
+   "route": "dense-rule plan",
+   "attempts": [
+    [
+     4300,
+     "PASS"
+    ]
+   ]
+  },
+  "85985cd4": {
+   "result": "PASS",
+   "requested": 4300,
+   "fitted": 4300,
+   "final": 4210,
+   "route": "first run"
+  },
+  "4349400e": {
+   "result": "PASS",
+   "requested": 4300,
+   "fitted": 4300,
+   "final": 4272,
+   "route": "first run"
+  },
+  "906200e5": {
+   "result": "PASS",
+   "requested": 4300,
+   "fitted": 4300,
+   "final": 4299,
+   "route": "first run"
+  },
+  "563ec8ab": {
+   "result": "PASS",
+   "requested": 4300,
+   "fitted": 4300,
+   "final": 4291,
+   "route": "dense-rule plan",
+   "attempts": [
+    [
+     4300,
+     "PASS"
+    ]
+   ]
+  },
+  "82d42b1e": {
+   "result": "PASS",
+   "requested": 4300,
+   "fitted": 4300,
+   "final": 4232,
+   "route": "first run"
+  },
+  "mf_9b7c07": {
+   "result": "PASS",
+   "requested": 4300,
+   "fitted": 4300,
+   "final": 4282,
+   "route": "first run"
+  },
+  "739516bc": {
+   "result": "PASS",
+   "requested": 4300,
+   "fitted": 4300,
+   "final": 4298,
+   "route": "dense-rule plan",
+   "attempts": [
+    [
+     4300,
+     "PASS"
+    ]
+   ]
+  },
+  "10a2a406": {
+   "result": "PASS",
+   "requested": 4300,
+   "fitted": 4300,
+   "final": 4258,
+   "route": "first run"
+  },
+  "1443b1db": {
+   "result": "PASS",
+   "requested": 4300,
+   "fitted": 4300,
+   "final": 4287,
+   "route": "first run"
+  },
+  "2852fefd": {
+   "result": "PASS",
+   "requested": 4300,
+   "fitted": 4300,
+   "final": 4212,
+   "route": "first run"
+  },
+  "4ef0512c": {
+   "result": "PASS",
+   "requested": 4300,
+   "fitted": 4300,
+   "final": 4300,
+   "route": "first run"
+  },
+  "434d8f07": {
+   "result": "PASS",
+   "requested": 4300,
+   "fitted": 4300,
+   "final": 4233,
+   "route": "first run"
+  },
+  "2a1240f5": {
+   "result": "PASS",
+   "requested": 4300,
+   "fitted": 4300,
+   "final": 4216,
+   "route": "first run"
+  },
+  "6d900c15": {
+   "result": "PASS",
+   "requested": 4300,
+   "fitted": 4300,
+   "final": 4240,
+   "route": "first run"
+  },
+  "863e5b59": {
+   "result": "PASS",
+   "requested": 4300,
+   "fitted": 4300,
+   "final": 4298,
+   "route": "first run"
+  },
+  "0a646a6c": {
+   "result": "PASS",
+   "requested": 4300,
+   "fitted": 4300,
+   "final": 4216,
+   "route": "first run"
+  }
+ },
+ "2400": {
+  "8d1926": {
+   "result": "PASS",
+   "requested": 2400,
+   "fitted": 2400,
+   "final": 2398,
+   "route": "dense-rule plan",
+   "attempts": [
+    [
+     2400,
+     "PASS"
+    ]
+   ]
+  },
+  "35ef6652": {
+   "result": "PASS",
+   "requested": 2400,
+   "fitted": 2400,
+   "final": 2392,
+   "route": "first run"
+  },
+  "mf_5e87c5": {
+   "result": "PASS",
+   "requested": 2400,
+   "fitted": 2400,
+   "final": 2398,
+   "route": "first run"
+  },
+  "7a6a2903": {
+   "result": "PASS",
+   "requested": 2400,
+   "fitted": 2400,
+   "final": 2399,
+   "route": "dense-rule plan",
+   "attempts": [
+    [
+     2400,
+     "PASS"
+    ]
+   ]
+  },
+  "437b28fe": {
+   "result": "PASS",
+   "requested": 2400,
+   "fitted": 2400,
+   "final": 2366,
+   "route": "first run"
+  },
+  "1fab24": {
+   "result": "PASS",
+   "requested": 2400,
+   "fitted": 3196,
+   "final": 3142,
+   "route": "budget raised",
+   "attempts": [
+    [
+     2400,
+     "FAIL: measured region floors + gate minimums exceed the budget; gates are not lowered"
+    ],
+    [
+     2640,
+     "FAIL: measured region floors + gate minimums exceed the budget; gates are not lowered"
+    ],
+    [
+     2905,
+     "FAIL"
+    ],
+    [
+     3196,
+     "PASS"
+    ]
+   ]
+  },
+  "4fe38d21": {
+   "result": "PASS",
+   "requested": 2400,
+   "fitted": 2400,
+   "final": 2370,
+   "route": "first run"
+  },
+  "51142062": {
+   "result": "PASS",
+   "requested": 2400,
+   "fitted": 2400,
+   "final": 2367,
+   "route": "first run"
+  },
+  "97741a11": {
+   "result": "PASS",
+   "requested": 2400,
+   "fitted": 2905,
+   "final": 2868,
+   "route": "budget raised",
+   "attempts": [
+    [
+     2400,
+     "FAIL: measured region floors + gate minimums exceed the budget; gates are not lowered"
+    ],
+    [
+     2640,
+     "FAIL"
+    ],
+    [
+     2905,
+     "PASS"
+    ]
+   ]
+  },
+  "9acb89cd": {
+   "result": "PASS",
+   "requested": 2400,
+   "fitted": 2400,
+   "final": 2398,
+   "route": "first run"
+  },
+  "e5a9ce0d": {
+   "result": "PASS",
+   "requested": 2400,
+   "fitted": 2400,
+   "final": 2368,
+   "route": "first run"
+  },
+  "810b5b0e": {
+   "result": "PASS",
+   "requested": 2400,
+   "fitted": 2400,
+   "final": 2372,
+   "route": "first run"
+  },
+  "00ede9e9": {
+   "result": "PASS",
+   "requested": 2400,
+   "fitted": 2400,
+   "final": 2399,
+   "route": "first run"
+  },
+  "0f91004e": {
+   "result": "PASS",
+   "requested": 2400,
+   "fitted": 2400,
+   "final": 2399,
+   "route": "first run"
+  },
+  "8abe461a": {
+   "result": "PASS",
+   "requested": 2400,
+   "fitted": 2400,
+   "final": 2391,
+   "route": "first run"
+  },
+  "46b155c3": {
+   "result": "PASS",
+   "requested": 2400,
+   "fitted": 3868,
+   "final": 3828,
+   "route": "budget raised",
+   "attempts": [
+    [
+     2400,
+     "FAIL: measured region floors + gate minimums exceed the budget; gates are not lowered"
+    ],
+    [
+     2640,
+     "FAIL: measured region floors + gate minimums exceed the budget; gates are not lowered"
+    ],
+    [
+     2905,
+     "FAIL: measured region floors + gate minimums exceed the budget; gates are not lowered"
+    ],
+    [
+     3196,
+     "FAIL: measured region floors + gate minimums exceed the budget; gates are not lowered"
+    ],
+    [
+     3516,
+     "FAIL"
+    ],
+    [
+     3868,
+     "PASS"
+    ]
+   ]
+  },
+  "1e197bb8": {
+   "result": "PASS",
+   "requested": 2400,
+   "fitted": 2400,
+   "final": 2398,
+   "route": "first run"
+  },
+  "d1994f43": {
+   "result": "PASS",
+   "requested": 2400,
+   "fitted": 2400,
+   "final": 2376,
+   "route": "dense-rule plan",
+   "attempts": [
+    [
+     2400,
+     "PASS"
+    ]
+   ]
+  },
+  "4689a989": {
+   "result": "PASS",
+   "requested": 2400,
+   "fitted": 2400,
+   "final": 2398,
+   "route": "first run"
+  },
+  "cffb1a87": {
+   "result": "PASS",
+   "requested": 2400,
+   "fitted": 2400,
+   "final": 2388,
+   "route": "first run"
+  },
+  "909f751f": {
+   "result": "PASS",
+   "requested": 2400,
+   "fitted": 2400,
+   "final": 2398,
+   "route": "first run"
+  },
+  "0e946acf": {
+   "result": "PASS",
+   "requested": 2400,
+   "fitted": 2640,
+   "final": 2610,
+   "route": "budget raised",
+   "attempts": [
+    [
+     2400,
+     "FAIL: measured region floors + gate minimums exceed the budget; gates are not lowered"
+    ],
+    [
+     2640,
+     "PASS"
+    ]
+   ]
+  },
+  "85985cd4": {
+   "result": "PASS",
+   "requested": 2400,
+   "fitted": 2400,
+   "final": 2390,
+   "route": "first run"
+  },
+  "4349400e": {
+   "result": "PASS",
+   "requested": 2400,
+   "fitted": 2400,
+   "final": 2372,
+   "route": "first run"
+  },
+  "906200e5": {
+   "result": "PASS",
+   "requested": 2400,
+   "fitted": 2400,
+   "final": 2370,
+   "route": "first run"
+  },
+  "563ec8ab": {
+   "result": "PASS",
+   "requested": 2400,
+   "fitted": 2400,
+   "final": 2399,
+   "route": "dense-rule plan",
+   "attempts": [
+    [
+     2400,
+     "PASS"
+    ]
+   ]
+  },
+  "82d42b1e": {
+   "result": "PASS",
+   "requested": 2400,
+   "fitted": 2400,
+   "final": 2388,
+   "route": "first run"
+  },
+  "mf_9b7c07": {
+   "result": "PASS",
+   "requested": 2400,
+   "fitted": 2400,
+   "final": 2398,
+   "route": "first run"
+  },
+  "739516bc": {
+   "result": "PASS",
+   "requested": 2400,
+   "fitted": 3196,
+   "final": 3194,
+   "route": "budget raised",
+   "attempts": [
+    [
+     2400,
+     "FAIL: measured region floors + gate minimums exceed the budget; gates are not lowered"
+    ],
+    [
+     2640,
+     "FAIL: measured region floors + gate minimums exceed the budget; gates are not lowered"
+    ],
+    [
+     2905,
+     "FAIL: measured region floors + gate minimums exceed the budget; gates are not lowered"
+    ],
+    [
+     3196,
+     "PASS"
+    ]
+   ]
+  },
+  "10a2a406": {
+   "result": "PASS",
+   "requested": 2400,
+   "fitted": 2640,
+   "final": 2598,
+   "route": "budget raised",
+   "attempts": [
+    [
+     2400,
+     "FAIL"
+    ],
+    [
+     2640,
+     "PASS"
+    ]
+   ]
+  },
+  "1443b1db": {
+   "result": "PASS",
+   "requested": 2400,
+   "fitted": 2640,
+   "final": 2599,
+   "route": "budget raised",
+   "attempts": [
+    [
+     2400,
+     "FAIL"
+    ],
+    [
+     2640,
+     "PASS"
+    ]
+   ]
+  },
+  "2852fefd": {
+   "result": "PASS",
+   "requested": 2400,
+   "fitted": 2400,
+   "final": 2397,
+   "route": "dense-rule plan",
+   "attempts": [
+    [
+     2400,
+     "PASS"
+    ]
+   ]
+  },
+  "4ef0512c": {
+   "result": "PASS",
+   "requested": 2400,
+   "fitted": 2400,
+   "final": 2374,
+   "route": "first run"
+  },
+  "434d8f07": {
+   "result": "PASS",
+   "requested": 2400,
+   "fitted": 2400,
+   "final": 2398,
+   "route": "first run"
+  },
+  "2a1240f5": {
+   "result": "PASS",
+   "requested": 2400,
+   "fitted": 2400,
+   "final": 2378,
+   "route": "first run"
+  },
+  "6d900c15": {
+   "result": "PASS",
+   "requested": 2400,
+   "fitted": 2400,
+   "final": 2366,
+   "route": "first run"
+  },
+  "863e5b59": {
+   "result": "PASS",
+   "requested": 2400,
+   "fitted": 2400,
+   "final": 2398,
+   "route": "first run"
+  },
+  "0a646a6c": {
+   "result": "PASS",
+   "requested": 2400,
+   "fitted": 2400,
+   "final": 2354,
+   "route": "first run"
+  }
+ }
+}

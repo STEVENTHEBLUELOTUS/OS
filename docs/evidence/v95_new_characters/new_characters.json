@@ -1,0 +1,1271 @@
+[
+ {
+  "character": "Black_Tee_Cargo_Boots_Male",
+  "upload_batch": "new1212",
+  "source_triangles": 13518,
+  "full_res_rig": {
+   "khronos_clean": true,
+   "screen": "43/43",
+   "screen_pass": 43
+  },
+  "fit_4300": {
+   "result": "PASS",
+   "fitted_budget": 4300,
+   "final_triangles": 4233,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "fit_2400": {
+   "result": "PASS",
+   "fitted_budget": 2400,
+   "final_triangles": 2398,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "rig_4300": {
+   "khronos_clean": true,
+   "screen": "43/43",
+   "screen_pass": 43,
+   "limb_census_passed": true,
+   "limb_census": {
+    "forearm_l": 62,
+    "forearm_r": 60,
+    "hand_chain_l": 212,
+    "hand_chain_r": 210
+   }
+  }
+ },
+ {
+  "character": "Crop_Tank_Cargo_Female",
+  "upload_batch": "new1212",
+  "source_triangles": 13534,
+  "full_res_rig": {
+   "khronos_clean": true,
+   "screen": "42/43",
+   "screen_pass": 42
+  },
+  "fit_4300": {
+   "result": "PASS",
+   "fitted_budget": 4300,
+   "final_triangles": 4210,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "fit_2400": {
+   "result": "PASS",
+   "fitted_budget": 2400,
+   "final_triangles": 2390,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "rig_4300": {
+   "khronos_clean": true,
+   "screen": "43/43",
+   "screen_pass": 43,
+   "limb_census_passed": true,
+   "limb_census": {
+    "forearm_l": 37,
+    "forearm_r": 29,
+    "hand_chain_l": 156,
+    "hand_chain_r": 156
+   }
+  }
+ },
+ {
+  "character": "Dragon_Suit_Male",
+  "upload_batch": "new1212",
+  "source_triangles": 14688,
+  "full_res_rig": {
+   "khronos_clean": true,
+   "screen": "43/43",
+   "screen_pass": 43
+  },
+  "fit_4300": {
+   "result": "PASS",
+   "fitted_budget": 4300,
+   "final_triangles": 4212,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "fit_2400": {
+   "result": "PASS",
+   "fitted_budget": 2400,
+   "final_triangles": 2397,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "rig_4300": {
+   "khronos_clean": true,
+   "screen": "43/43",
+   "screen_pass": 43,
+   "limb_census_passed": true,
+   "limb_census": {
+    "forearm_l": 99,
+    "forearm_r": 107,
+    "hand_chain_l": 219,
+    "hand_chain_r": 206
+   }
+  }
+ },
+ {
+  "character": "Dreadlock_Male_Black_Tee",
+  "upload_batch": "new1212",
+  "source_triangles": 14869,
+  "full_res_rig": {
+   "khronos_clean": true,
+   "screen": "43/43",
+   "screen_pass": 43
+  },
+  "fit_4300": {
+   "result": "PASS",
+   "fitted_budget": 4300,
+   "final_triangles": 4284,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "fit_2400": {
+   "result": "PASS",
+   "fitted_budget": 2400,
+   "final_triangles": 2399,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "rig_4300": {
+   "khronos_clean": true,
+   "screen": "43/43",
+   "screen_pass": 43,
+   "limb_census_passed": true,
+   "limb_census": {
+    "forearm_l": 23,
+    "forearm_r": 94,
+    "hand_chain_l": 120,
+    "hand_chain_r": 126
+   }
+  }
+ },
+ {
+  "character": "Leather_Jacket_Female",
+  "upload_batch": "new1212",
+  "source_triangles": 15669,
+  "full_res_rig": {
+   "khronos_clean": true,
+   "screen": "42/43",
+   "screen_pass": 42
+  },
+  "fit_4300": {
+   "result": "PASS",
+   "fitted_budget": 4300,
+   "final_triangles": 4298,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "fit_2400": {
+   "result": "PASS",
+   "fitted_budget": 2400,
+   "final_triangles": 2399,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "rig_4300": {
+   "khronos_clean": true,
+   "screen": "43/43",
+   "screen_pass": 43,
+   "limb_census_passed": true,
+   "limb_census": {
+    "forearm_l": 54,
+    "forearm_r": 95,
+    "hand_chain_l": 182,
+    "hand_chain_r": 141
+   }
+  }
+ },
+ {
+  "character": "White_Tee_Male_Jeans",
+  "upload_batch": "new1212",
+  "source_triangles": 13626,
+  "full_res_rig": {
+   "khronos_clean": true,
+   "screen": "43/43",
+   "screen_pass": 43
+  },
+  "fit_4300": {
+   "result": "PASS",
+   "fitted_budget": 4300,
+   "final_triangles": 4256,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "fit_2400": {
+   "result": "PASS",
+   "fitted_budget": 2400,
+   "final_triangles": 2399,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "rig_4300": {
+   "khronos_clean": true,
+   "screen": "43/43",
+   "screen_pass": 43,
+   "limb_census_passed": true,
+   "limb_census": {
+    "forearm_l": 36,
+    "forearm_r": 33,
+    "hand_chain_l": 241,
+    "hand_chain_r": 272
+   }
+  }
+ },
+ {
+  "character": "big5",
+  "upload_batch": "new1212",
+  "source_triangles": 100000,
+  "full_res_rig": {
+   "khronos_clean": true,
+   "screen": "43/43",
+   "screen_pass": 43
+  },
+  "fit_4300": {
+   "result": "PASS",
+   "fitted_budget": 4300,
+   "final_triangles": 4242,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "fit_2400": {
+   "result": "PASS",
+   "fitted_budget": 2400,
+   "final_triangles": 2370,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "rig_4300": {
+   "khronos_clean": true,
+   "screen": "43/43",
+   "screen_pass": 43,
+   "limb_census_passed": true,
+   "limb_census": {
+    "forearm_l": 130,
+    "forearm_r": 107,
+    "hand_chain_l": 123,
+    "hand_chain_r": 186
+   }
+  }
+ },
+ {
+  "character": "big6",
+  "upload_batch": "new1212",
+  "source_triangles": 102061,
+  "full_res_rig": {
+   "khronos_clean": true,
+   "screen": "42/43",
+   "screen_pass": 42
+  },
+  "fit_4300": {
+   "result": "PASS",
+   "fitted_budget": 4300,
+   "final_triangles": 4215,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "fit_2400": {
+   "result": "PASS",
+   "fitted_budget": 2400,
+   "final_triangles": 2373,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "rig_4300": {
+   "khronos_clean": true,
+   "screen": "43/43",
+   "screen_pass": 43,
+   "limb_census_passed": true,
+   "limb_census": {
+    "forearm_l": 209,
+    "forearm_r": 35,
+    "hand_chain_l": 162,
+    "hand_chain_r": 101
+   }
+  }
+ },
+ {
+  "character": "big7",
+  "upload_batch": "new1212",
+  "source_triangles": 100000,
+  "full_res_rig": {
+   "khronos_clean": true,
+   "screen": "43/43",
+   "screen_pass": 43
+  },
+  "fit_4300": {
+   "result": "PASS",
+   "fitted_budget": 4300,
+   "final_triangles": 4226,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "fit_2400": {
+   "result": "PASS",
+   "fitted_budget": 2400,
+   "final_triangles": 2380,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "rig_4300": {
+   "khronos_clean": true,
+   "screen": "43/43",
+   "screen_pass": 43,
+   "limb_census_passed": true,
+   "limb_census": {
+    "forearm_l": 367,
+    "forearm_r": 192,
+    "hand_chain_l": 147,
+    "hand_chain_r": 153
+   }
+  }
+ },
+ {
+  "character": "Dreadlock_Male_Jeans",
+  "upload_batch": "new1212b",
+  "source_triangles": 13712,
+  "full_res_rig": {
+   "khronos_clean": true,
+   "screen": "43/43",
+   "screen_pass": 43
+  },
+  "fit_4300": {
+   "result": "PASS",
+   "fitted_budget": 4300,
+   "final_triangles": 4287,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "fit_2400": {
+   "result": "PASS",
+   "fitted_budget": 2640,
+   "final_triangles": 2599,
+   "raised": true,
+   "plan": "PLANNED"
+  },
+  "rig_4300": {
+   "khronos_clean": true,
+   "screen": "43/43",
+   "screen_pass": 43,
+   "limb_census_passed": true,
+   "limb_census": {
+    "forearm_l": 30,
+    "forearm_r": 8,
+    "hand_chain_l": 92,
+    "hand_chain_r": 68
+   }
+  }
+ },
+ {
+  "character": "big1",
+  "upload_batch": "new1212b",
+  "source_triangles": 100000,
+  "full_res_rig": {
+   "khronos_clean": true,
+   "screen": "42/43",
+   "screen_pass": 42
+  },
+  "fit_4300": {
+   "result": "PASS",
+   "fitted_budget": 4300,
+   "final_triangles": 4298,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "fit_2400": {
+   "result": "PASS",
+   "fitted_budget": 2400,
+   "final_triangles": 2398,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "rig_4300": {
+   "khronos_clean": true,
+   "screen": "43/43",
+   "screen_pass": 43,
+   "limb_census_passed": true,
+   "limb_census": {
+    "forearm_l": 155,
+    "forearm_r": 189,
+    "hand_chain_l": 209,
+    "hand_chain_r": 206
+   }
+  }
+ },
+ {
+  "character": "big2",
+  "upload_batch": "new1212b",
+  "source_triangles": 325154,
+  "full_res_rig": {
+   "khronos_clean": true,
+   "screen": "41/43",
+   "screen_pass": 41
+  },
+  "fit_4300": {
+   "result": "PASS",
+   "fitted_budget": 4300,
+   "final_triangles": 4282,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "fit_2400": {
+   "result": "PASS",
+   "fitted_budget": 2400,
+   "final_triangles": 2398,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "rig_4300": {
+   "khronos_clean": true,
+   "screen": "43/43",
+   "screen_pass": 43,
+   "limb_census_passed": true,
+   "limb_census": {
+    "forearm_l": 55,
+    "forearm_r": 66,
+    "hand_chain_l": 148,
+    "hand_chain_r": 166
+   }
+  }
+ },
+ {
+  "character": "big3",
+  "upload_batch": "new1212b",
+  "source_triangles": 100000,
+  "full_res_rig": {
+   "khronos_clean": true,
+   "screen": "39/43",
+   "screen_pass": 39
+  },
+  "fit_4300": {
+   "result": "PASS",
+   "fitted_budget": 4300,
+   "final_triangles": 4246,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "fit_2400": {
+   "result": "PASS",
+   "fitted_budget": 3196,
+   "final_triangles": 3144,
+   "raised": true,
+   "plan": "PLANNED"
+  },
+  "rig_4300": {
+   "khronos_clean": true,
+   "screen": "20/43",
+   "screen_pass": 20,
+   "limb_census_passed": true,
+   "limb_census": {
+    "forearm_l": 36,
+    "forearm_r": 119,
+    "hand_chain_l": 10,
+    "hand_chain_r": 14
+   }
+  }
+ },
+ {
+  "character": "big4",
+  "upload_batch": "new1212b",
+  "source_triangles": 100000,
+  "full_res_rig": {
+   "khronos_clean": true,
+   "screen": "43/43",
+   "screen_pass": 43
+  },
+  "fit_4300": {
+   "result": "PASS",
+   "fitted_budget": 4300,
+   "final_triangles": 4298,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "fit_2400": {
+   "result": "PASS",
+   "fitted_budget": 2400,
+   "final_triangles": 2398,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "rig_4300": {
+   "khronos_clean": true,
+   "screen": "43/43",
+   "screen_pass": 43,
+   "limb_census_passed": true,
+   "limb_census": {
+    "forearm_l": 14,
+    "forearm_r": 16,
+    "hand_chain_l": 104,
+    "hand_chain_r": 101
+   }
+  }
+ },
+ {
+  "character": "GTA_SA_Brown_Tracksuit_Wicks",
+  "upload_batch": "new1212c",
+  "source_triangles": 30000,
+  "full_res_rig": {
+   "khronos_clean": true,
+   "screen": "43/43",
+   "screen_pass": 43
+  },
+  "fit_4300": {
+   "result": "PASS",
+   "fitted_budget": 4300,
+   "final_triangles": 4298,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "fit_2400": {
+   "result": "PASS",
+   "fitted_budget": 2640,
+   "final_triangles": 2598,
+   "raised": true,
+   "plan": "PLANNED"
+  },
+  "rig_4300": {
+   "khronos_clean": true,
+   "screen": "42/43",
+   "screen_pass": 42,
+   "limb_census_passed": true,
+   "limb_census": {
+    "forearm_l": 37,
+    "forearm_r": 39,
+    "hand_chain_l": 23,
+    "hand_chain_r": 115
+   }
+  }
+ },
+ {
+  "character": "GTA_SA_Female_Cargo_Pants",
+  "upload_batch": "new1212c",
+  "source_triangles": 10000,
+  "full_res_rig": {
+   "khronos_clean": true,
+   "screen": "43/43",
+   "screen_pass": 43
+  },
+  "fit_4300": {
+   "result": "PASS",
+   "fitted_budget": 4300,
+   "final_triangles": 4236,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "fit_2400": {
+   "result": "PASS",
+   "fitted_budget": 2400,
+   "final_triangles": 2398,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "rig_4300": {
+   "khronos_clean": true,
+   "screen": "43/43",
+   "screen_pass": 43,
+   "limb_census_passed": true,
+   "limb_census": {
+    "forearm_l": 25,
+    "forearm_r": 27,
+    "hand_chain_l": 36,
+    "hand_chain_r": 47
+   }
+  }
+ },
+ {
+  "character": "GTA_SA_Female_Maxi_Skirt",
+  "upload_batch": "new1212c",
+  "source_triangles": 100000,
+  "full_res_rig": {
+   "khronos_clean": true,
+   "screen": "29/43",
+   "screen_pass": 29
+  },
+  "fit_4300": {
+   "result": "PASS",
+   "fitted_budget": 4300,
+   "final_triangles": 4298,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "fit_2400": {
+   "result": "PASS",
+   "fitted_budget": 3196,
+   "final_triangles": 3194,
+   "raised": true,
+   "plan": "PLANNED"
+  },
+  "rig_4300": {
+   "khronos_clean": true,
+   "screen": "43/43",
+   "screen_pass": 43,
+   "limb_census_passed": true,
+   "limb_census": {
+    "forearm_l": 57,
+    "forearm_r": 124,
+    "hand_chain_l": 61,
+    "hand_chain_r": 65
+   }
+  }
+ },
+ {
+  "character": "big0_1206",
+  "upload_batch": "new1212c",
+  "source_triangles": 100000,
+  "full_res_rig": {
+   "khronos_clean": true,
+   "screen": "43/43",
+   "screen_pass": 43
+  },
+  "fit_4300": {
+   "result": "PASS",
+   "fitted_budget": 4300,
+   "final_triangles": 4240,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "fit_2400": {
+   "result": "PASS",
+   "fitted_budget": 2640,
+   "final_triangles": 2618,
+   "raised": true,
+   "plan": "PLANNED"
+  },
+  "rig_4300": {
+   "khronos_clean": true,
+   "screen": "43/43",
+   "screen_pass": 43,
+   "limb_census_passed": true,
+   "limb_census": {
+    "forearm_l": 43,
+    "forearm_r": 46,
+    "hand_chain_l": 111,
+    "hand_chain_r": 97
+   }
+  }
+ },
+ {
+  "character": "big_1211_2",
+  "upload_batch": "new1212c",
+  "source_triangles": 100000,
+  "full_res_rig": {
+   "khronos_clean": true,
+   "screen": "33/43",
+   "screen_pass": 33
+  },
+  "fit_4300": {
+   "result": "PASS",
+   "fitted_budget": 4300,
+   "final_triangles": 4284,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "fit_2400": {
+   "result": "PASS",
+   "fitted_budget": 2400,
+   "final_triangles": 2398,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "rig_4300": {
+   "khronos_clean": true,
+   "screen": "42/43",
+   "screen_pass": 42,
+   "limb_census_passed": true,
+   "limb_census": {
+    "forearm_l": 28,
+    "forearm_r": 30,
+    "hand_chain_l": 113,
+    "hand_chain_r": 111
+   }
+  }
+ },
+ {
+  "character": "GTA_SA_Boricua_Jeans_Male",
+  "upload_batch": "new1212d",
+  "source_triangles": 10000,
+  "full_res_rig": {
+   "khronos_clean": true,
+   "screen": "40/43",
+   "screen_pass": 40
+  },
+  "fit_4300": {
+   "result": "PASS",
+   "fitted_budget": 4300,
+   "final_triangles": 4226,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "fit_2400": {
+   "result": "PASS",
+   "fitted_budget": 2400,
+   "final_triangles": 2384,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "rig_4300": {
+   "khronos_clean": true,
+   "screen": "43/43",
+   "screen_pass": 43,
+   "limb_census_passed": true,
+   "limb_census": {
+    "forearm_l": 137,
+    "forearm_r": 56,
+    "hand_chain_l": 201,
+    "hand_chain_r": 198
+   }
+  }
+ },
+ {
+  "character": "GTA_SA_Female_Asymmetrical_Skirt",
+  "upload_batch": "new1212d",
+  "source_triangles": 10000,
+  "full_res_rig": {
+   "khronos_clean": true,
+   "screen": "42/43",
+   "screen_pass": 42
+  },
+  "fit_4300": {
+   "result": "PASS",
+   "fitted_budget": 4300,
+   "final_triangles": 4288,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "fit_2400": {
+   "result": "PASS",
+   "fitted_budget": 2400,
+   "final_triangles": 2368,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "rig_4300": {
+   "khronos_clean": true,
+   "screen": "42/43",
+   "screen_pass": 42,
+   "limb_census_passed": true,
+   "limb_census": {
+    "forearm_l": 43,
+    "forearm_r": 40,
+    "hand_chain_l": 108,
+    "hand_chain_r": 106
+   }
+  }
+ },
+ {
+  "character": "GTA_SA_PR_Baseball_Blue_Male",
+  "upload_batch": "new1212d",
+  "source_triangles": 3000,
+  "full_res_rig": {
+   "khronos_clean": true,
+   "screen": "42/43",
+   "screen_pass": 42
+  },
+  "fit_4300": {
+   "result": "PASS",
+   "fitted_budget": 4300,
+   "final_triangles": 3000,
+   "raised": false,
+   "plan": "NO_DECIMATION_NEEDED"
+  },
+  "fit_2400": {
+   "result": "PASS",
+   "fitted_budget": 2400,
+   "final_triangles": 2356,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "rig_4300": {
+   "khronos_clean": true,
+   "screen": "42/43",
+   "screen_pass": 42,
+   "limb_census_passed": true,
+   "limb_census": {
+    "forearm_l": 24,
+    "forearm_r": 20,
+    "hand_chain_l": 94,
+    "hand_chain_r": 95
+   }
+  }
+ },
+ {
+  "character": "GTA_SA_Shirtless_Tattoo_Wicks",
+  "upload_batch": "new1212d",
+  "source_triangles": 30808,
+  "full_res_rig": {
+   "khronos_clean": true,
+   "screen": "43/43",
+   "screen_pass": 43
+  },
+  "fit_4300": {
+   "result": "PASS",
+   "fitted_budget": 4300,
+   "final_triangles": 4298,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "fit_2400": {
+   "result": "PASS",
+   "fitted_budget": 3516,
+   "final_triangles": 3482,
+   "raised": true,
+   "plan": "PLANNED"
+  },
+  "rig_4300": {
+   "khronos_clean": true,
+   "screen": "43/43",
+   "screen_pass": 43,
+   "limb_census_passed": true,
+   "limb_census": {
+    "forearm_l": 18,
+    "forearm_r": 17,
+    "hand_chain_l": 34,
+    "hand_chain_r": 30
+   }
+  }
+ },
+ {
+  "character": "big_1211_1",
+  "upload_batch": "new1212d",
+  "source_triangles": 234904,
+  "full_res_rig": {
+   "khronos_clean": true,
+   "screen": "43/43",
+   "screen_pass": 43
+  },
+  "fit_4300": {
+   "result": "PASS",
+   "fitted_budget": 4300,
+   "final_triangles": 4216,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "fit_2400": {
+   "result": "PASS",
+   "fitted_budget": 2400,
+   "final_triangles": 2354,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "rig_4300": {
+   "khronos_clean": true,
+   "screen": "35/43",
+   "screen_pass": 35,
+   "limb_census_passed": true,
+   "limb_census": {
+    "forearm_l": 38,
+    "forearm_r": 42,
+    "hand_chain_l": 223,
+    "hand_chain_r": 195
+   }
+  }
+ },
+ {
+  "character": "GTA_SA_Female_Mini_Dress",
+  "upload_batch": "new1212e",
+  "source_triangles": 10000,
+  "full_res_rig": {
+   "khronos_clean": true,
+   "screen": "42/43",
+   "screen_pass": 42
+  },
+  "fit_4300": {
+   "result": "PASS",
+   "fitted_budget": 4300,
+   "final_triangles": 4242,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "fit_2400": {
+   "result": "PASS",
+   "fitted_budget": 2400,
+   "final_triangles": 2394,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "rig_4300": {
+   "khronos_clean": true,
+   "screen": "43/43",
+   "screen_pass": 43,
+   "limb_census_passed": true,
+   "limb_census": {
+    "forearm_l": 47,
+    "forearm_r": 44,
+    "hand_chain_l": 208,
+    "hand_chain_r": 204
+   }
+  }
+ },
+ {
+  "character": "GTA_SA_Leo_Brown_Shirt",
+  "upload_batch": "new1212e",
+  "source_triangles": 10000,
+  "full_res_rig": {
+   "khronos_clean": true,
+   "screen": "43/43",
+   "screen_pass": 43
+  },
+  "fit_4300": {
+   "result": "PASS",
+   "fitted_budget": 4300,
+   "final_triangles": 4228,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "fit_2400": {
+   "result": "PASS",
+   "fitted_budget": 2400,
+   "final_triangles": 2398,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "rig_4300": {
+   "khronos_clean": true,
+   "screen": "43/43",
+   "screen_pass": 43,
+   "limb_census_passed": true,
+   "limb_census": {
+    "forearm_l": 52,
+    "forearm_r": 24,
+    "hand_chain_l": 111,
+    "hand_chain_r": 102
+   }
+  }
+ },
+ {
+  "character": "GTA_SA_Red_Shirt_Hat_Male",
+  "upload_batch": "new1212e",
+  "source_triangles": 10000,
+  "full_res_rig": {
+   "khronos_clean": true,
+   "screen": "43/43",
+   "screen_pass": 43
+  },
+  "fit_4300": {
+   "result": "PASS",
+   "fitted_budget": 4300,
+   "final_triangles": 4224,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "fit_2400": {
+   "result": "PASS",
+   "fitted_budget": 2400,
+   "final_triangles": 2398,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "rig_4300": {
+   "khronos_clean": true,
+   "screen": "43/43",
+   "screen_pass": 43,
+   "limb_census_passed": true,
+   "limb_census": {
+    "forearm_l": 33,
+    "forearm_r": 31,
+    "hand_chain_l": 162,
+    "hand_chain_r": 163
+   }
+  }
+ },
+ {
+  "character": "GTA_SA_Tech_Vest_Crocs",
+  "upload_batch": "new1212e",
+  "source_triangles": 10000,
+  "full_res_rig": {
+   "khronos_clean": true,
+   "screen": "34/43",
+   "screen_pass": 34
+  },
+  "fit_4300": {
+   "result": "PASS",
+   "fitted_budget": 4300,
+   "final_triangles": 4218,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "fit_2400": {
+   "result": "PASS",
+   "fitted_budget": 2400,
+   "final_triangles": 2372,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "rig_4300": {
+   "khronos_clean": true,
+   "screen": "41/43",
+   "screen_pass": 41,
+   "limb_census_passed": true,
+   "limb_census": {
+    "forearm_l": 25,
+    "forearm_r": 21,
+    "hand_chain_l": 63,
+    "hand_chain_r": 60
+   }
+  }
+ },
+ {
+  "character": "big_1211_0",
+  "upload_batch": "new1212e",
+  "source_triangles": 10000,
+  "full_res_rig": {
+   "khronos_clean": true,
+   "screen": "42/43",
+   "screen_pass": 42
+  },
+  "fit_4300": {
+   "result": "PASS",
+   "fitted_budget": 4300,
+   "final_triangles": 4230,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "fit_2400": {
+   "result": "PASS",
+   "fitted_budget": 2400,
+   "final_triangles": 2398,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "rig_4300": {
+   "khronos_clean": true,
+   "screen": "42/43",
+   "screen_pass": 42,
+   "limb_census_passed": true,
+   "limb_census": {
+    "forearm_l": 323,
+    "forearm_r": 26,
+    "hand_chain_l": 118,
+    "hand_chain_r": 130
+   }
+  }
+ },
+ {
+  "character": "GTA_SA_Wicks_Chains_Male",
+  "upload_batch": "new1212f",
+  "source_triangles": 30000,
+  "full_res_rig": {
+   "khronos_clean": true,
+   "screen": "43/43",
+   "screen_pass": 43
+  },
+  "fit_4300": {
+   "result": "PASS",
+   "fitted_budget": 4300,
+   "final_triangles": 4298,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "fit_2400": {
+   "result": "PASS",
+   "fitted_budget": 2400,
+   "final_triangles": 2398,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "rig_4300": null
+ },
+ {
+  "character": "Sandro_Baez",
+  "upload_batch": "new1212f",
+  "source_triangles": 10000,
+  "full_res_rig": {
+   "khronos_clean": true,
+   "screen": "43/43",
+   "screen_pass": 43
+  },
+  "fit_4300": {
+   "result": "PASS",
+   "fitted_budget": 4300,
+   "final_triangles": 4228,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "fit_2400": {
+   "result": "PASS",
+   "fitted_budget": 2400,
+   "final_triangles": 2398,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "rig_4300": null
+ },
+ {
+  "character": "Spiked_Hair_Male_Cargo",
+  "upload_batch": "new1212f",
+  "source_triangles": 14206,
+  "full_res_rig": {
+   "khronos_clean": true,
+   "screen": "43/43",
+   "screen_pass": 43
+  },
+  "fit_4300": {
+   "result": "PASS",
+   "fitted_budget": 4300,
+   "final_triangles": 4241,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "fit_2400": {
+   "result": "PASS",
+   "fitted_budget": 2400,
+   "final_triangles": 2367,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "rig_4300": null
+ },
+ {
+  "character": "Teal_Jacket_Female_A_Pose",
+  "upload_batch": "new1212f",
+  "source_triangles": 10000,
+  "full_res_rig": {
+   "khronos_clean": true,
+   "screen": "43/43",
+   "screen_pass": 43
+  },
+  "fit_4300": {
+   "result": "PASS",
+   "fitted_budget": 4300,
+   "final_triangles": 4220,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "fit_2400": {
+   "result": "PASS",
+   "fitted_budget": 2400,
+   "final_triangles": 2358,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "rig_4300": null
+ },
+ {
+  "character": "Teal_Shirt_Male_A_Pose",
+  "upload_batch": "new1212f",
+  "source_triangles": 10000,
+  "full_res_rig": {
+   "khronos_clean": true,
+   "screen": "43/43",
+   "screen_pass": 43
+  },
+  "fit_4300": {
+   "result": "PASS",
+   "fitted_budget": 4300,
+   "final_triangles": 4222,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "fit_2400": {
+   "result": "PASS",
+   "fitted_budget": 2400,
+   "final_triangles": 2360,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "rig_4300": null
+ },
+ {
+  "character": "Generic_Female_Base_Mannequin",
+  "upload_batch": "new1212g",
+  "source_triangles": 4136,
+  "full_res_rig": {
+   "khronos_clean": true,
+   "screen": "43/43",
+   "screen_pass": 43
+  },
+  "fit_4300": {
+   "result": "PASS",
+   "fitted_budget": 4300,
+   "final_triangles": 4136,
+   "raised": false,
+   "plan": "NO_DECIMATION_NEEDED"
+  },
+  "fit_2400": {
+   "result": "PASS",
+   "fitted_budget": 2400,
+   "final_triangles": 2354,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "rig_4300": null
+ },
+ {
+  "character": "Generic_Male_Base_Mannequin",
+  "upload_batch": "new1212g",
+  "source_triangles": 3832,
+  "full_res_rig": {
+   "khronos_clean": true,
+   "screen": "43/43",
+   "screen_pass": 43
+  },
+  "fit_4300": {
+   "result": "PASS",
+   "fitted_budget": 4300,
+   "final_triangles": 3832,
+   "raised": false,
+   "plan": "NO_DECIMATION_NEEDED"
+  },
+  "fit_2400": {
+   "result": "PASS",
+   "fitted_budget": 2400,
+   "final_triangles": 2352,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "rig_4300": null
+ },
+ {
+  "character": "Horned_Wicks_Male_No_Cape",
+  "upload_batch": "new1212g",
+  "source_triangles": 10000,
+  "full_res_rig": {
+   "khronos_clean": true,
+   "screen": "43/43",
+   "screen_pass": 43
+  },
+  "fit_4300": {
+   "result": "PASS",
+   "fitted_budget": 4300,
+   "final_triangles": 4214,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "fit_2400": {
+   "result": "PASS",
+   "fitted_budget": 2400,
+   "final_triangles": 2364,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "rig_4300": null
+ },
+ {
+  "character": "Kiko_A_Pose",
+  "upload_batch": "new1212g",
+  "source_triangles": 100000,
+  "full_res_rig": {
+   "khronos_clean": true,
+   "screen": "42/43",
+   "screen_pass": 42
+  },
+  "fit_4300": {
+   "result": "PASS",
+   "fitted_budget": 4300,
+   "final_triangles": 4292,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "fit_2400": {
+   "result": "PASS",
+   "fitted_budget": 2400,
+   "final_triangles": 2398,
+   "raised": false,
+   "plan": "PLANNED"
+  },
+  "rig_4300": null
+ }
+]

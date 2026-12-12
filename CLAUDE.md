@@ -1,6 +1,8 @@
 # Edon 3-D Labs & Studios — notes for Claude Code (and Ezra / Mifrenzi)
 
-Read `docs/evidence/v94_fix11/README.md` (latest: Sigma's Fix #11 dense-source decimation on all 38 characters at
+Read `docs/evidence/v95_new_characters/README.md` (latest: every character fits (dense-rule planning + the fit driver),
+Steven's A-pose teals and no-cape horned wicks at 43/43, 38 new Meshy characters rigged, the zero-tangent repair,
+the V9.5 textures patch verified on real files, the Boriken map), `docs/evidence/v94_fix11/README.md` (Sigma's Fix #11 dense-source decimation on all 38 characters at
 4,300 and 2,400, the shape gate that stops fused limbs, the decimated characters rigged, Sigma's 12-09 poncho/teal,
 cuff/shoe and era packs checked), `docs/evidence/v94_sigma_handoff/README.md` (Sigma's handoff checked claim by claim, ENMD on the full
 salsa corpus with a video-grouped holdout (v4 stays default), pose holds in the screen, the UAL65 name-list mismatch),
@@ -52,7 +54,8 @@ node tools/node/fbx_probe.mjs out.fbx # three.js FBXLoader: meshes/triangles/bon
 - `edon_studio/edon_mesh_convert.py` — 3MF parser (mm, Z-up -> m, Y-up) and OBJ/GLB/FBX writers.
 - `edon_studio/edon_3d_studio_packager.py` — manifest, plans (plan_only), HUD + streaming server, pack.
 - `edon_studio/edon_studio_runner.py` + `run_edon.sh` — the short-command CLI.
-- `edon_studio/edon_gltf_fix.py` — neutral GLB fixes (reroot skinned meshes, append TANGENT); BIN bytes kept.
+- `edon_studio/edon_gltf_fix.py` — neutral GLB fixes (reroot skinned meshes, append TANGENT, repair zero-length
+  tangents, which `edon_fit_rig.build` runs first); BIN bytes kept.
 - `edon_studio/edon_textures.py` — V9.5 texture cap: stdlib PNG decode/encode, box filter, GLB BIN re-lay
   (geometry bytes kept), optional NEAREST samplers. JPEG needs Pillow (optional); without it the report says
   `textures_resized: false` with the reason. See `docs/REPORT_V9_5_TEXTURES.md`.
@@ -87,7 +90,9 @@ node tools/node/fbx_probe.mjs out.fbx # three.js FBXLoader: meshes/triangles/bon
   islands, face (flagged dense rule), budget and the V9.4 shape gate (front silhouette vs the source: fused limbs
   fail; the body then takes triangles from the face). `blender -b --factory-startup --python
   acceptance/blender_region_decimate.py -- STATIC.glb OUT.glb REPORT.json --budget 4300`; exit 3 unless PASS.
-  `acceptance/scorecard.py` (render scorecard), `acceptance/limb_census.py` (forearm/hand census of a rig).
+  `acceptance/decimate_fit.py` raises a failing character's budget until every gate passes (Steven 12-12; the
+  planner falls back to the dense face rule when a face core exceeds the budget). `acceptance/scorecard.py`
+  (render scorecard), `acceptance/limb_census.py` (forearm/hand census of a rig).
 - `neural/` — patches and tools for the V9.2.3 suite's networks (ENMD, ENCD, Almanac). Gates are
   pre-registered before training; `enmd_v4.npz` stays the default until Steven promotes a candidate. ENMD outputs
   are relative to its teacher's reference rotations: compare models trained on different teachers only in absolute
@@ -97,10 +102,12 @@ node tools/node/fbx_probe.mjs out.fbx # three.js FBXLoader: meshes/triangles/bon
 - Never commit the on-device `audit_report.json` / `AUDIT_SUMMARY.md` v1 files: they list key-file names.
 
 ## Next work, in order
-0. Steven's 38 characters are rigged with `edon_fit_rig.py` + `rig_batch.py` (see the V9.3 evidence: 25 at 40 of 43,
-   Leo 60 of 68). Tier 2 (human visual sign-off) is open for all of them. The poncho man needs Steven's call (cloth
-   over the arms); the two pocket characters keep their hands locked (re-generate in an A-pose to free the arms).
-   Wrist "flick" pendulum physics and MAREA renames are queued for later.
+0. Steven's 38 original characters and 38 new ones (12-12) are rigged with `edon_fit_rig.py` + `rig_batch.py`.
+   Tier 2 (human visual sign-off) is open for all of them. Steven re-generated the pocket teals in an A-pose and
+   the poncho man without the cape: all three 43/43 with free arms (V9.5 evidence). Next: retarget the Mixamo clips
+   bundled with the Meshy exports (`fight_lab/retarget_mixamo.py` must pick a clip by name: one FBX holds 5-20),
+   UV-seam-aware decimation (big3 at 4,300: paddle hands, white triangles at UV seams), decimated rigs for the
+   nine newest characters. Wrist "flick" pendulum physics and MAREA renames are queued for later.
 1. On-device audit of the 458 unmeasured FBX files (`docs/evidence/v911/unmeasured_fbx_manifest.csv`):
    `audit --scan <folder>`, then `reaudit OLD.json --fresh <new>.json`; certify with `--strict`.
 2. Fix #11 decimation is in (V9.4 evidence): 32 of 38 PASS at 4,300, 6 INFEASIBLE by the design's flat minimums
