@@ -27,8 +27,10 @@ import struct
 import sys
 import zlib
 from operator import add
+from pathlib import Path
 
-import edon_gltf_fix as gf
+sys.path.insert(0, str(Path(__file__).resolve().parent))   # V9.7: python3 -I does not add the script's folder
+import edon_gltf_fix as gf  # noqa: E402
 
 PNG_SIG = b"\x89PNG\r\n\x1a\n"
 NEAREST = 9728

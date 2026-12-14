@@ -1,0 +1,4 @@
+clean_fit.glb errors 0 warnings 0
+variant_red.glb errors 0 warnings 0
+  W UNUSED_OBJECT /materials/0 This object may be unused.
+capsule_shirt.glb errors 0 warnings 0

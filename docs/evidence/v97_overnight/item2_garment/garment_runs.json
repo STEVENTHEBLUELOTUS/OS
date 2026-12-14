@@ -1,0 +1,642 @@
+{
+ "clean_trousers_cull": {
+  "tool": "garment_studio",
+  "version": "9.7",
+  "name": "Garment",
+  "height_m": 1.2,
+  "body": {
+   "vertices": 835,
+   "triangles": 1568,
+   "joints": 3,
+   "clips": 1
+  },
+  "garment": {
+   "vertices": 663,
+   "triangles": 1216,
+   "primitives": 1,
+   "materials": 1,
+   "winding_flipped_for_measuring": false
+  },
+  "weights": {
+   "smooth_iterations": 3,
+   "top4": "continuous",
+   "transfer_distance_p50_frac": 0.00833,
+   "transfer_distance_max_frac": 0.00833
+  },
+  "body_under_garment": {
+   "vertices": 663,
+   "interior_vertices": 561,
+   "faces_culled": 1024
+  },
+  "poke_through": {
+   "eps_m": 0.00036,
+   "rest_vertices": 0,
+   "rest_max_outside_m": 0.0,
+   "pose_vertices": 0,
+   "clips_audited": 1,
+   "per_clip": [
+    {
+     "name": "Wave",
+     "frames": 11,
+     "body_vertices_poking": 0,
+     "max_outside_m": 0.0,
+     "garment_strain_p99": 0.1144,
+     "garment_strain_max": 0.1806
+    }
+   ]
+  },
+  "hems": [
+   {
+    "vertices": 16,
+    "closed": true,
+    "centroid": [
+     0.0,
+     0.1215,
+     0.0
+    ],
+    "perimeter_m": 0.437
+   },
+   {
+    "vertices": 16,
+    "closed": true,
+    "centroid": [
+     0.0,
+     1.0752,
+     0.0
+    ],
+    "perimeter_m": 0.437
+   }
+  ],
+  "knees": {
+   "l": {
+    "covered": true,
+    "triangles": 128,
+    "rings": 5,
+    "pass": true
+   }
+  },
+  "name_gate_hits": [],
+  "gates": {
+   "poke_rest": true,
+   "poke_poses": true,
+   "hems_closed": true,
+   "knees": true,
+   "weights_near_body": true,
+   "names": true
+  },
+  "result": "PASS"
+ },
+ "poke_1cm_no_cull": {
+  "tool": "garment_studio",
+  "version": "9.7",
+  "name": "Garment",
+  "height_m": 1.2,
+  "body": {
+   "vertices": 835,
+   "triangles": 1568,
+   "joints": 3,
+   "clips": 1
+  },
+  "garment": {
+   "vertices": 663,
+   "triangles": 1216,
+   "primitives": 1,
+   "materials": 1,
+   "winding_flipped_for_measuring": false
+  },
+  "weights": {
+   "smooth_iterations": 3,
+   "top4": "continuous",
+   "transfer_distance_p50_frac": 0.00833,
+   "transfer_distance_max_frac": 0.00833
+  },
+  "body_under_garment": {
+   "vertices": 663,
+   "interior_vertices": 561,
+   "faces_culled": 0
+  },
+  "poke_through": {
+   "eps_m": 0.00036,
+   "rest_vertices": 25,
+   "rest_max_outside_m": 0.00986,
+   "pose_vertices": 25,
+   "clips_audited": 1,
+   "per_clip": [
+    {
+     "name": "Wave",
+     "frames": 11,
+     "body_vertices_poking": 25,
+     "max_outside_m": 0.01024,
+     "garment_strain_p99": 0.1144,
+     "garment_strain_max": 0.1806
+    }
+   ]
+  },
+  "hems": [
+   {
+    "vertices": 16,
+    "closed": true,
+    "centroid": [
+     0.0,
+     0.1215,
+     0.0
+    ],
+    "perimeter_m": 0.437
+   },
+   {
+    "vertices": 16,
+    "closed": true,
+    "centroid": [
+     0.0,
+     1.0752,
+     0.0
+    ],
+    "perimeter_m": 0.437
+   }
+  ],
+  "knees": {
+   "l": {
+    "covered": true,
+    "triangles": 128,
+    "rings": 5,
+    "pass": true
+   }
+  },
+  "name_gate_hits": [],
+  "gates": {
+   "poke_rest": false,
+   "poke_poses": false,
+   "hems_closed": true,
+   "knees": true,
+   "weights_near_body": true,
+   "names": true
+  },
+  "result": "FAIL"
+ },
+ "poke_1cm_cull": {
+  "tool": "garment_studio",
+  "version": "9.7",
+  "name": "Garment",
+  "height_m": 1.2,
+  "body": {
+   "vertices": 835,
+   "triangles": 1568,
+   "joints": 3,
+   "clips": 1
+  },
+  "garment": {
+   "vertices": 663,
+   "triangles": 1216,
+   "primitives": 1,
+   "materials": 1,
+   "winding_flipped_for_measuring": false
+  },
+  "weights": {
+   "smooth_iterations": 3,
+   "top4": "continuous",
+   "transfer_distance_p50_frac": 0.00833,
+   "transfer_distance_max_frac": 0.00833
+  },
+  "body_under_garment": {
+   "vertices": 663,
+   "interior_vertices": 561,
+   "faces_culled": 1024
+  },
+  "poke_through": {
+   "eps_m": 0.00036,
+   "rest_vertices": 0,
+   "rest_max_outside_m": 0.0,
+   "pose_vertices": 0,
+   "clips_audited": 1,
+   "per_clip": [
+    {
+     "name": "Wave",
+     "frames": 11,
+     "body_vertices_poking": 0,
+     "max_outside_m": 0.0,
+     "garment_strain_p99": 0.1144,
+     "garment_strain_max": 0.1806
+    }
+   ]
+  },
+  "hems": [
+   {
+    "vertices": 16,
+    "closed": true,
+    "centroid": [
+     0.0,
+     0.1215,
+     0.0
+    ],
+    "perimeter_m": 0.437
+   },
+   {
+    "vertices": 16,
+    "closed": true,
+    "centroid": [
+     0.0,
+     1.0752,
+     0.0
+    ],
+    "perimeter_m": 0.437
+   }
+  ],
+  "knees": {
+   "l": {
+    "covered": true,
+    "triangles": 128,
+    "rings": 5,
+    "pass": true
+   }
+  },
+  "name_gate_hits": [],
+  "gates": {
+   "poke_rest": true,
+   "poke_poses": true,
+   "hems_closed": true,
+   "knees": true,
+   "weights_near_body": true,
+   "names": true
+  },
+  "result": "PASS"
+ },
+ "coarse_knee_25_rings": {
+  "tool": "garment_studio",
+  "version": "9.7",
+  "name": "Garment",
+  "height_m": 1.2,
+  "body": {
+   "vertices": 427,
+   "triangles": 800,
+   "joints": 3,
+   "clips": 1
+  },
+  "garment": {
+   "vertices": 357,
+   "triangles": 640,
+   "primitives": 1,
+   "materials": 1,
+   "winding_flipped_for_measuring": false
+  },
+  "weights": {
+   "smooth_iterations": 3,
+   "top4": "continuous",
+   "transfer_distance_p50_frac": 0.00833,
+   "transfer_distance_max_frac": 0.00833
+  },
+  "body_under_garment": {
+   "vertices": 357,
+   "interior_vertices": 255,
+   "faces_culled": 448
+  },
+  "poke_through": {
+   "eps_m": 0.00036,
+   "rest_vertices": 0,
+   "rest_max_outside_m": 0.0,
+   "pose_vertices": 0,
+   "clips_audited": 1,
+   "per_clip": [
+    {
+     "name": "Wave",
+     "frames": 11,
+     "body_vertices_poking": 0,
+     "max_outside_m": 0.0,
+     "garment_strain_p99": 0.1166,
+     "garment_strain_max": 0.2556
+    }
+   ]
+  },
+  "hems": [
+   {
+    "vertices": 16,
+    "closed": true,
+    "centroid": [
+     0.0,
+     0.1139,
+     0.0
+    ],
+    "perimeter_m": 0.437
+   },
+   {
+    "vertices": 16,
+    "closed": true,
+    "centroid": [
+     0.0,
+     1.0881,
+     0.0
+    ],
+    "perimeter_m": 0.437
+   }
+  ],
+  "knees": {
+   "l": {
+    "covered": true,
+    "triangles": 64,
+    "rings": 3,
+    "pass": false
+   }
+  },
+  "name_gate_hits": [],
+  "gates": {
+   "poke_rest": true,
+   "poke_poses": true,
+   "hems_closed": true,
+   "knees": false,
+   "weights_near_body": true,
+   "names": true
+  },
+  "result": "FAIL"
+ },
+ "tight_2mm_coarse_13_rings": {
+  "tool": "garment_studio",
+  "version": "9.7",
+  "name": "Garment",
+  "height_m": 1.2,
+  "body": {
+   "vertices": 223,
+   "triangles": 416,
+   "joints": 3,
+   "clips": 1
+  },
+  "garment": {
+   "vertices": 187,
+   "triangles": 320,
+   "primitives": 1,
+   "materials": 1,
+   "winding_flipped_for_measuring": false
+  },
+  "weights": {
+   "smooth_iterations": 3,
+   "top4": "continuous",
+   "transfer_distance_p50_frac": 0.00167,
+   "transfer_distance_max_frac": 0.00167
+  },
+  "body_under_garment": {
+   "vertices": 187,
+   "interior_vertices": 102,
+   "faces_culled": 160
+  },
+  "poke_through": {
+   "eps_m": 0.00036,
+   "rest_vertices": 0,
+   "rest_max_outside_m": 0.0,
+   "pose_vertices": 57,
+   "clips_audited": 1,
+   "per_clip": [
+    {
+     "name": "Wave",
+     "frames": 11,
+     "body_vertices_poking": 57,
+     "max_outside_m": 0.00543,
+     "garment_strain_p99": 0.1566,
+     "garment_strain_max": 0.261
+    }
+   ]
+  },
+  "hems": [
+   {
+    "vertices": 16,
+    "closed": true,
+    "centroid": [
+     0.0,
+     0.1088,
+     0.0
+    ],
+    "perimeter_m": 0.3871
+   },
+   {
+    "vertices": 16,
+    "closed": true,
+    "centroid": [
+     0.0,
+     1.0862,
+     0.0
+    ],
+    "perimeter_m": 0.3871
+   }
+  ],
+  "knees": {
+   "l": {
+    "covered": true,
+    "triangles": 48,
+    "rings": 3,
+    "pass": false
+   }
+  },
+  "name_gate_hits": [],
+  "gates": {
+   "poke_rest": true,
+   "poke_poses": false,
+   "hems_closed": true,
+   "knees": false,
+   "weights_near_body": true,
+   "names": true
+  },
+  "result": "FAIL"
+ },
+ "hem_moved_6cm_vs_source": {
+  "tool": "garment_studio",
+  "version": "9.7",
+  "name": "Garment",
+  "height_m": 1.2,
+  "body": {
+   "vertices": 835,
+   "triangles": 1568,
+   "joints": 3,
+   "clips": 1
+  },
+  "garment": {
+   "vertices": 663,
+   "triangles": 1216,
+   "primitives": 1,
+   "materials": 1,
+   "winding_flipped_for_measuring": false
+  },
+  "weights": {
+   "smooth_iterations": 3,
+   "top4": "continuous",
+   "transfer_distance_p50_frac": 0.00833,
+   "transfer_distance_max_frac": 0.00833
+  },
+  "body_under_garment": {
+   "vertices": 663,
+   "interior_vertices": 561,
+   "faces_culled": 1024
+  },
+  "poke_through": {
+   "eps_m": 0.00036,
+   "rest_vertices": 0,
+   "rest_max_outside_m": 0.0,
+   "pose_vertices": 0,
+   "clips_audited": 1,
+   "per_clip": [
+    {
+     "name": "Wave",
+     "frames": 11,
+     "body_vertices_poking": 0,
+     "max_outside_m": 0.0,
+     "garment_strain_p99": 0.1144,
+     "garment_strain_max": 0.1806
+    }
+   ]
+  },
+  "hems": [
+   {
+    "vertices": 16,
+    "closed": true,
+    "centroid": [
+     0.0,
+     0.1215,
+     0.0
+    ],
+    "perimeter_m": 0.437,
+    "source_offset_frac": 0.03737
+   },
+   {
+    "vertices": 16,
+    "closed": true,
+    "centroid": [
+     0.0,
+     1.0752,
+     0.0
+    ],
+    "perimeter_m": 0.437,
+    "source_offset_frac": 0.0
+   }
+  ],
+  "knees": {
+   "l": {
+    "covered": true,
+    "triangles": 128,
+    "rings": 5,
+    "pass": true
+   }
+  },
+  "name_gate_hits": [],
+  "gates": {
+   "poke_rest": true,
+   "poke_poses": true,
+   "hems_closed": true,
+   "knees": true,
+   "weights_near_body": true,
+   "hems_match_source": false,
+   "names": true
+  },
+  "result": "FAIL"
+ },
+ "capsule_figure_sleeveless_shirt": {
+  "tool": "garment_studio",
+  "version": "9.7",
+  "name": "Garment",
+  "height_m": 1.944,
+  "body": {
+   "vertices": 3120,
+   "triangles": 6160,
+   "joints": 33,
+   "clips": 2
+  },
+  "garment": {
+   "vertices": 580,
+   "triangles": 1088,
+   "primitives": 1,
+   "materials": 1,
+   "winding_flipped_for_measuring": false
+  },
+  "weights": {
+   "smooth_iterations": 3,
+   "top4": "continuous",
+   "transfer_distance_p50_frac": 0.00772,
+   "transfer_distance_max_frac": 0.029
+  },
+  "body_under_garment": {
+   "vertices": 708,
+   "interior_vertices": 492,
+   "faces_culled": 882
+  },
+  "poke_through": {
+   "eps_m": 0.00058,
+   "rest_vertices": 75,
+   "rest_max_outside_m": 0.05427,
+   "pose_vertices": 79,
+   "clips_audited": 2,
+   "per_clip": [
+    {
+     "name": "TPose",
+     "frames": 6,
+     "body_vertices_poking": 75,
+     "max_outside_m": 0.08476,
+     "garment_strain_p99": 0.069,
+     "garment_strain_max": 0.1763
+    },
+    {
+     "name": "Wave",
+     "frames": 6,
+     "body_vertices_poking": 79,
+     "max_outside_m": 0.08476,
+     "garment_strain_p99": 0.1034,
+     "garment_strain_max": 0.727
+    }
+   ]
+  },
+  "hems": [
+   {
+    "vertices": 14,
+    "closed": true,
+    "centroid": [
+     0.0,
+     1.5915,
+     0.0
+    ],
+    "perimeter_m": 1.0947
+   },
+   {
+    "vertices": 22,
+    "closed": false,
+    "centroid": [
+     -0.1094,
+     0.9866,
+     0.0035
+    ],
+    "perimeter_m": 0.9797
+   },
+   {
+    "vertices": 20,
+    "closed": false,
+    "centroid": [
+     0.1106,
+     0.9938,
+     -0.0065
+    ],
+    "perimeter_m": 0.799
+   },
+   {
+    "vertices": 3,
+    "closed": true,
+    "centroid": [
+     0.1043,
+     0.9504,
+     0.0936
+    ],
+    "perimeter_m": 0.1504
+   }
+  ],
+  "knees": {
+   "l": {
+    "covered": false
+   },
+   "r": {
+    "covered": false
+   }
+  },
+  "name_gate_hits": [],
+  "gates": {
+   "poke_rest": false,
+   "poke_poses": false,
+   "hems_closed": false,
+   "knees": true,
+   "weights_near_body": true,
+   "names": true
+  },
+  "result": "FAIL"
+ }
+}

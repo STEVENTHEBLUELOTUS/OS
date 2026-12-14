@@ -1,0 +1,191 @@
+{
+ "names": [
+  "Sofia-like (plain)",
+  "Elder-like (continuous)"
+ ],
+ "same_curves": [
+  {
+   "clip": "Wave",
+   "joints_compared": 5,
+   "rot_max_deg": 0.0,
+   "only_in_subject": 0,
+   "only_in_reference": 0,
+   "duration_s": [
+    2.0,
+    2.0
+   ]
+  }
+ ],
+ "ranked": [
+  {
+   "metric": "skin.rank_boundary.drops_with_jump_ge_0.05",
+   "label": "top-4 drops of 0.05 or more",
+   "subject": 128.0,
+   "reference": 0.0,
+   "subject_worse_by": "inf"
+  },
+  {
+   "metric": "skin.rank_boundary.median_jump_ratio",
+   "label": "top-4 drop against the bone's own slope (median)",
+   "subject": 3.263,
+   "reference": 0.478,
+   "subject_worse_by": 6.826
+  },
+  {
+   "metric": "deform.summary.crease_max_deg",
+   "label": "sharpest crease opened by a pose (degrees)",
+   "subject": 27.9,
+   "reference": 8.07,
+   "subject_worse_by": 3.457
+  },
+  {
+   "metric": "skin.rank_boundary.median_jump",
+   "label": "weight a bone still has where top-4 drops it (median)",
+   "subject": 0.0785,
+   "reference": 0.0248,
+   "subject_worse_by": 3.165
+  },
+  {
+   "metric": "deform.summary.crease_top1_share_mean",
+   "label": "bending carried by the sharpest 1% of edges",
+   "subject": 0.2365,
+   "reference": 0.0879,
+   "subject_worse_by": 2.691
+  },
+  {
+   "metric": "deform.summary.strain_p99_max",
+   "label": "edge stretch, 99th percentile (worst clip)",
+   "subject": 0.3169,
+   "reference": 0.1234,
+   "subject_worse_by": 2.568
+  },
+  {
+   "metric": "deform.summary.disagreement_p99_max",
+   "label": "transform disagreement across edges, 99th percentile",
+   "subject": 0.6283,
+   "reference": 0.2665,
+   "subject_worse_by": 2.358
+  },
+  {
+   "metric": "skin.weight_steps.p99",
+   "label": "weight step across an edge, 99th percentile",
+   "subject": 0.1198,
+   "reference": 0.084,
+   "subject_worse_by": 1.426
+  },
+  {
+   "metric": "skin.hinges.seg_03.blend_vertices",
+   "label": "seg_03 vertices inside the blend",
+   "subject": 176.0,
+   "reference": 192.0,
+   "subject_worse_by": 1.091
+  },
+  {
+   "metric": "skin.hinges.seg_04.blend_vertices",
+   "label": "seg_04 vertices inside the blend",
+   "subject": 176.0,
+   "reference": 192.0,
+   "subject_worse_by": 1.091
+  },
+  {
+   "metric": "skin.hinges.seg_05.blend_vertices",
+   "label": "seg_05 vertices inside the blend",
+   "subject": 192.0,
+   "reference": 208.0,
+   "subject_worse_by": 1.083
+  },
+  {
+   "metric": "skin.weight_steps.share_ge_0.15",
+   "label": "edges with a weight step of 0.15 or more",
+   "subject": 0.0,
+   "reference": 0.0,
+   "subject_worse_by": 1.0
+  },
+  {
+   "metric": "skin.seam_mismatch.max",
+   "label": "weight difference between UV-seam twins",
+   "subject": 0.0,
+   "reference": 0.0,
+   "subject_worse_by": 1.0
+  },
+  {
+   "metric": "deform.summary.inverted_triangles_max",
+   "label": "triangles folded over (worst clip)",
+   "subject": 0.0,
+   "reference": 0.0,
+   "subject_worse_by": 1.0
+  },
+  {
+   "metric": "curves.summary.quat_sign_flips",
+   "label": "quaternion sign flips between keys",
+   "subject": 0.0,
+   "reference": 0.0,
+   "subject_worse_by": 1.0
+  },
+  {
+   "metric": "curves.summary.stepped_channels",
+   "label": "STEP rotation channels",
+   "subject": 0.0,
+   "reference": 0.0,
+   "subject_worse_by": 1.0
+  },
+  {
+   "metric": "curves.summary.kink_p95_dps_median",
+   "label": "kink at a key, 95th percentile (deg/s)",
+   "subject": 8.2,
+   "reference": 8.2,
+   "subject_worse_by": 1.0
+  },
+  {
+   "metric": "curves.summary.ldlj_mean",
+   "label": "path smoothness, LDLJ (higher is smoother)",
+   "subject": -8.942,
+   "reference": -8.942,
+   "subject_worse_by": 1.0
+  },
+  {
+   "metric": "curves.summary.key_rate_min_hz",
+   "label": "keys per second (lowest clip)",
+   "subject": 30.0,
+   "reference": 30.0,
+   "subject_worse_by": 1.0
+  },
+  {
+   "metric": "curves.summary.stretch_max",
+   "label": "bone stretch in a clip",
+   "subject": 0.0,
+   "reference": 0.0,
+   "subject_worse_by": 1.0
+  },
+  {
+   "metric": "skin.hinges.seg_02.blend_vertices",
+   "label": "seg_02 vertices inside the blend",
+   "subject": 192.0,
+   "reference": 192.0,
+   "subject_worse_by": 1.0
+  },
+  {
+   "metric": "skin.hinges.seg_06.blend_vertices",
+   "label": "seg_06 vertices inside the blend",
+   "subject": 176.0,
+   "reference": 176.0,
+   "subject_worse_by": 1.0
+  },
+  {
+   "metric": "skin.weight_steps.share_ge_0.05",
+   "label": "edges with a weight step of 0.05 or more",
+   "subject": 0.1361,
+   "reference": 0.2177,
+   "subject_worse_by": 0.625
+  }
+ ],
+ "verdict": [
+  "1 of 1 clips with the same name have the same rotation curves (within 0.05 degrees): what differs is the skin and the mesh, not the animation data",
+  "Sofia-like (plain) worse: top-4 drops of 0.05 or more: 128.0 vs 0.0 (xinf)",
+  "Sofia-like (plain) worse: top-4 drop against the bone's own slope (median): 3.263 vs 0.478 (x6.826)",
+  "Sofia-like (plain) worse: sharpest crease opened by a pose (degrees): 27.9 vs 8.07 (x3.457)",
+  "Sofia-like (plain) worse: weight a bone still has where top-4 drops it (median): 0.0785 vs 0.0248 (x3.165)",
+  "Sofia-like (plain) worse: bending carried by the sharpest 1% of edges: 0.2365 vs 0.0879 (x2.691)",
+  "top-4 from the weights: Sofia-like (plain) plain-like, Elder-like (continuous) continuous-like"
+ ]
+}

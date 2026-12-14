@@ -1,6 +1,6 @@
 # Edon 3-D Labs & Studios — notes for Claude Code (and Ezra / Mifrenzi)
 
-Read `docs/evidence/v96_council/README.md` (latest, V9.6: Sigma's council brief of 12-13: the 76 game GLBs to Sigma
+Read `docs/evidence/v97_overnight/README.md` (latest, V9.7, local only: the closure-checked tool kit `edon_kit.py` for Sigma, the fluidity audit + gated weight repair for "Sofia moves like the elder", Garment Studio V1), then `docs/evidence/v96_council/README.md` (V9.6: Sigma's council brief of 12-13: the 76 game GLBs to Sigma
 with `edon_transfer.py`, joint zones for hands/neck/knees in the decimator, UV-seam modes and the white-triangle
 counter, finger weights back on mitten rigs with `acceptance/finger_donor.py`, the preset-cast spec), then
 `docs/evidence/v95_new_characters/README.md` (every character fits (dense-rule planning + the fit driver),
@@ -92,6 +92,7 @@ node tools/node/fbx_probe.mjs out.fbx # three.js FBXLoader: meshes/triangles/bon
   source; `--joint-zones on|off` in the decimator, gate `zones`), `edon_uv_cover.py` + `acceptance/white_tris.py`
   (off-island and near-white triangles from bytes), `--uv-seams off|guard|lock` (off is the default: no measured gain
   yet), `acceptance/finger_donor.py` (finger weights from a donor rig, only weight bytes change).
+- V9.7: `edon_studio/edon_kit.py` (`pack` a tool with its import closure + SHA-256 KIT.json, `check KIT.zip --selftest` starts every tool with `python3 -I` in an empty folder, `doctor`); `edon_anim.py` (numpy glTF sampler + skinning); `acceptance/fluidity_audit.py audit|compare` (curves, skin top-4 jumps, deformation; compare says whether two rigs share their curves); `acceptance/fluidity_fix.py` (gated repair of plain top-4 jumps, weight bytes only); `edon_garment.py` + `acceptance/garment_studio.py fit|variant|swatch` (Garment Studio V1: weights from the body, poke-through at rest and in poses, --cull, hems, knees, GTA_SA name gate). Tools run with `python3 -I` must put their own folder on sys.path (`-I` does not).
 - `edon_studio/edon_region_alloc.py` + `acceptance/blender_region_decimate.py` — Fix #11 (Sigma's design): regions
   (face core / hair / body), weld, density normalization, planner (face priority, 35% body floor, waterfill,
   honest INFEASIBLE), per-region collapse with locked seams and small islands, floor re-plan, then the gates:

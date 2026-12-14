@@ -1,0 +1,528 @@
+[
+ {
+  "rings": 49,
+  "sigma_bones": 1.5,
+  "result": "PASS",
+  "chosen_radius": 0.09,
+  "before": {
+   "disagreement_p99_max": 0.6283,
+   "crease_top1_share_mean": 0.2365,
+   "crease_max_deg": 27.9,
+   "strain_p99_max": 0.3169,
+   "inverted_triangles_max": 0,
+   "median_jump": 0.0785
+  },
+  "tries": [
+   {
+    "radius": 0.04,
+    "hops": 2,
+    "result": "PASS",
+    "after": {
+     "disagreement_p99_max": 0.4035,
+     "crease_top1_share_mean": 0.1603,
+     "crease_max_deg": 25.61,
+     "strain_p99_max": 0.2047,
+     "inverted_triangles_max": 0,
+     "median_jump": 0.0333
+    },
+    "worse": []
+   },
+   {
+    "radius": 0.06,
+    "hops": 3,
+    "result": "PASS",
+    "after": {
+     "disagreement_p99_max": 0.3956,
+     "crease_top1_share_mean": 0.1508,
+     "crease_max_deg": 24.13,
+     "strain_p99_max": 0.1987,
+     "inverted_triangles_max": 0,
+     "median_jump": 0.0298
+    },
+    "worse": []
+   },
+   {
+    "radius": 0.09,
+    "hops": 5,
+    "result": "PASS",
+    "after": {
+     "disagreement_p99_max": 0.382,
+     "crease_top1_share_mean": 0.1426,
+     "crease_max_deg": 22.63,
+     "strain_p99_max": 0.1919,
+     "inverted_triangles_max": 0,
+     "median_jump": 0.0268
+    },
+    "worse": []
+   }
+  ],
+  "continuous_reference": {
+   "strain_p99_max": 0.1234,
+   "strain_max": 0.1882,
+   "edges_stretched_over_25pct_max": 0,
+   "inverted_triangles_max": 0,
+   "clips_with_inverted": 0,
+   "collapsed_triangles_max": 0,
+   "crease_top1_share_mean": 0.0879,
+   "crease_max_deg": 8.07,
+   "disagreement_p99_max": 0.2665
+  }
+ },
+ {
+  "rings": 25,
+  "sigma_bones": 2.0,
+  "result": "PASS",
+  "chosen_radius": 0.09,
+  "before": {
+   "disagreement_p99_max": 0.9215,
+   "crease_top1_share_mean": 0.1853,
+   "crease_max_deg": 36.75,
+   "strain_p99_max": 0.4644,
+   "inverted_triangles_max": 0,
+   "median_jump": 0.1389
+  },
+  "tries": [
+   {
+    "radius": 0.04,
+    "hops": 2,
+    "result": "PASS",
+    "after": {
+     "disagreement_p99_max": 0.4823,
+     "crease_top1_share_mean": 0.1033,
+     "crease_max_deg": 15.51,
+     "strain_p99_max": 0.2006,
+     "inverted_triangles_max": 0,
+     "median_jump": 0.0727
+    },
+    "worse": []
+   },
+   {
+    "radius": 0.06,
+    "hops": 2,
+    "result": "PASS",
+    "after": {
+     "disagreement_p99_max": 0.4823,
+     "crease_top1_share_mean": 0.1033,
+     "crease_max_deg": 15.51,
+     "strain_p99_max": 0.2006,
+     "inverted_triangles_max": 0,
+     "median_jump": 0.0727
+    },
+    "worse": []
+   },
+   {
+    "radius": 0.09,
+    "hops": 3,
+    "result": "PASS",
+    "after": {
+     "disagreement_p99_max": 0.4516,
+     "crease_top1_share_mean": 0.0976,
+     "crease_max_deg": 15.19,
+     "strain_p99_max": 0.2034,
+     "inverted_triangles_max": 0,
+     "median_jump": 0.0672
+    },
+    "worse": []
+   }
+  ],
+  "continuous_reference": {
+   "strain_p99_max": 0.1784,
+   "strain_max": 0.218,
+   "edges_stretched_over_25pct_max": 0,
+   "inverted_triangles_max": 0,
+   "clips_with_inverted": 0,
+   "collapsed_triangles_max": 0,
+   "crease_top1_share_mean": 0.1019,
+   "crease_max_deg": 13.15,
+   "disagreement_p99_max": 0.3176
+  }
+ },
+ {
+  "rings": 97,
+  "sigma_bones": 1.5,
+  "result": "PASS",
+  "chosen_radius": 0.09,
+  "before": {
+   "disagreement_p99_max": 0.7656,
+   "crease_top1_share_mean": 0.3884,
+   "crease_max_deg": 45.46,
+   "strain_p99_max": 0.3411,
+   "inverted_triangles_max": 0,
+   "median_jump": 0.0729
+  },
+  "tries": [
+   {
+    "radius": 0.04,
+    "hops": 3,
+    "result": "FAIL",
+    "after": {
+     "disagreement_p99_max": 0.5662,
+     "crease_top1_share_mean": 0.2205,
+     "crease_max_deg": 33.87,
+     "strain_p99_max": 0.224,
+     "inverted_triangles_max": 0,
+     "median_jump": 0.025
+    },
+    "worse": [
+     "Wave: edges_stretched_over_25pct 64 -> 70"
+    ]
+   },
+   {
+    "radius": 0.06,
+    "hops": 4,
+    "result": "PASS",
+    "after": {
+     "disagreement_p99_max": 0.5385,
+     "crease_top1_share_mean": 0.2058,
+     "crease_max_deg": 31.99,
+     "strain_p99_max": 0.2061,
+     "inverted_triangles_max": 0,
+     "median_jump": 0.0226
+    },
+    "worse": []
+   },
+   {
+    "radius": 0.09,
+    "hops": 5,
+    "result": "PASS",
+    "after": {
+     "disagreement_p99_max": 0.5157,
+     "crease_top1_share_mean": 0.1926,
+     "crease_max_deg": 30.64,
+     "strain_p99_max": 0.1907,
+     "inverted_triangles_max": 0,
+     "median_jump": 0.021
+    },
+    "worse": []
+   }
+  ],
+  "continuous_reference": {
+   "strain_p99_max": 0.1136,
+   "strain_max": 0.2094,
+   "edges_stretched_over_25pct_max": 0,
+   "inverted_triangles_max": 0,
+   "clips_with_inverted": 0,
+   "collapsed_triangles_max": 0,
+   "crease_top1_share_mean": 0.096,
+   "crease_max_deg": 8.31,
+   "disagreement_p99_max": 0.2594
+  }
+ },
+ {
+  "rings": 49,
+  "sigma_bones": 2.0,
+  "result": "PASS",
+  "chosen_radius": 0.09,
+  "before": {
+   "disagreement_p99_max": 1.0293,
+   "crease_top1_share_mean": 0.3125,
+   "crease_max_deg": 43.08,
+   "strain_p99_max": 0.6233,
+   "inverted_triangles_max": 0,
+   "median_jump": 0.1346
+  },
+  "tries": [
+   {
+    "radius": 0.04,
+    "hops": 2,
+    "result": "FAIL",
+    "after": {
+     "disagreement_p99_max": 0.5605,
+     "crease_top1_share_mean": 0.1883,
+     "crease_max_deg": 34.26,
+     "strain_p99_max": 0.329,
+     "inverted_triangles_max": 0,
+     "median_jump": 0.0591
+    },
+    "worse": [
+     "Wave: edges_stretched_over_25pct 64 -> 102"
+    ]
+   },
+   {
+    "radius": 0.06,
+    "hops": 3,
+    "result": "FAIL",
+    "after": {
+     "disagreement_p99_max": 0.5306,
+     "crease_top1_share_mean": 0.1774,
+     "crease_max_deg": 31.81,
+     "strain_p99_max": 0.314,
+     "inverted_triangles_max": 0,
+     "median_jump": 0.0521
+    },
+    "worse": [
+     "Wave: edges_stretched_over_25pct 64 -> 72"
+    ]
+   },
+   {
+    "radius": 0.09,
+    "hops": 5,
+    "result": "PASS",
+    "after": {
+     "disagreement_p99_max": 0.5046,
+     "crease_top1_share_mean": 0.167,
+     "crease_max_deg": 29.1,
+     "strain_p99_max": 0.2771,
+     "inverted_triangles_max": 0,
+     "median_jump": 0.0448
+    },
+    "worse": []
+   }
+  ],
+  "continuous_reference": {
+   "strain_p99_max": 0.159,
+   "strain_max": 0.2411,
+   "edges_stretched_over_25pct_max": 0,
+   "inverted_triangles_max": 0,
+   "clips_with_inverted": 0,
+   "collapsed_triangles_max": 0,
+   "crease_top1_share_mean": 0.0971,
+   "crease_max_deg": 8.49,
+   "disagreement_p99_max": 0.3433
+  }
+ },
+ {
+  "rings": 97,
+  "sigma_bones": 1.1,
+  "result": "FAIL",
+  "chosen_radius": null,
+  "before": {
+   "disagreement_p99_max": 0.2596,
+   "crease_top1_share_mean": 0.2089,
+   "crease_max_deg": 19.12,
+   "strain_p99_max": 0.1038,
+   "inverted_triangles_max": 0,
+   "median_jump": 0.0214
+  },
+  "tries": [
+   {
+    "radius": 0.04,
+    "hops": 3,
+    "result": "FAIL",
+    "after": {
+     "disagreement_p99_max": 0.2559,
+     "crease_top1_share_mean": 0.1534,
+     "crease_max_deg": 19.11,
+     "strain_p99_max": 0.1068,
+     "inverted_triangles_max": 0,
+     "median_jump": 0.0077
+    },
+    "worse": [
+     "Wave: strain_p99 0.1038 -> 0.1068",
+     "Wave: edges_stretched_over_25pct 6 -> 12"
+    ]
+   },
+   {
+    "radius": 0.06,
+    "hops": 4,
+    "result": "FAIL",
+    "after": {
+     "disagreement_p99_max": 0.2481,
+     "crease_top1_share_mean": 0.1467,
+     "crease_max_deg": 18.32,
+     "strain_p99_max": 0.1105,
+     "inverted_triangles_max": 0,
+     "median_jump": 0.0072
+    },
+    "worse": [
+     "Wave: strain_p99 0.1038 -> 0.1105",
+     "Wave: edges_stretched_over_25pct 6 -> 12"
+    ]
+   },
+   {
+    "radius": 0.09,
+    "hops": 5,
+    "result": "FAIL",
+    "after": {
+     "disagreement_p99_max": 0.2418,
+     "crease_top1_share_mean": 0.1407,
+     "crease_max_deg": 17.76,
+     "strain_p99_max": 0.1164,
+     "inverted_triangles_max": 0,
+     "median_jump": 0.0068
+    },
+    "worse": [
+     "Wave: strain_p99 0.1038 -> 0.1164",
+     "Wave: edges_stretched_over_25pct 6 -> 10"
+    ]
+   }
+  ],
+  "continuous_reference": {
+   "strain_p99_max": 0.0985,
+   "strain_max": 0.1383,
+   "edges_stretched_over_25pct_max": 0,
+   "inverted_triangles_max": 0,
+   "clips_with_inverted": 0,
+   "collapsed_triangles_max": 0,
+   "crease_top1_share_mean": 0.0803,
+   "crease_max_deg": 6.51,
+   "disagreement_p99_max": 0.1624
+  }
+ },
+ {
+  "rings": 49,
+  "sigma_bones": 1.1,
+  "result": "FAIL",
+  "chosen_radius": null,
+  "before": {
+   "disagreement_p99_max": 0.2496,
+   "crease_top1_share_mean": 0.1108,
+   "crease_max_deg": 10.15,
+   "strain_p99_max": 0.0991,
+   "inverted_triangles_max": 0,
+   "median_jump": 0.0248
+  },
+  "tries": [
+   {
+    "radius": 0.04,
+    "hops": 2,
+    "result": "FAIL",
+    "after": {
+     "disagreement_p99_max": 0.2249,
+     "crease_top1_share_mean": 0.1119,
+     "crease_max_deg": 14.19,
+     "strain_p99_max": 0.1085,
+     "inverted_triangles_max": 0,
+     "median_jump": 0.0113
+    },
+    "worse": [
+     "Wave: crease_max_deg 10.15 -> 14.19",
+     "Wave: strain_p99 0.0991 -> 0.1085",
+     "Wave: edges_stretched_over_25pct 0 -> 6"
+    ]
+   },
+   {
+    "radius": 0.06,
+    "hops": 3,
+    "result": "FAIL",
+    "after": {
+     "disagreement_p99_max": 0.227,
+     "crease_top1_share_mean": 0.1114,
+     "crease_max_deg": 14.26,
+     "strain_p99_max": 0.113,
+     "inverted_triangles_max": 0,
+     "median_jump": 0.0108
+    },
+    "worse": [
+     "Wave: crease_max_deg 10.15 -> 14.26",
+     "Wave: strain_p99 0.0991 -> 0.113",
+     "Wave: edges_stretched_over_25pct 0 -> 10"
+    ]
+   },
+   {
+    "radius": 0.09,
+    "hops": 5,
+    "result": "FAIL",
+    "after": {
+     "disagreement_p99_max": 0.2301,
+     "crease_top1_share_mean": 0.1122,
+     "crease_max_deg": 14.41,
+     "strain_p99_max": 0.1169,
+     "inverted_triangles_max": 0,
+     "median_jump": 0.0108
+    },
+    "worse": [
+     "Wave: crease_top1_share 0.1108 -> 0.1122",
+     "Wave: crease_max_deg 10.15 -> 14.41",
+     "Wave: strain_p99 0.0991 -> 0.1169",
+     "Wave: edges_stretched_over_25pct 0 -> 10"
+    ]
+   }
+  ],
+  "continuous_reference": {
+   "strain_p99_max": 0.0985,
+   "strain_max": 0.1319,
+   "edges_stretched_over_25pct_max": 0,
+   "inverted_triangles_max": 0,
+   "clips_with_inverted": 0,
+   "collapsed_triangles_max": 0,
+   "crease_top1_share_mean": 0.0793,
+   "crease_max_deg": 6.37,
+   "disagreement_p99_max": 0.1662
+  }
+ },
+ {
+  "rings": 13,
+  "sigma_bones": 1.1,
+  "result": "FAIL",
+  "chosen_radius": null,
+  "before": {
+   "disagreement_p99_max": 0.1778,
+   "crease_top1_share_mean": 0.0953,
+   "crease_max_deg": 18.65,
+   "strain_p99_max": 0.0975,
+   "inverted_triangles_max": 0,
+   "median_jump": 0.069
+  },
+  "tries": [
+   {
+    "radius": 0.04,
+    "hops": 1,
+    "result": "FAIL",
+    "after": {
+     "disagreement_p99_max": 0.4533,
+     "crease_top1_share_mean": 0.1145,
+     "crease_max_deg": 28.24,
+     "strain_p99_max": 0.274,
+     "inverted_triangles_max": 0,
+     "median_jump": 0.0584
+    },
+    "worse": [
+     "Wave: disagreement_p99 0.1778 -> 0.4533",
+     "Wave: crease_top1_share 0.0953 -> 0.1145",
+     "Wave: crease_max_deg 18.65 -> 28.24",
+     "Wave: strain_p99 0.0975 -> 0.274"
+    ]
+   },
+   {
+    "radius": 0.06,
+    "hops": 1,
+    "result": "FAIL",
+    "after": {
+     "disagreement_p99_max": 0.4533,
+     "crease_top1_share_mean": 0.1145,
+     "crease_max_deg": 28.24,
+     "strain_p99_max": 0.274,
+     "inverted_triangles_max": 0,
+     "median_jump": 0.0584
+    },
+    "worse": [
+     "Wave: disagreement_p99 0.1778 -> 0.4533",
+     "Wave: crease_top1_share 0.0953 -> 0.1145",
+     "Wave: crease_max_deg 18.65 -> 28.24",
+     "Wave: strain_p99 0.0975 -> 0.274"
+    ]
+   },
+   {
+    "radius": 0.09,
+    "hops": 2,
+    "result": "FAIL",
+    "after": {
+     "disagreement_p99_max": 0.557,
+     "crease_top1_share_mean": 0.1218,
+     "crease_max_deg": 33.54,
+     "strain_p99_max": 0.3338,
+     "inverted_triangles_max": 0,
+     "median_jump": 0.066
+    },
+    "worse": [
+     "Wave: disagreement_p99 0.1778 -> 0.557",
+     "Wave: crease_top1_share 0.0953 -> 0.1218",
+     "Wave: crease_max_deg 18.65 -> 33.54",
+     "Wave: strain_p99 0.0975 -> 0.3338"
+    ]
+   }
+  ],
+  "continuous_reference": {
+   "strain_p99_max": 0.0979,
+   "strain_max": 0.1094,
+   "edges_stretched_over_25pct_max": 0,
+   "inverted_triangles_max": 0,
+   "clips_with_inverted": 0,
+   "collapsed_triangles_max": 0,
+   "crease_top1_share_mean": 0.0937,
+   "crease_max_deg": 18.48,
+   "disagreement_p99_max": 0.1648
+  }
+ }
+]

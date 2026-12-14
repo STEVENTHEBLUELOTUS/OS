@@ -1,0 +1,199 @@
+{
+ "clean_trousers_cull": {
+  "result": "PASS",
+  "failed_gates": [],
+  "pokes_rest": 0,
+  "pokes_poses": 0,
+  "faces_culled": 1024,
+  "hems": [
+   [
+    16,
+    true
+   ],
+   [
+    16,
+    true
+   ]
+  ],
+  "knees": {
+   "l": {
+    "covered": true,
+    "triangles": 128,
+    "rings": 5,
+    "pass": true
+   }
+  }
+ },
+ "poke_1cm_no_cull": {
+  "result": "FAIL",
+  "failed_gates": [
+   "poke_rest",
+   "poke_poses"
+  ],
+  "pokes_rest": 25,
+  "pokes_poses": 25,
+  "faces_culled": 0,
+  "hems": [
+   [
+    16,
+    true
+   ],
+   [
+    16,
+    true
+   ]
+  ],
+  "knees": {
+   "l": {
+    "covered": true,
+    "triangles": 128,
+    "rings": 5,
+    "pass": true
+   }
+  }
+ },
+ "poke_1cm_cull": {
+  "result": "PASS",
+  "failed_gates": [],
+  "pokes_rest": 0,
+  "pokes_poses": 0,
+  "faces_culled": 1024,
+  "hems": [
+   [
+    16,
+    true
+   ],
+   [
+    16,
+    true
+   ]
+  ],
+  "knees": {
+   "l": {
+    "covered": true,
+    "triangles": 128,
+    "rings": 5,
+    "pass": true
+   }
+  }
+ },
+ "coarse_knee_25_rings": {
+  "result": "FAIL",
+  "failed_gates": [
+   "knees"
+  ],
+  "pokes_rest": 0,
+  "pokes_poses": 0,
+  "faces_culled": 448,
+  "hems": [
+   [
+    16,
+    true
+   ],
+   [
+    16,
+    true
+   ]
+  ],
+  "knees": {
+   "l": {
+    "covered": true,
+    "triangles": 64,
+    "rings": 3,
+    "pass": false
+   }
+  }
+ },
+ "tight_2mm_coarse_13_rings": {
+  "result": "FAIL",
+  "failed_gates": [
+   "poke_poses",
+   "knees"
+  ],
+  "pokes_rest": 0,
+  "pokes_poses": 57,
+  "faces_culled": 160,
+  "hems": [
+   [
+    16,
+    true
+   ],
+   [
+    16,
+    true
+   ]
+  ],
+  "knees": {
+   "l": {
+    "covered": true,
+    "triangles": 48,
+    "rings": 3,
+    "pass": false
+   }
+  }
+ },
+ "hem_moved_6cm_vs_source": {
+  "result": "FAIL",
+  "failed_gates": [
+   "hems_match_source"
+  ],
+  "pokes_rest": 0,
+  "pokes_poses": 0,
+  "faces_culled": 1024,
+  "hems": [
+   [
+    16,
+    true
+   ],
+   [
+    16,
+    true
+   ]
+  ],
+  "knees": {
+   "l": {
+    "covered": true,
+    "triangles": 128,
+    "rings": 5,
+    "pass": true
+   }
+  }
+ },
+ "capsule_figure_sleeveless_shirt": {
+  "result": "FAIL",
+  "failed_gates": [
+   "poke_rest",
+   "poke_poses",
+   "hems_closed"
+  ],
+  "pokes_rest": 75,
+  "pokes_poses": 79,
+  "faces_culled": 882,
+  "hems": [
+   [
+    14,
+    true
+   ],
+   [
+    22,
+    false
+   ],
+   [
+    20,
+    false
+   ],
+   [
+    3,
+    true
+   ]
+  ],
+  "knees": {
+   "l": {
+    "covered": false
+   },
+   "r": {
+    "covered": false
+   }
+  }
+ }
+}

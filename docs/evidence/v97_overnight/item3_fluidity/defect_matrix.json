@@ -1,0 +1,405 @@
+{
+ "clean": {
+  "curves": {
+   "quat_sign_flips": 0,
+   "clips_with_flips": 0,
+   "stepped_channels": 0,
+   "scale_channels_animated": 0,
+   "key_rate_min_hz": 30.0,
+   "kink_p95_dps_median": 8.2,
+   "kink_max_dps": 8.2,
+   "ldlj_mean": -8.942,
+   "stretch_max": 0.0,
+   "loop_pose_gap_max_deg": 0.0,
+   "pose_holds": 0
+  },
+  "deform": {
+   "strain_p99_max": 0.0985,
+   "strain_max": 0.1319,
+   "edges_stretched_over_25pct_max": 0,
+   "inverted_triangles_max": 0,
+   "clips_with_inverted": 0,
+   "collapsed_triangles_max": 0,
+   "crease_top1_share_mean": 0.0793,
+   "crease_max_deg": 6.37,
+   "disagreement_p99_max": 0.1662
+  },
+  "seam_mismatch": {
+   "max": 0.0,
+   "vertices_over_0.01": 0
+  },
+  "rank_boundary": {
+   "edges": 64,
+   "drops": 128,
+   "edge_share": 0.0272,
+   "median_jump": 0.0106,
+   "p90_jump": 0.0172,
+   "median_jump_ratio": 0.422,
+   "p90_jump_ratio": 0.746,
+   "drops_with_jump_ge_0.05": 0,
+   "inferred_top4": "continuous-like"
+  },
+  "flags": []
+ },
+ "flips": {
+  "curves": {
+   "quat_sign_flips": 300,
+   "clips_with_flips": 1,
+   "stepped_channels": 0,
+   "scale_channels_animated": 0,
+   "key_rate_min_hz": 30.0,
+   "kink_p95_dps_median": 8.2,
+   "kink_max_dps": 8.2,
+   "ldlj_mean": -8.942,
+   "stretch_max": 0.0,
+   "loop_pose_gap_max_deg": 0.0,
+   "pose_holds": 0
+  },
+  "deform": {
+   "strain_p99_max": 0.0985,
+   "strain_max": 0.1319,
+   "edges_stretched_over_25pct_max": 0,
+   "inverted_triangles_max": 0,
+   "clips_with_inverted": 0,
+   "collapsed_triangles_max": 0,
+   "crease_top1_share_mean": 0.0793,
+   "crease_max_deg": 6.37,
+   "disagreement_p99_max": 0.1662
+  },
+  "seam_mismatch": {
+   "max": 0.0,
+   "vertices_over_0.01": 0
+  },
+  "rank_boundary": {
+   "edges": 64,
+   "drops": 128,
+   "edge_share": 0.0272,
+   "median_jump": 0.0106,
+   "p90_jump": 0.0172,
+   "median_jump_ratio": 0.422,
+   "p90_jump_ratio": 0.746,
+   "drops_with_jump_ge_0.05": 0,
+   "inferred_top4": "continuous-like"
+  },
+  "flags": [
+   "curves: 300 quaternion sign flips between keys in 1 clips (a spec player takes the short way; players that blend componentwise pop there)"
+  ]
+ },
+ "step": {
+  "curves": {
+   "quat_sign_flips": 0,
+   "clips_with_flips": 0,
+   "stepped_channels": 5,
+   "scale_channels_animated": 0,
+   "key_rate_min_hz": 30.0,
+   "kink_p95_dps_median": null,
+   "kink_max_dps": 0.0,
+   "ldlj_mean": -15.281,
+   "stretch_max": 0.0,
+   "loop_pose_gap_max_deg": 0.0,
+   "pose_holds": 0
+  },
+  "deform": {
+   "strain_p99_max": 0.0994,
+   "strain_max": 0.1306,
+   "edges_stretched_over_25pct_max": 0,
+   "inverted_triangles_max": 0,
+   "clips_with_inverted": 0,
+   "collapsed_triangles_max": 0,
+   "crease_top1_share_mean": 0.0794,
+   "crease_max_deg": 6.38,
+   "disagreement_p99_max": 0.1662
+  },
+  "seam_mismatch": {
+   "max": 0.0,
+   "vertices_over_0.01": 0
+  },
+  "rank_boundary": {
+   "edges": 64,
+   "drops": 128,
+   "edge_share": 0.0272,
+   "median_jump": 0.0106,
+   "p90_jump": 0.0172,
+   "median_jump_ratio": 0.422,
+   "p90_jump_ratio": 0.746,
+   "drops_with_jump_ge_0.05": 0,
+   "inferred_top4": "continuous-like"
+  },
+  "flags": [
+   "curves: 5 animated rotation channels use STEP interpolation"
+  ]
+ },
+ "rate4": {
+  "curves": {
+   "quat_sign_flips": 0,
+   "clips_with_flips": 0,
+   "stepped_channels": 0,
+   "scale_channels_animated": 0,
+   "key_rate_min_hz": 4.0,
+   "kink_p95_dps_median": 57.5,
+   "kink_max_dps": 58.2,
+   "ldlj_mean": -13.182,
+   "stretch_max": 0.0,
+   "loop_pose_gap_max_deg": 0.0,
+   "pose_holds": 0
+  },
+  "deform": {
+   "strain_p99_max": 0.0978,
+   "strain_max": 0.1229,
+   "edges_stretched_over_25pct_max": 0,
+   "inverted_triangles_max": 0,
+   "clips_with_inverted": 0,
+   "collapsed_triangles_max": 0,
+   "crease_top1_share_mean": 0.0803,
+   "crease_max_deg": 6.06,
+   "disagreement_p99_max": 0.1627
+  },
+  "seam_mismatch": {
+   "max": 0.0,
+   "vertices_over_0.01": 0
+  },
+  "rank_boundary": {
+   "edges": 64,
+   "drops": 128,
+   "edge_share": 0.0272,
+   "median_jump": 0.0106,
+   "p90_jump": 0.0172,
+   "median_jump_ratio": 0.422,
+   "p90_jump_ratio": 0.746,
+   "drops_with_jump_ge_0.05": 0,
+   "inferred_top4": "continuous-like"
+  },
+  "flags": [
+   "curves: a clip has only 4.0 keys per second",
+   "curves: 1 clips change speed sharply at their keys (95th-percentile kink at least half the clip's own key speed: noisy or under-sampled keys): Wave"
+  ]
+ },
+ "jitter3deg": {
+  "curves": {
+   "quat_sign_flips": 0,
+   "clips_with_flips": 0,
+   "stepped_channels": 0,
+   "scale_channels_animated": 0,
+   "key_rate_min_hz": 30.0,
+   "kink_p95_dps_median": 473.9,
+   "kink_max_dps": 729.0,
+   "ldlj_mean": -15.711,
+   "stretch_max": 0.0,
+   "loop_pose_gap_max_deg": 11.63,
+   "pose_holds": 0
+  },
+  "deform": {
+   "strain_p99_max": 0.1098,
+   "strain_max": 0.1431,
+   "edges_stretched_over_25pct_max": 0,
+   "inverted_triangles_max": 0,
+   "clips_with_inverted": 0,
+   "collapsed_triangles_max": 0,
+   "crease_top1_share_mean": 0.0811,
+   "crease_max_deg": 7.13,
+   "disagreement_p99_max": 0.2097
+  },
+  "seam_mismatch": {
+   "max": 0.0,
+   "vertices_over_0.01": 0
+  },
+  "rank_boundary": {
+   "edges": 64,
+   "drops": 128,
+   "edge_share": 0.0272,
+   "median_jump": 0.0106,
+   "p90_jump": 0.0172,
+   "median_jump_ratio": 0.422,
+   "p90_jump_ratio": 0.746,
+   "drops_with_jump_ge_0.05": 0,
+   "inferred_top4": "continuous-like"
+  },
+  "flags": [
+   "curves: 1 clips change speed sharply at their keys (95th-percentile kink at least half the clip's own key speed: noisy or under-sampled keys): Wave",
+   "curves: 1 clips end more than 2 degrees from their first pose (a pop if they loop): Wave"
+  ]
+ },
+ "pop8deg": {
+  "curves": {
+   "quat_sign_flips": 0,
+   "clips_with_flips": 0,
+   "stepped_channels": 0,
+   "scale_channels_animated": 0,
+   "key_rate_min_hz": 30.0,
+   "kink_p95_dps_median": 8.2,
+   "kink_max_dps": 247.8,
+   "ldlj_mean": -12.823,
+   "stretch_max": 0.0,
+   "loop_pose_gap_max_deg": 8.0,
+   "pose_holds": 0
+  },
+  "deform": {
+   "strain_p99_max": 0.1296,
+   "strain_max": 0.1747,
+   "edges_stretched_over_25pct_max": 0,
+   "inverted_triangles_max": 0,
+   "clips_with_inverted": 0,
+   "collapsed_triangles_max": 0,
+   "crease_top1_share_mean": 0.0795,
+   "crease_max_deg": 7.45,
+   "disagreement_p99_max": 0.2005
+  },
+  "seam_mismatch": {
+   "max": 0.0,
+   "vertices_over_0.01": 0
+  },
+  "rank_boundary": {
+   "edges": 64,
+   "drops": 128,
+   "edge_share": 0.0272,
+   "median_jump": 0.0106,
+   "p90_jump": 0.0172,
+   "median_jump_ratio": 0.422,
+   "p90_jump_ratio": 0.746,
+   "drops_with_jump_ge_0.05": 0,
+   "inferred_top4": "continuous-like"
+  },
+  "flags": [
+   "curves: 1 clips end more than 2 degrees from their first pose (a pop if they loop): Wave"
+  ]
+ },
+ "stretch10pct": {
+  "curves": {
+   "quat_sign_flips": 0,
+   "clips_with_flips": 0,
+   "stepped_channels": 0,
+   "scale_channels_animated": 0,
+   "key_rate_min_hz": 30.0,
+   "kink_p95_dps_median": 8.2,
+   "kink_max_dps": 8.2,
+   "ldlj_mean": -8.89,
+   "stretch_max": 0.1,
+   "loop_pose_gap_max_deg": 0.0,
+   "pose_holds": 0
+  },
+  "deform": {
+   "strain_p99_max": 0.1465,
+   "strain_max": 0.1829,
+   "edges_stretched_over_25pct_max": 0,
+   "inverted_triangles_max": 0,
+   "clips_with_inverted": 0,
+   "collapsed_triangles_max": 0,
+   "crease_top1_share_mean": 0.0794,
+   "crease_max_deg": 6.37,
+   "disagreement_p99_max": 0.1872
+  },
+  "seam_mismatch": {
+   "max": 0.0,
+   "vertices_over_0.01": 0
+  },
+  "rank_boundary": {
+   "edges": 64,
+   "drops": 128,
+   "edge_share": 0.0272,
+   "median_jump": 0.0106,
+   "p90_jump": 0.0172,
+   "median_jump_ratio": 0.422,
+   "p90_jump_ratio": 0.746,
+   "drops_with_jump_ge_0.05": 0,
+   "inferred_top4": "continuous-like"
+  },
+  "flags": [
+   "curves: bones change length by up to 10.0% in a clip"
+  ]
+ },
+ "seam_mismatch": {
+  "curves": {
+   "quat_sign_flips": 0,
+   "clips_with_flips": 0,
+   "stepped_channels": 0,
+   "scale_channels_animated": 0,
+   "key_rate_min_hz": 30.0,
+   "kink_p95_dps_median": 8.2,
+   "kink_max_dps": 8.2,
+   "ldlj_mean": -8.942,
+   "stretch_max": 0.0,
+   "loop_pose_gap_max_deg": 0.0,
+   "pose_holds": 0
+  },
+  "deform": {
+   "strain_p99_max": 0.0985,
+   "strain_max": 0.1319,
+   "edges_stretched_over_25pct_max": 0,
+   "inverted_triangles_max": 0,
+   "clips_with_inverted": 0,
+   "collapsed_triangles_max": 0,
+   "crease_top1_share_mean": 0.0793,
+   "crease_max_deg": 6.37,
+   "disagreement_p99_max": 0.1662
+  },
+  "seam_mismatch": {
+   "max": 0.2209,
+   "vertices_over_0.01": 49
+  },
+  "rank_boundary": {
+   "edges": 64,
+   "drops": 128,
+   "edge_share": 0.0272,
+   "median_jump": 0.0106,
+   "p90_jump": 0.0172,
+   "median_jump_ratio": 0.422,
+   "p90_jump_ratio": 0.746,
+   "drops_with_jump_ge_0.05": 0,
+   "inferred_top4": "continuous-like"
+  },
+  "flags": [
+   "skin: 49 UV-seam vertices have other weights than their twin (the seam opens when the joint bends)"
+  ]
+ },
+ "rigid": {
+  "curves": {
+   "quat_sign_flips": 0,
+   "clips_with_flips": 0,
+   "stepped_channels": 0,
+   "scale_channels_animated": 0,
+   "key_rate_min_hz": 30.0,
+   "kink_p95_dps_median": 8.2,
+   "kink_max_dps": 8.2,
+   "ldlj_mean": -8.942,
+   "stretch_max": 0.0,
+   "loop_pose_gap_max_deg": 0.0,
+   "pose_holds": 0
+  },
+  "deform": {
+   "strain_p99_max": 0.6154,
+   "strain_max": 1.2117,
+   "edges_stretched_over_25pct_max": 128,
+   "inverted_triangles_max": 20,
+   "clips_with_inverted": 1,
+   "collapsed_triangles_max": 14,
+   "crease_top1_share_mean": 0.5799,
+   "crease_max_deg": 166.75,
+   "disagreement_p99_max": 0.6876
+  },
+  "seam_mismatch": {
+   "max": 0.0,
+   "vertices_over_0.01": 0
+  },
+  "rank_boundary": {
+   "edges": 0,
+   "drops": 0,
+   "edge_share": 0.0,
+   "median_jump": null,
+   "p90_jump": null,
+   "median_jump_ratio": null,
+   "p90_jump_ratio": null,
+   "drops_with_jump_ge_0.05": 0,
+   "inferred_top4": "undetermined (fewer than 20 rank-boundary drops: blends of four bones or fewer)"
+  },
+  "flags": [
+   "skin: 6.8% of edges carry a weight step of 0.15 or more",
+   "skin: seg_02 blends over only 0.25% of the height (a hard hinge)",
+   "skin: seg_03 blends over only 0.25% of the height (a hard hinge)",
+   "skin: seg_04 blends over only 0.25% of the height (a hard hinge)",
+   "skin: seg_05 blends over only 0.25% of the height (a hard hinge)",
+   "skin: seg_06 blends over only 0.25% of the height (a hard hinge)",
+   "deform: up to 20 triangles fold over in 1 clips",
+   "deform: up to 128 edges stretch over 25% in a clip"
+  ]
+ }
+}

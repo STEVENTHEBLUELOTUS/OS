@@ -1,0 +1,1 @@
+fixed_chain.glb errors 0 warnings 0
