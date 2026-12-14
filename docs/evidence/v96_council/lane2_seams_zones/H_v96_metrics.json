@@ -1,0 +1,99 @@
+{
+ "mode": "H_v96",
+ "args": [
+  "--uv-seams",
+  "guard",
+  "--joint-zones",
+  "on"
+ ],
+ "exit": 0,
+ "seconds": 12.5,
+ "result": "PASS",
+ "gates": {
+  "budget": true,
+  "islands": true,
+  "face": true,
+  "shape": true,
+  "zones": true
+ },
+ "final_triangles": 4250,
+ "achieved": {
+  "face_core": 1733,
+  "hair": 116,
+  "body": 2401
+ },
+ "density": {
+  "applied": true,
+  "input": 65264,
+  "target": 51600,
+  "method": "uniform COLLAPSE",
+  "uv_seam_vertices_guarded": 3473,
+  "output": 51600
+ },
+ "uv_seams": {
+  "mode": "guard",
+  "uv_layer": true,
+  "source_ratio_p999": 11.012284635955,
+  "stretch_threshold": 22.02456927191,
+  "source_stretched_triangles": 0,
+  "source_seam_edges": 3956,
+  "source_seam_vertices": 3473,
+  "source_cover": {
+   "res": 512,
+   "off_share": 0.2,
+   "triangles": 65264,
+   "off_island_triangles": 0,
+   "off_island_area_share": 0.0
+  },
+  "normalized_seam_edges": 3956,
+  "normalized_seam_vertices": 3473,
+  "normalized_seam_vertex_share": 0.1346,
+  "result_stretched_triangles": 0,
+  "result_cover": {
+   "res": 512,
+   "off_share": 0.2,
+   "triangles": 4250,
+   "off_island_triangles": 0,
+   "off_island_area_share": 0.00019
+  },
+  "result_seam_vertices": 459
+ },
+ "zones": {
+  "raw": {
+   "hand_l": 2795,
+   "hand_r": 2794,
+   "neck": 926,
+   "knee_l": 1416,
+   "knee_r": 1416
+  },
+  "goals": {
+   "hand_l": 211,
+   "hand_r": 211,
+   "neck": 108,
+   "knee_l": 108,
+   "knee_r": 108
+  },
+  "achieved": {
+   "hand_l": 211,
+   "hand_r": 212,
+   "neck": 204,
+   "knee_l": 120,
+   "knee_r": 120
+  },
+  "split_note": "zones at their shares"
+ },
+ "cross_island_triangles": 0,
+ "cover_glb": {
+  "res": 512,
+  "off_share": 0.2,
+  "triangles": 4250,
+  "off_island_triangles": 0,
+  "off_island_area_share": 0.00019
+ },
+ "hand_tris_l": 162,
+ "finger_runs_mid_l": 4,
+ "finger_runs_tip_l": 4,
+ "hand_tris_r": 161,
+ "finger_runs_mid_r": 4,
+ "finger_runs_tip_r": 4
+}

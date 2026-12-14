@@ -1,6 +1,9 @@
 # Edon 3-D Labs & Studios — notes for Claude Code (and Ezra / Mifrenzi)
 
-Read `docs/evidence/v95_new_characters/README.md` (latest: every character fits (dense-rule planning + the fit driver),
+Read `docs/evidence/v96_council/README.md` (latest, V9.6: Sigma's council brief of 12-13: the 76 game GLBs to Sigma
+with `edon_transfer.py`, joint zones for hands/neck/knees in the decimator, UV-seam modes and the white-triangle
+counter, finger weights back on mitten rigs with `acceptance/finger_donor.py`, the preset-cast spec), then
+`docs/evidence/v95_new_characters/README.md` (every character fits (dense-rule planning + the fit driver),
 Steven's A-pose teals and no-cape horned wicks at 43/43, 38 new Meshy characters rigged, the zero-tangent repair,
 the V9.5 textures patch verified on real files, the Boriken map), `docs/evidence/v94_fix11/README.md` (Sigma's Fix #11 dense-source decimation on all 38 characters at
 4,300 and 2,400, the shape gate that stops fused limbs, the decimated characters rigged, Sigma's 12-09 poncho/teal,
@@ -84,6 +87,11 @@ node tools/node/fbx_probe.mjs out.fbx # three.js FBXLoader: meshes/triangles/bon
   folder with `edon_v92_qa.py`) on multi-part characters such as Leo. V9.4: clips in the reviewed allowlist
   `acceptance/pose_holds.json` (A_TPose + 3 Pistol_Aim holds) are screened as held poses only when every channel is
   constant in the file; stretch checks still apply; `--no-pose-holds` gives the old behaviour.
+- V9.6: `edon_studio/edon_transfer.py` (stdlib; pack the delivered game zip into upload-size parts on the phone, verify
+  all 76 GLBs against the delivery manifest on the receiving side), `edon_joint_zones.py` (hands/neck/knees on the
+  source; `--joint-zones on|off` in the decimator, gate `zones`), `edon_uv_cover.py` + `acceptance/white_tris.py`
+  (off-island and near-white triangles from bytes), `--uv-seams off|guard|lock` (off is the default: no measured gain
+  yet), `acceptance/finger_donor.py` (finger weights from a donor rig, only weight bytes change).
 - `edon_studio/edon_region_alloc.py` + `acceptance/blender_region_decimate.py` — Fix #11 (Sigma's design): regions
   (face core / hair / body), weld, density normalization, planner (face priority, 35% body floor, waterfill,
   honest INFEASIBLE), per-region collapse with locked seams and small islands, floor re-plan, then the gates:
@@ -106,7 +114,9 @@ node tools/node/fbx_probe.mjs out.fbx # three.js FBXLoader: meshes/triangles/bon
    Tier 2 (human visual sign-off) is open for all of them. Steven re-generated the pocket teals in an A-pose and
    the poncho man without the cape: all three 43/43 with free arms (V9.5 evidence). Next: retarget the Mixamo clips
    bundled with the Meshy exports (`fight_lab/retarget_mixamo.py` must pick a clip by name: one FBX holds 5-20),
-   UV-seam-aware decimation (big3 at 4,300: paddle hands, white triangles at UV seams), decimated rigs for the
+   big3 at 4,300 (V9.6: re-decimate with joint zones; run `acceptance/white_tris.py` on its 4,300 build and master to find
+   the white triangles' cause: synthetic runs point at the texture cap, not the collapse), finger weights on the 76
+   builds (`finger_donor.py`, master as donor, then the screen), decimated rigs for the
    nine newest characters. Wrist "flick" pendulum physics and MAREA renames are queued for later.
 1. On-device audit of the 458 unmeasured FBX files (`docs/evidence/v911/unmeasured_fbx_manifest.csv`):
    `audit --scan <folder>`, then `reaudit OLD.json --fresh <new>.json`; certify with `--strict`.

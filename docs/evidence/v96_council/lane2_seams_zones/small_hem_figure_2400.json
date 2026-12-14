@@ -1,0 +1,133 @@
+{
+ "figure": {
+  "triangles": 23072,
+  "rings": 18,
+  "seg": 24,
+  "hems": [
+   0.5,
+   3,
+   2
+  ]
+ },
+ "budget": 2400,
+ "runs": {
+  "v95": {
+   "result": "PASS",
+   "final_triangles": 2386,
+   "gates": {
+    "budget": true,
+    "islands": true,
+    "face": true,
+    "shape": true
+   },
+   "zones_achieved": null,
+   "uv_mode": "off",
+   "seams_source": 2209,
+   "seams_result": null,
+   "density": false,
+   "hand_tris": [
+    158,
+    160
+   ],
+   "finger_runs_mid": [
+    4,
+    4
+   ],
+   "cross_island": 0,
+   "cover": {
+    "res": 512,
+    "off_share": 0.2,
+    "triangles": 2386,
+    "off_island_triangles": 0,
+    "off_island_area_share": 0.0
+   }
+  },
+  "default": {
+   "result": "PASS",
+   "final_triangles": 2386,
+   "gates": {
+    "budget": true,
+    "islands": true,
+    "face": true,
+    "shape": true,
+    "zones": true
+   },
+   "zones_achieved": {
+    "hand_l": 366,
+    "hand_r": 366,
+    "neck": 74,
+    "knee_l": 84,
+    "knee_r": 84
+   },
+   "uv_mode": "off",
+   "seams_source": 2209,
+   "seams_result": null,
+   "density": false,
+   "hand_tris": [
+    288,
+    288
+   ],
+   "finger_runs_mid": [
+    4,
+    4
+   ],
+   "cross_island": 0,
+   "cover": {
+    "res": 512,
+    "off_share": 0.2,
+    "triangles": 2386,
+    "off_island_triangles": 0,
+    "off_island_area_share": 0.0
+   }
+  },
+  "guard": {
+   "result": "PASS",
+   "final_triangles": 2386,
+   "gates": {
+    "budget": true,
+    "islands": true,
+    "face": true,
+    "shape": true,
+    "zones": true
+   },
+   "zones_achieved": {
+    "hand_l": 366,
+    "hand_r": 366,
+    "neck": 74,
+    "knee_l": 84,
+    "knee_r": 84
+   },
+   "uv_mode": "guard",
+   "seams_source": 2209,
+   "seams_result": 449,
+   "density": false,
+   "hand_tris": [
+    314,
+    312
+   ],
+   "finger_runs_mid": [
+    4,
+    4
+   ],
+   "cross_island": 0,
+   "cover": {
+    "res": 512,
+    "off_share": 0.2,
+    "triangles": 2386,
+    "off_island_triangles": 0,
+    "off_island_area_share": 0.0
+   }
+  },
+  "lock": {
+   "result": "FAIL: measured region floors + gate minimums exceed the budget; gates are not lowered",
+   "final_triangles": null,
+   "gates": null,
+   "zones_achieved": null,
+   "uv_mode": "lock",
+   "seams_source": 2209,
+   "seams_result": null,
+   "density": false,
+   "glb": null
+  }
+ }
+}

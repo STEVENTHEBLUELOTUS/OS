@@ -1,0 +1,359 @@
+{
+ "source": "/tmp/claude-0/s/416001900130/scratchpad/dec/seam_fig.glb",
+ "budget": 4300,
+ "mode": "force (this suite has no graded decimator)",
+ "density_multiple": 12,
+ "raw_counts": {
+  "face_core": 1968,
+  "hair": 1440,
+  "body": 61856,
+  "region_detector": "ABSOLUTE_BOXES"
+ },
+ "raw_triangles": 65264,
+ "pre_weld": {
+  "applied": true,
+  "tolerance_m": 1.944000005722046e-06,
+  "merged_vertices": 445,
+  "faces_removed": 0,
+  "boundary_edges_before": 917,
+  "boundary_edges_after": 0
+ },
+ "density_normalization": {
+  "applied": true,
+  "input": 65264,
+  "target": 51600,
+  "method": "uniform COLLAPSE",
+  "output": 51600
+ },
+ "normalized_counts": {
+  "face_core": 1728,
+  "hair": 1440,
+  "body": 48432,
+  "region_detector": "ABSOLUTE_BOXES"
+ },
+ "islands_before": 9,
+ "joint_zones": {
+  "mode": "on",
+  "finder": {
+   "height": 1.75,
+   "mid_x": 0.0004,
+   "flags": [],
+   "landmarks": {
+    "fingertip_l": [
+     0.7183,
+     0.0242,
+     0.8892
+    ],
+    "wrist_l": [
+     0.5544,
+     0.0242,
+     1.047
+    ],
+    "armpit_z_l": 1.3541,
+    "fingertip_r": [
+     -0.7182,
+     0.0259,
+     0.8891
+    ],
+    "wrist_r": [
+     -0.5543,
+     0.0259,
+     1.0469
+    ],
+    "armpit_z_r": 1.3541,
+    "neck_z": 1.4241,
+    "neck_half_width": 0.0525,
+    "crotch_z": 0.8378,
+    "knee_z": 0.4933
+   },
+   "triangles": {
+    "hand_l": 2234,
+    "hand_r": 2253,
+    "neck": 1042,
+    "knee_l": 1416,
+    "knee_r": 1416
+   }
+  },
+  "raw": {
+   "hand_l": 2234,
+   "hand_r": 2253,
+   "neck": 1042,
+   "knee_l": 1416,
+   "knee_r": 1416
+  },
+  "goals": {
+   "hand_l": 211,
+   "hand_r": 211,
+   "neck": 108,
+   "knee_l": 108,
+   "knee_r": 108
+  },
+  "achieved": {
+   "hand_l": 212,
+   "hand_r": 211,
+   "neck": 220,
+   "knee_l": 120,
+   "knee_r": 124
+  },
+  "split_note": "zones at their shares"
+ },
+ "islands_protected": 0,
+ "protected_island_triangles": 0,
+ "uv_seams": {
+  "mode": "off",
+  "uv_layer": true,
+  "source_ratio_p999": 11.012284635955,
+  "stretch_threshold": 22.02456927191,
+  "source_stretched_triangles": 0,
+  "source_seam_edges": 3512,
+  "source_seam_vertices": 3033,
+  "result_stretched_triangles": 0
+ },
+ "plan": {
+  "budget": 4300,
+  "raw": {
+   "face_core": 1728,
+   "hair": 1440,
+   "body": 48432
+  },
+  "gate_minimums": {
+   "face_core": 519,
+   "hair": 116,
+   "body": 969
+  },
+  "seam_locks_required": true,
+  "status": "PLANNED",
+  "feasible": true,
+  "targets": {
+   "face_core": 1728,
+   "hair": 116,
+   "body": 2456
+  },
+  "decimator_goals": {
+   "face_core": 1728,
+   "hair": 116,
+   "body": 2406
+  },
+  "goal_floors": {
+   "face_core": 519,
+   "hair": 116,
+   "body": 1505
+  },
+  "ratios": {
+   "face_core": 1.0,
+   "hair": 0.08055555555555556,
+   "body": 0.049677898909811696
+  },
+  "predicted_total": 4250,
+  "predicted_face_survival": 1.0,
+  "predicted_face_gate_pass": true,
+  "body_floor_tris": 1505,
+  "body_floor_applied": true
+ },
+ "global_ratio_baseline": {
+  "ratio": 0.08333333333333333,
+  "face_core": 144,
+  "face_survival": 0.08333333333333333,
+  "face_gate_pass": false
+ },
+ "shape": {
+  "check": {
+   "closed_m": 0.0,
+   "lost_m": 0.0722,
+   "closed_span_m": null,
+   "lost_span_m": [
+    0.47,
+    0.542
+   ],
+   "gap_rows_checked": 599,
+   "part_rows_checked": 643,
+   "thresholds_m": {
+    "closed_max": 0.05,
+    "lost_max": 0.08,
+    "gap_min": 0.015,
+    "part_min": 0.02,
+    "body_top": 1.42,
+    "pixel": 0.0021875
+   },
+   "passed": true
+  },
+  "tries": [
+   {
+    "body_goal": 2406,
+    "achieved": {
+     "zone_split": null,
+     "face_core": 1728,
+     "hair": 116,
+     "hand_l": 212,
+     "hand_r": 211,
+     "neck": 220,
+     "knee_l": 120,
+     "knee_r": 124,
+     "body": 1519
+    },
+    "closed_m": 0.0,
+    "lost_m": 0.0722,
+    "closed_span_m": null,
+    "lost_span_m": [
+     0.47,
+     0.542
+    ],
+    "passed": true
+   }
+  ],
+  "rule": "front view of the welded source vs the result in the source's planner frame; gaps >= 0.015 m may close over <= 0.05 m of body height, parts >= 0.02 m may vanish over <= 0.08 m (V9.4 gate addition)"
+ },
+ "attempts": [
+  {
+   "attempt": 1,
+   "goals": {
+    "face_core": 1728,
+    "hair": 116,
+    "body": 2406
+   },
+   "regions": {
+    "zone_split": {
+     "body_goal": 2406,
+     "zone_goals": {
+      "hand_l": 211,
+      "hand_r": 211,
+      "neck": 108,
+      "knee_l": 108,
+      "knee_r": 108
+     },
+     "note": "zones at their shares"
+    },
+    "face_core": {
+     "raw": 1728,
+     "goal": 1728,
+     "ratio": 1.0,
+     "seam_vertices_locked": 121,
+     "uv_seam_vertices_locked": 0,
+     "achieved": 1728
+    },
+    "hair": {
+     "raw": 1440,
+     "goal": 116,
+     "ratio": 0.08194438028335571,
+     "seam_vertices_locked": 86,
+     "uv_seam_vertices_locked": 0,
+     "achieved": 116
+    },
+    "hand_l": {
+     "raw": 2234,
+     "goal": 211,
+     "ratio": 0.09489709591865537,
+     "seam_vertices_locked": 58,
+     "uv_seam_vertices_locked": 0,
+     "achieved": 212
+    },
+    "hand_r": {
+     "raw": 2253,
+     "goal": 211,
+     "ratio": 0.09365295803546905,
+     "seam_vertices_locked": 59,
+     "uv_seam_vertices_locked": 0,
+     "achieved": 211
+    },
+    "neck": {
+     "raw": 1042,
+     "goal": 108,
+     "ratio": 0.002,
+     "seam_vertices_locked": 213,
+     "uv_seam_vertices_locked": 0,
+     "floor": 220,
+     "achieved": 220
+    },
+    "knee_l": {
+     "raw": 1416,
+     "goal": 108,
+     "ratio": 0.002,
+     "seam_vertices_locked": 120,
+     "uv_seam_vertices_locked": 0,
+     "floor": 120,
+     "achieved": 120
+    },
+    "knee_r": {
+     "raw": 1416,
+     "goal": 108,
+     "ratio": 0.002,
+     "seam_vertices_locked": 120,
+     "uv_seam_vertices_locked": 0,
+     "floor": 124,
+     "achieved": 124
+    },
+    "body": {
+     "raw": 40071,
+     "goal": 1519,
+     "ratio": 0.03795757758617402,
+     "seam_vertices_locked": 653,
+     "uv_seam_vertices_locked": 0,
+     "achieved": 1519
+    }
+   }
+  }
+ ],
+ "final_plan": {
+  "budget": 4300,
+  "raw": {
+   "face_core": 1728,
+   "hair": 1440,
+   "body": 48432
+  },
+  "gate_minimums": {
+   "face_core": 519,
+   "hair": 116,
+   "body": 969
+  },
+  "seam_locks_required": true,
+  "status": "PLANNED",
+  "feasible": true,
+  "targets": {
+   "face_core": 1728,
+   "hair": 116,
+   "body": 2456
+  },
+  "decimator_goals": {
+   "face_core": 1728,
+   "hair": 116,
+   "body": 2406
+  },
+  "goal_floors": {
+   "face_core": 519,
+   "hair": 116,
+   "body": 1505
+  },
+  "ratios": {
+   "face_core": 1.0,
+   "hair": 0.08055555555555556,
+   "body": 0.049677898909811696
+  },
+  "predicted_total": 4250,
+  "predicted_face_survival": 1.0,
+  "predicted_face_gate_pass": true,
+  "body_floor_tris": 1505,
+  "body_floor_applied": true
+ },
+ "islands_lost": [],
+ "achieved": {
+  "face_core": 1728,
+  "hair": 116,
+  "body": 2406
+ },
+ "final_triangles": 4250,
+ "islands_after": 9,
+ "face_required": 519,
+ "face_rule": "flat",
+ "face_flat_requirement": 519,
+ "face_survival": 1.0,
+ "gates": {
+  "budget": true,
+  "islands": true,
+  "face": true,
+  "shape": true,
+  "zones": true
+ },
+ "result": "PASS",
+ "tangents_exported": false,
+ "seconds": 9.5
+}

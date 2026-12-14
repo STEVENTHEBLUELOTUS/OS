@@ -1,0 +1,169 @@
+{
+ "source": "/tmp/claude-0/s/416001900130/scratchpad/dec/seam_fig.glb",
+ "budget": 4300,
+ "mode": "force (this suite has no graded decimator)",
+ "density_multiple": 12,
+ "raw_counts": {
+  "face_core": 1968,
+  "hair": 1440,
+  "body": 61856,
+  "region_detector": "ABSOLUTE_BOXES"
+ },
+ "raw_triangles": 65264,
+ "pre_weld": {
+  "applied": true,
+  "tolerance_m": 1.944000005722046e-06,
+  "merged_vertices": 445,
+  "faces_removed": 0,
+  "boundary_edges_before": 917,
+  "boundary_edges_after": 0
+ },
+ "density_normalization": {
+  "applied": true,
+  "input": 65264,
+  "target": 51600,
+  "method": "uniform COLLAPSE",
+  "uv_seam_vertices_locked": 3033,
+  "output": 51600
+ },
+ "normalized_counts": {
+  "face_core": 1733,
+  "hair": 1440,
+  "body": 48427,
+  "region_detector": "ABSOLUTE_BOXES"
+ },
+ "islands_before": 9,
+ "joint_zones": {
+  "mode": "on",
+  "finder": {
+   "height": 1.75,
+   "mid_x": -0.0002,
+   "flags": [],
+   "landmarks": {
+    "fingertip_l": [
+     0.7183,
+     0.0119,
+     0.8892
+    ],
+    "wrist_l": [
+     0.5545,
+     0.0119,
+     1.047
+    ],
+    "armpit_z_l": 1.3541,
+    "fingertip_r": [
+     -0.718,
+     0.0239,
+     0.8889
+    ],
+    "wrist_r": [
+     -0.5542,
+     0.0239,
+     1.0467
+    ],
+    "armpit_z_r": 1.3541,
+    "neck_z": 1.4241,
+    "neck_half_width": 0.0525,
+    "crotch_z": 0.8378,
+    "knee_z": 0.4933
+   },
+   "triangles": {
+    "hand_l": 2811,
+    "hand_r": 2830,
+    "neck": 916,
+    "knee_l": 1416,
+    "knee_r": 1416
+   }
+  },
+  "raw": {
+   "hand_l": 2811,
+   "hand_r": 2830,
+   "neck": 916,
+   "knee_l": 1416,
+   "knee_r": 1416
+  }
+ },
+ "islands_protected": 0,
+ "protected_island_triangles": 0,
+ "uv_seams": {
+  "mode": "lock",
+  "uv_layer": true,
+  "source_ratio_p999": 11.012284635955,
+  "stretch_threshold": 22.02456927191,
+  "source_stretched_triangles": 0,
+  "source_seam_edges": 3512,
+  "source_seam_vertices": 3033,
+  "normalized_seam_edges": 3512,
+  "normalized_seam_vertices": 3033,
+  "normalized_seam_vertex_share": 0.1175
+ },
+ "plan": {
+  "budget": 4300,
+  "raw": {
+   "face_core": 1733,
+   "hair": 1440,
+   "body": 48427
+  },
+  "gate_minimums": {
+   "face_core": 520,
+   "hair": 116,
+   "body": 969
+  },
+  "seam_locks_required": true,
+  "status": "PLANNED",
+  "feasible": true,
+  "targets": {
+   "face_core": 1733,
+   "hair": 116,
+   "body": 2451
+  },
+  "decimator_goals": {
+   "face_core": 1733,
+   "hair": 116,
+   "body": 2401
+  },
+  "goal_floors": {
+   "face_core": 520,
+   "hair": 116,
+   "body": 1505
+  },
+  "ratios": {
+   "face_core": 1.0,
+   "hair": 0.08055555555555556,
+   "body": 0.04957977987486319
+  },
+  "predicted_total": 4250,
+  "predicted_face_survival": 1.0,
+  "predicted_face_gate_pass": true,
+  "body_floor_tris": 1505,
+  "body_floor_applied": true
+ },
+ "global_ratio_baseline": {
+  "ratio": 0.08333333333333333,
+  "face_core": 144,
+  "face_survival": 0.08333333333333333,
+  "face_gate_pass": false
+ },
+ "attempts": [
+  {
+   "attempt": 1,
+   "goals": {
+    "face_core": 1733,
+    "hair": 116,
+    "body": 2401
+   },
+   "floor_error": "hair: goal 116 below the measured floor 194 (raw 1440)"
+  },
+  {
+   "attempt": 2,
+   "goals": {
+    "face_core": 1703,
+    "hair": 194,
+    "body": 2401
+   },
+   "floor_error": "body: goal 2401 below the measured floor 7749 (raw 48427)"
+  }
+ ],
+ "result": "FAIL: measured region floors + gate minimums exceed the budget; gates are not lowered",
+ "seconds": 4.1
+}

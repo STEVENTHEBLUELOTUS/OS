@@ -461,3 +461,49 @@ def search_ratio(count_at, goal, at_least=False, lo=0.002, hi=1.0, steps=24):
         else:
             hi = mid
     return best
+
+
+# ---- V9.6 joint zones (hands, neck, knees) inside the body region -------------------------------------------------
+# FLAGGED gate addition (Ezra, V9.6, for big3's paddle hands and coarse knees). The planner above is unchanged: it
+# still decides the body's goal. At collapse time the body goal is split: each zone found by edon_joint_zones keeps
+# at least its share of the budget (hands 4.9% each = 211 of 4,300, the Council's ~210-triangle hands; neck and knees
+# 2.5% = 108), never less than the body's average survival and never more than its raw count; all zones together
+# take at most ZONE_MAX_BODY_SHARE of the body goal. The rest of the body collapses to what is left. Zones are
+# collapsed like regions: their borders are locked and welded, so no crack opens at a zone edge.
+ZONES = ("hand_l", "hand_r", "neck", "knee_l", "knee_r")
+ZONE_BUDGET_SHARE = {"hand_l": 0.049, "hand_r": 0.049, "neck": 0.025, "knee_l": 0.025, "knee_r": 0.025}
+ZONE_MIN_TRIS = {"hand_l": 60, "hand_r": 60, "neck": 24, "knee_l": 24, "knee_r": 24}
+ZONE_MAX_BODY_SHARE = 0.45
+
+
+def zone_goals(body_goal, zone_raw, body_raw, budget):
+    """Split a body goal between the joint zones and the rest of the body.
+
+    zone_raw: {zone: raw triangles inside the body}; body_raw: all body triangles (zones included).
+    Returns ({zone: goal}, rest_goal, note). A zone with no triangles gets no goal."""
+    body_goal, body_raw, budget = int(body_goal), int(body_raw), int(budget)
+    if body_raw <= 0 or body_goal >= body_raw:
+        return {z: int(n) for z, n in zone_raw.items() if n > 0}, max(0, body_goal - sum(zone_raw.values())), "no cut"
+    surv = body_goal / body_raw
+    goals = {}
+    for z, n in zone_raw.items():
+        n = int(n)
+        if n <= 0:
+            continue
+        want = max(round(ZONE_BUDGET_SHARE.get(z, 0.0) * budget), ZONE_MIN_TRIS.get(z, 0), math.ceil(surv * n))
+        goals[z] = min(n, int(want))
+    cap = math.floor(ZONE_MAX_BODY_SHARE * body_goal)
+    note = "zones at their shares"
+    total = sum(goals.values())
+    if total > cap:
+        floor = {z: min(int(zone_raw[z]), math.ceil(surv * int(zone_raw[z]))) for z in goals}
+        room = cap - sum(floor.values())
+        extra = {z: goals[z] - floor[z] for z in goals}
+        ex_sum = sum(extra.values())
+        if room <= 0 or ex_sum <= 0:
+            goals = floor
+        else:
+            goals = {z: floor[z] + math.floor(extra[z] * room / ex_sum) for z in goals}
+        note = f"zones scaled to {ZONE_MAX_BODY_SHARE:.0%} of the body goal"
+    rest = body_goal - sum(goals.values())
+    return goals, rest, note

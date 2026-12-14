@@ -1,0 +1,48 @@
+{
+ "mode": "D_v96",
+ "args": [
+  "--uv-seams",
+  "lock",
+  "--joint-zones",
+  "on"
+ ],
+ "exit": 3,
+ "seconds": 4.9,
+ "result": "FAIL: measured region floors + gate minimums exceed the budget; gates are not lowered",
+ "gates": null,
+ "final_triangles": null,
+ "achieved": null,
+ "density": {
+  "applied": true,
+  "input": 65264,
+  "target": 51600,
+  "method": "uniform COLLAPSE",
+  "uv_seam_vertices_locked": 3033,
+  "output": 51600
+ },
+ "uv_seams": {
+  "mode": "lock",
+  "uv_layer": true,
+  "source_ratio_p999": 11.012284635955,
+  "stretch_threshold": 22.02456927191,
+  "source_stretched_triangles": 0,
+  "source_seam_edges": 3512,
+  "source_seam_vertices": 3033,
+  "normalized_seam_edges": 3512,
+  "normalized_seam_vertices": 3033,
+  "normalized_seam_vertex_share": 0.1175
+ },
+ "zones": {
+  "raw": {
+   "hand_l": 2811,
+   "hand_r": 2830,
+   "neck": 916,
+   "knee_l": 1416,
+   "knee_r": 1416
+  },
+  "goals": null,
+  "achieved": null,
+  "split_note": null
+ },
+ "stderr_tail": ""
+}

@@ -1,0 +1,1 @@
+synth_out.glb errors 0 warnings 0

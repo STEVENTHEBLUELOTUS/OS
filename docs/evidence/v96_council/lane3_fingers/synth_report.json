@@ -1,0 +1,44 @@
+{
+ "height": 1.944,
+ "max_dist": 0.01166,
+ "sides": {
+  "l": {
+   "donor_fingers_weighted": 1,
+   "target_before": 0,
+   "target_after": 1,
+   "after_joints": [
+    "middle_01_l"
+   ],
+   "can_carry": 3
+  },
+  "r": {
+   "donor_fingers_weighted": 1,
+   "target_before": 0,
+   "target_after": 1,
+   "after_joints": [
+    "middle_01_r"
+   ],
+   "can_carry": 3
+  }
+ },
+ "missing_in_target": [],
+ "gates": {
+  "frames_agree": true,
+  "fingers": true,
+  "bleed": true,
+  "bytes": true
+ },
+ "skeleton_max_offset": 0.0,
+ "vertices_rewritten": 602,
+ "vertices_kept_too_far": 0,
+ "bleed_vertices": 0,
+ "donor": "synth_donor_fingers.glb",
+ "target": "synth_target_mitten.glb",
+ "options": {
+  "max_dist_frac": 0.006,
+  "skel_tol_frac": 0.02,
+  "min_w": 0.01
+ },
+ "bytes_changed_outside_weights": 0,
+ "result": "PASS"
+}

@@ -25,6 +25,27 @@ blender -b --factory-startup --python acceptance/blender_region_decimate.py -- S
    alone exceeds the budget), the shape gate and the hard budget. Any failure exits 3; the instruments (vertex
    group, attributes) never ship. Tangents are exported when a material uses a normal map.
 There is no older graded decimator in this suite, so this is the decimator (Sigma's "force" mode).
+
+V9.6 additions (Ezra, for big3's paddle hands, white seam triangles and coarse knees; FLAGGED, nothing is lowered):
+- UV seams (--uv-seams off|guard|lock; off, the V9.5 behaviour, stays the default): a vertex on a UV seam (an edge
+  whose two faces disagree on a UV) is a corner of an island border. Measured on the synthetic figures
+  (docs/evidence/v96_seams_zones): Blender's collapse keeps every triangle's UVs inside one island (its loop UVs are
+  interpolated only between equal UVs), so no triangle spans two islands in any mode; what it does is pull island
+  borders inward (an island loses UV area) or, on a jagged hem, cut a chord over a notch (a little gutter). guard gives
+  seam vertices the vertex-group weight 0.001 with factor 1000 (every edge that touches a seam costs more than any
+  interior edge, so seams are simplified last, in the density pre-collapse too); lock (weight 0) keeps every seam
+  vertex and fails honestly when the seams alone exceed the goal (11.75% of the figure's vertices are on seams:
+  infeasible at 4,300). At 4,300 the seams outnumber the vertices a 4,300-triangle mesh can have, so guard changes
+  little there; neither mode is the default until a real big3 measurement (acceptance/white_tris.py) shows a gain.
+- Joint zones (--joint-zones on, the default): edon_joint_zones finds the hands, neck and knees on the source; at
+  collapse time the body goal is split (edon_region_alloc.zone_goals: hands 4.9% of the budget each, neck and knees
+  2.5%, at most 45% of the body goal); each zone collapses on its own with locked, welded borders and must reach
+  its goal (gate "zones"). --joint-zones off gives the V9.5 behaviour.
+- Metric uv_stretch: triangles whose UV edge is far longer than their 3D edge allows (more than twice the source's
+  99.9th percentile of UV length / 3D length): a triangle stretched across an atlas gap. Reported, not gated.
+- Metric uv_cover (edon_uv_cover): the source's islands rasterized at 512 (the shipped texture size, 1 texel of
+  bleed); a result triangle with at least 20% of its interior off the islands samples the gutter. Reported;
+  --uv-gate N adds the gate "uv_cover" (at most N such triangles; off by default, nothing existing is lowered).
 """
 import json
 import math
@@ -37,7 +58,9 @@ import bpy
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import edon_joint_zones as jz  # noqa: E402
 import edon_region_alloc as ra  # noqa: E402
+import edon_uv_cover as uc  # noqa: E402
 
 argv = sys.argv[sys.argv.index("--") + 1:]
 SRC, OUT, REPORT = argv[0], argv[1], argv[2]
@@ -50,6 +73,85 @@ ISLAND_PROTECT_MAX = int(argv[argv.index("--island-protect-max") + 1]) if "--isl
 # islands this small (studs, buttons, eyes) are locked whole; 0 turns the protection off
 DENSITY_MULTIPLE = 12
 MAX_ATTEMPTS = 5
+UV_SEAMS = argv[argv.index("--uv-seams") + 1] if "--uv-seams" in argv else "off"
+JOINT_ZONES = (argv[argv.index("--joint-zones") + 1] if "--joint-zones" in argv else "on") == "on"
+if UV_SEAMS not in ("guard", "lock", "off"):
+    raise SystemExit("--uv-seams must be guard, lock or off")
+UV_GATE = int(argv[argv.index("--uv-gate") + 1]) if "--uv-gate" in argv else None
+GUARD_WEIGHT = 0.001              # vertex-group weight of a UV seam vertex in guard mode (0 would lock it)
+GUARD_FACTOR = 1000.0             # Blender's maximum vertex-group factor: seam edges cost more than any interior edge
+UV_STRETCH_FACTOR = 2.0
+ZONE_RAW = {}                     # {zone: raw triangles} on the normalized mesh (V9.6)
+BODY_RAW = 0                      # body triangles including the zones
+
+
+def uv_seam_vertices(obj, eps=1e-6):
+    """(vertex indices on a UV seam, seam edge count), or (None, 0) without a UV layer. A seam edge has two faces
+    that give one of its end vertices different UVs."""
+    me = obj.data
+    if not me.uv_layers:
+        return None, 0
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    uv = bm.loops.layers.uv.active
+    seam, edges = set(), 0
+
+    def uv_at(lp, v):
+        return lp[uv].uv if lp.vert == v else lp.link_loop_next[uv].uv
+    for e in bm.edges:
+        ls = e.link_loops
+        if len(ls) != 2:
+            continue
+        va, vb = e.verts
+        if (uv_at(ls[0], va) - uv_at(ls[1], va)).length > eps or (uv_at(ls[0], vb) - uv_at(ls[1], vb)).length > eps:
+            seam.update((va.index, vb.index))
+            edges += 1
+    bm.free()
+    return seam, edges
+
+
+def uv_ratio(obj, height):
+    """Per triangle: longest UV edge / longest 3D edge (in heights). None without a UV layer."""
+    me = obj.data
+    if not me.uv_layers:
+        return None
+    nl = len(me.loops)
+    uv = np.zeros(nl * 2)
+    me.uv_layers.active.data.foreach_get("uv", uv)
+    uv = uv.reshape(-1, 2)
+    lv = np.zeros(nl, np.int64)
+    me.loops.foreach_get("vertex_index", lv)
+    co = np.zeros(len(me.vertices) * 3)
+    me.vertices.foreach_get("co", co)
+    co = co.reshape(-1, 3)
+    ls = np.zeros(len(me.polygons), np.int64)
+    me.polygons.foreach_get("loop_start", ls)
+    tot = np.zeros(len(me.polygons), np.int64)
+    me.polygons.foreach_get("loop_total", tot)
+    L = ls[tot == 3][:, None] + np.arange(3)[None, :]
+    U, P = uv[L], co[lv[L]]
+    ul = np.max([np.linalg.norm(U[:, i] - U[:, (i + 1) % 3], axis=1) for i in range(3)], axis=0)
+    pl = np.max([np.linalg.norm(P[:, i] - P[:, (i + 1) % 3], axis=1) for i in range(3)], axis=0) / height
+    return ul / np.maximum(pl, 1e-9)
+
+
+def uv_arrays(obj):
+    """(per-corner UVs, triangles [n, 3] of corner indices, per-corner positions) of the active UV layer, or None."""
+    me = obj.data
+    if not me.uv_layers:
+        return None
+    nl = len(me.loops)
+    uv = np.zeros(nl * 2)
+    me.uv_layers.active.data.foreach_get("uv", uv)
+    ls = np.zeros(len(me.polygons), np.int64)
+    me.polygons.foreach_get("loop_start", ls)
+    tot = np.zeros(len(me.polygons), np.int64)
+    me.polygons.foreach_get("loop_total", tot)
+    lv = np.zeros(nl, np.int64)
+    me.loops.foreach_get("vertex_index", lv)
+    co = np.zeros(len(me.vertices) * 3)
+    me.vertices.foreach_get("co", co)
+    return uv.reshape(-1, 2), ls[tot == 3][:, None] + np.arange(3)[None, :], co.reshape(-1, 3)[lv]
 
 
 class AllocatorFloorError(Exception):
@@ -115,12 +217,29 @@ def face_attr(obj, name):
 
 
 def decimate_regions(src, goals, seam):
-    """One object per region, seam vertices locked; returns the joined, welded object."""
+    """One object per region (and, V9.6, per joint zone), seam vertices locked; returns the joined, welded object.
+
+    Zones collapse first, each to its share of the body goal (never under it: a zone that cannot get down to its
+    goal keeps its floor); the rest of the body then gets the body goal minus what the zones kept. A body that
+    cannot fit raises AllocatorFloorError("body", ...) with the floor of zones and rest together."""
     parts = []
-    for rid, rname in enumerate(ra.REGIONS):
-        reg = face_attr(src, "edon_region_id")
+    reg_all = face_attr(src, "edon_region_id")
+    zone_g = {}
+    if JOINT_ZONES and any(ZONE_RAW.values()):
+        zone_g, _rest, note = ra.zone_goals(goals["body"], ZONE_RAW, BODY_RAW, BUDGET)
+        decimate_regions.report["zone_split"] = {"body_goal": int(goals["body"]), "zone_goals": zone_g, "note": note}
+    order = [(0, "face_core"), (1, "hair")] + [(3 + i, z) for i, z in enumerate(ra.ZONES) if z in zone_g] + [(2, "body")]
+    zones_kept = 0
+    for rid, rname in order:
+        reg = reg_all
         if not (reg == rid).any():
             continue
+        if rname in zone_g:
+            goal_r = int(zone_g[rname])
+        elif rname == "body" and zone_g:
+            goal_r = int(goals["body"]) - zones_kept
+        else:
+            goal_r = int(goals[rname])
         obj = src.copy()
         obj.data = src.data.copy()
         bpy.context.scene.collection.objects.link(obj)
@@ -129,8 +248,11 @@ def decimate_regions(src, goals, seam):
         layer = bm.faces.layers.int.get("edon_region_id")
         bmesh.ops.delete(bm, geom=[f for f in bm.faces if f[layer] != rid], context="FACES")
         seam_layer = bm.verts.layers.int.get("edon_seam")
-        locked = [v.index for v in bm.verts if v[seam_layer]]
+        uv_lock = UV_SEAMS == "lock"
+        locked = [v.index for v in bm.verts if v[seam_layer] in (1, 2) or (uv_lock and v[seam_layer] == 3)]
+        guarded = [v.index for v in bm.verts if UV_SEAMS == "guard" and v[seam_layer] == 3]
         free = [v.index for v in bm.verts if not v[seam_layer]]
+        uv_locked = sum(1 for v in bm.verts if v[seam_layer] == 3) if uv_lock else 0
         bm.to_mesh(obj.data)
         bm.free()
         obj.vertex_groups.clear()
@@ -139,30 +261,43 @@ def decimate_regions(src, goals, seam):
             vg.add(free, 1.0, "REPLACE")
         if locked:
             vg.add(locked, 0.0, "REPLACE")
-        raw, goal = tri_count(obj), int(goals[rname])
-        rep = {"raw": raw, "goal": goal, "ratio": 1.0, "seam_vertices_locked": len(locked)}
+        if guarded:
+            vg.add(guarded, GUARD_WEIGHT, "REPLACE")
+        raw, goal = tri_count(obj), goal_r
+        rep = {"raw": raw, "goal": goal, "ratio": 1.0, "seam_vertices_locked": len(locked),
+               "uv_seam_vertices_locked": uv_locked, "uv_seam_vertices_guarded": len(guarded)}
         if raw > goal:
             mod = obj.modifiers.new("edon_collapse", "DECIMATE")
             mod.decimate_type = "COLLAPSE"
             mod.vertex_group = "SEAM_LOCK"
-            mod.vertex_group_factor = 1.0
+            mod.vertex_group_factor = GUARD_FACTOR if guarded else 1.0
             mod.invert_vertex_group = False
             mod.use_collapse_triangulate = True
             mod.ratio = 0.002
             floor = tri_count(obj)
-            if floor > goal:
+            if floor > goal and rname in zone_g:            # a zone keeps its floor; the rest of the body pays
+                rep["floor"] = floor
+                rep["ratio"] = 0.002
+                apply_modifiers(obj)
+            elif floor > goal:
                 for o in parts + [obj]:
                     bpy.data.objects.remove(o, do_unlink=True)
+                if rname == "body" and zone_g:
+                    raise AllocatorFloorError("body", int(goals["body"]), floor + zones_kept, BODY_RAW)
                 raise AllocatorFloorError(rname, goal, floor, raw)
-            def count_at(r):
-                mod.ratio = r
-                return tri_count(obj)
-            best = ra.search_ratio(count_at, goal, at_least=(rname == "face_core"))   # the face never lands under
-            mod.ratio = best
-            rep["ratio"] = best
-            apply_modifiers(obj)
+            else:
+                def count_at(r):
+                    mod.ratio = r
+                    return tri_count(obj)
+                at_least = rname == "face_core" or rname in zone_g    # the face and the zones never land under
+                best = ra.search_ratio(count_at, goal, at_least=at_least)
+                mod.ratio = best
+                rep["ratio"] = best
+                apply_modifiers(obj)
         set_face_attr(obj, "edon_region_id", np.full(len(obj.data.polygons), rid))
         rep["achieved"] = tri_count(obj)
+        if rname in zone_g:
+            zones_kept += rep["achieved"]
         parts.append(obj)
         decimate_regions.report[rname] = rep
     bpy.ops.object.select_all(action="DESELECT")
@@ -288,6 +423,21 @@ def main():
     def shape_of(obj):
         Vr, Fr = arrays(obj)
         return ra.limb_gap_check(src_mask, ra.front_silhouette(ra.to_planner_frame(Vr, frame), Fr))
+    H_SRC = float(np.ptp(V[:, 2]))
+    r_src = uv_ratio(src, H_SRC)
+    uv_rep = {"mode": UV_SEAMS, "uv_layer": r_src is not None}
+    seam0 = set()
+    if r_src is not None and len(r_src):
+        uv_rep["source_ratio_p999"] = float(np.percentile(r_src, 99.9))
+        uv_rep["stretch_threshold"] = UV_STRETCH_FACTOR * uv_rep["source_ratio_p999"]
+        uv_rep["source_stretched_triangles"] = int((r_src > uv_rep["stretch_threshold"]).sum())
+        seam0, edges0 = uv_seam_vertices(src)
+        uv_rep["source_seam_edges"] = edges0
+        uv_rep["source_seam_vertices"] = len(seam0)
+    UVM = uv_arrays(src)
+    MASK = uc.coverage_mask(UVM[0], UVM[1]) if UVM is not None else None
+    if MASK is not None:
+        uv_rep["source_cover"] = uc.report(MASK, *UVM)
     norm = {"applied": False, "input": int(len(F)), "target": DENSITY_MULTIPLE * BUDGET, "method": "uniform COLLAPSE"}
     if NORMALIZE and len(F) > DENSITY_MULTIPLE * BUDGET:
         try:
@@ -295,7 +445,15 @@ def main():
             mod.decimate_type = "COLLAPSE"
             mod.ratio = DENSITY_MULTIPLE * BUDGET / len(F)
             mod.use_collapse_triangulate = True
+            if UV_SEAMS != "off" and r_src is not None and seam0:          # V9.6: the pre-collapse spares seams too
+                vg = src.vertex_groups.new(name="EDON_UV_LOCK")
+                vg.add([i for i in range(len(V)) if i not in seam0], 1.0, "REPLACE")
+                vg.add(sorted(seam0), 0.0 if UV_SEAMS == "lock" else GUARD_WEIGHT, "REPLACE")
+                mod.vertex_group = "EDON_UV_LOCK"
+                mod.vertex_group_factor = 1.0 if UV_SEAMS == "lock" else GUARD_FACTOR
+                norm["uv_seam_vertices_" + ("locked" if UV_SEAMS == "lock" else "guarded")] = len(seam0)
             apply_modifiers(src)
+            src.vertex_groups.clear()
             norm["applied"] = True
         except Exception as exc:          # fail-soft: the mesh is left as it was
             norm["error"] = str(exc)
@@ -306,22 +464,43 @@ def main():
     rep["normalized_counts"] = counts
     isl = islands(F, len(V))
     rep["islands_before"] = int(isl.max() + 1) if len(isl) else 0
-    global ISLAND_SIZES
+    global ISLAND_SIZES, ZONE_RAW, BODY_RAW
     ISLAND_SIZES = np.bincount(isl, minlength=rep["islands_before"])
-    set_face_attr(src, "edon_region_id", ids)
+    ext = ids.astype(np.int32)
+    BODY_RAW = int((ids == ra.BODY).sum())
+    if JOINT_ZONES:
+        try:
+            zid, zrep = jz.find_zones(ra.normalize_zup_positions(V), F)
+            for i, z in enumerate(ra.ZONES):
+                ext[(ids == ra.BODY) & (zid == jz.ZONE_ID[z])] = 3 + i
+            ZONE_RAW = {z: int((ext == 3 + i).sum()) for i, z in enumerate(ra.ZONES)}
+            rep["joint_zones"] = {"mode": "on", "finder": zrep, "raw": ZONE_RAW}
+        except Exception as exc:              # fail-soft: no zones, the V9.5 body; the report says why
+            ZONE_RAW = {}
+            rep["joint_zones"] = {"mode": "on", "error": str(exc)}
+    else:
+        rep["joint_zones"] = {"mode": "off"}
+    set_face_attr(src, "edon_region_id", ext)
     set_face_attr(src, "edon_island", isl)
-    seam = set(ra.boundary_vertices(F, ids).tolist())
+    seam = set(ra.boundary_vertices(F, ext).tolist())
     biggest = int(np.argmax(ISLAND_SIZES)) if len(ISLAND_SIZES) else -1
     small = [i for i, n in enumerate(ISLAND_SIZES) if n <= ISLAND_PROTECT_MAX and i != biggest]
     small_set = set(small)
     protect = set(np.unique(F[np.isin(isl, list(small_set))]).tolist()) if small else set()
     rep["islands_protected"] = len(small)
     rep["protected_island_triangles"] = int(sum(ISLAND_SIZES[i] for i in small))
+    uvs = set()
+    if UV_SEAMS != "off" and uv_rep["uv_layer"]:
+        uvs, uv_edges = uv_seam_vertices(src)
+        uv_rep["normalized_seam_edges"] = uv_edges
+        uv_rep["normalized_seam_vertices"] = len(uvs)
+        uv_rep["normalized_seam_vertex_share"] = round(len(uvs) / max(1, len(V)), 4)
+    rep["uv_seams"] = uv_rep
     bm = bmesh.new()
     bm.from_mesh(src.data)
     lay = bm.verts.layers.int.new("edon_seam")
-    for v in bm.verts:
-        v[lay] = 2 if v.index in seam else (1 if v.index in protect else 0)    # 2 = region seam, 1 = small island
+    for v in bm.verts:        # 2 = region/zone seam (welded after the join), 1 = small island, 3 = UV seam (V9.6)
+        v[lay] = 2 if v.index in seam else (1 if v.index in protect else (3 if v.index in uvs else 0))
     bm.to_mesh(src.data)
     bm.free()
     plan = ra.plan_region_allocation(counts, BUDGET, body_floor_tris=BODY_FLOOR)
@@ -355,9 +534,28 @@ def main():
         else:
             rep["final_plan"] = plan
     if status in ("PLANNED", "NO_DECIMATION_NEEDED"):
-        reg = face_attr(final, "edon_region_id")
+        reg_ext = face_attr(final, "edon_region_id")
+        reg = np.where(reg_ext >= 3, ra.BODY, reg_ext)
         isl_after = set(face_attr(final, "edon_island").tolist())
         achieved = {r: int((reg == i).sum()) for i, r in enumerate(ra.REGIONS)}
+        zone_ok = True
+        if JOINT_ZONES and ZONE_RAW:
+            split = (decimate_regions.report or {}).get("zone_split", {})
+            zg = split.get("zone_goals", {})
+            za = {z: int((reg_ext == 3 + i).sum()) for i, z in enumerate(ra.ZONES)}
+            zone_ok = all(za[z] >= min(ZONE_RAW[z], zg[z]) for z in zg)
+            rep["joint_zones"].update({"goals": zg, "achieved": za, "split_note": split.get("note")})
+        r_out = uv_ratio(final, float(np.ptp(arrays(final)[0][:, 2])))
+        if r_out is not None and "stretch_threshold" in rep["uv_seams"]:
+            rep["uv_seams"]["result_stretched_triangles"] = int((r_out > rep["uv_seams"]["stretch_threshold"]).sum())
+        UVR = uv_arrays(final)
+        if MASK is not None and UVR is not None:
+            rep["uv_seams"]["result_cover"] = uc.report(MASK, *UVR)
+        sl = final.data.attributes.get("edon_seam")
+        if sl is not None and rep["uv_seams"].get("normalized_seam_vertices"):
+            vals = np.zeros(len(final.data.vertices), np.int32)
+            sl.data.foreach_get("value", vals)
+            rep["uv_seams"]["result_seam_vertices"] = int((vals == 3).sum())
         final_tris = tri_count(final)
         face_req = ra.face_core_required_tris(counts["face_core"], budget=BUDGET)
         flat_req = ra.face_core_required_tris(counts["face_core"])
@@ -367,6 +565,11 @@ def main():
                  "islands": len(isl_after) == rep["islands_before"],
                  "face": achieved["face_core"] >= face_req,
                  "shape": bool(rep["shape"]["check"]["passed"])}
+        if JOINT_ZONES and ZONE_RAW:
+            gates["zones"] = bool(zone_ok)
+        if UV_GATE is not None:
+            cov = rep["uv_seams"].get("result_cover")
+            gates["uv_cover"] = bool(cov is not None and cov["off_island_triangles"] <= UV_GATE)
         lost = sorted(set(range(rep["islands_before"])) - isl_after)
         rep["islands_lost"] = [{"island": int(i), "faces_before": int(ISLAND_SIZES[i])} for i in lost]
         rep.update({"achieved": achieved, "final_triangles": final_tris, "islands_after": len(isl_after),

@@ -1,0 +1,230 @@
+{
+ "source": "/tmp/claude-0/s/416001900130/scratchpad/dec/seam_fig.glb",
+ "budget": 4300,
+ "mode": "force (this suite has no graded decimator)",
+ "density_multiple": 12,
+ "raw_counts": {
+  "face_core": 1968,
+  "hair": 1440,
+  "body": 61856,
+  "region_detector": "ABSOLUTE_BOXES"
+ },
+ "raw_triangles": 65264,
+ "pre_weld": {
+  "applied": true,
+  "tolerance_m": 1.944000005722046e-06,
+  "merged_vertices": 445,
+  "faces_removed": 0,
+  "boundary_edges_before": 917,
+  "boundary_edges_after": 0
+ },
+ "density_normalization": {
+  "applied": true,
+  "input": 65264,
+  "target": 51600,
+  "method": "uniform COLLAPSE",
+  "output": 51600
+ },
+ "normalized_counts": {
+  "face_core": 1728,
+  "hair": 1440,
+  "body": 48432,
+  "region_detector": "ABSOLUTE_BOXES"
+ },
+ "islands_before": 9,
+ "joint_zones": {
+  "mode": "off"
+ },
+ "islands_protected": 0,
+ "protected_island_triangles": 0,
+ "uv_seams": {
+  "mode": "off",
+  "uv_layer": true,
+  "source_ratio_p999": 11.012284635955,
+  "stretch_threshold": 22.02456927191,
+  "source_stretched_triangles": 0,
+  "source_seam_edges": 3512,
+  "source_seam_vertices": 3033,
+  "result_stretched_triangles": 0
+ },
+ "plan": {
+  "budget": 4300,
+  "raw": {
+   "face_core": 1728,
+   "hair": 1440,
+   "body": 48432
+  },
+  "gate_minimums": {
+   "face_core": 519,
+   "hair": 116,
+   "body": 969
+  },
+  "seam_locks_required": true,
+  "status": "PLANNED",
+  "feasible": true,
+  "targets": {
+   "face_core": 1728,
+   "hair": 116,
+   "body": 2456
+  },
+  "decimator_goals": {
+   "face_core": 1728,
+   "hair": 116,
+   "body": 2406
+  },
+  "goal_floors": {
+   "face_core": 519,
+   "hair": 116,
+   "body": 1505
+  },
+  "ratios": {
+   "face_core": 1.0,
+   "hair": 0.08055555555555556,
+   "body": 0.049677898909811696
+  },
+  "predicted_total": 4250,
+  "predicted_face_survival": 1.0,
+  "predicted_face_gate_pass": true,
+  "body_floor_tris": 1505,
+  "body_floor_applied": true
+ },
+ "global_ratio_baseline": {
+  "ratio": 0.08333333333333333,
+  "face_core": 144,
+  "face_survival": 0.08333333333333333,
+  "face_gate_pass": false
+ },
+ "shape": {
+  "check": {
+   "closed_m": 0.0,
+   "lost_m": 0.0,
+   "closed_span_m": null,
+   "lost_span_m": null,
+   "gap_rows_checked": 599,
+   "part_rows_checked": 643,
+   "thresholds_m": {
+    "closed_max": 0.05,
+    "lost_max": 0.08,
+    "gap_min": 0.015,
+    "part_min": 0.02,
+    "body_top": 1.42,
+    "pixel": 0.0021875
+   },
+   "passed": true
+  },
+  "tries": [
+   {
+    "body_goal": 2406,
+    "achieved": {
+     "face_core": 1728,
+     "hair": 116,
+     "body": 2406
+    },
+    "closed_m": 0.0,
+    "lost_m": 0.0,
+    "closed_span_m": null,
+    "lost_span_m": null,
+    "passed": true
+   }
+  ],
+  "rule": "front view of the welded source vs the result in the source's planner frame; gaps >= 0.015 m may close over <= 0.05 m of body height, parts >= 0.02 m may vanish over <= 0.08 m (V9.4 gate addition)"
+ },
+ "attempts": [
+  {
+   "attempt": 1,
+   "goals": {
+    "face_core": 1728,
+    "hair": 116,
+    "body": 2406
+   },
+   "regions": {
+    "face_core": {
+     "raw": 1728,
+     "goal": 1728,
+     "ratio": 1.0,
+     "seam_vertices_locked": 121,
+     "uv_seam_vertices_locked": 0,
+     "achieved": 1728
+    },
+    "hair": {
+     "raw": 1440,
+     "goal": 116,
+     "ratio": 0.08194438028335571,
+     "seam_vertices_locked": 86,
+     "uv_seam_vertices_locked": 0,
+     "achieved": 116
+    },
+    "body": {
+     "raw": 48432,
+     "goal": 2406,
+     "ratio": 0.04971915686130524,
+     "seam_vertices_locked": 83,
+     "uv_seam_vertices_locked": 0,
+     "achieved": 2406
+    }
+   }
+  }
+ ],
+ "final_plan": {
+  "budget": 4300,
+  "raw": {
+   "face_core": 1728,
+   "hair": 1440,
+   "body": 48432
+  },
+  "gate_minimums": {
+   "face_core": 519,
+   "hair": 116,
+   "body": 969
+  },
+  "seam_locks_required": true,
+  "status": "PLANNED",
+  "feasible": true,
+  "targets": {
+   "face_core": 1728,
+   "hair": 116,
+   "body": 2456
+  },
+  "decimator_goals": {
+   "face_core": 1728,
+   "hair": 116,
+   "body": 2406
+  },
+  "goal_floors": {
+   "face_core": 519,
+   "hair": 116,
+   "body": 1505
+  },
+  "ratios": {
+   "face_core": 1.0,
+   "hair": 0.08055555555555556,
+   "body": 0.049677898909811696
+  },
+  "predicted_total": 4250,
+  "predicted_face_survival": 1.0,
+  "predicted_face_gate_pass": true,
+  "body_floor_tris": 1505,
+  "body_floor_applied": true
+ },
+ "islands_lost": [],
+ "achieved": {
+  "face_core": 1728,
+  "hair": 116,
+  "body": 2406
+ },
+ "final_triangles": 4250,
+ "islands_after": 9,
+ "face_required": 519,
+ "face_rule": "flat",
+ "face_flat_requirement": 519,
+ "face_survival": 1.0,
+ "gates": {
+  "budget": true,
+  "islands": true,
+  "face": true,
+  "shape": true
+ },
+ "result": "PASS",
+ "tangents_exported": false,
+ "seconds": 11.7
+}

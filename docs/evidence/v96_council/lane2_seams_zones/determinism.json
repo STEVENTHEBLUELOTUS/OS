@@ -1,0 +1,51 @@
+{
+ "command": "blender -b --factory-startup --python acceptance/blender_region_decimate.py -- hem_fig.glb OUT.glb REP.json --budget 4300 --uv-seams off --joint-zones off",
+ "input_sha256": "53607baa6cec06d1765c1c83b36b923d40d7725f1993cfd66232585159bdfe37",
+ "runs": {
+  "H_v95 (evidence run, 3 Blender jobs in parallel)": {
+   "sha256": "6c9d08a8c90fea535757be07f8cc30e9a49a7471e46f8ccb8443bdc6f9fb4a65",
+   "bytes": 145840,
+   "result": "PASS",
+   "final_triangles": 4250,
+   "achieved": {
+    "face_core": 1728,
+    "hair": 116,
+    "body": 2406
+   }
+  },
+  "R_v95 (reproduction, alone)": {
+   "sha256": "25515cffe97b6030714e636d7e04524022bbca3176ee03852f27cdce4255379f",
+   "bytes": 146096,
+   "result": "PASS",
+   "final_triangles": 4250,
+   "achieved": {
+    "face_core": 1728,
+    "hair": 116,
+    "body": 2406
+   }
+  },
+  "det_1 (same command, sequential)": {
+   "sha256": "377b6bbefb53b992ae0d340c743022055ca390cdd013fffa040b4db9bcdcf0a2",
+   "bytes": 146256,
+   "result": "PASS",
+   "final_triangles": 4250,
+   "achieved": {
+    "face_core": 1728,
+    "hair": 116,
+    "body": 2406
+   }
+  },
+  "det_2 (same command, sequential)": {
+   "sha256": "31b2a4800963a8b4efddca73592274faaf7f0677a2c8d326675c908dfc0734fa",
+   "bytes": 146512,
+   "result": "PASS",
+   "final_triangles": 4250,
+   "achieved": {
+    "face_core": 1728,
+    "hair": 116,
+    "body": 2406
+   }
+  }
+ },
+ "finding": "Same input, same flags: every run gives PASS, 4,250 triangles and the same region counts, but different bytes (4 distinct SHA-256). The Blender stage is not byte-deterministic; compare counts and gates, never hashes, when re-running it. Delivered files are verified by their own hashes (Lane 1)."
+}
