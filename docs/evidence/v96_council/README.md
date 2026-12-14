@@ -125,10 +125,18 @@ Meshy fingers cap it. Recommendation:
 Face, hands and clothes, each with gates measured by tools in this repo, and the buck-teeth bowl-cut kept and
 refined. **No preset-cast bytes are on this machine, so every number there is a target, not a measurement.**
 
+Update from Sigma, 2026-12-14 (reported, not verified here; neither name is in this repo's manifests): Jay's
+identity drift is fixed and the redhead is a separate character. Lanes for modeled clothes, hair and teeth are
+launched, and an identity audit is running. The spec now gives those lanes' acceptance targets (section 4) and
+identity cards for the audit (section 5): provenance by SHA-256, hair colour and skin tone from texels, silhouettes,
+signature features, and a separation check between cards.
+
 ## Not run / open
 - The 76 GLBs, big3's source, the masters, the production template `UAL_65_Production_Template.glb` and the V9.2
   QA overlay (`edon_v92_qa.py`, so no deformation screen) are not on this machine. No phone and no Godot either.
 - The white-triangle cause on big3 is open until `white_tris.py` runs on its bytes.
+- Sigma's identity audit and the modeled clothes/hair/teeth lanes: Mon Frere checks them against the files (Jay's
+  builds against Jay's master, the redhead's against the redhead's, then the two cards against each other).
 - Gutter dilation for textures and the hand-alignment step for preset donors onto Meshy hands are specs, not code.
 
 ## Files

@@ -5,6 +5,11 @@ Sigma owns the preset cast and the Plaza de la Salsa scene, and Mon Frere verifi
 file. It says what "better" means for Steven's next 30% (face sculpting, hands, clothes), in numbers that tools in
 this repo can measure from the GLB bytes. "Tool exists" means it is in the repo and tested; "to build" means not yet.
 
+Update from Sigma, 2026-12-14 (reported, **not verified here**: no files from these lanes are on this machine, and
+neither name appears in this repo's manifests): Jay's identity drift is fixed and the redhead is now a separate
+character. Lanes for modeled clothes, hair and teeth are launched, and an identity audit is running. Sections 4 and 5
+give the acceptance targets for those lanes and the identity checks the audit can be held to.
+
 ## 0. One budget, split on purpose (game build, 4,300 triangles)
 
 | region | target at 4,300 | measured by |
@@ -84,13 +89,46 @@ Steven loved it. These rules keep the identity and make it robust at 4,300:
 - **Names:** no `GTA_SA` in any shipped file, node or material name (Council rule: rename before ship). To build:
   a packager gate.
 
-## 4. Gates at a glance
+## 4. Modeled clothes, hair and teeth (Sigma's lanes, launched 2026-12-14)
+
+Modeled means geometry, not paint: each part must appear as its own island or region in the build's report. Their
+targets are the ones above:
+- **Teeth lane:** one closed island of 24-48 triangles. The decimator locks islands of 64 or fewer triangles whole, so
+  the teeth survive at 4,300 unchanged. Weighted 100% to `head`, own material.
+- **Hair lane:** a shell of 150-300 triangles that `edon_region_alloc.classify_regions` counts as hair, off the scalp
+  (0.3% of the height at least), fringe loop at brow height.
+- **Clothes lane:** closed hem loops (≥ 12 vertices), body faces deleted under cloth, seams on side and inner edges,
+  `white_tris.py` on-seam white = 0 and `edon_uv_cover` off-island = 0.
+Each lane's first build goes through `blender_region_decimate.py --budget 4300` and `white_tris.py` before it is
+called done.
+
+## 5. Identity (for the identity audit)
+
+One identity card per character (JSON, versioned), written once and checked on every build, so drift is caught by
+numbers, not by eye:
+- **Provenance:** the master's SHA-256 and the SHA-256 of every build made from it. A build whose master is not on its
+  card has drifted.
+- **Hair colour:** the mean base-colour texel under hair-region triangles, as hue, saturation and value. Jay and the
+  redhead must differ in hue by a margin set from their real textures, not typed in.
+- **Skin tone:** the mean texel under the face core, eyes and teeth excluded.
+- **Shape:** front and side silhouettes in the planner frame. Every build overlaps its card's by IoU ≥ 0.95.
+- **Signature features as checks:** the teeth island for the buck-teeth character, the fringe loop for the bowl cut.
+- **Separation:** two cards may not match on hair, skin, shape and features all at once. A pair that does is either
+  one identity or needs a distinguishing feature. The 8 suspected re-uploads from Lane 1 (same master counts, same
+  4,300 results; for example big_1211_1 and 0a646a6c) go through this check.
+The parts exist: `classify_regions`, `front_silhouette`, texture sampling (`acceptance/white_tris.py`) and SHA-256
+(`edon_audit`). The card writer and checker is to build, with a failing test first: two synthetic characters that
+differ only in hair hue must be told apart, and a build with a swapped texture must fail its own card.
+
+## 6. Gates at a glance
 
 | gate | tool | target | status |
 |---|---|---|---|
 | face core | `blender_region_decimate.py` gate `face` | ≥ 30% at 4,300 | exists |
 | hands / neck / knees | gate `zones` (V9.6) | ≥ 210 / 108 / 108 | exists |
 | islands (eyes, teeth) | gate `islands` + island lock | all survive | exists |
+| modeled parts present | islands gate + hair region count | teeth island, hair shell | exists |
+| identity cards | card writer + checker | no drift, no two cards alike | to build |
 | 30/30 fingers, bleed | `finger_donor.py` report | 30, ≤ 2% | exists |
 | hand chain | `limb_census.py` | ≥ 60 per side | threshold change |
 | white / off-island | `white_tris.py`, `edon_uv_cover` | 0 on seams, 0 off-island | exists |
@@ -101,6 +139,6 @@ Steven loved it. These rules keep the identity and make it robust at 4,300:
 | GTA_SA names | packager | none | to build |
 | deformation | V9.2 screen (QA overlay) | no worse than now | exists (not on this machine) |
 
-Order: Sigma tags the base's ID lists (face loops, teeth, fringe) and applies the 30/30 donor. Ezra builds the five
-"to build" checks, with a failing test first for each. Mon Frere verifies with the bytes. Every row is reported as
+Order: Sigma tags the base's ID lists (face loops, teeth, fringe) and applies the 30/30 donor. Ezra builds the
+"to build" checks, identity cards first, with a failing test first for each. Mon Frere verifies with the bytes. Every row is reported as
 measured / not measured, never as a typed-in number.
