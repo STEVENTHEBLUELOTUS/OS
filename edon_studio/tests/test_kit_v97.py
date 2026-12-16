@@ -149,7 +149,9 @@ def test_pack_is_byte_identical_twice(tmp_path):
                                   "acceptance/screen_multipart.py", "acceptance/glb_strip_static.py",
                                   "acceptance/shoulder_fixture_report.py",
                                   # V9.9 kit: the master's texture back on a capped build (big3 runbook)
-                                  "acceptance/texture_swap.py"])
+                                  "acceptance/texture_swap.py",
+                                  # V9.10 kit: the master's colours re-baked on the decimated build's own UVs
+                                  "acceptance/texture_rebake.py", "acceptance/texture_fidelity.py"])
 def test_each_kit_tool_starts_alone_with_isolated_python(tool, tmp_path):
     """python3 -I does not put the script's folder on sys.path (3.11+): a tool must find its own modules. The V9.7
     kit check found edon_textures.py stopping on "No module named 'edon_gltf_fix'" when run this way."""
@@ -176,3 +178,14 @@ def test_a_blender_script_rides_along_without_failing_doctor_or_check(tmp_path):
     r = run([dest / "edon_studio/edon_kit.py", "doctor"], tmp_path)
     assert r.returncode == 0 and "DOCTOR OK" in r.stdout, r.stdout + r.stderr
     assert "Blender script, not imported here" in r.stdout
+
+
+def test_pack_takes_add_more_than_once(tmp_path):
+    """V9.10: `pack OUT.zip TOOL --add A --add B` stopped with a traceback (the second --add was read as a file)."""
+    adds = [ROOT / "acceptance" / "blender_heat_weights.py", ROOT / "acceptance" / "blender_albedo_views.py"]
+    r = run([ROOT / "edon_kit.py", "pack", tmp_path / "k.zip", WT, "--add", adds[0], "--add", adds[1]], tmp_path)
+    assert r.returncode == 0 and "Traceback" not in r.stderr, r.stderr[-400:]
+    with zipfile.ZipFile(tmp_path / "k.zip") as z:
+        man = json.loads(z.read("KIT.json"))
+    assert man["blender_scripts"] == ["edon_studio/acceptance/blender_heat_weights.py",
+                                      "edon_studio/acceptance/blender_albedo_views.py"]      # the order given

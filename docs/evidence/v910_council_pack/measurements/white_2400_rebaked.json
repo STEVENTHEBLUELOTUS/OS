@@ -1,0 +1,31 @@
+{
+ "white_threshold": 0.9,
+ "share": 0.5,
+ "primitives": [
+  {
+   "mesh": 0,
+   "primitive": 0,
+   "triangles": 2400,
+   "texture": [
+    512,
+    512
+   ],
+   "mime": "image/png",
+   "extensions": [],
+   "white_triangles": 5,
+   "white_on_seams": 5,
+   "seam_triangles": 2014,
+   "gutter_share": 0.6035,
+   "gutter_mean_rgb": [
+    0.237,
+    0.253,
+    0.299
+   ]
+  }
+ ],
+ "triangles": 2400,
+ "white_triangles": 5,
+ "white_on_seams": 5,
+ "unmeasured_primitives": 0,
+ "file": "big3_2400_rebaked.glb"
+}

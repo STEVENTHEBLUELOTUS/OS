@@ -31,7 +31,7 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-KIT_VERSION = "9.9.1"
+KIT_VERSION = "9.10"
 HERE = Path(__file__).resolve().parent            # edon_studio/
 REPO = HERE.parent
 SEARCH = ("", "acceptance", "tests", "fight_lab", "sport_lab")   # under edon_studio/, after the importer's own dir
@@ -357,7 +357,7 @@ def main(argv=None) -> int:
             return 3 if c["missing"] else 0
         if cmd == "pack":
             k = rest.index("--add") if "--add" in rest else len(rest)
-            man = pack(Path(rest[0]), rest[1:k], rest[k + 1:])
+            man = pack(Path(rest[0]), rest[1:k], [x for x in rest[k + 1:] if x != "--add"])   # --add A --add B
             ext = ", ".join(f"{n} ({h})" for n, h in man["external"].items()) or "none"
             print(f"KIT {rest[0]}: {len(man['files'])} files; tools {', '.join(man['entries'])}; outside packages: {ext}")
             return 0

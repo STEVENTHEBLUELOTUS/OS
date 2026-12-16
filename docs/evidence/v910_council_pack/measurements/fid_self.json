@@ -1,0 +1,111 @@
+{
+ "frame": {
+  "vertices": 1835,
+  "median": 0.0,
+  "p95": 0.0,
+  "max": 0.0,
+  "height_source": 1.9012,
+  "height_target": 1.9012,
+  "same_frame": true
+ },
+ "points": 40000,
+ "seed": 0,
+ "too_far_points": 0,
+ "normal_fallback_points": 0,
+ "brute_force_points": 0,
+ "diff_mean": 0.0,
+ "diff_p50": 0.0,
+ "diff_p90": 0.0,
+ "diff_p99": 0.0,
+ "off_share_0.25": 0.0,
+ "off_share_0.5": 0.0,
+ "by_joint": {
+  "pelvis": {
+   "points": 2677,
+   "off_share_0.25": 0.0,
+   "off_points_0.25": 0
+  },
+  "spine_02": {
+   "points": 1273,
+   "off_share_0.25": 0.0,
+   "off_points_0.25": 0
+  },
+  "spine_03": {
+   "points": 80,
+   "off_share_0.25": 0.0,
+   "off_points_0.25": 0
+  },
+  "Head": {
+   "points": 8882,
+   "off_share_0.25": 0.0,
+   "off_points_0.25": 0
+  },
+  "clavicle_l": {
+   "points": 4606,
+   "off_share_0.25": 0.0,
+   "off_points_0.25": 0
+  },
+  "upperarm_l": {
+   "points": 1905,
+   "off_share_0.25": 0.0,
+   "off_points_0.25": 0
+  },
+  "lowerarm_l": {
+   "points": 1403,
+   "off_share_0.25": 0.0,
+   "off_points_0.25": 0
+  },
+  "hand_l": {
+   "points": 213,
+   "off_share_0.25": 0.0,
+   "off_points_0.25": 0
+  },
+  "clavicle_r": {
+   "points": 3515,
+   "off_share_0.25": 0.0,
+   "off_points_0.25": 0
+  },
+  "lowerarm_r": {
+   "points": 562,
+   "off_share_0.25": 0.0,
+   "off_points_0.25": 0
+  },
+  "hand_r": {
+   "points": 327,
+   "off_share_0.25": 0.0,
+   "off_points_0.25": 0
+  },
+  "thigh_l": {
+   "points": 5447,
+   "off_share_0.25": 0.0,
+   "off_points_0.25": 0
+  },
+  "calf_l": {
+   "points": 1156,
+   "off_share_0.25": 0.0,
+   "off_points_0.25": 0
+  },
+  "foot_l": {
+   "points": 1052,
+   "off_share_0.25": 0.0,
+   "off_points_0.25": 0
+  },
+  "thigh_r": {
+   "points": 5020,
+   "off_share_0.25": 0.0,
+   "off_points_0.25": 0
+  },
+  "calf_r": {
+   "points": 1001,
+   "off_share_0.25": 0.0,
+   "off_points_0.25": 0
+  },
+  "foot_r": {
+   "points": 881,
+   "off_share_0.25": 0.0,
+   "off_points_0.25": 0
+  }
+ },
+ "source": "BIG3_4300.glb",
+ "target": "BIG3_4300.glb"
+}

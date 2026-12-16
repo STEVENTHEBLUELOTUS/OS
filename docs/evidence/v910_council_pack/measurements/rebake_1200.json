@@ -1,0 +1,152 @@
+{
+ "frame": {
+  "vertices": 1160,
+  "median": 0.000144,
+  "p95": 0.003189,
+  "max": 0.013403,
+  "height_source": 1.9012,
+  "height_target": 1.9012,
+  "same_frame": true
+ },
+ "images": [
+  {
+   "image": 1,
+   "slots": [
+    "base"
+   ],
+   "slot": "base",
+   "texCoord": 0,
+   "size": [
+    512,
+    512
+   ],
+   "bake_size": [
+    2048,
+    2048
+   ],
+   "supersample": 4,
+   "covered_bake_texels": 1609731,
+   "baked_from_source": 1609731,
+   "kept_too_far": 0,
+   "normal_fallback": 0,
+   "brute_force_queries": 0,
+   "overlap_texels": 7286,
+   "tiling_triangles_skipped": 0,
+   "source_distance_p95_share": 0.002034,
+   "gutter": {
+    "passes": 16,
+    "filled_texels": 2584573
+   },
+   "before": {
+    "bytes": 379254,
+    "sha256": "9d19110bb69f49053b00956b973395a1ff3d42bc56f4688ae90cfbc57f8ab0ae"
+   },
+   "after": {
+    "bytes": 268985,
+    "sha256": "9e3dc74b363d34d28a58117c5b172d66f713cf75fc84773ff683f8ba60b34d7d"
+   }
+  },
+  {
+   "image": 2,
+   "slots": [
+    "mr"
+   ],
+   "slot": "mr",
+   "texCoord": 0,
+   "size": [
+    512,
+    512
+   ],
+   "bake_size": [
+    2048,
+    2048
+   ],
+   "supersample": 4,
+   "covered_bake_texels": 1609731,
+   "baked_from_source": 1609731,
+   "kept_too_far": 0,
+   "normal_fallback": 0,
+   "brute_force_queries": 0,
+   "overlap_texels": 7286,
+   "tiling_triangles_skipped": 0,
+   "source_distance_p95_share": 0.002034,
+   "gutter": {
+    "passes": 16,
+    "filled_texels": 2584573
+   },
+   "before": {
+    "bytes": 144093,
+    "sha256": "2bfa6342595ec47e3b4253cd4a77a334051a812e9e569fa47f477c4b1295d69a"
+   },
+   "after": {
+    "bytes": 108356,
+    "sha256": "d0e01ee8e70b98538a071ce88a2970c40fefff618168cfe7734181a03504ec36"
+   }
+  },
+  {
+   "image": 0,
+   "slots": [
+    "normal"
+   ],
+   "skipped": "normal maps are never re-baked (tangent space)"
+  }
+ ],
+ "views_changed": [
+  5,
+  6
+ ],
+ "other_views_byte_identical": true,
+ "max_dist_share": 0.02,
+ "source_triangles": 4246,
+ "target_triangles": 1200,
+ "bytes_before": 969088,
+ "bytes_after": 823080,
+ "seconds": 42.5,
+ "source": "BIG3_4300.glb",
+ "target": "big3_1200.glb",
+ "output": "big3_1200_rebaked.glb",
+ "fidelity_before": {
+  "frame": {
+   "vertices": 1160,
+   "median": 0.000144,
+   "p95": 0.003189,
+   "max": 0.013403,
+   "height_source": 1.9012,
+   "height_target": 1.9012,
+   "same_frame": true
+  },
+  "points": 40000,
+  "seed": 0,
+  "too_far_points": 0,
+  "normal_fallback_points": 0,
+  "brute_force_points": 0,
+  "diff_mean": 0.0034,
+  "diff_p50": 0.0,
+  "diff_p90": 0.0,
+  "diff_p99": 0.0745,
+  "off_share_0.25": 0.0026,
+  "off_share_0.5": 0.001
+ },
+ "fidelity_after": {
+  "frame": {
+   "vertices": 1160,
+   "median": 0.000144,
+   "p95": 0.003189,
+   "max": 0.013403,
+   "height_source": 1.9012,
+   "height_target": 1.9012,
+   "same_frame": true
+  },
+  "points": 40000,
+  "seed": 0,
+  "too_far_points": 0,
+  "normal_fallback_points": 0,
+  "brute_force_points": 0,
+  "diff_mean": 0.0022,
+  "diff_p50": 0.0,
+  "diff_p90": 0.0039,
+  "diff_p99": 0.0431,
+  "off_share_0.25": 0.0008,
+  "off_share_0.5": 0.0001
+ }
+}

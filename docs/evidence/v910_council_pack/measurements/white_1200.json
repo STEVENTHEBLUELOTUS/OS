@@ -1,0 +1,31 @@
+{
+ "white_threshold": 0.9,
+ "share": 0.5,
+ "primitives": [
+  {
+   "mesh": 0,
+   "primitive": 0,
+   "triangles": 1200,
+   "texture": [
+    512,
+    512
+   ],
+   "mime": "image/png",
+   "extensions": [],
+   "white_triangles": 6,
+   "white_on_seams": 6,
+   "seam_triangles": 880,
+   "gutter_share": 0.6108,
+   "gutter_mean_rgb": [
+    0.228,
+    0.24,
+    0.28
+   ]
+  }
+ ],
+ "triangles": 1200,
+ "white_triangles": 6,
+ "white_on_seams": 6,
+ "unmeasured_primitives": 0,
+ "file": "big3_1200.glb"
+}

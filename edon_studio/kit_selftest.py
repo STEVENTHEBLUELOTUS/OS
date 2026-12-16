@@ -12,7 +12,9 @@ nothing there, as fluidity_audit's regions measure), and from V9.9 gutter (the t
 edon_textures.py --gutter off leaves near-white triangles along the island borders, its default --gutter auto
 leaves none, as white_tris counts) and texture_swap (the big3 runbook on the fixture: the capped build has near-white
 triangles, the master's texture put back on it by texture_swap.py has none, and its re-cap with gutter dilation has
-none). A check whose files are not in the kit is skipped.
+none), and from V9.10 rebake (the leg fixture: texture_fidelity.py finds the decimated build's hem band at the
+wrong heights, at least 10% of its surface off by more than 0.25; texture_rebake.py writes the source's colours on
+its own UVs, and the same measure then finds at most 2%). A check whose files are not in the kit is skipped.
 Exit 0 when all pass, 3 otherwise.
 """
 import json
@@ -142,6 +144,24 @@ def texture_swap(d):
     return white["build"] >= 150 and white["swapped"] == 0 and white["dilated"] == 0, r
 
 
+def rebake(d):
+    import rebake_synth as rs
+    (d / "source.glb").write_bytes(rs.source())
+    (d / "build.glb").write_bytes(rs.target())
+    r = _run("texture_fidelity.py", d / "source.glb", d / "build.glb", "--json", d / "before.json", cwd=d)
+    if r.returncode:
+        return False, r
+    r = _run("texture_rebake.py", d / "source.glb", d / "build.glb", d / "rebaked.glb", "--no-fidelity", cwd=d)
+    if r.returncode:
+        return False, r
+    r = _run("texture_fidelity.py", d / "source.glb", d / "rebaked.glb", "--json", d / "after.json", cwd=d)
+    if r.returncode:
+        return False, r
+    off = {n: json.loads((d / f"{n}.json").read_text())["off_share_0.25"] for n in ("before", "after")}
+    r.stdout += f"\nsurface off by more than 0.25: decimated build {off['before']:.2%}, re-baked {off['after']:.2%}"
+    return off["before"] >= 0.10 and off["after"] <= 0.02, r
+
+
 CHECKS = [("white_tris", white_tris, ["acceptance/white_tris.py"]),
           ("finger_donor", finger_donor, ["acceptance/finger_donor.py"]),
           ("fluidity_audit", fluidity_audit, ["acceptance/fluidity_audit.py"]),
@@ -150,7 +170,9 @@ CHECKS = [("white_tris", white_tris, ["acceptance/white_tris.py"]),
           ("shoulders", shoulders, ["edon_fit_rig.py", "acceptance/fluidity_audit.py", "tests/shoulder_synth.py"]),
           ("gutter", gutter, ["edon_textures.py", "acceptance/white_tris.py", "tests/gutter_synth.py"]),
           ("texture_swap", texture_swap, ["acceptance/texture_swap.py", "edon_textures.py", "acceptance/white_tris.py",
-                                          "tests/gutter_synth.py"])]
+                                          "tests/gutter_synth.py"]),
+          ("rebake", rebake, ["acceptance/texture_rebake.py", "acceptance/texture_fidelity.py", "edon_rebake.py",
+                              "tests/rebake_synth.py"])]
 
 
 def main():
