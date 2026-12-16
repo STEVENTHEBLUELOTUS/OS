@@ -17,6 +17,15 @@ Decoding:
 The filter is a plain area (box) average in the stored sRGB values, so a 2048 -> 256 cap averages
 8x8 blocks. Output is always PNG (lossless, so the small texture is not degraded a second time).
 `--nearest` also sets every sampler to NEAREST (magFilter 9728, minFilter 9984), the studio look.
+
+V9.9 gutter dilation (`--gutter auto`, the command-line default; the Python default stays "off", the V9.5 bytes):
+the box filter averages a UV island's border texels with the gutter, the texels no triangle covers (white on Meshy
+atlases), so after a 2048 -> 512 cap the triangles along island borders sample a washed-out rim: the white
+triangles of V9.6 lane 2. Before filtering, every gutter texel is filled from the islands: rings of the mean of
+their filled 4-neighbours, 4 x the shrink factor deep (8 to 64 rings), then the islands' mean colour for the rest.
+The islands come from the UVs of every primitive that samples the image; their texels never change. It needs
+numpy, and it is skipped, with the reason in the report, for UVs outside 0-1 (tiling), KHR_texture_transform,
+texture slots other than the five core ones, or an image no primitive samples.
 """
 from __future__ import annotations
 
@@ -256,6 +265,149 @@ def box_downscale(w: int, h: int, channels: int, pixels: bytes, ow: int, oh: int
     return ow, oh, bytes(out)
 
 
+# ---------------------------------------------------------------------------- gutter (V9.9)
+GUTTER_MODES = ("off", "auto")
+GUTTER_MAX_PASSES = 64
+CORE_SLOTS = {("pbrMetallicRoughness", "baseColorTexture"), ("pbrMetallicRoughness", "metallicRoughnessTexture"),
+              ("", "normalTexture"), ("", "occlusionTexture"), ("", "emissiveTexture")}
+
+
+def gutter_passes(w: int, h: int, ow: int, oh: int) -> int:
+    """Rings of dilation: 4 x the shrink factor (each output texel and its first mip levels stay island colour)."""
+    k = max(w / max(ow, 1), h / max(oh, 1))
+    return int(min(GUTTER_MAX_PASSES, max(8, 4 * -(-k // 1))))
+
+
+def dilate_gutter(px, mask, passes=16, keep=None):
+    """Fill the gutter of an image from its islands: `passes` rings, each texel the mean of its already filled
+    4-neighbours, then the islands' mean colour for whatever is left. px: uint8 [H, W] or [H, W, C].
+    mask: island texels, the seeds (texel centre under a triangle). keep: texels never changed (default: mask; the
+    gutter fill also keeps the corner texels of thin triangles, which do not seed: on an atlas without padding they
+    hold gutter colour). Returns (uint8 array, info)."""
+    import numpy as np
+    a = np.asarray(px)
+    A = (a[..., None] if a.ndim == 2 else a).astype(np.float32)
+    m = np.asarray(mask, bool)
+    k = m if keep is None else (np.asarray(keep, bool) | m)
+    info = {"island_texels": int(m.sum()), "kept_texels": int(k.sum()), "passes": 0, "ring_texels": 0,
+            "mean_filled_texels": 0}
+    if not m.any() or k.all():
+        info["filled_texels"] = 0
+        return a.copy(), info
+    out, filled, seeds = A.copy(), k.copy(), m.copy()
+    for _ in range(int(passes)):
+        f = seeds.astype(np.float32)
+        acc, cnt = np.zeros_like(out), np.zeros(f.shape, np.float32)
+        for dst, src in (((slice(1, None),), (slice(None, -1),)), ((slice(None, -1),), (slice(1, None),)),
+                         ((slice(None), slice(1, None)), (slice(None), slice(None, -1))),
+                         ((slice(None), slice(None, -1)), (slice(None), slice(1, None)))):
+            acc[dst] += out[src] * f[src][..., None]
+            cnt[dst] += f[src]
+        ring = ~filled & (cnt > 0)
+        if not ring.any():
+            break
+        out[ring] = acc[ring] / cnt[ring][:, None]
+        filled |= ring
+        seeds |= ring
+        info["passes"] += 1
+        info["ring_texels"] += int(ring.sum())
+    if not filled.all():
+        out[~filled] = A[m].mean(axis=0)
+        info["mean_filled_texels"] = int((~filled).sum())
+    info["filled_texels"] = info["ring_texels"] + info["mean_filled_texels"]
+    res = np.clip(np.rint(out), 0, 255).astype(np.uint8)
+    res[k] = A[k].astype(np.uint8)                       # island and kept texels exactly as they were
+    return (res[..., 0] if a.ndim == 2 else res), info
+
+
+def _texture_refs(material):
+    """(slot, textureInfo) for every texture reference in a material, core slots and extensions alike."""
+    out = []
+
+    def walk(o, path):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if k.endswith("Texture") and isinstance(v, dict) and "index" in v:
+                    out.append(((path[-1] if path else "", k), v))
+                else:
+                    walk(v, path + [k])
+    walk(material, [])
+    return out
+
+
+def _image_uses(gltf):
+    """{image index: {"uses": [(primitive, textureInfo)], "blocked": reason or None}}."""
+    texs, mats = gltf.get("textures", []), gltf.get("materials", [])
+    users = {}
+    for mi, mat in enumerate(mats):
+        for slot, info in _texture_refs(mat):
+            t = texs[info["index"]] if info["index"] < len(texs) else {}
+            if "source" not in t:
+                continue
+            rec = users.setdefault(t["source"], {"uses": [], "blocked": None, "materials": {}})
+            rec["materials"].setdefault(mi, []).append(info)
+            if slot not in CORE_SLOTS:
+                rec["blocked"] = f"sampled by a material extension slot ({slot[1]})"
+            elif "KHR_texture_transform" in info.get("extensions", {}):
+                rec["blocked"] = "KHR_texture_transform on a texture that samples it (UVs are moved)"
+    for mesh in gltf.get("meshes", []):
+        for prim in mesh.get("primitives", []):
+            for rec in users.values():
+                for info in rec["materials"].get(prim.get("material", -1), []):
+                    rec["uses"].append((prim, info))
+    return users
+
+
+def _gutter_mask(gltf, blob, rec, w, h):
+    """Islands of one image at w x h from the UVs of every primitive that samples it: (mask, None) or (None, why)."""
+    if rec is None or not rec["uses"]:
+        return None, "no primitive samples this image"
+    if rec["blocked"]:
+        return None, rec["blocked"]
+    import numpy as np
+    import edon_uv_cover as uc
+    from edon_fit_rig import accessor
+    mask, keep = np.zeros((h, w), bool), np.zeros((h, w), bool)
+    for prim, info in rec["uses"]:
+        if prim.get("mode", 4) != 4:
+            return None, "a primitive that samples it is not triangles"
+        key = f"TEXCOORD_{info.get('texCoord', 0)}"
+        if key not in prim.get("attributes", {}):
+            return None, f"{key} missing on a primitive that samples it"
+        try:
+            UV = accessor(gltf, blob, prim["attributes"][key])
+            F = (accessor(gltf, blob, prim["indices"]).astype(np.int64).reshape(-1, 3) if "indices" in prim
+                 else np.arange(len(UV)).reshape(-1, 3))
+        except Exception as e:                           # sparse accessors and the like: no mask, no guess
+            return None, f"UVs not readable ({e})"
+        if len(UV) and (UV.min() < -1e-6 or UV.max() > 1 + 1e-6):
+            return None, "UVs outside 0-1 (a tiling texture has no gutter)"
+        mask |= uc.coverage_mask(UV, F, res=w, grow=0, rows=h, corners=False)
+        keep |= uc.coverage_mask(UV, F, res=w, grow=0, rows=h)
+    return (mask, keep), None
+
+
+def _apply_gutter(arr, gutter_fn, ow, oh, row):
+    """Dilate a decoded image ([H, W] or [H, W, C] uint8) in place of the cap's input; records row["gutter"]."""
+    import time
+    t0 = time.time()
+    h, w = arr.shape[:2]
+    try:
+        masks, why = gutter_fn(w, h)
+    except ImportError as e:
+        masks, why = None, f"needs numpy ({e})"
+    if masks is not None and (masks[1].all() or not masks[0].any()):
+        why = ("no gutter: every texel is under a triangle" if masks[1].all()
+               else "no texel centre is under a triangle")
+    if why:
+        row["gutter"] = {"mode": "auto", "action": "skipped", "reason": why}
+        return arr
+    out, info = dilate_gutter(arr, masks[0], gutter_passes(w, h, ow, oh), keep=masks[1])
+    row["gutter"] = {"mode": "auto", "action": "dilated", **info,
+                     "gutter_share": round(1 - info["island_texels"] / (w * h), 4), "seconds": round(time.time() - t0, 2)}
+    return out
+
+
 # ---------------------------------------------------------------------------- one image
 def _sniff(data: bytes) -> str:
     if data[:8] == PNG_SIG:
@@ -299,8 +451,9 @@ def _pillow():
         return None
 
 
-def resize_image(data: bytes, cap: int, use_pillow=None):
-    """Return (new_png_bytes_or_None, row). None means the image is kept as it was."""
+def resize_image(data: bytes, cap: int, use_pillow=None, gutter_fn=None):
+    """Return (new_png_bytes_or_None, row). None means the image is kept as it was.
+    gutter_fn(w, h) -> (island mask, None) or (None, reason): V9.9 gutter dilation before the filter."""
     kind = _sniff(data)
     row = {"mime_detected": kind, "before": {"size": None, "bytes": len(data)},
            "after": None, "method": None, "action": None, "reason": None}
@@ -331,6 +484,9 @@ def resize_image(data: bytes, cap: int, use_pillow=None):
             row["after"] = dict(row["before"])
             return None, row
         ow, oh = target_size(w, h, cap)
+        if gutter_fn is not None:
+            import numpy as np
+            im = Image.fromarray(_apply_gutter(np.asarray(im), gutter_fn, ow, oh, row), mode)
         small = im.resize((ow, oh), Image.BOX)
         buf = io.BytesIO()
         small.save(buf, "PNG", optimize=True)
@@ -347,6 +503,12 @@ def resize_image(data: bytes, cap: int, use_pillow=None):
             return None, row
         row["before"]["size"] = [w, h]
         ow, oh = target_size(w, h, cap)
+        if gutter_fn is not None:
+            try:
+                import numpy as np
+                px = _apply_gutter(np.frombuffer(px, np.uint8).reshape(h, w, ch), gutter_fn, ow, oh, row).tobytes()
+            except ImportError as e:
+                row["gutter"] = {"mode": "auto", "action": "skipped", "reason": f"needs numpy ({e})"}
         _, _, small = box_downscale(w, h, ch, px, ow, oh)
         new = png_encode(ow, oh, ch, small)
         row.update(method="stdlib", action="resized", after={"size": [ow, oh], "bytes": len(new)})
@@ -366,15 +528,25 @@ def _align4(n: int) -> int:
     return n + (-n % 4)
 
 
-def downscale_glb_textures(data: bytes, max_texture: int, use_pillow=None, nearest: bool = False):
+def downscale_glb_textures(data: bytes, max_texture: int, use_pillow=None, nearest: bool = False, gutter="off"):
     """Cap every image in a GLB at max_texture px (longer side). Returns (new_glb_bytes, report).
+
+    gutter: "off" (the V9.5 bytes) or "auto" (V9.9: fill each image's gutter from its UV islands before filtering).
 
     use_pillow: None = use Pillow when installed, False = stdlib only (PNG), True = require Pillow.
     report["textures_resized"] is True when every over-cap image was resized, False when any was
     left as it was (each such image carries a reason), None when the file has no images."""
     if not isinstance(max_texture, int) or max_texture < 1:
         raise ValueError("max_texture must be a positive integer, got %r" % (max_texture,))
+    if gutter not in GUTTER_MODES:
+        raise ValueError("gutter must be one of %s, got %r" % (", ".join(GUTTER_MODES), gutter))
     gltf, bin_chunk = gf.read_glb(data)
+    users = _image_uses(gltf) if gutter == "auto" else {}
+
+    def gutter_for(i):
+        if gutter != "auto":
+            return None
+        return lambda w, h: _gutter_mask(gltf, bin_chunk, users.get(i), w, h)
     views = gltf.get("bufferViews", [])
     buffers = gltf.get("buffers", [])
     glb_buffer = 0 if buffers and "uri" not in buffers[0] else None
@@ -396,7 +568,7 @@ def downscale_glb_textures(data: bytes, max_texture: int, use_pillow=None, neare
                 rows.append({**base, "action": "shared bufferView (resized once)"})
                 img["mimeType"] = "image/png"
                 continue
-            new, row = resize_image(raw, max_texture, use_pillow)
+            new, row = resize_image(raw, max_texture, use_pillow, gutter_for(i))
             if new is not None:
                 new_view_bytes[vi] = new
                 img["mimeType"] = "image/png"
@@ -406,7 +578,7 @@ def downscale_glb_textures(data: bytes, max_texture: int, use_pillow=None, neare
             if ";base64" not in head:
                 rows.append({**base, "action": "not resized", "reason": "data URI is not base64"})
                 continue
-            new, row = resize_image(base64.b64decode(b64), max_texture, use_pillow)
+            new, row = resize_image(base64.b64decode(b64), max_texture, use_pillow, gutter_for(i))
             if new is not None:
                 img["uri"] = "data:image/png;base64," + base64.b64encode(new).decode()
                 if "mimeType" in img:
@@ -454,8 +626,13 @@ def downscale_glb_textures(data: bytes, max_texture: int, use_pillow=None, neare
     result = gf.write_glb(gltf, bin_chunk) if changed else data
 
     over_cap_left = [r for r in rows if r.get("action") == "not resized"]
+    if gutter == "auto":
+        for r in rows:
+            r.setdefault("gutter", {"mode": "auto", "action": "skipped",
+                                    "reason": "image not filtered (%s)" % r.get("action")})
     report = {
         "max_texture": max_texture,
+        "gutter": gutter,
         "images": rows,
         "images_total": len(rows),
         "images_resized": sum(1 for r in rows if r.get("action") == "resized"),
@@ -482,11 +659,14 @@ def main(argv=None) -> int:
     p.add_argument("--nearest", action="store_true", help="also set samplers to NEAREST (9728/9984)")
     p.add_argument("--no-pillow", action="store_true", help="stdlib only (PNG); JPEG is then reported, not resized")
     p.add_argument("--report", default=None, help="JSON report path (default OUTPUT.textures.json)")
+    p.add_argument("--gutter", choices=GUTTER_MODES, default="auto",
+                   help="auto (default): fill each image's gutter from its UV islands before the filter; "
+                        "off: the V9.5 cap")
     a = p.parse_args(argv)
-    return run(a.input, a.output, a.max_texture, a.nearest, a.no_pillow, a.report)
+    return run(a.input, a.output, a.max_texture, a.nearest, a.no_pillow, a.report, a.gutter)
 
 
-def run(inp, outp, max_texture, nearest=False, no_pillow=False, report=None) -> int:
+def run(inp, outp, max_texture, nearest=False, no_pillow=False, report=None, gutter="auto") -> int:
     from pathlib import Path
 
     src, dst = Path(inp), Path(outp)
@@ -495,7 +675,7 @@ def run(inp, outp, max_texture, nearest=False, no_pillow=False, report=None) -> 
         return 2
     data = src.read_bytes()
     out, rep = downscale_glb_textures(data, max_texture, use_pillow=False if no_pillow else None,
-                                      nearest=nearest)
+                                      nearest=nearest, gutter=gutter)
     dst.parent.mkdir(parents=True, exist_ok=True)
     dst.write_bytes(out)
     rep["input"] = str(src)

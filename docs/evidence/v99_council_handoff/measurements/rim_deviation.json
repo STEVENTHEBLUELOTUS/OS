@@ -1,0 +1,30 @@
+{
+ "fixture": {
+  "off": {
+   "island_cells": 32,
+   "max_dev": 133,
+   "cells_dev_over_8": 24,
+   "mean_dev": 54.69
+  },
+  "auto": {
+   "island_cells": 32,
+   "max_dev": 32,
+   "cells_dev_over_8": 10,
+   "mean_dev": 5.97
+  }
+ },
+ "atlas2048": {
+  "off": {
+   "island_cells": 38809,
+   "max_dev": 119,
+   "cells_dev_over_8": 2082,
+   "mean_dev": 3.33
+  },
+  "auto": {
+   "island_cells": 38809,
+   "max_dev": 9,
+   "cells_dev_over_8": 46,
+   "mean_dev": 0.04
+  }
+ }
+}

@@ -1,0 +1,11 @@
+tests/test_gutter_v99.py (9 tests) run against HEAD ff5fc51 (V9.8, before gutter dilation; git worktree):
+FAILED tests/test_gutter_v99.py::test_gutter_dilation_keeps_island_borders_their_colour
+FAILED tests/test_gutter_v99.py::test_cells_inside_an_island_are_the_plain_box_average
+FAILED tests/test_gutter_v99.py::test_dilation_never_changes_an_island_texel
+FAILED tests/test_gutter_v99.py::test_gutter_is_skipped_with_a_reason_where_it_would_be_wrong
+FAILED tests/test_gutter_v99.py::test_gutter_off_is_the_v95_cap_and_bad_modes_are_refused
+FAILED tests/test_gutter_v99.py::test_pillow_path_dilates_too - TypeError: do...
+FAILED tests/test_gutter_v99.py::test_cli_dilates_by_default_and_off_restores_v95
+FAILED tests/test_gutter_v99.py::test_runner_textures_command_passes_the_gutter_mode
+8 failed, 1 passed in 0.75s
+The 1 that passes reproduces the defect on the old code: the plain cap turns 188 border triangles white.

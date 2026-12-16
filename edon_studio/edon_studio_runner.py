@@ -8,7 +8,7 @@
     ./run_edon.sh fixture [--out FILE.glb]               # 65-joint UAL65 test rig
     ./run_edon.sh convert model.3mf --target-height 1.75 # 3MF -> OBJ / GLB / FBX
     ./run_edon.sh package --scan DIR --out build         # workspace + release zip + MANIFEST
-    ./run_edon.sh textures IN.glb OUT.glb --max-texture 256 [--nearest] [--no-pillow]
+    ./run_edon.sh textures IN.glb OUT.glb --max-texture 256 [--nearest] [--no-pillow] [--gutter auto|off]
 
 Measurement goes through edon_audit (GLB, glTF, OBJ, 3MF, and FBX via edon_fbx_reader). Totals
 are de-duplicated by SHA-256; a model that cannot be measured has triangles=None, never 0; the
@@ -273,7 +273,7 @@ def cmd_package(a: argparse.Namespace) -> int:
 
 def cmd_textures(a: argparse.Namespace) -> int:
     """Cap embedded textures (PS2 look). Exit 3 when an over-cap image could not be resized."""
-    return tex.run(a.input, a.output, a.max_texture, a.nearest, a.no_pillow, a.report)
+    return tex.run(a.input, a.output, a.max_texture, a.nearest, a.no_pillow, a.report, a.gutter)
 
 
 # ---------------------------------------------------------------------------- CLI
@@ -334,6 +334,8 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--nearest", action="store_true", help="also set samplers to NEAREST (9728/9984)")
     s.add_argument("--no-pillow", action="store_true", help="stdlib only; JPEG is reported, not resized")
     s.add_argument("--report", default=None, help="JSON report (default OUTPUT.textures.json)")
+    s.add_argument("--gutter", choices=tex.GUTTER_MODES, default="auto",
+                   help="auto (default, V9.9): fill the UV gutter from the islands before the filter; off: V9.5")
     s.set_defaults(func=cmd_textures)
     return p
 

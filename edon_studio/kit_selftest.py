@@ -8,7 +8,9 @@ white_tris (1 near-white triangle, on a UV seam), finger_donor (finger weights b
 (plain top-4 told from continuous; same curves, skin differs), fluidity_fix (writes a gated repair), garment_studio
 (clean trousers pass, a poke fails), and from V9.8 shoulders (Sofia's back/arms/shoulders: on the shoulder fixture,
 edon_fit_rig.py's V9.3 build --top4 plain --far-fade 0 folds the back in a spine twist and its default build folds
-nothing there, as fluidity_audit's regions measure). A check whose files are not in the kit is skipped.
+nothing there, as fluidity_audit's regions measure), and from V9.9 gutter (the texture cap on the gutter fixture:
+edon_textures.py --gutter off leaves near-white triangles along the island borders, its default --gutter auto
+leaves none, as white_tris counts). A check whose files are not in the kit is skipped.
 Exit 0 when all pass, 3 otherwise.
 """
 import json
@@ -98,12 +100,31 @@ def shoulders(d):
     return folds["v93"] >= 10 and folds["v98"] == 0, r
 
 
+def gutter(d):
+    import gutter_synth as gs
+    (d / "in.glb").write_bytes(gs.glb())
+    white = {}
+    for name, extra in (("off", ["--gutter", "off"]), ("auto", [])):
+        r = subprocess.run([sys.executable, "-I", str(HERE / "edon_textures.py"), *map(str, (
+            d / "in.glb", d / f"{name}.glb", "--max-texture", gs.CAP, *extra))], cwd=d,
+            capture_output=True, text=True, timeout=900)
+        if r.returncode:
+            return False, r
+        r = _run("white_tris.py", d / f"{name}.glb", "--json", d / f"{name}.json", cwd=d)
+        if r.returncode:
+            return False, r
+        white[name] = json.loads((d / f"{name}.json").read_text())["white_triangles"]
+    r.stdout += f"\nnear-white triangles after the cap: --gutter off {white['off']}, default (auto) {white['auto']}"
+    return white["off"] >= 150 and white["auto"] == 0, r
+
+
 CHECKS = [("white_tris", white_tris, ["acceptance/white_tris.py"]),
           ("finger_donor", finger_donor, ["acceptance/finger_donor.py"]),
           ("fluidity_audit", fluidity_audit, ["acceptance/fluidity_audit.py"]),
           ("fluidity_fix", fluidity_fix, ["acceptance/fluidity_fix.py"]),
           ("garment_studio", garment_studio, ["acceptance/garment_studio.py"]),
-          ("shoulders", shoulders, ["edon_fit_rig.py", "acceptance/fluidity_audit.py", "tests/shoulder_synth.py"])]
+          ("shoulders", shoulders, ["edon_fit_rig.py", "acceptance/fluidity_audit.py", "tests/shoulder_synth.py"]),
+          ("gutter", gutter, ["edon_textures.py", "acceptance/white_tris.py", "tests/gutter_synth.py"])]
 
 
 def main():

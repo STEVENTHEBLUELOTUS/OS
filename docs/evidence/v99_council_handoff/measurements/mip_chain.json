@@ -1,0 +1,182 @@
+{
+ "fixture": {
+  "off": [
+   {
+    "level": 0,
+    "size": 32,
+    "white_triangles": 188,
+    "near_white_texels": 1006,
+    "texels": 1024
+   },
+   {
+    "level": 1,
+    "size": 16,
+    "white_triangles": 0,
+    "near_white_texels": 248,
+    "texels": 256
+   },
+   {
+    "level": 2,
+    "size": 8,
+    "white_triangles": 432,
+    "near_white_texels": 61,
+    "texels": 64
+   },
+   {
+    "level": 3,
+    "size": 4,
+    "white_triangles": 2304,
+    "near_white_texels": 16,
+    "texels": 16
+   }
+  ],
+  "auto": [
+   {
+    "level": 0,
+    "size": 32,
+    "white_triangles": 0,
+    "near_white_texels": 0,
+    "texels": 1024
+   },
+   {
+    "level": 1,
+    "size": 16,
+    "white_triangles": 0,
+    "near_white_texels": 0,
+    "texels": 256
+   },
+   {
+    "level": 2,
+    "size": 8,
+    "white_triangles": 0,
+    "near_white_texels": 0,
+    "texels": 64
+   },
+   {
+    "level": 3,
+    "size": 4,
+    "white_triangles": 0,
+    "near_white_texels": 0,
+    "texels": 16
+   }
+  ]
+ },
+ "atlas2048": {
+  "off": [
+   {
+    "level": 0,
+    "size": 512,
+    "white_triangles": 0,
+    "near_white_texels": 223537,
+    "texels": 262144
+   },
+   {
+    "level": 1,
+    "size": 256,
+    "white_triangles": 0,
+    "near_white_texels": 55820,
+    "texels": 65536
+   },
+   {
+    "level": 2,
+    "size": 128,
+    "white_triangles": 0,
+    "near_white_texels": 13847,
+    "texels": 16384
+   },
+   {
+    "level": 3,
+    "size": 64,
+    "white_triangles": 22,
+    "near_white_texels": 3426,
+    "texels": 4096
+   },
+   {
+    "level": 4,
+    "size": 32,
+    "white_triangles": 125,
+    "near_white_texels": 831,
+    "texels": 1024
+   },
+   {
+    "level": 5,
+    "size": 16,
+    "white_triangles": 461,
+    "near_white_texels": 197,
+    "texels": 256
+   },
+   {
+    "level": 6,
+    "size": 8,
+    "white_triangles": 802,
+    "near_white_texels": 48,
+    "texels": 64
+   },
+   {
+    "level": 7,
+    "size": 4,
+    "white_triangles": 2988,
+    "near_white_texels": 13,
+    "texels": 16
+   }
+  ],
+  "auto": [
+   {
+    "level": 0,
+    "size": 512,
+    "white_triangles": 0,
+    "near_white_texels": 0,
+    "texels": 262144
+   },
+   {
+    "level": 1,
+    "size": 256,
+    "white_triangles": 0,
+    "near_white_texels": 0,
+    "texels": 65536
+   },
+   {
+    "level": 2,
+    "size": 128,
+    "white_triangles": 0,
+    "near_white_texels": 0,
+    "texels": 16384
+   },
+   {
+    "level": 3,
+    "size": 64,
+    "white_triangles": 0,
+    "near_white_texels": 0,
+    "texels": 4096
+   },
+   {
+    "level": 4,
+    "size": 32,
+    "white_triangles": 0,
+    "near_white_texels": 0,
+    "texels": 1024
+   },
+   {
+    "level": 5,
+    "size": 16,
+    "white_triangles": 0,
+    "near_white_texels": 0,
+    "texels": 256
+   },
+   {
+    "level": 6,
+    "size": 8,
+    "white_triangles": 0,
+    "near_white_texels": 0,
+    "texels": 64
+   },
+   {
+    "level": 7,
+    "size": 4,
+    "white_triangles": 0,
+    "near_white_texels": 0,
+    "texels": 16
+   }
+  ]
+ }
+}

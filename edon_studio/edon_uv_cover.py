@@ -5,6 +5,8 @@ or black). When a decimator simplifies the border of an island that is not conve
 new edge cuts across a notch of the island and the triangle behind it samples the gutter: a "white triangle".
 
 coverage_mask(UV, F, res)  -> bool [res, res]: texels whose centre lies in a source triangle, grown by `grow` texels
+                              (V9.9: rows=H gives [H, res] for a texture that is not square; corners=False
+                              keeps only texel centres, without the corner texels of thin triangles)
                               (a texture normally bleeds a little past its islands; 1 texel at the shipped size).
 off_island(mask, UV, F)    -> per triangle, the share of interior sample points that land outside the mask.
 report(mask, UV, F, P)     -> counts for the build report: triangles with at least OFF_SHARE of their interior off.
@@ -19,29 +21,31 @@ GROW = 1                  # texels of bleed allowed past an island
 OFF_SHARE = 0.2           # a triangle with this share of its interior off the islands is counted
 
 
-def _texel(UV, res):
-    return np.clip(np.asarray(UV, float), 0.0, 1.0 - 1e-9) * res
+def _texel(UV, res, rows=None):
+    return np.clip(np.asarray(UV, float), 0.0, 1.0 - 1e-9) * np.array([res, res if rows is None else rows], float)
 
 
-def coverage_mask(UV, F, res=RES, grow=GROW):
-    T = _texel(UV, res)[np.asarray(F, np.int64)]                 # [n, 3, 2] in texels, (u, v)
-    mask = np.zeros((res, res), bool)
-    lo = np.floor(T.min(axis=1) - 0.5).astype(int).clip(0, res - 1)
-    hi = np.ceil(T.max(axis=1) + 0.5).astype(int).clip(0, res - 1)
+def coverage_mask(UV, F, res=RES, grow=GROW, rows=None, corners=True):
+    nr = res if rows is None else int(rows)                       # V9.9: texture height when it is not square
+    top = np.array([res - 1, nr - 1])
+    T = _texel(UV, res, nr)[np.asarray(F, np.int64)]             # [n, 3, 2] in texels, (u, v)
+    mask = np.zeros((nr, res), bool)
+    lo = np.clip(np.floor(T.min(axis=1) - 0.5).astype(int), 0, top)
+    hi = np.clip(np.ceil(T.max(axis=1) + 0.5).astype(int), 0, top)
     for t, (u0, v0), (u1, v1) in zip(T, lo, hi):
         us, vs = np.meshgrid(np.arange(u0, u1 + 1) + 0.5, np.arange(v0, v1 + 1) + 0.5)
         a, b, c = t
         d = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1])
         if abs(d) < 1e-12:                                        # degenerate in UV: mark its corners only
-            for p in t:
-                mask[min(res - 1, int(p[1])), min(res - 1, int(p[0]))] = True
+            for p in t if corners else ():
+                mask[min(nr - 1, int(p[1])), min(res - 1, int(p[0]))] = True
             continue
         l1 = ((b[1] - c[1]) * (us - c[0]) + (c[0] - b[0]) * (vs - c[1])) / d
         l2 = ((c[1] - a[1]) * (us - c[0]) + (a[0] - c[0]) * (vs - c[1])) / d
         inside = (l1 >= -1e-9) & (l2 >= -1e-9) & (1 - l1 - l2 >= -1e-9)
         mask[v0:v1 + 1, u0:u1 + 1] |= inside
-        for p in t:                                               # thin triangles still own their corner texels
-            mask[min(res - 1, int(p[1])), min(res - 1, int(p[0]))] = True
+        for p in t if corners else ():                            # thin triangles still own their corner texels
+            mask[min(nr - 1, int(p[1])), min(res - 1, int(p[0]))] = True
     for _ in range(max(0, int(grow))):
         g = mask.copy()
         g[1:, :] |= mask[:-1, :]

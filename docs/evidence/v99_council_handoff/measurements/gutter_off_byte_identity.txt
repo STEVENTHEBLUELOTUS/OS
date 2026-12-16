@@ -1,0 +1,2 @@
+fixture_256_to_32 pillow d265fe814dc20ad3 old == new off: True | old == new default: True
+fixture_256_to_32 stdlib 6ee516f523954c24 old == new off: True | old == new default: True

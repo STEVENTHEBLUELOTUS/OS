@@ -1,0 +1,4 @@
+fixture_off.glb errors 0 warnings 0
+fixture_auto.glb errors 0 warnings 0
+atlas2048_off.glb errors 0 warnings 0
+atlas2048_auto.glb errors 0 warnings 0

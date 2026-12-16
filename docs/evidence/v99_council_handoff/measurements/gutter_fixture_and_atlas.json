@@ -1,0 +1,49 @@
+{
+ "fixture": {
+  "white_source": 0,
+  "triangles": 2304,
+  "off": {
+   "white_triangles": 188,
+   "white_on_seams": 0,
+   "seconds": 0.01,
+   "gutter": null
+  },
+  "auto": {
+   "white_triangles": 0,
+   "white_on_seams": 0,
+   "seconds": 0.28,
+   "gutter": {
+    "mode": "auto",
+    "action": "dilated",
+    "island_texels": 1152,
+    "kept_texels": 1250,
+    "passes": 32,
+    "ring_texels": 7480,
+    "mean_filled_texels": 56806,
+    "filled_texels": 64286,
+    "gutter_share": 0.9824,
+    "seconds": 0.27
+   }
+  }
+ },
+ "atlas_2048": {
+  "triangles": 4376,
+  "white_source": 0,
+  "off": {
+   "white_triangles": 0,
+   "white_on_seams": 0,
+   "seconds_total": 0.06,
+   "gutter_seconds": null,
+   "passes": null,
+   "gutter_share": null
+  },
+  "auto": {
+   "white_triangles": 0,
+   "white_on_seams": 0,
+   "seconds_total": 4.64,
+   "gutter_seconds": 4.56,
+   "passes": 16,
+   "gutter_share": 0.8562
+  }
+ }
+}
