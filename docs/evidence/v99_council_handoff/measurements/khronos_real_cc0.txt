@@ -1,0 +1,49 @@
+Khronos gltf-validator (tools/node/validate.mjs, V9.9 labels: E error, W warning, I info, H hint), output as printed. Sources: KhronosGroup glTF-Sample-Assets, CC0 1.0, not committed (SHA-256 in real_cc0_models.json). Outputs: 2048 -> 512 cap with --gutter off / auto, and texture_swap.py back to full resolution.
+Avocado.glb errors 0 warnings 0
+  H BUFFER_VIEW_TARGET_MISSING /meshes/0/primitives/0/attributes/TEXCOORD_0 bufferView.target should be set for vertex or index data.
+  H BUFFER_VIEW_TARGET_MISSING /meshes/0/primitives/0/attributes/NORMAL bufferView.target should be set for vertex or index data.
+  H BUFFER_VIEW_TARGET_MISSING /meshes/0/primitives/0/attributes/TANGENT bufferView.target should be set for vertex or index data.
+  H BUFFER_VIEW_TARGET_MISSING /meshes/0/primitives/0/attributes/POSITION bufferView.target should be set for vertex or index data.
+  H BUFFER_VIEW_TARGET_MISSING /meshes/0/primitives/0/indices bufferView.target should be set for vertex or index data.
+BoomBox.glb errors 0 warnings 0
+  H BUFFER_VIEW_TARGET_MISSING /meshes/0/primitives/0/attributes/TEXCOORD_0 bufferView.target should be set for vertex or index data.
+  H BUFFER_VIEW_TARGET_MISSING /meshes/0/primitives/0/attributes/NORMAL bufferView.target should be set for vertex or index data.
+  H BUFFER_VIEW_TARGET_MISSING /meshes/0/primitives/0/attributes/TANGENT bufferView.target should be set for vertex or index data.
+  H BUFFER_VIEW_TARGET_MISSING /meshes/0/primitives/0/attributes/POSITION bufferView.target should be set for vertex or index data.
+  H BUFFER_VIEW_TARGET_MISSING /meshes/0/primitives/0/indices bufferView.target should be set for vertex or index data.
+Avocado_off.glb errors 0 warnings 0
+  H BUFFER_VIEW_TARGET_MISSING /meshes/0/primitives/0/attributes/TEXCOORD_0 bufferView.target should be set for vertex or index data.
+  H BUFFER_VIEW_TARGET_MISSING /meshes/0/primitives/0/attributes/NORMAL bufferView.target should be set for vertex or index data.
+  H BUFFER_VIEW_TARGET_MISSING /meshes/0/primitives/0/attributes/TANGENT bufferView.target should be set for vertex or index data.
+  H BUFFER_VIEW_TARGET_MISSING /meshes/0/primitives/0/attributes/POSITION bufferView.target should be set for vertex or index data.
+  H BUFFER_VIEW_TARGET_MISSING /meshes/0/primitives/0/indices bufferView.target should be set for vertex or index data.
+Avocado_auto.glb errors 0 warnings 0
+  H BUFFER_VIEW_TARGET_MISSING /meshes/0/primitives/0/attributes/TEXCOORD_0 bufferView.target should be set for vertex or index data.
+  H BUFFER_VIEW_TARGET_MISSING /meshes/0/primitives/0/attributes/NORMAL bufferView.target should be set for vertex or index data.
+  H BUFFER_VIEW_TARGET_MISSING /meshes/0/primitives/0/attributes/TANGENT bufferView.target should be set for vertex or index data.
+  H BUFFER_VIEW_TARGET_MISSING /meshes/0/primitives/0/attributes/POSITION bufferView.target should be set for vertex or index data.
+  H BUFFER_VIEW_TARGET_MISSING /meshes/0/primitives/0/indices bufferView.target should be set for vertex or index data.
+Avocado_swapped_back.glb errors 0 warnings 0
+  H BUFFER_VIEW_TARGET_MISSING /meshes/0/primitives/0/attributes/TEXCOORD_0 bufferView.target should be set for vertex or index data.
+  H BUFFER_VIEW_TARGET_MISSING /meshes/0/primitives/0/attributes/NORMAL bufferView.target should be set for vertex or index data.
+  H BUFFER_VIEW_TARGET_MISSING /meshes/0/primitives/0/attributes/TANGENT bufferView.target should be set for vertex or index data.
+  H BUFFER_VIEW_TARGET_MISSING /meshes/0/primitives/0/attributes/POSITION bufferView.target should be set for vertex or index data.
+  H BUFFER_VIEW_TARGET_MISSING /meshes/0/primitives/0/indices bufferView.target should be set for vertex or index data.
+BoomBox_off.glb errors 0 warnings 0
+  H BUFFER_VIEW_TARGET_MISSING /meshes/0/primitives/0/attributes/TEXCOORD_0 bufferView.target should be set for vertex or index data.
+  H BUFFER_VIEW_TARGET_MISSING /meshes/0/primitives/0/attributes/NORMAL bufferView.target should be set for vertex or index data.
+  H BUFFER_VIEW_TARGET_MISSING /meshes/0/primitives/0/attributes/TANGENT bufferView.target should be set for vertex or index data.
+  H BUFFER_VIEW_TARGET_MISSING /meshes/0/primitives/0/attributes/POSITION bufferView.target should be set for vertex or index data.
+  H BUFFER_VIEW_TARGET_MISSING /meshes/0/primitives/0/indices bufferView.target should be set for vertex or index data.
+BoomBox_auto.glb errors 0 warnings 0
+  H BUFFER_VIEW_TARGET_MISSING /meshes/0/primitives/0/attributes/TEXCOORD_0 bufferView.target should be set for vertex or index data.
+  H BUFFER_VIEW_TARGET_MISSING /meshes/0/primitives/0/attributes/NORMAL bufferView.target should be set for vertex or index data.
+  H BUFFER_VIEW_TARGET_MISSING /meshes/0/primitives/0/attributes/TANGENT bufferView.target should be set for vertex or index data.
+  H BUFFER_VIEW_TARGET_MISSING /meshes/0/primitives/0/attributes/POSITION bufferView.target should be set for vertex or index data.
+  H BUFFER_VIEW_TARGET_MISSING /meshes/0/primitives/0/indices bufferView.target should be set for vertex or index data.
+BoomBox_swapped_back.glb errors 0 warnings 0
+  H BUFFER_VIEW_TARGET_MISSING /meshes/0/primitives/0/attributes/TEXCOORD_0 bufferView.target should be set for vertex or index data.
+  H BUFFER_VIEW_TARGET_MISSING /meshes/0/primitives/0/attributes/NORMAL bufferView.target should be set for vertex or index data.
+  H BUFFER_VIEW_TARGET_MISSING /meshes/0/primitives/0/attributes/TANGENT bufferView.target should be set for vertex or index data.
+  H BUFFER_VIEW_TARGET_MISSING /meshes/0/primitives/0/attributes/POSITION bufferView.target should be set for vertex or index data.
+  H BUFFER_VIEW_TARGET_MISSING /meshes/0/primitives/0/indices bufferView.target should be set for vertex or index data.

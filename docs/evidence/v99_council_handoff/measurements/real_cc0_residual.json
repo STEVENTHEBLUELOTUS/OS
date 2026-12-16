@@ -1,0 +1,14 @@
+{
+ "0": {
+  "islands_in_image": 41,
+  "cells_over_8": 18,
+  "with_2plus_islands_within_16": 9,
+  "with_at_most_4_island_texels": 18
+ },
+ "1": {
+  "islands_in_image": 41,
+  "cells_over_8": 52,
+  "with_2plus_islands_within_16": 25,
+  "with_at_most_4_island_texels": 35
+ }
+}

@@ -1,6 +1,6 @@
 # Edon 3-D Labs & Studios — notes for Claude Code (and Ezra / Mifrenzi)
 
-Read `docs/evidence/v99_council_handoff/README.md` (latest, V9.9, local only, SYNTHETIC proof: Council handoff v2 checked (28/28), gutter dilation in the texture cap against the white triangles (`--gutter auto`, rollback `--gutter off` = V9.5 bytes), the mip-chain check, `texture_swap.py`, kit 9.9.1, the big3 runbook and the files the blocked lanes need: Sofia's real files, the PINO grade zips + chaos rows, Kaggle's metrics_v8_merged.json + v7b checkpoints), then `docs/evidence/v98_sofia_shoulders/README.md` (V9.8, local only, SYNTHETIC proof: Sofia's back/arms/shoulders: smooth top-4, far fade, heat re-aim and root out, the region audit, the rebuild runbook and the files Steven/Sigma must supply), then `docs/evidence/v97_overnight/README.md` (V9.7, local only: the closure-checked tool kit `edon_kit.py` for Sigma, the fluidity audit + gated weight repair for "Sofia moves like the elder", Garment Studio V1), then `docs/evidence/v96_council/README.md` (V9.6: Sigma's council brief of 12-13: the 76 game GLBs to Sigma
+Read `docs/evidence/v99_council_handoff/README.md` (latest, V9.9, local only, SYNTHETIC proof: Council handoff v2 checked (28/28), gutter dilation in the texture cap against the white triangles (`--gutter auto`, rollback `--gutter off` = V9.5 bytes), the mip-chain check, `texture_swap.py`, a real-file check on two CC0 Khronos models (border bleed, islands untouched), kit 9.9.1, the big3 runbook and the files the blocked lanes need: Sofia's real files, the PINO grade zips + chaos rows, Kaggle's metrics_v8_merged.json + v7b checkpoints), then `docs/evidence/v98_sofia_shoulders/README.md` (V9.8, local only, SYNTHETIC proof: Sofia's back/arms/shoulders: smooth top-4, far fade, heat re-aim and root out, the region audit, the rebuild runbook and the files Steven/Sigma must supply), then `docs/evidence/v97_overnight/README.md` (V9.7, local only: the closure-checked tool kit `edon_kit.py` for Sigma, the fluidity audit + gated weight repair for "Sofia moves like the elder", Garment Studio V1), then `docs/evidence/v96_council/README.md` (V9.6: Sigma's council brief of 12-13: the 76 game GLBs to Sigma
 with `edon_transfer.py`, joint zones for hands/neck/knees in the decimator, UV-seam modes and the white-triangle
 counter, finger weights back on mitten rigs with `acceptance/finger_donor.py`, the preset-cast spec), then
 `docs/evidence/v95_new_characters/README.md` (every character fits (dense-rule planning + the fit driver),
@@ -46,7 +46,7 @@ the perfected Leo with kicks), `docs/evidence/v9210/README.md` (V9.2.7-9.2.9 ver
 Independent validators (the two Node tests run automatically once installed):
 ```
 cd tools/node && npm install          # gltf-validator + three@0.160.0
-node tools/node/validate.mjs out.glb  # Khronos: target "errors 0 warnings 0"
+node tools/node/validate.mjs out.glb  # Khronos: target "errors 0 warnings 0" (message lines: E/W/I/H)
 node tools/node/fbx_probe.mjs out.fbx # three.js FBXLoader: meshes/triangles/bones/animations
 ```
 

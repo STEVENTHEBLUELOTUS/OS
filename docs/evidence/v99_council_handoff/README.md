@@ -4,8 +4,11 @@
 dilation) and the texture swap on top of it. They sit on V9.8 (ff5fc51) and V9.7 (b6682c6). None of these is pushed:
 no push is approved ("No pushes without Steven").
 
-**Proof is SYNTHETIC.** Everything measured here comes from fixtures built in code. It shows the mechanism and the
-fix, not big3's numbers. The fixtures are test data, not training data. No real Meshy file is in this session.
+**Proof on Edon's own files: none yet.** No real Meshy file is in this session.
+- **Fixtures.** Everything about big3 comes from fixtures built in code (SYNTHETIC). They show the mechanism and the
+  fix, not big3's numbers. They are test data, not training data.
+- **Two real public models.** Two CC0 Khronos sample models, not Meshy files, show the code on real atlases (section
+  "Real files").
 
 ## The handoff, checked
 - **`Council_handoff_v2.zip`:** VERIFIED. `MANIFEST_SHA256.json` lists 28 files. All 28 match by byte count and
@@ -141,6 +144,59 @@ texture on the same mesh, the cap made them. The swapped build is also the input
 - Khronos validator: errors 0, warnings 0 on the swapped build, its dilated re-cap and the two-image swap
   (`measurements/khronos_texture_swap.txt`).
 
+## Real files: two CC0 public models (not Meshy)
+**The models.** Both come from Khronos `glTF-Sample-Assets` and are CC0 1.0 ("Microsoft for Everything"):
+- **BoomBox:** 6,036 triangles, four 2048² PNG images. One image serves both the metallic-roughness and occlusion
+  slots.
+- **Avocado:** 682 triangles, three 2048² PNG images.
+
+**How they were handled.** Each was downloaded into its own folder and read only through the studio's tools with
+`python3 -I`. They are not committed; their SHA-256 values are in `measurements/real_cc0_models.json`.
+DamagedHelmet was deleted unused: its license chain includes CC BY-NC 4.0, which is not license-clean for a studio.
+
+**Their gutters are not white,** unlike Meshy's. BoomBox's is grey (mean 0.30), Avocado's dark green.
+
+**The probe** (`probes/probe_real_cc0.py`): the 2048 → 512 cap, plain and dilated, then the swap back.
+
+**Border bleed** (`measurements/real_cc0_models.json`). Mixed cells are output texels whose 4 × 4 source cell holds
+island and gutter texels both. Bleed is the distance (max over channels, 0-255) between such a texel and the mean of
+its cell's island texels, which is what the triangles there should sample. It works whatever colour the gutter is.
+
+| Model, image | Mixed cells | Plain: worst | Plain: over 32 | Plain: mean | Dilated: worst | Dilated: over 32 | Dilated: mean |
+|---|---|---|---|---|---|---|---|
+| Avocado, base colour | 2,421 | 40 | 5 | 1.93 | 8 | 0 | 0.78 |
+| Avocado, metallic-roughness | 2,421 | 8 | 0 | 0.91 | 2 | 0 | 0.41 |
+| Avocado, normal | 2,421 | 12 | 0 | 1.4 | 9 | 0 | 0.75 |
+| BoomBox, base colour | 4,599 | 96 | 88 | 2.18 | 17 | 0 | 0.44 |
+| BoomBox, occlusion + metallic-roughness | 4,599 | 207 | 206 | 6.43 | 48 | 9 | 0.98 |
+| BoomBox, normal | 4,599 | 28 | 0 | 0.38 | 22 | 0 | 0.29 |
+| BoomBox, emissive | 4,599 | 0 | 0 | 0.0 | 0 | 0 | 0.0 |
+
+What the measurements show:
+- **Islands are untouched.** Every output texel whose cell lies wholly inside an island is identical in both
+  modes: 168,363 of 168,363 in each Avocado image, 142,320 of 142,320 in each BoomBox image.
+- **Bleed drops in every image that had any.** BoomBox's packed occlusion map keeps 9 cells over 32, down from 206.
+  The residual sits mostly where an island covers only a sliver of a cell. Of the BoomBox cells over 8 after
+  dilation, 18 of 18 in the base colour and 35 of 52 in the packed map hold at most 4 of 16 island texels. There the
+  ring fill, an average along the border, outweighs those few texels. About half of these cells (9 of 18, 25 of 52)
+  also lie within 16 texels of a second island (`measurements/real_cc0_residual.json`,
+  `probes/probe_real_residual.py`).
+- **Near-white triangles are not the measure on these files.** Avocado: 0 source, 0 plain, 0 dilated. BoomBox has
+  light parts of its own: 808 at full size, 684 after the plain cap, 736 after dilation. The plain cap greys light
+  borders with its grey gutter, and dilation stays closer to the source. The near-white count tracks gutter bleed
+  only when the gutter is white, as on Meshy atlases. Border bleed works for any gutter.
+- **Time.** Dilation takes 4.2-5.8 s per 2048² image here. A whole file takes 16.6 s (Avocado) and 20.6 s (BoomBox)
+  against 1.6 s and 2.3 s plain. A tablet will be slower. A one-pass nearest-island fill (scipy distance transform)
+  could cut this; it is not built.
+- **The swap.** `texture_swap.py` puts every full-resolution image back by material slot: 3 pairs on Avocado, 4 on
+  BoomBox, where the shared image pairs once. The image bytes equal the source's, and every other view is
+  byte-identical.
+- **Khronos validator:** errors 0, warnings 0 on both sources and all six outputs (`measurements/khronos_real_cc0.txt`).
+  The 5 hints per file (BUFFER_VIEW_TARGET_MISSING) are in the sources.
+- **A validator wrapper fix.** `tools/node/validate.mjs` printed every non-error message as "W", so "warnings 0" sat
+  above five "W" lines. It now prints E/W/I/H. The test `test_validator_lines_carry_the_real_severity` fails on the
+  old label.
+
 ## Tests
 - **`tests/test_gutter_v99.py`, 9 tests,** with the fixture in `tests/gutter_synth.py`. On ff5fc51: 8 failed,
   1 passed (`measurements/v99_tests_on_old_code.txt`). The one that passes is the reproduction: the plain cap turns
@@ -160,9 +216,11 @@ texture on the same mesh, the cap made them. The swapped build is also the input
   - pairing by material slot when the image order differs;
   - refusal for another atlas, with nothing written;
   - `--map` for an unsampled image, and a target image paired twice refused;
-  - usage.
-- **Full suite:** 383 passed in 170 s, exit 0 (`pytest_full.txt`). It was 376 at 520027c, before the swap tool. V9.8 had 367; the new ones are the 9 gutter and 6 swap tests, plus
-  the kit's isolated-start test for `texture_swap.py`.
+  - usage;
+  - the validator wrapper's severity labels: fails on the old wrapper, which printed the hints as "W".
+- **Full suite:** 384 passed in 160 s, exit 0 (`pytest_full.txt`). It was 376 at 520027c and 383 at 37ecdfb, before
+  the validator-label test. V9.8 had 367. The 17 new ones are the 9 gutter tests, the 7 in the swap file (6 for the
+  tool, 1 for the validator labels) and the kit's isolated-start test for `texture_swap.py`.
 
 ## The kit for Sigma: EDON_V9_9_1_KIT.zip
 See `kit/`: `kit_pack.txt` lists the files and `kit_sha256.txt` the zip's SHA-256 (`a1172c7c…aa3defd6`).
@@ -258,10 +316,12 @@ None of these files is in the two uploads.
   - `edon_studio/edon_kit.py`: kit 9.9.1;
   - `edon_studio/kit_selftest.py`: the `gutter` and `texture_swap` checks;
   - `edon_studio/tests/test_kit_v97.py`: `texture_swap.py` starts alone with `python3 -I`;
+  - `edon_studio/tools/node/validate.mjs`: message lines carry their real severity (E/W/I/H);
   - `CLAUDE.md`.
 - **New:**
   - `edon_studio/acceptance/texture_swap.py`;
   - `edon_studio/tests/gutter_synth.py`;
   - `edon_studio/tests/test_gutter_v99.py`;
   - `edon_studio/tests/test_texture_swap_v99.py`;
-  - this folder: `measurements/`, `probes/` (probe_gutter, probe_rim, probe_mips), `kit/` and `pytest_full.txt`.
+  - this folder: `measurements/`, `probes/` (probe_gutter, probe_rim, probe_mips, probe_real_cc0,
+    probe_real_residual), `kit/` and `pytest_full.txt`.

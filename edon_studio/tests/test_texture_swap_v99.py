@@ -113,3 +113,22 @@ def test_unpaired_images_need_a_map(tmp_path):
 
 def test_usage():
     assert ts.main([]) == 2 and ts.main(["a.glb", "b.glb"]) == 2 and ts.main(["a", "b", "c", "--map", "x"]) == 2
+
+
+NODE = __import__("shutil").which("node")
+VALIDATOR = HERE.parent / "tools" / "node" / "validate.mjs"
+HAVE_VALIDATOR = NODE is not None and (HERE.parent / "tools" / "node" / "node_modules" / "gltf-validator").exists()
+
+
+@__import__("pytest").mark.skipif(not HAVE_VALIDATOR, reason="gltf-validator not installed (cd tools/node && npm install)")
+def test_validator_lines_carry_the_real_severity(tmp_path):
+    """V9.9: validate.mjs printed every message that was not an error as "W". On a CC0 Khronos sample (BoomBox) the
+    summary said "warnings 0" under five "W" lines: they were hints (BUFFER_VIEW_TARGET_MISSING, severity 3)."""
+    import subprocess
+    g, blob = gf.read_glb(gs.glb())
+    for v in g["bufferViews"]:
+        v.pop("target", None)                                              # a hint, not a warning
+    (tmp_path / "hint.glb").write_bytes(gf.write_glb(g, blob))
+    out = subprocess.run([NODE, str(VALIDATOR), str(tmp_path / "hint.glb")], capture_output=True, text=True,
+                         timeout=120).stdout
+    assert "errors 0 warnings 0" in out and "  H BUFFER_VIEW_TARGET_MISSING" in out and "  W " not in out, out

@@ -1,0 +1,353 @@
+{
+ "cap": 512,
+ "pillow": true,
+ "models": {
+  "Avocado": {
+   "sha256": "ccc9c3ce56423720b09399c2351537207cd5a65f859f9e6e2f30922762f3abd4",
+   "bytes": 8110040,
+   "license": "CC0 1.0",
+   "source": "github.com/KhronosGroup/glTF-Sample-Assets Models/Avocado/glTF-Binary",
+   "seconds_off": 1.62,
+   "seconds_auto": 16.59,
+   "white_triangles": {
+    "source": 0,
+    "off": 0,
+    "auto": 0
+   },
+   "images": [
+    {
+     "image": 0,
+     "size": [
+      2048,
+      2048
+     ],
+     "gutter": {
+      "mode": "auto",
+      "action": "dilated",
+      "island_texels": 2712877,
+      "kept_texels": 2712943,
+      "passes": 16,
+      "ring_texels": 143114,
+      "mean_filled_texels": 1338247,
+      "filled_texels": 1481361,
+      "gutter_share": 0.3532,
+      "seconds": 5.76
+     },
+     "bleed": {
+      "off": {
+       "mixed_cells": 2421,
+       "max": 40,
+       "mean": 1.93,
+       "over_8": 84,
+       "over_32": 5
+      },
+      "auto": {
+       "mixed_cells": 2421,
+       "max": 8,
+       "mean": 0.78,
+       "over_8": 1,
+       "over_32": 0
+      }
+     },
+     "inner_cells": 168363,
+     "inner_cells_equal_off_vs_auto": 168363
+    },
+    {
+     "image": 1,
+     "size": [
+      2048,
+      2048
+     ],
+     "gutter": {
+      "mode": "auto",
+      "action": "dilated",
+      "island_texels": 2712877,
+      "kept_texels": 2712943,
+      "passes": 16,
+      "ring_texels": 143114,
+      "mean_filled_texels": 1338247,
+      "filled_texels": 1481361,
+      "gutter_share": 0.3532,
+      "seconds": 4.9
+     },
+     "bleed": {
+      "off": {
+       "mixed_cells": 2421,
+       "max": 8,
+       "mean": 0.91,
+       "over_8": 0,
+       "over_32": 0
+      },
+      "auto": {
+       "mixed_cells": 2421,
+       "max": 2,
+       "mean": 0.41,
+       "over_8": 0,
+       "over_32": 0
+      }
+     },
+     "inner_cells": 168363,
+     "inner_cells_equal_off_vs_auto": 168363
+    },
+    {
+     "image": 2,
+     "size": [
+      2048,
+      2048
+     ],
+     "gutter": {
+      "mode": "auto",
+      "action": "dilated",
+      "island_texels": 2712877,
+      "kept_texels": 2712943,
+      "passes": 16,
+      "ring_texels": 143114,
+      "mean_filled_texels": 1338247,
+      "filled_texels": 1481361,
+      "gutter_share": 0.3532,
+      "seconds": 4.47
+     },
+     "bleed": {
+      "off": {
+       "mixed_cells": 2421,
+       "max": 12,
+       "mean": 1.4,
+       "over_8": 6,
+       "over_32": 0
+      },
+      "auto": {
+       "mixed_cells": 2421,
+       "max": 9,
+       "mean": 0.75,
+       "over_8": 1,
+       "over_32": 0
+      }
+     },
+     "inner_cells": 168363,
+     "inner_cells_equal_off_vs_auto": 168363
+    }
+   ],
+   "texture_swap": {
+    "pairs": [
+     [
+      0,
+      0,
+      "material slot"
+     ],
+     [
+      1,
+      1,
+      "material slot"
+     ],
+     [
+      2,
+      2,
+      "material slot"
+     ]
+    ],
+    "images_equal_source": [
+     true,
+     true,
+     true
+    ],
+    "other_views_byte_identical": true,
+    "unpaired": []
+   }
+  },
+  "BoomBox": {
+   "sha256": "f8b918445ebdd006768232205a62f5182d2208ca57f84c6ccc084943c0bc8f15",
+   "bytes": 10614184,
+   "license": "CC0 1.0",
+   "source": "github.com/KhronosGroup/glTF-Sample-Assets Models/BoomBox/glTF-Binary",
+   "seconds_off": 2.34,
+   "seconds_auto": 20.6,
+   "white_triangles": {
+    "source": 808,
+    "off": 684,
+    "auto": 736
+   },
+   "images": [
+    {
+     "image": 0,
+     "size": [
+      2048,
+      2048
+     ],
+     "gutter": {
+      "mode": "auto",
+      "action": "dilated",
+      "island_texels": 2311807,
+      "kept_texels": 2312335,
+      "passes": 16,
+      "ring_texels": 267988,
+      "mean_filled_texels": 1613981,
+      "filled_texels": 1881969,
+      "gutter_share": 0.4488,
+      "seconds": 4.89
+     },
+     "bleed": {
+      "off": {
+       "mixed_cells": 4599,
+       "max": 96,
+       "mean": 2.18,
+       "over_8": 197,
+       "over_32": 88
+      },
+      "auto": {
+       "mixed_cells": 4599,
+       "max": 17,
+       "mean": 0.44,
+       "over_8": 18,
+       "over_32": 0
+      }
+     },
+     "inner_cells": 142320,
+     "inner_cells_equal_off_vs_auto": 142320
+    },
+    {
+     "image": 1,
+     "size": [
+      2048,
+      2048
+     ],
+     "gutter": {
+      "mode": "auto",
+      "action": "dilated",
+      "island_texels": 2311807,
+      "kept_texels": 2312335,
+      "passes": 16,
+      "ring_texels": 267988,
+      "mean_filled_texels": 1613981,
+      "filled_texels": 1881969,
+      "gutter_share": 0.4488,
+      "seconds": 5.52
+     },
+     "bleed": {
+      "off": {
+       "mixed_cells": 4599,
+       "max": 207,
+       "mean": 6.43,
+       "over_8": 488,
+       "over_32": 206
+      },
+      "auto": {
+       "mixed_cells": 4599,
+       "max": 48,
+       "mean": 0.98,
+       "over_8": 52,
+       "over_32": 9
+      }
+     },
+     "inner_cells": 142320,
+     "inner_cells_equal_off_vs_auto": 142320
+    },
+    {
+     "image": 2,
+     "size": [
+      2048,
+      2048
+     ],
+     "gutter": {
+      "mode": "auto",
+      "action": "dilated",
+      "island_texels": 2311807,
+      "kept_texels": 2312335,
+      "passes": 16,
+      "ring_texels": 267988,
+      "mean_filled_texels": 1613981,
+      "filled_texels": 1881969,
+      "gutter_share": 0.4488,
+      "seconds": 4.19
+     },
+     "bleed": {
+      "off": {
+       "mixed_cells": 4599,
+       "max": 28,
+       "mean": 0.38,
+       "over_8": 10,
+       "over_32": 0
+      },
+      "auto": {
+       "mixed_cells": 4599,
+       "max": 22,
+       "mean": 0.29,
+       "over_8": 6,
+       "over_32": 0
+      }
+     },
+     "inner_cells": 142320,
+     "inner_cells_equal_off_vs_auto": 142320
+    },
+    {
+     "image": 3,
+     "size": [
+      2048,
+      2048
+     ],
+     "gutter": {
+      "mode": "auto",
+      "action": "dilated",
+      "island_texels": 2311807,
+      "kept_texels": 2312335,
+      "passes": 16,
+      "ring_texels": 267988,
+      "mean_filled_texels": 1613981,
+      "filled_texels": 1881969,
+      "gutter_share": 0.4488,
+      "seconds": 4.56
+     },
+     "bleed": {
+      "off": {
+       "mixed_cells": 4599,
+       "max": 0,
+       "mean": 0.0,
+       "over_8": 0,
+       "over_32": 0
+      },
+      "auto": {
+       "mixed_cells": 4599,
+       "max": 0,
+       "mean": 0.0,
+       "over_8": 0,
+       "over_32": 0
+      }
+     },
+     "inner_cells": 142320,
+     "inner_cells_equal_off_vs_auto": 142320
+    }
+   ],
+   "texture_swap": {
+    "pairs": [
+     [
+      0,
+      0,
+      "material slot"
+     ],
+     [
+      1,
+      1,
+      "material slot"
+     ],
+     [
+      2,
+      2,
+      "material slot"
+     ],
+     [
+      3,
+      3,
+      "material slot"
+     ]
+    ],
+    "images_equal_source": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "other_views_byte_identical": true,
+    "unpaired": []
+   }
+  }
+ }
+}
