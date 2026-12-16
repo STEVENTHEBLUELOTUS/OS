@@ -12,6 +12,11 @@ SHA-256 in KIT.json, and checked by starting every tool in an empty directory wi
   python3 -I edon_studio/edon_kit.py doctor                            inside an extracted kit: Python, numpy,
                                                                        scipy, Pillow, and every module imports
 Exit codes: 0 OK, 2 usage, 3 a check failed (or the closure has a gap).
+
+V9.8: an --add file that imports Blender's modules (bpy, bmesh, mathutils) is a Blender script
+(acceptance/blender_heat_weights.py): it runs inside Blender (blender -b --python FILE -- ...), so KIT.json lists it
+under "blender_scripts", its Blender modules are not outside packages of the kit, and doctor does not import it
+(its code runs on import). Its own local imports still go into the kit and are still checked.
 """
 from __future__ import annotations
 
@@ -26,13 +31,14 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-KIT_VERSION = "9.7"
+KIT_VERSION = "9.8"
 HERE = Path(__file__).resolve().parent            # edon_studio/
 REPO = HERE.parent
 SEARCH = ("", "acceptance", "tests", "fight_lab", "sport_lab")   # under edon_studio/, after the importer's own dir
 STDLIB = frozenset(sys.stdlib_module_names) | {"__future__"}
 # Outside packages known by name, so a machine without them still classifies them (Blender's run inside Blender only).
 KNOWN_EXTERNAL = frozenset({"numpy", "scipy", "PIL", "pytest", "trimesh", "bpy", "bmesh", "mathutils", "bpy_extras"})
+BLENDER_MODULES = frozenset({"bpy", "bmesh", "mathutils", "bpy_extras"})   # Blender's Python has these (and numpy)
 ZIP_TIME = (2026, 12, 14, 0, 0, 0)               # fixed, so the same files always give the same zip bytes
 _LAZY = (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda, ast.Try) + \
     ((ast.TryStar,) if hasattr(ast, "TryStar") else ())
@@ -138,21 +144,34 @@ def _write(z, name: str, data: bytes):
     z.writestr(zi, data)
 
 
+def is_blender_script(path) -> bool:
+    return bool(set(imports_of(path)) & BLENDER_MODULES)
+
+
 def pack(out_zip, entries, add=()) -> dict:
     """Zip the closure of `entries` (plus edon_kit.py itself, for `doctor` and `check` on the other machine) with
-    KIT.json. `add`: extra files under the repo (a .py file brings its own closure)."""
+    KIT.json. `add`: extra files under the repo (a .py file brings its own closure; a Blender script's Blender
+    modules are left to Blender)."""
     entries = [Path(e).resolve() for e in entries]
     add = [Path(a).resolve() for a in add]
-    c = closure(entries + [a for a in add if a.suffix == ".py"] + [Path(__file__).resolve()])
+    blender = [a for a in add if a.suffix == ".py" and is_blender_script(a)]
+    c = closure(entries + [a for a in add if a.suffix == ".py" and a not in blender] + [Path(__file__).resolve()])
     if c["missing"]:
         raise KitError(f"cannot pack, local modules not found: {c['missing']}")
-    paths = sorted(set(c["files"]) | {_rel(a, REPO) for a in add})
+    files_b = set()
+    if blender:
+        cb = closure(blender)
+        if cb["missing"]:
+            raise KitError(f"cannot pack, local modules not found: {cb['missing']}")
+        files_b = set(cb["files"])
+    paths = sorted(set(c["files"]) | files_b | {_rel(a, REPO) for a in add})
     files = []
     for p in paths:
         b = (REPO / p).read_bytes()
         files.append({"path": p, "bytes": len(b), "sha256": hashlib.sha256(b).hexdigest()})
     man = {"kit": KIT_VERSION, "entries": [_rel(e, REPO) for e in entries], "external": c["external"],
            "files": files, "packed_with_python": ".".join(platform.python_version_tuple()[:2]),
+           "blender_scripts": [_rel(b, REPO) for b in blender],
            "doctor": "python3 -I edon_studio/edon_kit.py doctor",
            "check": "python3 -I edon_studio/edon_kit.py check THIS.zip --selftest"}
     with zipfile.ZipFile(out_zip, "w") as z:
@@ -226,9 +245,14 @@ def check(zip_path, selftest=False, python=None) -> dict:
             r = q.relative_to(dest).as_posix()
             if q.is_file() and r != "KIT.json" and r not in listed:
                 rep["unlisted"].append(r)
-        py = [dest / p for p in listed if p.endswith(".py") and (dest / p).is_file()]
+        blender = set(man.get("blender_scripts", []))
+        py = [dest / p for p in listed if p.endswith(".py") and (dest / p).is_file() and p not in blender]
         if py:
             rep["missing"] = closure(py, root=dest, declared=set(man.get("external", {})))["missing"]
+        bpy_files = [dest / p for p in sorted(blender) if (dest / p).is_file()]
+        if bpy_files:
+            rep["missing"].update(closure(bpy_files, root=dest, declared=set(man.get("external", {})) |
+                                          BLENDER_MODULES | {"numpy"})["missing"])
         with tempfile.TemporaryDirectory() as work:
             for e in man.get("entries", []):
                 r = subprocess.run([python, "-I", str(dest / e)], cwd=work, capture_output=True, text=True,
@@ -293,7 +317,11 @@ def doctor(root=None) -> int:
         print("not inside an extracted kit (no KIT.json next to edon_studio/): modules not checked")
         print("DOCTOR OK" if not bad else f"DOCTOR FAIL: missing {', '.join(bad)}")
         return 0 if not bad else 3
-    mods = sorted({Path(f["path"]).stem for f in man["files"] if f["path"].endswith(".py")} - {"kit_selftest"})
+    blender = set(man.get("blender_scripts", []))
+    mods = sorted({Path(f["path"]).stem for f in man["files"] if f["path"].endswith(".py") and f["path"] not in blender}
+                  - {"kit_selftest"})
+    for b in sorted(blender):
+        print(f"  {b}: Blender script, not imported here (blender -b --factory-startup --python {b} -- ...)")
     r = subprocess.run([sys.executable, "-I", "-c", _PROBE, str(root), *mods], capture_output=True, text=True,
                        timeout=300)
     try:

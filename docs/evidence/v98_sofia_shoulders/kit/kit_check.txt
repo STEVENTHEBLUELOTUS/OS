@@ -1,0 +1,104 @@
+{
+ "kit": "9.8",
+ "files": 25,
+ "hash_mismatch": [],
+ "not_in_zip": [],
+ "unlisted": [],
+ "missing": {},
+ "entries": [
+  {
+   "entry": "edon_studio/acceptance/white_tris.py",
+   "ok": true,
+   "exit": 2,
+   "error": null
+  },
+  {
+   "entry": "edon_studio/acceptance/finger_donor.py",
+   "ok": true,
+   "exit": 2,
+   "error": null
+  },
+  {
+   "entry": "edon_studio/acceptance/fluidity_audit.py",
+   "ok": true,
+   "exit": 2,
+   "error": null
+  },
+  {
+   "entry": "edon_studio/acceptance/fluidity_fix.py",
+   "ok": true,
+   "exit": 2,
+   "error": null
+  },
+  {
+   "entry": "edon_studio/acceptance/garment_studio.py",
+   "ok": true,
+   "exit": 2,
+   "error": null
+  },
+  {
+   "entry": "edon_studio/edon_textures.py",
+   "ok": true,
+   "exit": 2,
+   "error": null
+  },
+  {
+   "entry": "edon_studio/kit_selftest.py",
+   "ok": true,
+   "exit": 0,
+   "error": null
+  },
+  {
+   "entry": "edon_studio/edon_fit_rig.py",
+   "ok": true,
+   "exit": 2,
+   "error": null
+  },
+  {
+   "entry": "edon_studio/acceptance/rig_batch.py",
+   "ok": true,
+   "exit": 2,
+   "error": null
+  },
+  {
+   "entry": "edon_studio/acceptance/pocket_lock.py",
+   "ok": true,
+   "exit": 2,
+   "error": null
+  },
+  {
+   "entry": "edon_studio/acceptance/screen_multipart.py",
+   "ok": true,
+   "exit": 2,
+   "error": null
+  },
+  {
+   "entry": "edon_studio/acceptance/glb_strip_static.py",
+   "ok": true,
+   "exit": 2,
+   "error": null
+  },
+  {
+   "entry": "edon_studio/acceptance/shoulder_fixture_report.py",
+   "ok": true,
+   "exit": 2,
+   "error": null
+  }
+ ],
+ "selftest": {
+  "ok": true,
+  "exit": 0,
+  "output": [
+   "PASS white_tris: WHITE_TRIS t.glb: 1 of 3 triangles near-white (1 on UV seams); unmeasured primitives 0",
+   "PASS finger_donor: FINGER_DONOR PASS: non-leaf finger joints weighted l 0 -> 15, r 0 -> 15 (donor 15/15); rewritten 232, kept 24, bleed 0",
+   "PASS fluidity_audit:   - top-4 from the weights: Sofia plain-like, Elder continuous-like",
+   "PASS fluidity_fix: FLUIDITY FIX plain.glb: PASS (radius 0.09 written)",
+   "PASS garment_studio: GARMENT pants.glb on leg.glb: PASS; pokes at rest 0, in poses 0 (1 clips); body faces culled 1024; hems [(16, 'closed'), (16, 'closed')]; knees {'l': (128, 5)};",
+   "PASS shoulders: back folds in a spine twist: V9.3 build 23, V9.8 build 0",
+   "SELFTEST PASS"
+  ],
+  "error": []
+ },
+ "ok": true
+}
+KIT CHECK PASS: 25 files, 0 changed, gaps none, tools failing to start: none, selftest PASS

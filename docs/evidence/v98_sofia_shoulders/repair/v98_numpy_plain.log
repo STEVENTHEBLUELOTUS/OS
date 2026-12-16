@@ -1,0 +1,5 @@
+FLUIDITY FIX fixture_plain_hardcut.glb radius 0.04 (5 hops): FAIL; 3762 vertices; jump median 0.0973 -> 0.0292; disagreement p99 0.9151 -> 0.9151; crease share 0.4856 -> 0.3975; worse: SpineBend: collapsed_triangles 2 -> 4
+FLUIDITY FIX fixture_plain_hardcut.glb radius 0.06 (7 hops): PASS; 4322 vertices; jump median 0.0973 -> 0.0281; disagreement p99 0.9151 -> 0.9151; crease share 0.4856 -> 0.3927
+FLUIDITY FIX fixture_plain_hardcut.glb radius 0.09 (10 hops): FAIL; 4926 vertices; jump median 0.0973 -> 0.0259; disagreement p99 0.9151 -> 0.9151; crease share 0.4856 -> 0.3857; worse: shoulder_l: thickness_p5 0.6332 -> 0.5884
+FLUIDITY FIX fixture_plain_hardcut.glb: PASS (radius 0.06 written)
+numpy exit 0

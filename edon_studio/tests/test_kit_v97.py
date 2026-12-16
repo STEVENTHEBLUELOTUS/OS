@@ -143,9 +143,34 @@ def test_pack_is_byte_identical_twice(tmp_path):
 
 @pytest.mark.parametrize("tool", ["edon_textures.py", "acceptance/white_tris.py", "acceptance/finger_donor.py",
                                   "acceptance/fluidity_audit.py", "acceptance/fluidity_fix.py",
-                                  "acceptance/garment_studio.py", "edon_kit.py"])
+                                  "acceptance/garment_studio.py", "edon_kit.py",
+                                  # V9.8 kit: the rebuild path (rig_batch printed a traceback, not its usage)
+                                  "edon_fit_rig.py", "acceptance/rig_batch.py", "acceptance/pocket_lock.py",
+                                  "acceptance/screen_multipart.py", "acceptance/glb_strip_static.py",
+                                  "acceptance/shoulder_fixture_report.py"])
 def test_each_kit_tool_starts_alone_with_isolated_python(tool, tmp_path):
     """python3 -I does not put the script's folder on sys.path (3.11+): a tool must find its own modules. The V9.7
     kit check found edon_textures.py stopping on "No module named 'edon_gltf_fix'" when run this way."""
     r = run([ROOT / tool], tmp_path)
     assert r.returncode in (0, 2) and "Traceback" not in r.stderr, r.stderr[-400:]
+
+
+def test_a_blender_script_rides_along_without_failing_doctor_or_check(tmp_path):
+    """V9.8 kit: acceptance/blender_heat_weights.py runs inside Blender (bpy). Added as a plain file it made bpy,
+    bmesh and mathutils outside packages of the kit, so doctor reported them missing on every machine without
+    Blender's Python, and doctor imported the script (its code runs on import)."""
+    bh = ROOT / "acceptance" / "blender_heat_weights.py"
+    assert kit.is_blender_script(bh) and not kit.is_blender_script(WT)
+    z = tmp_path / "kit.zip"
+    man = kit.pack(z, [WT], add=[bh])
+    assert man["blender_scripts"] == ["edon_studio/acceptance/blender_heat_weights.py"]
+    assert not set(man["external"]) & kit.BLENDER_MODULES
+    assert "edon_studio/acceptance/blender_heat_weights.py" in {f["path"] for f in man["files"]}
+    rep = kit.check(z)
+    assert rep["ok"] and not rep["missing"], rep
+    dest = tmp_path / "x"
+    dest.mkdir()
+    kit.safe_extract(z, dest)
+    r = run([dest / "edon_studio/edon_kit.py", "doctor"], tmp_path)
+    assert r.returncode == 0 and "DOCTOR OK" in r.stdout, r.stdout + r.stderr
+    assert "Blender script, not imported here" in r.stdout

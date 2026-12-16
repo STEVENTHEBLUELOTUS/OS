@@ -1,0 +1,25 @@
+tests/test_shoulders_v98.py (21 tests) run against HEAD b6682c6 (the code before V9.8, git worktree):
+E         glTF import finished in 0.04s
+E       assert ('HEAT bones re-aimed 26 ' in 'Blender 4.0.2\nData are loaded, start creating Blender stuff\nglTF import finished in 0.04s\nHEAT try voxel 0.0108 ke...ote /tmp/pytest-of-root/pytest-43/test_blender_heat_reaims_bones0/new.npz vertices 9204 unweighted 0\n\nBlender quit\n')
+E        +  where 'Blender 4.0.2\nData are loaded, start creating Blender stuff\nglTF import finished in 0.04s\nHEAT try voxel 0.0108 ke...ote /tmp/pytest-of-root/pytest-43/test_blender_heat_reaims_bones0/new.npz vertices 9204 unweighted 0\n\nBlender quit\n' = CompletedProcess(args=['/usr/bin/blender', '-b', '--factory-startup', '--python', '/tmp/claude-0/s/416001900130/scratc...est-of-root/pytest-43/test_blender_heat_reaims_bones0/new.npz vertices 9204 unweighted 0\n\nBlender quit\n', stderr='').stdout
+FAILED tests/test_shoulders_v98.py::test_cli_builds_smooth_top4_with_the_far_fade_by_default
+FAILED tests/test_shoulders_v98.py::test_python_build_keeps_its_v93_defaults
+FAILED tests/test_shoulders_v98.py::test_batch_keeps_smooth_unless_another_passes_two_more_screen_clips
+FAILED tests/test_shoulders_v98.py::test_batch_reuses_only_v98_heat_files - A...
+FAILED tests/test_shoulders_v98.py::test_batch_gives_its_tools_absolute_paths
+FAILED tests/test_shoulders_v98.py::test_batch_khronos_step_survives_a_machine_without_node
+FAILED tests/test_shoulders_v98.py::test_build_warns_about_old_heat_files_and_root_weight
+FAILED tests/test_shoulders_v98.py::test_top4_smooth_invariants - AttributeEr...
+FAILED tests/test_shoulders_v98.py::test_far_fade_zero_is_the_old_hard_cut_and_fade_keeps_own_bones
+FAILED tests/test_shoulders_v98.py::test_surface_graph_counts_each_edge_once_and_welded_graph_twice
+FAILED tests/test_shoulders_v98.py::test_audit_flags_a_one_sided_shoulder - A...
+FAILED tests/test_shoulders_v98.py::test_blender_heat_reaims_bones_and_keeps_the_root_out
+ERROR tests/test_shoulders_v98.py::test_sofias_v93_build_folds_the_back_and_upper_arms
+ERROR tests/test_shoulders_v98.py::test_v98_build_folds_nothing_there - TypeE...
+ERROR tests/test_shoulders_v98.py::test_regions_split_left_right_and_back - A...
+ERROR tests/test_shoulders_v98.py::test_compare_ranks_region_rows - TypeError...
+ERROR tests/test_shoulders_v98.py::test_repair_of_sofias_v93_build_passes_and_unfolds_the_back
+ERROR tests/test_shoulders_v98.py::test_repair_keeps_hand_and_finger_weights_byte_for_byte
+ERROR tests/test_shoulders_v98.py::test_repair_gate_counts_garment_poke_through
+12 failed, 2 passed, 7 errors in 12.05s
+The 2 that pass check only the fixture itself (closed, symmetric; five-bone heat overlap).

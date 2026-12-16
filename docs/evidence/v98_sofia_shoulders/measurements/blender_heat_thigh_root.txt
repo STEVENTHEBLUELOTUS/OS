@@ -1,0 +1,11 @@
+heat.npz back 558 thigh max 0.9585557579994202 verts with thigh>0.5 379
+heat.npz upper body y>1.1 4716 thigh max 0.9751788377761841 verts with thigh>0.5 1125
+heat.npz root>0.01: 2124 root max 0.8429540395736694 row sums 0.8758755922317505 0.9996552467346191 names 33
+heat_reaim.npz back 558 thigh max 0.27879852056503296 verts with thigh>0.5 0
+heat_reaim.npz upper body y>1.1 4716 thigh max 0.5543990135192871 verts with thigh>0.5 10
+heat_reaim.npz root>0.01: 1696 root max 0.8269156217575073 row sums 0.8662839531898499 0.9999985098838806 names 33
+heat_v98.npz back 558 thigh max 0.2818223237991333 verts with thigh>0.5 0
+heat_v98.npz upper body y>1.1 4716 thigh max 0.5579258799552917 verts with thigh>0.5 12
+heat_v98.npz root>0.01: 0 root max 0.0 row sums 0.866284191608429 0.9999985098838806 names 33
+heat.npz upper back 484 thigh max 0.959 >0.5: 297
+heat_v98.npz upper back 484 thigh max 0.08 >0.5: 0

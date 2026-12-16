@@ -1,0 +1,8 @@
+Blender 4.0.2
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.10s
+HEAT try voxel 0.0108 keep_largest True -> empty groups 0, proxy vertices 30340
+HEAT groups 33 empty 0 used voxel 0.0108 keep_largest True
+HEAT wrote /tmp/claude-0/s/416001900130/scratchpad/v98/blender/heat.npz vertices 9204 unweighted 0
+
+Blender quit

@@ -1,0 +1,7 @@
+python 3.13.18 (/usr/local/bin/python3) on Linux x86_64
+  PIL 13.0.0
+  numpy 2.5.3
+  scipy 1.18.1
+  edon_studio/acceptance/blender_heat_weights.py: Blender script, not imported here (blender -b --factory-startup --python edon_studio/acceptance/blender_heat_weights.py -- ...)
+  23 of 23 kit modules import
+DOCTOR OK: kit 9.8, 25 files

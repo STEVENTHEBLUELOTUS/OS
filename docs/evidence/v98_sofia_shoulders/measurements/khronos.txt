@@ -1,0 +1,4 @@
+r_numpy/fixture_smooth_fade.glb: fixture_smooth_fade.glb errors 0 warnings 0
+r_blender_v98/fixture_smooth_fade.glb: fixture_smooth_fade.glb errors 0 warnings 0
+probe/v98fix_numpy.glb: v98fix_numpy.glb errors 0 warnings 0
+r_numpy/fixture_plain_hardcut.glb: fixture_plain_hardcut.glb errors 0 warnings 0

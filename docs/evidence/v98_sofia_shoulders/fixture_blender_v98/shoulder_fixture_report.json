@@ -1,0 +1,3943 @@
+{
+ "tool": "shoulder_fixture_report",
+ "synthetic": true,
+ "fixture": "tests/shoulder_synth.py",
+ "fixture_settings": {
+  "grid_m": 0.02,
+  "drop": 45.0,
+  "scale": 1.08,
+  "arm_scale": 1.1
+ },
+ "variants": {
+  "plain_hardcut": {
+   "skin": {
+    "inferred_top4": "plain-like",
+    "weight_step_max": 0.615,
+    "share_ge_0.15": 0.0409,
+    "rank_drops_ge_0.05": 1062
+   },
+   "deform": {
+    "inverted_triangles_max": 73,
+    "crease_max_deg": 175.7,
+    "disagreement_p99_max": 0.9151,
+    "strain_p99_max": 0.3704
+   },
+   "regions": {
+    "worst": {
+     "shoulder_l": {
+      "vertices": 384,
+      "edges": 1087,
+      "weight_step_p99": 0.2102,
+      "weight_step_max": 0.255,
+      "share_step_ge_0.15": 0.0561,
+      "rank_drops": 133,
+      "rank_drops_ge_0.05": 38,
+      "median_jump_ratio": 0.612,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0591,
+      "mirror_weight_diff_max": 0.1431,
+      "thickness_p5": 0.6686,
+      "thickness_p5_clip": "Wave",
+      "thickness_mean_min": 0.8902,
+      "thickness_mean_min_clip": "ArmsForward",
+      "area_p5": 0.3344,
+      "area_p5_clip": "Wave",
+      "collapsed": 0,
+      "collapsed_clip": "TPose",
+      "inverted": 7,
+      "inverted_clip": "ArmsForward",
+      "crease_max_deg": 171.25,
+      "crease_max_deg_clip": "ArmsForward",
+      "disagreement_p99": 1.0419,
+      "disagreement_p99_clip": "Wave",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "upperarm_l": {
+      "vertices": 282,
+      "edges": 766,
+      "weight_step_p99": 0.1603,
+      "weight_step_max": 0.1794,
+      "share_step_ge_0.15": 0.0131,
+      "rank_drops": 30,
+      "rank_drops_ge_0.05": 30,
+      "median_jump_ratio": 6.563,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0404,
+      "mirror_weight_diff_max": 0.1364,
+      "thickness_p5": 0.9535,
+      "thickness_p5_clip": "SpineTwist",
+      "thickness_mean_min": 0.9999,
+      "thickness_mean_min_clip": "SpineTwist",
+      "area_p5": 0.9695,
+      "area_p5_clip": "SpineBend",
+      "collapsed": 1,
+      "collapsed_clip": "SpineTwist",
+      "inverted": 0,
+      "inverted_clip": "TPose",
+      "crease_max_deg": 63.31,
+      "crease_max_deg_clip": "Wave",
+      "disagreement_p99": 1.0595,
+      "disagreement_p99_clip": "Wave",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "elbow_l": {
+      "vertices": 131,
+      "edges": 342,
+      "weight_step_p99": 0.5001,
+      "weight_step_max": 0.6086,
+      "share_step_ge_0.15": 0.4503,
+      "rank_drops": 0,
+      "rank_drops_ge_0.05": 0,
+      "median_jump_ratio": null,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0787,
+      "mirror_weight_diff_max": 0.0805,
+      "thickness_p5": 0.4342,
+      "thickness_p5_clip": "ElbowBend",
+      "thickness_mean_min": 0.8092,
+      "thickness_mean_min_clip": "ElbowBend",
+      "area_p5": 0.1506,
+      "area_p5_clip": "ElbowBend",
+      "collapsed": 9,
+      "collapsed_clip": "ElbowBend",
+      "inverted": 39,
+      "inverted_clip": "ElbowBend",
+      "crease_max_deg": 175.7,
+      "crease_max_deg_clip": "ElbowBend",
+      "disagreement_p99": 2.1224,
+      "disagreement_p99_clip": "ElbowBend",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "forearm_l": {
+      "vertices": 281,
+      "edges": 801,
+      "weight_step_p99": 0.1614,
+      "weight_step_max": 0.2407,
+      "share_step_ge_0.15": 0.0175,
+      "rank_drops": 0,
+      "rank_drops_ge_0.05": 0,
+      "median_jump_ratio": null,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0489,
+      "mirror_weight_diff_max": 0.1067,
+      "thickness_p5": 0.7396,
+      "thickness_p5_clip": "ForearmTwist",
+      "thickness_mean_min": 0.9546,
+      "thickness_mean_min_clip": "ForearmTwist",
+      "area_p5": 0.81,
+      "area_p5_clip": "ForearmTwist",
+      "collapsed": 0,
+      "collapsed_clip": "TPose",
+      "inverted": 0,
+      "inverted_clip": "TPose",
+      "crease_max_deg": 42.01,
+      "crease_max_deg_clip": "ForearmTwist",
+      "disagreement_p99": 0.6993,
+      "disagreement_p99_clip": "ForearmTwist",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "shoulder_r": {
+      "vertices": 384,
+      "edges": 1087,
+      "weight_step_p99": 0.2184,
+      "weight_step_max": 0.2886,
+      "share_step_ge_0.15": 0.0552,
+      "rank_drops": 126,
+      "rank_drops_ge_0.05": 36,
+      "median_jump_ratio": 0.72,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0591,
+      "mirror_weight_diff_max": 0.1431,
+      "thickness_p5": 0.6929,
+      "thickness_p5_clip": "ArmsForward",
+      "thickness_mean_min": 0.8885,
+      "thickness_mean_min_clip": "ArmsForward",
+      "area_p5": 0.3703,
+      "area_p5_clip": "ArmsRaise",
+      "collapsed": 1,
+      "collapsed_clip": "ArmsForward",
+      "inverted": 1,
+      "inverted_clip": "ArmsRaise",
+      "crease_max_deg": 156.87,
+      "crease_max_deg_clip": "ArmsRaise",
+      "disagreement_p99": 1.0479,
+      "disagreement_p99_clip": "ArmsRaise",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "upperarm_r": {
+      "vertices": 282,
+      "edges": 768,
+      "weight_step_p99": 0.1498,
+      "weight_step_max": 0.1787,
+      "share_step_ge_0.15": 0.0104,
+      "rank_drops": 30,
+      "rank_drops_ge_0.05": 30,
+      "median_jump_ratio": 7.188,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0404,
+      "mirror_weight_diff_max": 0.1364,
+      "thickness_p5": 0.9743,
+      "thickness_p5_clip": "SpineTwist",
+      "thickness_mean_min": 1.0,
+      "thickness_mean_min_clip": "ArmsRaise",
+      "area_p5": 0.9714,
+      "area_p5_clip": "SpineBend",
+      "collapsed": 0,
+      "collapsed_clip": "TPose",
+      "inverted": 1,
+      "inverted_clip": "ArmsForward",
+      "crease_max_deg": 127.8,
+      "crease_max_deg_clip": "ArmsForward",
+      "disagreement_p99": 1.0479,
+      "disagreement_p99_clip": "ArmsRaise",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "elbow_r": {
+      "vertices": 124,
+      "edges": 321,
+      "weight_step_p99": 0.5198,
+      "weight_step_max": 0.615,
+      "share_step_ge_0.15": 0.5857,
+      "rank_drops": 0,
+      "rank_drops_ge_0.05": 0,
+      "median_jump_ratio": null,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0789,
+      "mirror_weight_diff_max": 0.0805,
+      "thickness_p5": 0.4052,
+      "thickness_p5_clip": "ElbowBend",
+      "thickness_mean_min": 0.7939,
+      "thickness_mean_min_clip": "ElbowBend",
+      "area_p5": 0.1556,
+      "area_p5_clip": "ElbowBend",
+      "collapsed": 2,
+      "collapsed_clip": "ElbowBend",
+      "inverted": 34,
+      "inverted_clip": "ElbowBend",
+      "crease_max_deg": 156.27,
+      "crease_max_deg_clip": "ElbowBend",
+      "disagreement_p99": 2.1037,
+      "disagreement_p99_clip": "ElbowBend",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "forearm_r": {
+      "vertices": 288,
+      "edges": 826,
+      "weight_step_p99": 0.1601,
+      "weight_step_max": 0.2425,
+      "share_step_ge_0.15": 0.0169,
+      "rank_drops": 0,
+      "rank_drops_ge_0.05": 0,
+      "median_jump_ratio": null,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0487,
+      "mirror_weight_diff_max": 0.1067,
+      "thickness_p5": 0.7418,
+      "thickness_p5_clip": "ForearmTwist",
+      "thickness_mean_min": 0.9558,
+      "thickness_mean_min_clip": "ForearmTwist",
+      "area_p5": 0.7887,
+      "area_p5_clip": "ForearmTwist",
+      "collapsed": 0,
+      "collapsed_clip": "TPose",
+      "inverted": 0,
+      "inverted_clip": "TPose",
+      "crease_max_deg": 43.45,
+      "crease_max_deg_clip": "ForearmTwist",
+      "disagreement_p99": 0.6991,
+      "disagreement_p99_clip": "ForearmTwist",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "back": {
+      "vertices": 601,
+      "edges": 1696,
+      "weight_step_p99": 0.1548,
+      "weight_step_max": 0.1762,
+      "share_step_ge_0.15": 0.0147,
+      "rank_drops": 514,
+      "rank_drops_ge_0.05": 273,
+      "median_jump_ratio": 2.652,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0665,
+      "mirror_weight_diff_max": 0.1325,
+      "thickness_p5": 0.9827,
+      "thickness_p5_clip": "SpineTwist",
+      "thickness_mean_min": 0.9865,
+      "thickness_mean_min_clip": "SpineTwist",
+      "area_p5": 0.7144,
+      "area_p5_clip": "SpineTwist",
+      "collapsed": 3,
+      "collapsed_clip": "SpineTwist",
+      "inverted": 0,
+      "inverted_clip": "TPose",
+      "crease_max_deg": 62.33,
+      "crease_max_deg_clip": "SpineTwist",
+      "disagreement_p99": 0.7263,
+      "disagreement_p99_clip": "SpineTwist",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     }
+    },
+    "left_right": {
+     "shoulder": {
+      "thickness_p5": [
+       0.6686,
+       0.6929
+      ],
+      "thickness_mean_min": [
+       0.8902,
+       0.8885
+      ],
+      "area_p5": [
+       0.3344,
+       0.3703
+      ],
+      "inverted": [
+       7,
+       1
+      ],
+      "collapsed": [
+       0,
+       1
+      ],
+      "crease_max_deg": [
+       171.25,
+       156.87
+      ],
+      "disagreement_p99": [
+       1.0419,
+       1.0479
+      ],
+      "weight_step_max": [
+       0.255,
+       0.2886
+      ],
+      "rank_drops_ge_0.05": [
+       38,
+       36
+      ],
+      "mirror_weight_diff_p95": 0.0591
+     },
+     "upperarm": {
+      "thickness_p5": [
+       0.9535,
+       0.9743
+      ],
+      "thickness_mean_min": [
+       0.9999,
+       1.0
+      ],
+      "area_p5": [
+       0.9695,
+       0.9714
+      ],
+      "inverted": [
+       0,
+       1
+      ],
+      "collapsed": [
+       1,
+       0
+      ],
+      "crease_max_deg": [
+       63.31,
+       127.8
+      ],
+      "disagreement_p99": [
+       1.0595,
+       1.0479
+      ],
+      "weight_step_max": [
+       0.1794,
+       0.1787
+      ],
+      "rank_drops_ge_0.05": [
+       30,
+       30
+      ],
+      "mirror_weight_diff_p95": 0.0404
+     },
+     "elbow": {
+      "thickness_p5": [
+       0.4342,
+       0.4052
+      ],
+      "thickness_mean_min": [
+       0.8092,
+       0.7939
+      ],
+      "area_p5": [
+       0.1506,
+       0.1556
+      ],
+      "inverted": [
+       39,
+       34
+      ],
+      "collapsed": [
+       9,
+       2
+      ],
+      "crease_max_deg": [
+       175.7,
+       156.27
+      ],
+      "disagreement_p99": [
+       2.1224,
+       2.1037
+      ],
+      "weight_step_max": [
+       0.6086,
+       0.615
+      ],
+      "rank_drops_ge_0.05": [
+       0,
+       0
+      ],
+      "mirror_weight_diff_p95": 0.0787
+     },
+     "forearm": {
+      "thickness_p5": [
+       0.7396,
+       0.7418
+      ],
+      "thickness_mean_min": [
+       0.9546,
+       0.9558
+      ],
+      "area_p5": [
+       0.81,
+       0.7887
+      ],
+      "inverted": [
+       0,
+       0
+      ],
+      "collapsed": [
+       0,
+       0
+      ],
+      "crease_max_deg": [
+       42.01,
+       43.45
+      ],
+      "disagreement_p99": [
+       0.6993,
+       0.6991
+      ],
+      "weight_step_max": [
+       0.2407,
+       0.2425
+      ],
+      "rank_drops_ge_0.05": [
+       0,
+       0
+      ],
+      "mirror_weight_diff_p95": 0.0489
+     }
+    }
+   },
+   "flags": [
+    "curves: a clip has only 1.0 keys per second",
+    "curves: 1 clips end more than 2 degrees from their first pose (a pop if they loop): Wave",
+    "skin: top-4 looks plain (median jump ratio 2.232, median jump 0.0496): a bone switches off in one step between neighbouring vertices",
+    "skin: 4.1% of edges carry a weight step of 0.15 or more",
+    "deform: up to 73 triangles fold over in 6 clips",
+    "deform: up to 471 edges stretch over 25% in a clip",
+    "region shoulder_l: 7 triangles fold over (ArmsForward)",
+    "region shoulder_l: a crease opens 171 degrees (ArmsForward)",
+    "region shoulder_l: 38 top-4 drops of 0.05 or more (hard weight edges)",
+    "region upperarm_l: 1 triangles collapse below 10% of their area (SpineTwist)",
+    "region upperarm_l: 30 top-4 drops of 0.05 or more (hard weight edges)",
+    "region elbow_l: 39 triangles fold over (ElbowBend)",
+    "region elbow_l: 9 triangles collapse below 10% of their area (ElbowBend)",
+    "region elbow_l: pinches to 0.43 of its rest thickness (5th percentile) (ElbowBend)",
+    "region elbow_l: loses volume, mean thickness 0.81 of rest (ElbowBend)",
+    "region elbow_l: a crease opens 176 degrees (ElbowBend)",
+    "region shoulder_r: 1 triangles fold over (ArmsRaise)",
+    "region shoulder_r: 1 triangles collapse below 10% of their area (ArmsForward)",
+    "region shoulder_r: a crease opens 157 degrees (ArmsRaise)",
+    "region shoulder_r: 36 top-4 drops of 0.05 or more (hard weight edges)",
+    "region upperarm_r: 1 triangles fold over (ArmsForward)",
+    "region upperarm_r: a crease opens 128 degrees (ArmsForward)",
+    "region upperarm_r: 30 top-4 drops of 0.05 or more (hard weight edges)",
+    "region elbow_r: 34 triangles fold over (ElbowBend)",
+    "region elbow_r: 2 triangles collapse below 10% of their area (ElbowBend)",
+    "region elbow_r: pinches to 0.41 of its rest thickness (5th percentile) (ElbowBend)",
+    "region elbow_r: loses volume, mean thickness 0.79 of rest (ElbowBend)",
+    "region elbow_r: a crease opens 156 degrees (ElbowBend)",
+    "region back: 3 triangles collapse below 10% of their area (SpineTwist)",
+    "region back: 273 top-4 drops of 0.05 or more (hard weight edges)",
+    "left/right shoulder: folds 7 on the left (ArmsForward) against 1 on the right (ArmsRaise); a one-sided clip folds one side by design"
+   ],
+   "pose_mirror_gap": {
+    "shoulder_l": {
+     "max": 0.00637,
+     "p99": 0.00377
+    },
+    "upperarm_l": {
+     "max": 0.01063,
+     "p99": 0.00279
+    },
+    "elbow_l": {
+     "max": 0.00489,
+     "p99": 0.00482
+    },
+    "forearm_l": {
+     "max": 0.00452,
+     "p99": 0.00332
+    },
+    "shoulder_r": {
+     "max": 0.00637,
+     "p99": 0.00377
+    },
+    "upperarm_r": {
+     "max": 0.01063,
+     "p99": 0.00279
+    },
+    "elbow_r": {
+     "max": 0.00489,
+     "p99": 0.00483
+    },
+    "forearm_r": {
+     "max": 0.00452,
+     "p99": 0.00332
+    },
+    "back": {
+     "max": 0.00499,
+     "p99": 0.00422
+    }
+   },
+   "posed_vs_dense": {
+    "shoulder_l": {
+     "rms": 0.000216,
+     "p99": 0.000831,
+     "max": 0.006096
+    },
+    "upperarm_l": {
+     "rms": 0.000689,
+     "p99": 0.0041,
+     "max": 0.009024
+    },
+    "elbow_l": {
+     "rms": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    },
+    "forearm_l": {
+     "rms": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    },
+    "shoulder_r": {
+     "rms": 0.000201,
+     "p99": 0.00079,
+     "max": 0.005789
+    },
+    "upperarm_r": {
+     "rms": 0.000599,
+     "p99": 0.003386,
+     "max": 0.008571
+    },
+    "elbow_r": {
+     "rms": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    },
+    "forearm_r": {
+     "rms": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    },
+    "back": {
+     "rms": 0.000291,
+     "p99": 0.001442,
+     "max": 0.003621
+    },
+    "all": {
+     "rms": 0.000243,
+     "p99": 0.000966,
+     "max": 0.009024
+    }
+   },
+   "label": "V9.3 Sofia: plain top-4, hard far cut",
+   "top4": "plain",
+   "far_fade": 0.0,
+   "build_report": {
+    "top4_mode": null,
+    "far_fade": 0.0,
+    "heat_far_influence_vertices": 0,
+    "arm_weight_removed": null,
+    "heat_smooth": null
+   }
+  },
+  "continuous_hardcut": {
+   "skin": {
+    "inferred_top4": "continuous-like",
+    "weight_step_max": 0.615,
+    "share_ge_0.15": 0.038,
+    "rank_drops_ge_0.05": 53
+   },
+   "deform": {
+    "inverted_triangles_max": 73,
+    "crease_max_deg": 175.7,
+    "disagreement_p99_max": 0.9151,
+    "strain_p99_max": 0.3704
+   },
+   "regions": {
+    "worst": {
+     "shoulder_l": {
+      "vertices": 384,
+      "edges": 1087,
+      "weight_step_p99": 0.2106,
+      "weight_step_max": 0.2529,
+      "share_step_ge_0.15": 0.0543,
+      "rank_drops": 117,
+      "rank_drops_ge_0.05": 8,
+      "median_jump_ratio": 0.233,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0673,
+      "mirror_weight_diff_max": 0.1025,
+      "thickness_p5": 0.6686,
+      "thickness_p5_clip": "Wave",
+      "thickness_mean_min": 0.8947,
+      "thickness_mean_min_clip": "ArmsForward",
+      "area_p5": 0.3342,
+      "area_p5_clip": "Wave",
+      "collapsed": 0,
+      "collapsed_clip": "TPose",
+      "inverted": 7,
+      "inverted_clip": "ArmsForward",
+      "crease_max_deg": 175.33,
+      "crease_max_deg_clip": "ArmsForward",
+      "disagreement_p99": 1.0565,
+      "disagreement_p99_clip": "Wave",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "upperarm_l": {
+      "vertices": 282,
+      "edges": 766,
+      "weight_step_p99": 0.1095,
+      "weight_step_max": 0.1557,
+      "share_step_ge_0.15": 0.0013,
+      "rank_drops": 30,
+      "rank_drops_ge_0.05": 5,
+      "median_jump_ratio": 0.853,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0417,
+      "mirror_weight_diff_max": 0.1033,
+      "thickness_p5": 0.9483,
+      "thickness_p5_clip": "SpineTwist",
+      "thickness_mean_min": 0.9999,
+      "thickness_mean_min_clip": "SpineTwist",
+      "area_p5": 0.9638,
+      "area_p5_clip": "SpineBend",
+      "collapsed": 0,
+      "collapsed_clip": "TPose",
+      "inverted": 0,
+      "inverted_clip": "TPose",
+      "crease_max_deg": 30.15,
+      "crease_max_deg_clip": "Wave",
+      "disagreement_p99": 0.3917,
+      "disagreement_p99_clip": "Shrug",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "elbow_l": {
+      "vertices": 131,
+      "edges": 342,
+      "weight_step_p99": 0.5001,
+      "weight_step_max": 0.6086,
+      "share_step_ge_0.15": 0.4503,
+      "rank_drops": 0,
+      "rank_drops_ge_0.05": 0,
+      "median_jump_ratio": null,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0787,
+      "mirror_weight_diff_max": 0.0805,
+      "thickness_p5": 0.4342,
+      "thickness_p5_clip": "ElbowBend",
+      "thickness_mean_min": 0.8092,
+      "thickness_mean_min_clip": "ElbowBend",
+      "area_p5": 0.1506,
+      "area_p5_clip": "ElbowBend",
+      "collapsed": 9,
+      "collapsed_clip": "ElbowBend",
+      "inverted": 39,
+      "inverted_clip": "ElbowBend",
+      "crease_max_deg": 175.7,
+      "crease_max_deg_clip": "ElbowBend",
+      "disagreement_p99": 2.1224,
+      "disagreement_p99_clip": "ElbowBend",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "forearm_l": {
+      "vertices": 281,
+      "edges": 801,
+      "weight_step_p99": 0.1614,
+      "weight_step_max": 0.2407,
+      "share_step_ge_0.15": 0.0175,
+      "rank_drops": 0,
+      "rank_drops_ge_0.05": 0,
+      "median_jump_ratio": null,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0489,
+      "mirror_weight_diff_max": 0.1067,
+      "thickness_p5": 0.7396,
+      "thickness_p5_clip": "ForearmTwist",
+      "thickness_mean_min": 0.9546,
+      "thickness_mean_min_clip": "ForearmTwist",
+      "area_p5": 0.81,
+      "area_p5_clip": "ForearmTwist",
+      "collapsed": 0,
+      "collapsed_clip": "TPose",
+      "inverted": 0,
+      "inverted_clip": "TPose",
+      "crease_max_deg": 42.01,
+      "crease_max_deg_clip": "ForearmTwist",
+      "disagreement_p99": 0.6993,
+      "disagreement_p99_clip": "ForearmTwist",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "shoulder_r": {
+      "vertices": 384,
+      "edges": 1087,
+      "weight_step_p99": 0.2184,
+      "weight_step_max": 0.2886,
+      "share_step_ge_0.15": 0.0506,
+      "rank_drops": 108,
+      "rank_drops_ge_0.05": 7,
+      "median_jump_ratio": 0.248,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0673,
+      "mirror_weight_diff_max": 0.1025,
+      "thickness_p5": 0.6929,
+      "thickness_p5_clip": "ArmsForward",
+      "thickness_mean_min": 0.8931,
+      "thickness_mean_min_clip": "ArmsForward",
+      "area_p5": 0.3702,
+      "area_p5_clip": "ArmsRaise",
+      "collapsed": 1,
+      "collapsed_clip": "ArmsForward",
+      "inverted": 1,
+      "inverted_clip": "ArmsRaise",
+      "crease_max_deg": 156.77,
+      "crease_max_deg_clip": "ArmsRaise",
+      "disagreement_p99": 1.086,
+      "disagreement_p99_clip": "ArmsRaise",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "upperarm_r": {
+      "vertices": 282,
+      "edges": 768,
+      "weight_step_p99": 0.1031,
+      "weight_step_max": 0.1352,
+      "share_step_ge_0.15": 0.0,
+      "rank_drops": 30,
+      "rank_drops_ge_0.05": 6,
+      "median_jump_ratio": 0.826,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0417,
+      "mirror_weight_diff_max": 0.1033,
+      "thickness_p5": 0.9732,
+      "thickness_p5_clip": "SpineTwist",
+      "thickness_mean_min": 1.0,
+      "thickness_mean_min_clip": "ArmsRaise",
+      "area_p5": 0.9748,
+      "area_p5_clip": "SpineBend",
+      "collapsed": 0,
+      "collapsed_clip": "TPose",
+      "inverted": 0,
+      "inverted_clip": "TPose",
+      "crease_max_deg": 35.72,
+      "crease_max_deg_clip": "ArmsRaise",
+      "disagreement_p99": 0.3583,
+      "disagreement_p99_clip": "SpineTwist",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "elbow_r": {
+      "vertices": 124,
+      "edges": 321,
+      "weight_step_p99": 0.5198,
+      "weight_step_max": 0.615,
+      "share_step_ge_0.15": 0.5857,
+      "rank_drops": 0,
+      "rank_drops_ge_0.05": 0,
+      "median_jump_ratio": null,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0789,
+      "mirror_weight_diff_max": 0.0805,
+      "thickness_p5": 0.4052,
+      "thickness_p5_clip": "ElbowBend",
+      "thickness_mean_min": 0.7939,
+      "thickness_mean_min_clip": "ElbowBend",
+      "area_p5": 0.1556,
+      "area_p5_clip": "ElbowBend",
+      "collapsed": 2,
+      "collapsed_clip": "ElbowBend",
+      "inverted": 34,
+      "inverted_clip": "ElbowBend",
+      "crease_max_deg": 156.27,
+      "crease_max_deg_clip": "ElbowBend",
+      "disagreement_p99": 2.1037,
+      "disagreement_p99_clip": "ElbowBend",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "forearm_r": {
+      "vertices": 288,
+      "edges": 826,
+      "weight_step_p99": 0.1601,
+      "weight_step_max": 0.2425,
+      "share_step_ge_0.15": 0.0169,
+      "rank_drops": 0,
+      "rank_drops_ge_0.05": 0,
+      "median_jump_ratio": null,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0487,
+      "mirror_weight_diff_max": 0.1067,
+      "thickness_p5": 0.7418,
+      "thickness_p5_clip": "ForearmTwist",
+      "thickness_mean_min": 0.9558,
+      "thickness_mean_min_clip": "ForearmTwist",
+      "area_p5": 0.7887,
+      "area_p5_clip": "ForearmTwist",
+      "collapsed": 0,
+      "collapsed_clip": "TPose",
+      "inverted": 0,
+      "inverted_clip": "TPose",
+      "crease_max_deg": 43.45,
+      "crease_max_deg_clip": "ForearmTwist",
+      "disagreement_p99": 0.6991,
+      "disagreement_p99_clip": "ForearmTwist",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "back": {
+      "vertices": 601,
+      "edges": 1696,
+      "weight_step_p99": 0.1326,
+      "weight_step_max": 0.1506,
+      "share_step_ge_0.15": 0.0006,
+      "rank_drops": 498,
+      "rank_drops_ge_0.05": 0,
+      "median_jump_ratio": 0.44,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0653,
+      "mirror_weight_diff_max": 0.094,
+      "thickness_p5": 0.9833,
+      "thickness_p5_clip": "SpineTwist",
+      "thickness_mean_min": 0.9879,
+      "thickness_mean_min_clip": "SpineTwist",
+      "area_p5": 0.7007,
+      "area_p5_clip": "SpineTwist",
+      "collapsed": 0,
+      "collapsed_clip": "TPose",
+      "inverted": 0,
+      "inverted_clip": "TPose",
+      "crease_max_deg": 12.63,
+      "crease_max_deg_clip": "Shrug",
+      "disagreement_p99": 0.4814,
+      "disagreement_p99_clip": "SpineTwist",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     }
+    },
+    "left_right": {
+     "shoulder": {
+      "thickness_p5": [
+       0.6686,
+       0.6929
+      ],
+      "thickness_mean_min": [
+       0.8947,
+       0.8931
+      ],
+      "area_p5": [
+       0.3342,
+       0.3702
+      ],
+      "inverted": [
+       7,
+       1
+      ],
+      "collapsed": [
+       0,
+       1
+      ],
+      "crease_max_deg": [
+       175.33,
+       156.77
+      ],
+      "disagreement_p99": [
+       1.0565,
+       1.086
+      ],
+      "weight_step_max": [
+       0.2529,
+       0.2886
+      ],
+      "rank_drops_ge_0.05": [
+       8,
+       7
+      ],
+      "mirror_weight_diff_p95": 0.0673
+     },
+     "upperarm": {
+      "thickness_p5": [
+       0.9483,
+       0.9732
+      ],
+      "thickness_mean_min": [
+       0.9999,
+       1.0
+      ],
+      "area_p5": [
+       0.9638,
+       0.9748
+      ],
+      "inverted": [
+       0,
+       0
+      ],
+      "collapsed": [
+       0,
+       0
+      ],
+      "crease_max_deg": [
+       30.15,
+       35.72
+      ],
+      "disagreement_p99": [
+       0.3917,
+       0.3583
+      ],
+      "weight_step_max": [
+       0.1557,
+       0.1352
+      ],
+      "rank_drops_ge_0.05": [
+       5,
+       6
+      ],
+      "mirror_weight_diff_p95": 0.0417
+     },
+     "elbow": {
+      "thickness_p5": [
+       0.4342,
+       0.4052
+      ],
+      "thickness_mean_min": [
+       0.8092,
+       0.7939
+      ],
+      "area_p5": [
+       0.1506,
+       0.1556
+      ],
+      "inverted": [
+       39,
+       34
+      ],
+      "collapsed": [
+       9,
+       2
+      ],
+      "crease_max_deg": [
+       175.7,
+       156.27
+      ],
+      "disagreement_p99": [
+       2.1224,
+       2.1037
+      ],
+      "weight_step_max": [
+       0.6086,
+       0.615
+      ],
+      "rank_drops_ge_0.05": [
+       0,
+       0
+      ],
+      "mirror_weight_diff_p95": 0.0787
+     },
+     "forearm": {
+      "thickness_p5": [
+       0.7396,
+       0.7418
+      ],
+      "thickness_mean_min": [
+       0.9546,
+       0.9558
+      ],
+      "area_p5": [
+       0.81,
+       0.7887
+      ],
+      "inverted": [
+       0,
+       0
+      ],
+      "collapsed": [
+       0,
+       0
+      ],
+      "crease_max_deg": [
+       42.01,
+       43.45
+      ],
+      "disagreement_p99": [
+       0.6993,
+       0.6991
+      ],
+      "weight_step_max": [
+       0.2407,
+       0.2425
+      ],
+      "rank_drops_ge_0.05": [
+       0,
+       0
+      ],
+      "mirror_weight_diff_p95": 0.0489
+     }
+    }
+   },
+   "flags": [
+    "curves: a clip has only 1.0 keys per second",
+    "curves: 1 clips end more than 2 degrees from their first pose (a pop if they loop): Wave",
+    "skin: 3.8% of edges carry a weight step of 0.15 or more",
+    "deform: up to 73 triangles fold over in 6 clips",
+    "deform: up to 464 edges stretch over 25% in a clip",
+    "region shoulder_l: 7 triangles fold over (ArmsForward)",
+    "region shoulder_l: a crease opens 175 degrees (ArmsForward)",
+    "region elbow_l: 39 triangles fold over (ElbowBend)",
+    "region elbow_l: 9 triangles collapse below 10% of their area (ElbowBend)",
+    "region elbow_l: pinches to 0.43 of its rest thickness (5th percentile) (ElbowBend)",
+    "region elbow_l: loses volume, mean thickness 0.81 of rest (ElbowBend)",
+    "region elbow_l: a crease opens 176 degrees (ElbowBend)",
+    "region shoulder_r: 1 triangles fold over (ArmsRaise)",
+    "region shoulder_r: 1 triangles collapse below 10% of their area (ArmsForward)",
+    "region shoulder_r: a crease opens 157 degrees (ArmsRaise)",
+    "region elbow_r: 34 triangles fold over (ElbowBend)",
+    "region elbow_r: 2 triangles collapse below 10% of their area (ElbowBend)",
+    "region elbow_r: pinches to 0.41 of its rest thickness (5th percentile) (ElbowBend)",
+    "region elbow_r: loses volume, mean thickness 0.79 of rest (ElbowBend)",
+    "region elbow_r: a crease opens 156 degrees (ElbowBend)",
+    "left/right shoulder: folds 7 on the left (ArmsForward) against 1 on the right (ArmsRaise); a one-sided clip folds one side by design"
+   ],
+   "pose_mirror_gap": {
+    "shoulder_l": {
+     "max": 0.00445,
+     "p99": 0.00419
+    },
+    "upperarm_l": {
+     "max": 0.00338,
+     "p99": 0.00269
+    },
+    "elbow_l": {
+     "max": 0.00489,
+     "p99": 0.00482
+    },
+    "forearm_l": {
+     "max": 0.00452,
+     "p99": 0.00332
+    },
+    "shoulder_r": {
+     "max": 0.00445,
+     "p99": 0.00419
+    },
+    "upperarm_r": {
+     "max": 0.00338,
+     "p99": 0.00269
+    },
+    "elbow_r": {
+     "max": 0.00489,
+     "p99": 0.00483
+    },
+    "forearm_r": {
+     "max": 0.00452,
+     "p99": 0.00332
+    },
+    "back": {
+     "max": 0.00311,
+     "p99": 0.00239
+    }
+   },
+   "posed_vs_dense": {
+    "shoulder_l": {
+     "rms": 0.000411,
+     "p99": 0.002164,
+     "max": 0.006096
+    },
+    "upperarm_l": {
+     "rms": 0.000782,
+     "p99": 0.004658,
+     "max": 0.009007
+    },
+    "elbow_l": {
+     "rms": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    },
+    "forearm_l": {
+     "rms": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    },
+    "shoulder_r": {
+     "rms": 0.000385,
+     "p99": 0.002033,
+     "max": 0.005789
+    },
+    "upperarm_r": {
+     "rms": 0.000683,
+     "p99": 0.00379,
+     "max": 0.008571
+    },
+    "elbow_r": {
+     "rms": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    },
+    "forearm_r": {
+     "rms": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    },
+    "back": {
+     "rms": 0.000322,
+     "p99": 0.001571,
+     "max": 0.003621
+    },
+    "all": {
+     "rms": 0.000292,
+     "p99": 0.001284,
+     "max": 0.009007
+    }
+   },
+   "label": "V9.3 elders: continuous top-4, hard far cut",
+   "top4": "continuous",
+   "far_fade": 0.0,
+   "build_report": {
+    "top4_mode": null,
+    "far_fade": 0.0,
+    "heat_far_influence_vertices": 0,
+    "arm_weight_removed": null,
+    "heat_smooth": null
+   }
+  },
+  "smooth_hardcut": {
+   "skin": {
+    "inferred_top4": "continuous-like",
+    "weight_step_max": 0.615,
+    "share_ge_0.15": 0.0362,
+    "rank_drops_ge_0.05": 50
+   },
+   "deform": {
+    "inverted_triangles_max": 73,
+    "crease_max_deg": 175.7,
+    "disagreement_p99_max": 0.9151,
+    "strain_p99_max": 0.3704
+   },
+   "regions": {
+    "worst": {
+     "shoulder_l": {
+      "vertices": 384,
+      "edges": 1087,
+      "weight_step_p99": 0.2083,
+      "weight_step_max": 0.2554,
+      "share_step_ge_0.15": 0.0534,
+      "rank_drops": 109,
+      "rank_drops_ge_0.05": 7,
+      "median_jump_ratio": 0.449,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0677,
+      "mirror_weight_diff_max": 0.1039,
+      "thickness_p5": 0.6686,
+      "thickness_p5_clip": "Wave",
+      "thickness_mean_min": 0.8934,
+      "thickness_mean_min_clip": "ArmsForward",
+      "area_p5": 0.3344,
+      "area_p5_clip": "Wave",
+      "collapsed": 0,
+      "collapsed_clip": "TPose",
+      "inverted": 7,
+      "inverted_clip": "ArmsForward",
+      "crease_max_deg": 173.04,
+      "crease_max_deg_clip": "ArmsForward",
+      "disagreement_p99": 1.0419,
+      "disagreement_p99_clip": "Wave",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "upperarm_l": {
+      "vertices": 282,
+      "edges": 766,
+      "weight_step_p99": 0.1064,
+      "weight_step_max": 0.1327,
+      "share_step_ge_0.15": 0.0,
+      "rank_drops": 26,
+      "rank_drops_ge_0.05": 0,
+      "median_jump_ratio": 1.73,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0432,
+      "mirror_weight_diff_max": 0.0892,
+      "thickness_p5": 0.9516,
+      "thickness_p5_clip": "SpineTwist",
+      "thickness_mean_min": 0.9999,
+      "thickness_mean_min_clip": "SpineTwist",
+      "area_p5": 0.9546,
+      "area_p5_clip": "SpineBend",
+      "collapsed": 0,
+      "collapsed_clip": "TPose",
+      "inverted": 0,
+      "inverted_clip": "TPose",
+      "crease_max_deg": 25.41,
+      "crease_max_deg_clip": "Wave",
+      "disagreement_p99": 0.394,
+      "disagreement_p99_clip": "SpineTwist",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "elbow_l": {
+      "vertices": 131,
+      "edges": 342,
+      "weight_step_p99": 0.5001,
+      "weight_step_max": 0.6086,
+      "share_step_ge_0.15": 0.4503,
+      "rank_drops": 0,
+      "rank_drops_ge_0.05": 0,
+      "median_jump_ratio": null,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0787,
+      "mirror_weight_diff_max": 0.0805,
+      "thickness_p5": 0.4342,
+      "thickness_p5_clip": "ElbowBend",
+      "thickness_mean_min": 0.8092,
+      "thickness_mean_min_clip": "ElbowBend",
+      "area_p5": 0.1506,
+      "area_p5_clip": "ElbowBend",
+      "collapsed": 9,
+      "collapsed_clip": "ElbowBend",
+      "inverted": 39,
+      "inverted_clip": "ElbowBend",
+      "crease_max_deg": 175.7,
+      "crease_max_deg_clip": "ElbowBend",
+      "disagreement_p99": 2.1224,
+      "disagreement_p99_clip": "ElbowBend",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "forearm_l": {
+      "vertices": 281,
+      "edges": 801,
+      "weight_step_p99": 0.1614,
+      "weight_step_max": 0.2407,
+      "share_step_ge_0.15": 0.0175,
+      "rank_drops": 0,
+      "rank_drops_ge_0.05": 0,
+      "median_jump_ratio": null,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0489,
+      "mirror_weight_diff_max": 0.1067,
+      "thickness_p5": 0.7396,
+      "thickness_p5_clip": "ForearmTwist",
+      "thickness_mean_min": 0.9546,
+      "thickness_mean_min_clip": "ForearmTwist",
+      "area_p5": 0.81,
+      "area_p5_clip": "ForearmTwist",
+      "collapsed": 0,
+      "collapsed_clip": "TPose",
+      "inverted": 0,
+      "inverted_clip": "TPose",
+      "crease_max_deg": 42.01,
+      "crease_max_deg_clip": "ForearmTwist",
+      "disagreement_p99": 0.6993,
+      "disagreement_p99_clip": "ForearmTwist",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "shoulder_r": {
+      "vertices": 384,
+      "edges": 1087,
+      "weight_step_p99": 0.2184,
+      "weight_step_max": 0.2886,
+      "share_step_ge_0.15": 0.0497,
+      "rank_drops": 100,
+      "rank_drops_ge_0.05": 7,
+      "median_jump_ratio": 0.467,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0677,
+      "mirror_weight_diff_max": 0.1039,
+      "thickness_p5": 0.6929,
+      "thickness_p5_clip": "ArmsForward",
+      "thickness_mean_min": 0.8917,
+      "thickness_mean_min_clip": "ArmsForward",
+      "area_p5": 0.3702,
+      "area_p5_clip": "ArmsRaise",
+      "collapsed": 1,
+      "collapsed_clip": "ArmsForward",
+      "inverted": 1,
+      "inverted_clip": "ArmsRaise",
+      "crease_max_deg": 156.65,
+      "crease_max_deg_clip": "ArmsRaise",
+      "disagreement_p99": 1.0479,
+      "disagreement_p99_clip": "ArmsRaise",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "upperarm_r": {
+      "vertices": 282,
+      "edges": 768,
+      "weight_step_p99": 0.1044,
+      "weight_step_max": 0.1246,
+      "share_step_ge_0.15": 0.0,
+      "rank_drops": 26,
+      "rank_drops_ge_0.05": 0,
+      "median_jump_ratio": 4.561,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0432,
+      "mirror_weight_diff_max": 0.0892,
+      "thickness_p5": 0.9745,
+      "thickness_p5_clip": "SpineTwist",
+      "thickness_mean_min": 1.0,
+      "thickness_mean_min_clip": "ArmsRaise",
+      "area_p5": 0.9794,
+      "area_p5_clip": "SpineBend",
+      "collapsed": 0,
+      "collapsed_clip": "TPose",
+      "inverted": 0,
+      "inverted_clip": "TPose",
+      "crease_max_deg": 26.02,
+      "crease_max_deg_clip": "ArmsRaise",
+      "disagreement_p99": 0.3805,
+      "disagreement_p99_clip": "SpineTwist",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "elbow_r": {
+      "vertices": 124,
+      "edges": 321,
+      "weight_step_p99": 0.5198,
+      "weight_step_max": 0.615,
+      "share_step_ge_0.15": 0.5857,
+      "rank_drops": 0,
+      "rank_drops_ge_0.05": 0,
+      "median_jump_ratio": null,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0789,
+      "mirror_weight_diff_max": 0.0805,
+      "thickness_p5": 0.4052,
+      "thickness_p5_clip": "ElbowBend",
+      "thickness_mean_min": 0.7939,
+      "thickness_mean_min_clip": "ElbowBend",
+      "area_p5": 0.1556,
+      "area_p5_clip": "ElbowBend",
+      "collapsed": 2,
+      "collapsed_clip": "ElbowBend",
+      "inverted": 34,
+      "inverted_clip": "ElbowBend",
+      "crease_max_deg": 156.27,
+      "crease_max_deg_clip": "ElbowBend",
+      "disagreement_p99": 2.1037,
+      "disagreement_p99_clip": "ElbowBend",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "forearm_r": {
+      "vertices": 288,
+      "edges": 826,
+      "weight_step_p99": 0.1601,
+      "weight_step_max": 0.2425,
+      "share_step_ge_0.15": 0.0169,
+      "rank_drops": 0,
+      "rank_drops_ge_0.05": 0,
+      "median_jump_ratio": null,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0487,
+      "mirror_weight_diff_max": 0.1067,
+      "thickness_p5": 0.7418,
+      "thickness_p5_clip": "ForearmTwist",
+      "thickness_mean_min": 0.9558,
+      "thickness_mean_min_clip": "ForearmTwist",
+      "area_p5": 0.7887,
+      "area_p5_clip": "ForearmTwist",
+      "collapsed": 0,
+      "collapsed_clip": "TPose",
+      "inverted": 0,
+      "inverted_clip": "TPose",
+      "crease_max_deg": 43.45,
+      "crease_max_deg_clip": "ForearmTwist",
+      "disagreement_p99": 0.6991,
+      "disagreement_p99_clip": "ForearmTwist",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "back": {
+      "vertices": 601,
+      "edges": 1696,
+      "weight_step_p99": 0.126,
+      "weight_step_max": 0.1502,
+      "share_step_ge_0.15": 0.0006,
+      "rank_drops": 476,
+      "rank_drops_ge_0.05": 3,
+      "median_jump_ratio": 0.725,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0671,
+      "mirror_weight_diff_max": 0.0933,
+      "thickness_p5": 0.983,
+      "thickness_p5_clip": "SpineTwist",
+      "thickness_mean_min": 0.9872,
+      "thickness_mean_min_clip": "SpineTwist",
+      "area_p5": 0.731,
+      "area_p5_clip": "SpineTwist",
+      "collapsed": 0,
+      "collapsed_clip": "TPose",
+      "inverted": 0,
+      "inverted_clip": "TPose",
+      "crease_max_deg": 9.95,
+      "crease_max_deg_clip": "Shrug",
+      "disagreement_p99": 0.4847,
+      "disagreement_p99_clip": "SpineTwist",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     }
+    },
+    "left_right": {
+     "shoulder": {
+      "thickness_p5": [
+       0.6686,
+       0.6929
+      ],
+      "thickness_mean_min": [
+       0.8934,
+       0.8917
+      ],
+      "area_p5": [
+       0.3344,
+       0.3702
+      ],
+      "inverted": [
+       7,
+       1
+      ],
+      "collapsed": [
+       0,
+       1
+      ],
+      "crease_max_deg": [
+       173.04,
+       156.65
+      ],
+      "disagreement_p99": [
+       1.0419,
+       1.0479
+      ],
+      "weight_step_max": [
+       0.2554,
+       0.2886
+      ],
+      "rank_drops_ge_0.05": [
+       7,
+       7
+      ],
+      "mirror_weight_diff_p95": 0.0677
+     },
+     "upperarm": {
+      "thickness_p5": [
+       0.9516,
+       0.9745
+      ],
+      "thickness_mean_min": [
+       0.9999,
+       1.0
+      ],
+      "area_p5": [
+       0.9546,
+       0.9794
+      ],
+      "inverted": [
+       0,
+       0
+      ],
+      "collapsed": [
+       0,
+       0
+      ],
+      "crease_max_deg": [
+       25.41,
+       26.02
+      ],
+      "disagreement_p99": [
+       0.394,
+       0.3805
+      ],
+      "weight_step_max": [
+       0.1327,
+       0.1246
+      ],
+      "rank_drops_ge_0.05": [
+       0,
+       0
+      ],
+      "mirror_weight_diff_p95": 0.0432
+     },
+     "elbow": {
+      "thickness_p5": [
+       0.4342,
+       0.4052
+      ],
+      "thickness_mean_min": [
+       0.8092,
+       0.7939
+      ],
+      "area_p5": [
+       0.1506,
+       0.1556
+      ],
+      "inverted": [
+       39,
+       34
+      ],
+      "collapsed": [
+       9,
+       2
+      ],
+      "crease_max_deg": [
+       175.7,
+       156.27
+      ],
+      "disagreement_p99": [
+       2.1224,
+       2.1037
+      ],
+      "weight_step_max": [
+       0.6086,
+       0.615
+      ],
+      "rank_drops_ge_0.05": [
+       0,
+       0
+      ],
+      "mirror_weight_diff_p95": 0.0787
+     },
+     "forearm": {
+      "thickness_p5": [
+       0.7396,
+       0.7418
+      ],
+      "thickness_mean_min": [
+       0.9546,
+       0.9558
+      ],
+      "area_p5": [
+       0.81,
+       0.7887
+      ],
+      "inverted": [
+       0,
+       0
+      ],
+      "collapsed": [
+       0,
+       0
+      ],
+      "crease_max_deg": [
+       42.01,
+       43.45
+      ],
+      "disagreement_p99": [
+       0.6993,
+       0.6991
+      ],
+      "weight_step_max": [
+       0.2407,
+       0.2425
+      ],
+      "rank_drops_ge_0.05": [
+       0,
+       0
+      ],
+      "mirror_weight_diff_p95": 0.0489
+     }
+    }
+   },
+   "flags": [
+    "curves: a clip has only 1.0 keys per second",
+    "curves: 1 clips end more than 2 degrees from their first pose (a pop if they loop): Wave",
+    "skin: 3.6% of edges carry a weight step of 0.15 or more",
+    "deform: up to 73 triangles fold over in 6 clips",
+    "deform: up to 434 edges stretch over 25% in a clip",
+    "region shoulder_l: 7 triangles fold over (ArmsForward)",
+    "region shoulder_l: a crease opens 173 degrees (ArmsForward)",
+    "region elbow_l: 39 triangles fold over (ElbowBend)",
+    "region elbow_l: 9 triangles collapse below 10% of their area (ElbowBend)",
+    "region elbow_l: pinches to 0.43 of its rest thickness (5th percentile) (ElbowBend)",
+    "region elbow_l: loses volume, mean thickness 0.81 of rest (ElbowBend)",
+    "region elbow_l: a crease opens 176 degrees (ElbowBend)",
+    "region shoulder_r: 1 triangles fold over (ArmsRaise)",
+    "region shoulder_r: 1 triangles collapse below 10% of their area (ArmsForward)",
+    "region shoulder_r: a crease opens 157 degrees (ArmsRaise)",
+    "region elbow_r: 34 triangles fold over (ElbowBend)",
+    "region elbow_r: 2 triangles collapse below 10% of their area (ElbowBend)",
+    "region elbow_r: pinches to 0.41 of its rest thickness (5th percentile) (ElbowBend)",
+    "region elbow_r: loses volume, mean thickness 0.79 of rest (ElbowBend)",
+    "region elbow_r: a crease opens 156 degrees (ElbowBend)",
+    "left/right shoulder: folds 7 on the left (ArmsForward) against 1 on the right (ArmsRaise); a one-sided clip folds one side by design"
+   ],
+   "pose_mirror_gap": {
+    "shoulder_l": {
+     "max": 0.0048,
+     "p99": 0.00453
+    },
+    "upperarm_l": {
+     "max": 0.00359,
+     "p99": 0.00268
+    },
+    "elbow_l": {
+     "max": 0.00489,
+     "p99": 0.00482
+    },
+    "forearm_l": {
+     "max": 0.00452,
+     "p99": 0.00332
+    },
+    "shoulder_r": {
+     "max": 0.0048,
+     "p99": 0.00453
+    },
+    "upperarm_r": {
+     "max": 0.00359,
+     "p99": 0.00268
+    },
+    "elbow_r": {
+     "max": 0.00489,
+     "p99": 0.00483
+    },
+    "forearm_r": {
+     "max": 0.00452,
+     "p99": 0.00332
+    },
+    "back": {
+     "max": 0.0034,
+     "p99": 0.00251
+    }
+   },
+   "posed_vs_dense": {
+    "shoulder_l": {
+     "rms": 0.00036,
+     "p99": 0.001648,
+     "max": 0.006096
+    },
+    "upperarm_l": {
+     "rms": 0.000772,
+     "p99": 0.004659,
+     "max": 0.009412
+    },
+    "elbow_l": {
+     "rms": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    },
+    "forearm_l": {
+     "rms": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    },
+    "shoulder_r": {
+     "rms": 0.00033,
+     "p99": 0.001539,
+     "max": 0.005789
+    },
+    "upperarm_r": {
+     "rms": 0.000667,
+     "p99": 0.0037,
+     "max": 0.009365
+    },
+    "elbow_r": {
+     "rms": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    },
+    "forearm_r": {
+     "rms": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    },
+    "back": {
+     "rms": 0.000289,
+     "p99": 0.001377,
+     "max": 0.003621
+    },
+    "all": {
+     "rms": 0.000272,
+     "p99": 0.001108,
+     "max": 0.009412
+    }
+   },
+   "label": "smooth top-4 only",
+   "top4": "smooth",
+   "far_fade": 0.0,
+   "build_report": {
+    "top4_mode": null,
+    "far_fade": 0.0,
+    "heat_far_influence_vertices": 0,
+    "arm_weight_removed": null,
+    "heat_smooth": null
+   }
+  },
+  "continuous_fade": {
+   "skin": {
+    "inferred_top4": "continuous-like",
+    "weight_step_max": 0.615,
+    "share_ge_0.15": 0.038,
+    "rank_drops_ge_0.05": 53
+   },
+   "deform": {
+    "inverted_triangles_max": 73,
+    "crease_max_deg": 175.7,
+    "disagreement_p99_max": 0.9151,
+    "strain_p99_max": 0.3704
+   },
+   "regions": {
+    "worst": {
+     "shoulder_l": {
+      "vertices": 384,
+      "edges": 1087,
+      "weight_step_p99": 0.2106,
+      "weight_step_max": 0.2529,
+      "share_step_ge_0.15": 0.0543,
+      "rank_drops": 117,
+      "rank_drops_ge_0.05": 8,
+      "median_jump_ratio": 0.233,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0673,
+      "mirror_weight_diff_max": 0.1025,
+      "thickness_p5": 0.6686,
+      "thickness_p5_clip": "Wave",
+      "thickness_mean_min": 0.8947,
+      "thickness_mean_min_clip": "ArmsForward",
+      "area_p5": 0.3342,
+      "area_p5_clip": "Wave",
+      "collapsed": 0,
+      "collapsed_clip": "TPose",
+      "inverted": 7,
+      "inverted_clip": "ArmsForward",
+      "crease_max_deg": 175.33,
+      "crease_max_deg_clip": "ArmsForward",
+      "disagreement_p99": 1.0565,
+      "disagreement_p99_clip": "Wave",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "upperarm_l": {
+      "vertices": 282,
+      "edges": 766,
+      "weight_step_p99": 0.1095,
+      "weight_step_max": 0.1557,
+      "share_step_ge_0.15": 0.0013,
+      "rank_drops": 30,
+      "rank_drops_ge_0.05": 5,
+      "median_jump_ratio": 0.853,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0413,
+      "mirror_weight_diff_max": 0.1033,
+      "thickness_p5": 0.9483,
+      "thickness_p5_clip": "SpineTwist",
+      "thickness_mean_min": 0.9999,
+      "thickness_mean_min_clip": "SpineTwist",
+      "area_p5": 0.9638,
+      "area_p5_clip": "SpineBend",
+      "collapsed": 0,
+      "collapsed_clip": "TPose",
+      "inverted": 0,
+      "inverted_clip": "TPose",
+      "crease_max_deg": 30.15,
+      "crease_max_deg_clip": "Wave",
+      "disagreement_p99": 0.3917,
+      "disagreement_p99_clip": "Shrug",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "elbow_l": {
+      "vertices": 131,
+      "edges": 342,
+      "weight_step_p99": 0.5001,
+      "weight_step_max": 0.6086,
+      "share_step_ge_0.15": 0.4503,
+      "rank_drops": 0,
+      "rank_drops_ge_0.05": 0,
+      "median_jump_ratio": null,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0787,
+      "mirror_weight_diff_max": 0.0805,
+      "thickness_p5": 0.4342,
+      "thickness_p5_clip": "ElbowBend",
+      "thickness_mean_min": 0.8092,
+      "thickness_mean_min_clip": "ElbowBend",
+      "area_p5": 0.1506,
+      "area_p5_clip": "ElbowBend",
+      "collapsed": 9,
+      "collapsed_clip": "ElbowBend",
+      "inverted": 39,
+      "inverted_clip": "ElbowBend",
+      "crease_max_deg": 175.7,
+      "crease_max_deg_clip": "ElbowBend",
+      "disagreement_p99": 2.1224,
+      "disagreement_p99_clip": "ElbowBend",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "forearm_l": {
+      "vertices": 281,
+      "edges": 801,
+      "weight_step_p99": 0.1614,
+      "weight_step_max": 0.2407,
+      "share_step_ge_0.15": 0.0175,
+      "rank_drops": 0,
+      "rank_drops_ge_0.05": 0,
+      "median_jump_ratio": null,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0489,
+      "mirror_weight_diff_max": 0.1067,
+      "thickness_p5": 0.7396,
+      "thickness_p5_clip": "ForearmTwist",
+      "thickness_mean_min": 0.9546,
+      "thickness_mean_min_clip": "ForearmTwist",
+      "area_p5": 0.81,
+      "area_p5_clip": "ForearmTwist",
+      "collapsed": 0,
+      "collapsed_clip": "TPose",
+      "inverted": 0,
+      "inverted_clip": "TPose",
+      "crease_max_deg": 42.01,
+      "crease_max_deg_clip": "ForearmTwist",
+      "disagreement_p99": 0.6993,
+      "disagreement_p99_clip": "ForearmTwist",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "shoulder_r": {
+      "vertices": 384,
+      "edges": 1087,
+      "weight_step_p99": 0.2184,
+      "weight_step_max": 0.2886,
+      "share_step_ge_0.15": 0.0506,
+      "rank_drops": 108,
+      "rank_drops_ge_0.05": 7,
+      "median_jump_ratio": 0.248,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0673,
+      "mirror_weight_diff_max": 0.1025,
+      "thickness_p5": 0.6929,
+      "thickness_p5_clip": "ArmsForward",
+      "thickness_mean_min": 0.8931,
+      "thickness_mean_min_clip": "ArmsForward",
+      "area_p5": 0.3702,
+      "area_p5_clip": "ArmsRaise",
+      "collapsed": 1,
+      "collapsed_clip": "ArmsForward",
+      "inverted": 1,
+      "inverted_clip": "ArmsRaise",
+      "crease_max_deg": 156.77,
+      "crease_max_deg_clip": "ArmsRaise",
+      "disagreement_p99": 1.086,
+      "disagreement_p99_clip": "ArmsRaise",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "upperarm_r": {
+      "vertices": 282,
+      "edges": 768,
+      "weight_step_p99": 0.1031,
+      "weight_step_max": 0.1352,
+      "share_step_ge_0.15": 0.0,
+      "rank_drops": 30,
+      "rank_drops_ge_0.05": 6,
+      "median_jump_ratio": 0.826,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0413,
+      "mirror_weight_diff_max": 0.1033,
+      "thickness_p5": 0.9732,
+      "thickness_p5_clip": "SpineTwist",
+      "thickness_mean_min": 1.0,
+      "thickness_mean_min_clip": "ArmsRaise",
+      "area_p5": 0.9748,
+      "area_p5_clip": "SpineBend",
+      "collapsed": 0,
+      "collapsed_clip": "TPose",
+      "inverted": 0,
+      "inverted_clip": "TPose",
+      "crease_max_deg": 35.72,
+      "crease_max_deg_clip": "ArmsRaise",
+      "disagreement_p99": 0.3584,
+      "disagreement_p99_clip": "SpineTwist",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "elbow_r": {
+      "vertices": 124,
+      "edges": 321,
+      "weight_step_p99": 0.5198,
+      "weight_step_max": 0.615,
+      "share_step_ge_0.15": 0.5857,
+      "rank_drops": 0,
+      "rank_drops_ge_0.05": 0,
+      "median_jump_ratio": null,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0789,
+      "mirror_weight_diff_max": 0.0805,
+      "thickness_p5": 0.4052,
+      "thickness_p5_clip": "ElbowBend",
+      "thickness_mean_min": 0.7939,
+      "thickness_mean_min_clip": "ElbowBend",
+      "area_p5": 0.1556,
+      "area_p5_clip": "ElbowBend",
+      "collapsed": 2,
+      "collapsed_clip": "ElbowBend",
+      "inverted": 34,
+      "inverted_clip": "ElbowBend",
+      "crease_max_deg": 156.27,
+      "crease_max_deg_clip": "ElbowBend",
+      "disagreement_p99": 2.1037,
+      "disagreement_p99_clip": "ElbowBend",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "forearm_r": {
+      "vertices": 288,
+      "edges": 826,
+      "weight_step_p99": 0.1601,
+      "weight_step_max": 0.2425,
+      "share_step_ge_0.15": 0.0169,
+      "rank_drops": 0,
+      "rank_drops_ge_0.05": 0,
+      "median_jump_ratio": null,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0487,
+      "mirror_weight_diff_max": 0.1067,
+      "thickness_p5": 0.7418,
+      "thickness_p5_clip": "ForearmTwist",
+      "thickness_mean_min": 0.9558,
+      "thickness_mean_min_clip": "ForearmTwist",
+      "area_p5": 0.7887,
+      "area_p5_clip": "ForearmTwist",
+      "collapsed": 0,
+      "collapsed_clip": "TPose",
+      "inverted": 0,
+      "inverted_clip": "TPose",
+      "crease_max_deg": 43.45,
+      "crease_max_deg_clip": "ForearmTwist",
+      "disagreement_p99": 0.6991,
+      "disagreement_p99_clip": "ForearmTwist",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "back": {
+      "vertices": 601,
+      "edges": 1696,
+      "weight_step_p99": 0.1325,
+      "weight_step_max": 0.1506,
+      "share_step_ge_0.15": 0.0006,
+      "rank_drops": 506,
+      "rank_drops_ge_0.05": 0,
+      "median_jump_ratio": 0.438,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0653,
+      "mirror_weight_diff_max": 0.094,
+      "thickness_p5": 0.9833,
+      "thickness_p5_clip": "SpineTwist",
+      "thickness_mean_min": 0.9879,
+      "thickness_mean_min_clip": "SpineTwist",
+      "area_p5": 0.7019,
+      "area_p5_clip": "SpineTwist",
+      "collapsed": 0,
+      "collapsed_clip": "TPose",
+      "inverted": 0,
+      "inverted_clip": "TPose",
+      "crease_max_deg": 12.85,
+      "crease_max_deg_clip": "Shrug",
+      "disagreement_p99": 0.4818,
+      "disagreement_p99_clip": "SpineTwist",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     }
+    },
+    "left_right": {
+     "shoulder": {
+      "thickness_p5": [
+       0.6686,
+       0.6929
+      ],
+      "thickness_mean_min": [
+       0.8947,
+       0.8931
+      ],
+      "area_p5": [
+       0.3342,
+       0.3702
+      ],
+      "inverted": [
+       7,
+       1
+      ],
+      "collapsed": [
+       0,
+       1
+      ],
+      "crease_max_deg": [
+       175.33,
+       156.77
+      ],
+      "disagreement_p99": [
+       1.0565,
+       1.086
+      ],
+      "weight_step_max": [
+       0.2529,
+       0.2886
+      ],
+      "rank_drops_ge_0.05": [
+       8,
+       7
+      ],
+      "mirror_weight_diff_p95": 0.0673
+     },
+     "upperarm": {
+      "thickness_p5": [
+       0.9483,
+       0.9732
+      ],
+      "thickness_mean_min": [
+       0.9999,
+       1.0
+      ],
+      "area_p5": [
+       0.9638,
+       0.9748
+      ],
+      "inverted": [
+       0,
+       0
+      ],
+      "collapsed": [
+       0,
+       0
+      ],
+      "crease_max_deg": [
+       30.15,
+       35.72
+      ],
+      "disagreement_p99": [
+       0.3917,
+       0.3584
+      ],
+      "weight_step_max": [
+       0.1557,
+       0.1352
+      ],
+      "rank_drops_ge_0.05": [
+       5,
+       6
+      ],
+      "mirror_weight_diff_p95": 0.0413
+     },
+     "elbow": {
+      "thickness_p5": [
+       0.4342,
+       0.4052
+      ],
+      "thickness_mean_min": [
+       0.8092,
+       0.7939
+      ],
+      "area_p5": [
+       0.1506,
+       0.1556
+      ],
+      "inverted": [
+       39,
+       34
+      ],
+      "collapsed": [
+       9,
+       2
+      ],
+      "crease_max_deg": [
+       175.7,
+       156.27
+      ],
+      "disagreement_p99": [
+       2.1224,
+       2.1037
+      ],
+      "weight_step_max": [
+       0.6086,
+       0.615
+      ],
+      "rank_drops_ge_0.05": [
+       0,
+       0
+      ],
+      "mirror_weight_diff_p95": 0.0787
+     },
+     "forearm": {
+      "thickness_p5": [
+       0.7396,
+       0.7418
+      ],
+      "thickness_mean_min": [
+       0.9546,
+       0.9558
+      ],
+      "area_p5": [
+       0.81,
+       0.7887
+      ],
+      "inverted": [
+       0,
+       0
+      ],
+      "collapsed": [
+       0,
+       0
+      ],
+      "crease_max_deg": [
+       42.01,
+       43.45
+      ],
+      "disagreement_p99": [
+       0.6993,
+       0.6991
+      ],
+      "weight_step_max": [
+       0.2407,
+       0.2425
+      ],
+      "rank_drops_ge_0.05": [
+       0,
+       0
+      ],
+      "mirror_weight_diff_p95": 0.0489
+     }
+    }
+   },
+   "flags": [
+    "curves: a clip has only 1.0 keys per second",
+    "curves: 1 clips end more than 2 degrees from their first pose (a pop if they loop): Wave",
+    "skin: 3.8% of edges carry a weight step of 0.15 or more",
+    "deform: up to 73 triangles fold over in 6 clips",
+    "deform: up to 464 edges stretch over 25% in a clip",
+    "region shoulder_l: 7 triangles fold over (ArmsForward)",
+    "region shoulder_l: a crease opens 175 degrees (ArmsForward)",
+    "region elbow_l: 39 triangles fold over (ElbowBend)",
+    "region elbow_l: 9 triangles collapse below 10% of their area (ElbowBend)",
+    "region elbow_l: pinches to 0.43 of its rest thickness (5th percentile) (ElbowBend)",
+    "region elbow_l: loses volume, mean thickness 0.81 of rest (ElbowBend)",
+    "region elbow_l: a crease opens 176 degrees (ElbowBend)",
+    "region shoulder_r: 1 triangles fold over (ArmsRaise)",
+    "region shoulder_r: 1 triangles collapse below 10% of their area (ArmsForward)",
+    "region shoulder_r: a crease opens 157 degrees (ArmsRaise)",
+    "region elbow_r: 34 triangles fold over (ElbowBend)",
+    "region elbow_r: 2 triangles collapse below 10% of their area (ElbowBend)",
+    "region elbow_r: pinches to 0.41 of its rest thickness (5th percentile) (ElbowBend)",
+    "region elbow_r: loses volume, mean thickness 0.79 of rest (ElbowBend)",
+    "region elbow_r: a crease opens 156 degrees (ElbowBend)",
+    "left/right shoulder: folds 7 on the left (ArmsForward) against 1 on the right (ArmsRaise); a one-sided clip folds one side by design"
+   ],
+   "pose_mirror_gap": {
+    "shoulder_l": {
+     "max": 0.00445,
+     "p99": 0.00419
+    },
+    "upperarm_l": {
+     "max": 0.00338,
+     "p99": 0.00269
+    },
+    "elbow_l": {
+     "max": 0.00489,
+     "p99": 0.00482
+    },
+    "forearm_l": {
+     "max": 0.00452,
+     "p99": 0.00332
+    },
+    "shoulder_r": {
+     "max": 0.00445,
+     "p99": 0.00419
+    },
+    "upperarm_r": {
+     "max": 0.00338,
+     "p99": 0.00269
+    },
+    "elbow_r": {
+     "max": 0.00489,
+     "p99": 0.00483
+    },
+    "forearm_r": {
+     "max": 0.00452,
+     "p99": 0.00332
+    },
+    "back": {
+     "max": 0.00311,
+     "p99": 0.00239
+    }
+   },
+   "posed_vs_dense": {
+    "shoulder_l": {
+     "rms": 0.000411,
+     "p99": 0.002164,
+     "max": 0.006096
+    },
+    "upperarm_l": {
+     "rms": 0.000782,
+     "p99": 0.004658,
+     "max": 0.009007
+    },
+    "elbow_l": {
+     "rms": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    },
+    "forearm_l": {
+     "rms": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    },
+    "shoulder_r": {
+     "rms": 0.000385,
+     "p99": 0.002033,
+     "max": 0.005789
+    },
+    "upperarm_r": {
+     "rms": 0.000683,
+     "p99": 0.00379,
+     "max": 0.008571
+    },
+    "elbow_r": {
+     "rms": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    },
+    "forearm_r": {
+     "rms": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    },
+    "back": {
+     "rms": 0.000321,
+     "p99": 0.001562,
+     "max": 0.003622
+    },
+    "all": {
+     "rms": 0.000292,
+     "p99": 0.001281,
+     "max": 0.009007
+    }
+   },
+   "label": "far fade only (continuous top-4)",
+   "top4": "continuous",
+   "far_fade": 0.05,
+   "build_report": {
+    "top4_mode": null,
+    "far_fade": 0.05,
+    "heat_far_influence_vertices": 534,
+    "arm_weight_removed": null,
+    "heat_smooth": null
+   }
+  },
+  "smooth_fade": {
+   "skin": {
+    "inferred_top4": "continuous-like",
+    "weight_step_max": 0.615,
+    "share_ge_0.15": 0.0362,
+    "rank_drops_ge_0.05": 50
+   },
+   "deform": {
+    "inverted_triangles_max": 73,
+    "crease_max_deg": 175.7,
+    "disagreement_p99_max": 0.9151,
+    "strain_p99_max": 0.3704
+   },
+   "regions": {
+    "worst": {
+     "shoulder_l": {
+      "vertices": 384,
+      "edges": 1087,
+      "weight_step_p99": 0.2083,
+      "weight_step_max": 0.2554,
+      "share_step_ge_0.15": 0.0534,
+      "rank_drops": 109,
+      "rank_drops_ge_0.05": 7,
+      "median_jump_ratio": 0.449,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0677,
+      "mirror_weight_diff_max": 0.1039,
+      "thickness_p5": 0.6686,
+      "thickness_p5_clip": "Wave",
+      "thickness_mean_min": 0.8934,
+      "thickness_mean_min_clip": "ArmsForward",
+      "area_p5": 0.3344,
+      "area_p5_clip": "Wave",
+      "collapsed": 0,
+      "collapsed_clip": "TPose",
+      "inverted": 7,
+      "inverted_clip": "ArmsForward",
+      "crease_max_deg": 173.04,
+      "crease_max_deg_clip": "ArmsForward",
+      "disagreement_p99": 1.0419,
+      "disagreement_p99_clip": "Wave",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "upperarm_l": {
+      "vertices": 282,
+      "edges": 766,
+      "weight_step_p99": 0.1064,
+      "weight_step_max": 0.1327,
+      "share_step_ge_0.15": 0.0,
+      "rank_drops": 26,
+      "rank_drops_ge_0.05": 0,
+      "median_jump_ratio": 1.73,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0432,
+      "mirror_weight_diff_max": 0.0892,
+      "thickness_p5": 0.9516,
+      "thickness_p5_clip": "SpineTwist",
+      "thickness_mean_min": 0.9999,
+      "thickness_mean_min_clip": "SpineTwist",
+      "area_p5": 0.9547,
+      "area_p5_clip": "SpineBend",
+      "collapsed": 0,
+      "collapsed_clip": "TPose",
+      "inverted": 0,
+      "inverted_clip": "TPose",
+      "crease_max_deg": 25.41,
+      "crease_max_deg_clip": "Wave",
+      "disagreement_p99": 0.394,
+      "disagreement_p99_clip": "SpineTwist",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "elbow_l": {
+      "vertices": 131,
+      "edges": 342,
+      "weight_step_p99": 0.5001,
+      "weight_step_max": 0.6086,
+      "share_step_ge_0.15": 0.4503,
+      "rank_drops": 0,
+      "rank_drops_ge_0.05": 0,
+      "median_jump_ratio": null,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0787,
+      "mirror_weight_diff_max": 0.0805,
+      "thickness_p5": 0.4342,
+      "thickness_p5_clip": "ElbowBend",
+      "thickness_mean_min": 0.8092,
+      "thickness_mean_min_clip": "ElbowBend",
+      "area_p5": 0.1506,
+      "area_p5_clip": "ElbowBend",
+      "collapsed": 9,
+      "collapsed_clip": "ElbowBend",
+      "inverted": 39,
+      "inverted_clip": "ElbowBend",
+      "crease_max_deg": 175.7,
+      "crease_max_deg_clip": "ElbowBend",
+      "disagreement_p99": 2.1224,
+      "disagreement_p99_clip": "ElbowBend",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "forearm_l": {
+      "vertices": 281,
+      "edges": 801,
+      "weight_step_p99": 0.1614,
+      "weight_step_max": 0.2407,
+      "share_step_ge_0.15": 0.0175,
+      "rank_drops": 0,
+      "rank_drops_ge_0.05": 0,
+      "median_jump_ratio": null,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0489,
+      "mirror_weight_diff_max": 0.1067,
+      "thickness_p5": 0.7396,
+      "thickness_p5_clip": "ForearmTwist",
+      "thickness_mean_min": 0.9546,
+      "thickness_mean_min_clip": "ForearmTwist",
+      "area_p5": 0.81,
+      "area_p5_clip": "ForearmTwist",
+      "collapsed": 0,
+      "collapsed_clip": "TPose",
+      "inverted": 0,
+      "inverted_clip": "TPose",
+      "crease_max_deg": 42.01,
+      "crease_max_deg_clip": "ForearmTwist",
+      "disagreement_p99": 0.6993,
+      "disagreement_p99_clip": "ForearmTwist",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "shoulder_r": {
+      "vertices": 384,
+      "edges": 1087,
+      "weight_step_p99": 0.2184,
+      "weight_step_max": 0.2886,
+      "share_step_ge_0.15": 0.0497,
+      "rank_drops": 100,
+      "rank_drops_ge_0.05": 7,
+      "median_jump_ratio": 0.467,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0677,
+      "mirror_weight_diff_max": 0.1039,
+      "thickness_p5": 0.6929,
+      "thickness_p5_clip": "ArmsForward",
+      "thickness_mean_min": 0.8917,
+      "thickness_mean_min_clip": "ArmsForward",
+      "area_p5": 0.3702,
+      "area_p5_clip": "ArmsRaise",
+      "collapsed": 1,
+      "collapsed_clip": "ArmsForward",
+      "inverted": 1,
+      "inverted_clip": "ArmsRaise",
+      "crease_max_deg": 156.65,
+      "crease_max_deg_clip": "ArmsRaise",
+      "disagreement_p99": 1.0479,
+      "disagreement_p99_clip": "ArmsRaise",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "upperarm_r": {
+      "vertices": 282,
+      "edges": 768,
+      "weight_step_p99": 0.1044,
+      "weight_step_max": 0.1246,
+      "share_step_ge_0.15": 0.0,
+      "rank_drops": 26,
+      "rank_drops_ge_0.05": 0,
+      "median_jump_ratio": 4.562,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0432,
+      "mirror_weight_diff_max": 0.0892,
+      "thickness_p5": 0.9745,
+      "thickness_p5_clip": "SpineTwist",
+      "thickness_mean_min": 1.0,
+      "thickness_mean_min_clip": "ArmsRaise",
+      "area_p5": 0.9794,
+      "area_p5_clip": "SpineBend",
+      "collapsed": 0,
+      "collapsed_clip": "TPose",
+      "inverted": 0,
+      "inverted_clip": "TPose",
+      "crease_max_deg": 26.02,
+      "crease_max_deg_clip": "ArmsRaise",
+      "disagreement_p99": 0.3805,
+      "disagreement_p99_clip": "SpineTwist",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "elbow_r": {
+      "vertices": 124,
+      "edges": 321,
+      "weight_step_p99": 0.5198,
+      "weight_step_max": 0.615,
+      "share_step_ge_0.15": 0.5857,
+      "rank_drops": 0,
+      "rank_drops_ge_0.05": 0,
+      "median_jump_ratio": null,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0789,
+      "mirror_weight_diff_max": 0.0805,
+      "thickness_p5": 0.4052,
+      "thickness_p5_clip": "ElbowBend",
+      "thickness_mean_min": 0.7939,
+      "thickness_mean_min_clip": "ElbowBend",
+      "area_p5": 0.1556,
+      "area_p5_clip": "ElbowBend",
+      "collapsed": 2,
+      "collapsed_clip": "ElbowBend",
+      "inverted": 34,
+      "inverted_clip": "ElbowBend",
+      "crease_max_deg": 156.27,
+      "crease_max_deg_clip": "ElbowBend",
+      "disagreement_p99": 2.1037,
+      "disagreement_p99_clip": "ElbowBend",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "forearm_r": {
+      "vertices": 288,
+      "edges": 826,
+      "weight_step_p99": 0.1601,
+      "weight_step_max": 0.2425,
+      "share_step_ge_0.15": 0.0169,
+      "rank_drops": 0,
+      "rank_drops_ge_0.05": 0,
+      "median_jump_ratio": null,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0487,
+      "mirror_weight_diff_max": 0.1067,
+      "thickness_p5": 0.7418,
+      "thickness_p5_clip": "ForearmTwist",
+      "thickness_mean_min": 0.9558,
+      "thickness_mean_min_clip": "ForearmTwist",
+      "area_p5": 0.7887,
+      "area_p5_clip": "ForearmTwist",
+      "collapsed": 0,
+      "collapsed_clip": "TPose",
+      "inverted": 0,
+      "inverted_clip": "TPose",
+      "crease_max_deg": 43.45,
+      "crease_max_deg_clip": "ForearmTwist",
+      "disagreement_p99": 0.6991,
+      "disagreement_p99_clip": "ForearmTwist",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "back": {
+      "vertices": 601,
+      "edges": 1696,
+      "weight_step_p99": 0.127,
+      "weight_step_max": 0.1502,
+      "share_step_ge_0.15": 0.0006,
+      "rank_drops": 466,
+      "rank_drops_ge_0.05": 3,
+      "median_jump_ratio": 0.713,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0671,
+      "mirror_weight_diff_max": 0.0933,
+      "thickness_p5": 0.983,
+      "thickness_p5_clip": "SpineTwist",
+      "thickness_mean_min": 0.9872,
+      "thickness_mean_min_clip": "SpineTwist",
+      "area_p5": 0.7309,
+      "area_p5_clip": "SpineTwist",
+      "collapsed": 0,
+      "collapsed_clip": "TPose",
+      "inverted": 0,
+      "inverted_clip": "TPose",
+      "crease_max_deg": 9.96,
+      "crease_max_deg_clip": "Shrug",
+      "disagreement_p99": 0.4876,
+      "disagreement_p99_clip": "SpineTwist",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     }
+    },
+    "left_right": {
+     "shoulder": {
+      "thickness_p5": [
+       0.6686,
+       0.6929
+      ],
+      "thickness_mean_min": [
+       0.8934,
+       0.8917
+      ],
+      "area_p5": [
+       0.3344,
+       0.3702
+      ],
+      "inverted": [
+       7,
+       1
+      ],
+      "collapsed": [
+       0,
+       1
+      ],
+      "crease_max_deg": [
+       173.04,
+       156.65
+      ],
+      "disagreement_p99": [
+       1.0419,
+       1.0479
+      ],
+      "weight_step_max": [
+       0.2554,
+       0.2886
+      ],
+      "rank_drops_ge_0.05": [
+       7,
+       7
+      ],
+      "mirror_weight_diff_p95": 0.0677
+     },
+     "upperarm": {
+      "thickness_p5": [
+       0.9516,
+       0.9745
+      ],
+      "thickness_mean_min": [
+       0.9999,
+       1.0
+      ],
+      "area_p5": [
+       0.9547,
+       0.9794
+      ],
+      "inverted": [
+       0,
+       0
+      ],
+      "collapsed": [
+       0,
+       0
+      ],
+      "crease_max_deg": [
+       25.41,
+       26.02
+      ],
+      "disagreement_p99": [
+       0.394,
+       0.3805
+      ],
+      "weight_step_max": [
+       0.1327,
+       0.1246
+      ],
+      "rank_drops_ge_0.05": [
+       0,
+       0
+      ],
+      "mirror_weight_diff_p95": 0.0432
+     },
+     "elbow": {
+      "thickness_p5": [
+       0.4342,
+       0.4052
+      ],
+      "thickness_mean_min": [
+       0.8092,
+       0.7939
+      ],
+      "area_p5": [
+       0.1506,
+       0.1556
+      ],
+      "inverted": [
+       39,
+       34
+      ],
+      "collapsed": [
+       9,
+       2
+      ],
+      "crease_max_deg": [
+       175.7,
+       156.27
+      ],
+      "disagreement_p99": [
+       2.1224,
+       2.1037
+      ],
+      "weight_step_max": [
+       0.6086,
+       0.615
+      ],
+      "rank_drops_ge_0.05": [
+       0,
+       0
+      ],
+      "mirror_weight_diff_p95": 0.0787
+     },
+     "forearm": {
+      "thickness_p5": [
+       0.7396,
+       0.7418
+      ],
+      "thickness_mean_min": [
+       0.9546,
+       0.9558
+      ],
+      "area_p5": [
+       0.81,
+       0.7887
+      ],
+      "inverted": [
+       0,
+       0
+      ],
+      "collapsed": [
+       0,
+       0
+      ],
+      "crease_max_deg": [
+       42.01,
+       43.45
+      ],
+      "disagreement_p99": [
+       0.6993,
+       0.6991
+      ],
+      "weight_step_max": [
+       0.2407,
+       0.2425
+      ],
+      "rank_drops_ge_0.05": [
+       0,
+       0
+      ],
+      "mirror_weight_diff_p95": 0.0489
+     }
+    }
+   },
+   "flags": [
+    "curves: a clip has only 1.0 keys per second",
+    "curves: 1 clips end more than 2 degrees from their first pose (a pop if they loop): Wave",
+    "skin: 3.6% of edges carry a weight step of 0.15 or more",
+    "deform: up to 73 triangles fold over in 6 clips",
+    "deform: up to 434 edges stretch over 25% in a clip",
+    "region shoulder_l: 7 triangles fold over (ArmsForward)",
+    "region shoulder_l: a crease opens 173 degrees (ArmsForward)",
+    "region elbow_l: 39 triangles fold over (ElbowBend)",
+    "region elbow_l: 9 triangles collapse below 10% of their area (ElbowBend)",
+    "region elbow_l: pinches to 0.43 of its rest thickness (5th percentile) (ElbowBend)",
+    "region elbow_l: loses volume, mean thickness 0.81 of rest (ElbowBend)",
+    "region elbow_l: a crease opens 176 degrees (ElbowBend)",
+    "region shoulder_r: 1 triangles fold over (ArmsRaise)",
+    "region shoulder_r: 1 triangles collapse below 10% of their area (ArmsForward)",
+    "region shoulder_r: a crease opens 157 degrees (ArmsRaise)",
+    "region elbow_r: 34 triangles fold over (ElbowBend)",
+    "region elbow_r: 2 triangles collapse below 10% of their area (ElbowBend)",
+    "region elbow_r: pinches to 0.41 of its rest thickness (5th percentile) (ElbowBend)",
+    "region elbow_r: loses volume, mean thickness 0.79 of rest (ElbowBend)",
+    "region elbow_r: a crease opens 156 degrees (ElbowBend)",
+    "left/right shoulder: folds 7 on the left (ArmsForward) against 1 on the right (ArmsRaise); a one-sided clip folds one side by design"
+   ],
+   "pose_mirror_gap": {
+    "shoulder_l": {
+     "max": 0.0048,
+     "p99": 0.00453
+    },
+    "upperarm_l": {
+     "max": 0.00359,
+     "p99": 0.00268
+    },
+    "elbow_l": {
+     "max": 0.00489,
+     "p99": 0.00482
+    },
+    "forearm_l": {
+     "max": 0.00452,
+     "p99": 0.00332
+    },
+    "shoulder_r": {
+     "max": 0.0048,
+     "p99": 0.00453
+    },
+    "upperarm_r": {
+     "max": 0.00359,
+     "p99": 0.00268
+    },
+    "elbow_r": {
+     "max": 0.00489,
+     "p99": 0.00483
+    },
+    "forearm_r": {
+     "max": 0.00452,
+     "p99": 0.00332
+    },
+    "back": {
+     "max": 0.0034,
+     "p99": 0.00251
+    }
+   },
+   "posed_vs_dense": {
+    "shoulder_l": {
+     "rms": 0.00036,
+     "p99": 0.001648,
+     "max": 0.006096
+    },
+    "upperarm_l": {
+     "rms": 0.000772,
+     "p99": 0.004659,
+     "max": 0.009412
+    },
+    "elbow_l": {
+     "rms": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    },
+    "forearm_l": {
+     "rms": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    },
+    "shoulder_r": {
+     "rms": 0.00033,
+     "p99": 0.001539,
+     "max": 0.005789
+    },
+    "upperarm_r": {
+     "rms": 0.000667,
+     "p99": 0.0037,
+     "max": 0.009365
+    },
+    "elbow_r": {
+     "rms": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    },
+    "forearm_r": {
+     "rms": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    },
+    "back": {
+     "rms": 0.000288,
+     "p99": 0.001371,
+     "max": 0.003622
+    },
+    "all": {
+     "rms": 0.000272,
+     "p99": 0.001106,
+     "max": 0.009412
+    }
+   },
+   "label": "V9.8 default: smooth top-4 + far fade",
+   "top4": "smooth",
+   "far_fade": 0.05,
+   "build_report": {
+    "top4_mode": null,
+    "far_fade": 0.05,
+    "heat_far_influence_vertices": 534,
+    "arm_weight_removed": null,
+    "heat_smooth": null
+   }
+  },
+  "dense_far0": {
+   "skin": {
+    "inferred_top4": "undetermined (fewer than 20 rank-boundary drops: blends of four bones or fewer)",
+    "weight_step_max": 0.615,
+    "share_ge_0.15": 0.0352,
+    "rank_drops_ge_0.05": 0
+   },
+   "deform": {
+    "inverted_triangles_max": 73,
+    "crease_max_deg": 175.7,
+    "disagreement_p99_max": 0.9151,
+    "strain_p99_max": 0.3704
+   },
+   "regions": {
+    "worst": {
+     "shoulder_l": {
+      "vertices": 384,
+      "edges": 1087,
+      "weight_step_p99": 0.2084,
+      "weight_step_max": 0.2574,
+      "share_step_ge_0.15": 0.0497,
+      "rank_drops": 0,
+      "rank_drops_ge_0.05": 0,
+      "median_jump_ratio": null,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0587,
+      "mirror_weight_diff_max": 0.0974,
+      "thickness_p5": 0.6686,
+      "thickness_p5_clip": "Wave",
+      "thickness_mean_min": 0.8906,
+      "thickness_mean_min_clip": "ArmsForward",
+      "area_p5": 0.3345,
+      "area_p5_clip": "Wave",
+      "collapsed": 0,
+      "collapsed_clip": "TPose",
+      "inverted": 7,
+      "inverted_clip": "ArmsForward",
+      "crease_max_deg": 169.98,
+      "crease_max_deg_clip": "ArmsForward",
+      "disagreement_p99": 1.042,
+      "disagreement_p99_clip": "Wave",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "upperarm_l": {
+      "vertices": 282,
+      "edges": 766,
+      "weight_step_p99": 0.0952,
+      "weight_step_max": 0.1061,
+      "share_step_ge_0.15": 0.0,
+      "rank_drops": 0,
+      "rank_drops_ge_0.05": 0,
+      "median_jump_ratio": null,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0423,
+      "mirror_weight_diff_max": 0.0766,
+      "thickness_p5": 0.9528,
+      "thickness_p5_clip": "SpineTwist",
+      "thickness_mean_min": 0.9999,
+      "thickness_mean_min_clip": "SpineTwist",
+      "area_p5": 0.9725,
+      "area_p5_clip": "SpineBend",
+      "collapsed": 0,
+      "collapsed_clip": "TPose",
+      "inverted": 0,
+      "inverted_clip": "TPose",
+      "crease_max_deg": 17.73,
+      "crease_max_deg_clip": "ArmsRaise",
+      "disagreement_p99": 0.3442,
+      "disagreement_p99_clip": "Shrug",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "elbow_l": {
+      "vertices": 131,
+      "edges": 342,
+      "weight_step_p99": 0.5001,
+      "weight_step_max": 0.6086,
+      "share_step_ge_0.15": 0.4503,
+      "rank_drops": 0,
+      "rank_drops_ge_0.05": 0,
+      "median_jump_ratio": null,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0787,
+      "mirror_weight_diff_max": 0.0805,
+      "thickness_p5": 0.4342,
+      "thickness_p5_clip": "ElbowBend",
+      "thickness_mean_min": 0.8092,
+      "thickness_mean_min_clip": "ElbowBend",
+      "area_p5": 0.1506,
+      "area_p5_clip": "ElbowBend",
+      "collapsed": 9,
+      "collapsed_clip": "ElbowBend",
+      "inverted": 39,
+      "inverted_clip": "ElbowBend",
+      "crease_max_deg": 175.7,
+      "crease_max_deg_clip": "ElbowBend",
+      "disagreement_p99": 2.1224,
+      "disagreement_p99_clip": "ElbowBend",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "forearm_l": {
+      "vertices": 281,
+      "edges": 801,
+      "weight_step_p99": 0.1614,
+      "weight_step_max": 0.2407,
+      "share_step_ge_0.15": 0.0175,
+      "rank_drops": 0,
+      "rank_drops_ge_0.05": 0,
+      "median_jump_ratio": null,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0489,
+      "mirror_weight_diff_max": 0.1067,
+      "thickness_p5": 0.7396,
+      "thickness_p5_clip": "ForearmTwist",
+      "thickness_mean_min": 0.9546,
+      "thickness_mean_min_clip": "ForearmTwist",
+      "area_p5": 0.81,
+      "area_p5_clip": "ForearmTwist",
+      "collapsed": 0,
+      "collapsed_clip": "TPose",
+      "inverted": 0,
+      "inverted_clip": "TPose",
+      "crease_max_deg": 42.01,
+      "crease_max_deg_clip": "ForearmTwist",
+      "disagreement_p99": 0.6993,
+      "disagreement_p99_clip": "ForearmTwist",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "shoulder_r": {
+      "vertices": 384,
+      "edges": 1087,
+      "weight_step_p99": 0.2184,
+      "weight_step_max": 0.2886,
+      "share_step_ge_0.15": 0.0478,
+      "rank_drops": 0,
+      "rank_drops_ge_0.05": 0,
+      "median_jump_ratio": null,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0587,
+      "mirror_weight_diff_max": 0.0974,
+      "thickness_p5": 0.693,
+      "thickness_p5_clip": "ArmsForward",
+      "thickness_mean_min": 0.8889,
+      "thickness_mean_min_clip": "ArmsForward",
+      "area_p5": 0.3704,
+      "area_p5_clip": "ArmsRaise",
+      "collapsed": 1,
+      "collapsed_clip": "ArmsForward",
+      "inverted": 1,
+      "inverted_clip": "ArmsRaise",
+      "crease_max_deg": 156.87,
+      "crease_max_deg_clip": "ArmsRaise",
+      "disagreement_p99": 1.0543,
+      "disagreement_p99_clip": "ArmsRaise",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "upperarm_r": {
+      "vertices": 282,
+      "edges": 768,
+      "weight_step_p99": 0.0933,
+      "weight_step_max": 0.1097,
+      "share_step_ge_0.15": 0.0,
+      "rank_drops": 0,
+      "rank_drops_ge_0.05": 0,
+      "median_jump_ratio": null,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0423,
+      "mirror_weight_diff_max": 0.0766,
+      "thickness_p5": 0.9751,
+      "thickness_p5_clip": "SpineTwist",
+      "thickness_mean_min": 1.0,
+      "thickness_mean_min_clip": "ArmsRaise",
+      "area_p5": 0.974,
+      "area_p5_clip": "SpineBend",
+      "collapsed": 0,
+      "collapsed_clip": "TPose",
+      "inverted": 0,
+      "inverted_clip": "TPose",
+      "crease_max_deg": 16.47,
+      "crease_max_deg_clip": "ArmsRaise",
+      "disagreement_p99": 0.3516,
+      "disagreement_p99_clip": "Shrug",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "elbow_r": {
+      "vertices": 124,
+      "edges": 321,
+      "weight_step_p99": 0.5198,
+      "weight_step_max": 0.615,
+      "share_step_ge_0.15": 0.5857,
+      "rank_drops": 0,
+      "rank_drops_ge_0.05": 0,
+      "median_jump_ratio": null,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0789,
+      "mirror_weight_diff_max": 0.0805,
+      "thickness_p5": 0.4052,
+      "thickness_p5_clip": "ElbowBend",
+      "thickness_mean_min": 0.7939,
+      "thickness_mean_min_clip": "ElbowBend",
+      "area_p5": 0.1556,
+      "area_p5_clip": "ElbowBend",
+      "collapsed": 2,
+      "collapsed_clip": "ElbowBend",
+      "inverted": 34,
+      "inverted_clip": "ElbowBend",
+      "crease_max_deg": 156.27,
+      "crease_max_deg_clip": "ElbowBend",
+      "disagreement_p99": 2.1037,
+      "disagreement_p99_clip": "ElbowBend",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "forearm_r": {
+      "vertices": 288,
+      "edges": 826,
+      "weight_step_p99": 0.1601,
+      "weight_step_max": 0.2425,
+      "share_step_ge_0.15": 0.0169,
+      "rank_drops": 0,
+      "rank_drops_ge_0.05": 0,
+      "median_jump_ratio": null,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0487,
+      "mirror_weight_diff_max": 0.1067,
+      "thickness_p5": 0.7418,
+      "thickness_p5_clip": "ForearmTwist",
+      "thickness_mean_min": 0.9558,
+      "thickness_mean_min_clip": "ForearmTwist",
+      "area_p5": 0.7887,
+      "area_p5_clip": "ForearmTwist",
+      "collapsed": 0,
+      "collapsed_clip": "TPose",
+      "inverted": 0,
+      "inverted_clip": "TPose",
+      "crease_max_deg": 43.45,
+      "crease_max_deg_clip": "ForearmTwist",
+      "disagreement_p99": 0.6991,
+      "disagreement_p99_clip": "ForearmTwist",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "back": {
+      "vertices": 601,
+      "edges": 1696,
+      "weight_step_p99": 0.1063,
+      "weight_step_max": 0.1266,
+      "share_step_ge_0.15": 0.0,
+      "rank_drops": 0,
+      "rank_drops_ge_0.05": 0,
+      "median_jump_ratio": null,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.059,
+      "mirror_weight_diff_max": 0.0735,
+      "thickness_p5": 0.9796,
+      "thickness_p5_clip": "SpineTwist",
+      "thickness_mean_min": 0.9851,
+      "thickness_mean_min_clip": "SpineTwist",
+      "area_p5": 0.6995,
+      "area_p5_clip": "SpineTwist",
+      "collapsed": 0,
+      "collapsed_clip": "TPose",
+      "inverted": 0,
+      "inverted_clip": "TPose",
+      "crease_max_deg": 8.05,
+      "crease_max_deg_clip": "Wave",
+      "disagreement_p99": 0.4266,
+      "disagreement_p99_clip": "SpineTwist",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     }
+    },
+    "left_right": {
+     "shoulder": {
+      "thickness_p5": [
+       0.6686,
+       0.693
+      ],
+      "thickness_mean_min": [
+       0.8906,
+       0.8889
+      ],
+      "area_p5": [
+       0.3345,
+       0.3704
+      ],
+      "inverted": [
+       7,
+       1
+      ],
+      "collapsed": [
+       0,
+       1
+      ],
+      "crease_max_deg": [
+       169.98,
+       156.87
+      ],
+      "disagreement_p99": [
+       1.042,
+       1.0543
+      ],
+      "weight_step_max": [
+       0.2574,
+       0.2886
+      ],
+      "rank_drops_ge_0.05": [
+       0,
+       0
+      ],
+      "mirror_weight_diff_p95": 0.0587
+     },
+     "upperarm": {
+      "thickness_p5": [
+       0.9528,
+       0.9751
+      ],
+      "thickness_mean_min": [
+       0.9999,
+       1.0
+      ],
+      "area_p5": [
+       0.9725,
+       0.974
+      ],
+      "inverted": [
+       0,
+       0
+      ],
+      "collapsed": [
+       0,
+       0
+      ],
+      "crease_max_deg": [
+       17.73,
+       16.47
+      ],
+      "disagreement_p99": [
+       0.3442,
+       0.3516
+      ],
+      "weight_step_max": [
+       0.1061,
+       0.1097
+      ],
+      "rank_drops_ge_0.05": [
+       0,
+       0
+      ],
+      "mirror_weight_diff_p95": 0.0423
+     },
+     "elbow": {
+      "thickness_p5": [
+       0.4342,
+       0.4052
+      ],
+      "thickness_mean_min": [
+       0.8092,
+       0.7939
+      ],
+      "area_p5": [
+       0.1506,
+       0.1556
+      ],
+      "inverted": [
+       39,
+       34
+      ],
+      "collapsed": [
+       9,
+       2
+      ],
+      "crease_max_deg": [
+       175.7,
+       156.27
+      ],
+      "disagreement_p99": [
+       2.1224,
+       2.1037
+      ],
+      "weight_step_max": [
+       0.6086,
+       0.615
+      ],
+      "rank_drops_ge_0.05": [
+       0,
+       0
+      ],
+      "mirror_weight_diff_p95": 0.0787
+     },
+     "forearm": {
+      "thickness_p5": [
+       0.7396,
+       0.7418
+      ],
+      "thickness_mean_min": [
+       0.9546,
+       0.9558
+      ],
+      "area_p5": [
+       0.81,
+       0.7887
+      ],
+      "inverted": [
+       0,
+       0
+      ],
+      "collapsed": [
+       0,
+       0
+      ],
+      "crease_max_deg": [
+       42.01,
+       43.45
+      ],
+      "disagreement_p99": [
+       0.6993,
+       0.6991
+      ],
+      "weight_step_max": [
+       0.2407,
+       0.2425
+      ],
+      "rank_drops_ge_0.05": [
+       0,
+       0
+      ],
+      "mirror_weight_diff_p95": 0.0489
+     }
+    }
+   },
+   "flags": [
+    "curves: a clip has only 1.0 keys per second",
+    "curves: 1 clips end more than 2 degrees from their first pose (a pop if they loop): Wave",
+    "skin: 3.5% of edges carry a weight step of 0.15 or more",
+    "deform: up to 73 triangles fold over in 6 clips",
+    "deform: up to 378 edges stretch over 25% in a clip",
+    "region shoulder_l: 7 triangles fold over (ArmsForward)",
+    "region shoulder_l: a crease opens 170 degrees (ArmsForward)",
+    "region elbow_l: 39 triangles fold over (ElbowBend)",
+    "region elbow_l: 9 triangles collapse below 10% of their area (ElbowBend)",
+    "region elbow_l: pinches to 0.43 of its rest thickness (5th percentile) (ElbowBend)",
+    "region elbow_l: loses volume, mean thickness 0.81 of rest (ElbowBend)",
+    "region elbow_l: a crease opens 176 degrees (ElbowBend)",
+    "region shoulder_r: 1 triangles fold over (ArmsRaise)",
+    "region shoulder_r: 1 triangles collapse below 10% of their area (ArmsForward)",
+    "region shoulder_r: a crease opens 157 degrees (ArmsRaise)",
+    "region elbow_r: 34 triangles fold over (ElbowBend)",
+    "region elbow_r: 2 triangles collapse below 10% of their area (ElbowBend)",
+    "region elbow_r: pinches to 0.41 of its rest thickness (5th percentile) (ElbowBend)",
+    "region elbow_r: loses volume, mean thickness 0.79 of rest (ElbowBend)",
+    "region elbow_r: a crease opens 156 degrees (ElbowBend)",
+    "left/right shoulder: folds 7 on the left (ArmsForward) against 1 on the right (ArmsRaise); a one-sided clip folds one side by design"
+   ],
+   "pose_mirror_gap": {
+    "shoulder_l": {
+     "max": 0.00419,
+     "p99": 0.00327
+    },
+    "upperarm_l": {
+     "max": 0.00317,
+     "p99": 0.00277
+    },
+    "elbow_l": {
+     "max": 0.00489,
+     "p99": 0.00482
+    },
+    "forearm_l": {
+     "max": 0.00452,
+     "p99": 0.00332
+    },
+    "shoulder_r": {
+     "max": 0.00419,
+     "p99": 0.00327
+    },
+    "upperarm_r": {
+     "max": 0.00317,
+     "p99": 0.00277
+    },
+    "elbow_r": {
+     "max": 0.00489,
+     "p99": 0.00483
+    },
+    "forearm_r": {
+     "max": 0.00452,
+     "p99": 0.00332
+    },
+    "back": {
+     "max": 0.00223,
+     "p99": 0.00215
+    }
+   },
+   "label": "untruncated skin (up to 10 bones), far fade 0",
+   "top4": "none",
+   "far_fade": 0.0,
+   "posed_far_fade_change": {
+    "shoulder_l": {
+     "rms": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    },
+    "upperarm_l": {
+     "rms": 2e-06,
+     "p99": 7e-06,
+     "max": 5e-05
+    },
+    "elbow_l": {
+     "rms": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    },
+    "forearm_l": {
+     "rms": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    },
+    "shoulder_r": {
+     "rms": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    },
+    "upperarm_r": {
+     "rms": 2e-06,
+     "p99": 6e-06,
+     "max": 4.2e-05
+    },
+    "elbow_r": {
+     "rms": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    },
+    "forearm_r": {
+     "rms": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    },
+    "back": {
+     "rms": 3e-06,
+     "p99": 1.6e-05,
+     "max": 5.2e-05
+    },
+    "all": {
+     "rms": 1e-06,
+     "p99": 2e-06,
+     "max": 5.2e-05
+    }
+   }
+  },
+  "dense_far0.05": {
+   "skin": {
+    "inferred_top4": "undetermined (fewer than 20 rank-boundary drops: blends of four bones or fewer)",
+    "weight_step_max": 0.615,
+    "share_ge_0.15": 0.0352,
+    "rank_drops_ge_0.05": 0
+   },
+   "deform": {
+    "inverted_triangles_max": 73,
+    "crease_max_deg": 175.7,
+    "disagreement_p99_max": 0.9151,
+    "strain_p99_max": 0.3704
+   },
+   "regions": {
+    "worst": {
+     "shoulder_l": {
+      "vertices": 384,
+      "edges": 1087,
+      "weight_step_p99": 0.2084,
+      "weight_step_max": 0.2574,
+      "share_step_ge_0.15": 0.0497,
+      "rank_drops": 0,
+      "rank_drops_ge_0.05": 0,
+      "median_jump_ratio": null,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0587,
+      "mirror_weight_diff_max": 0.0974,
+      "thickness_p5": 0.6686,
+      "thickness_p5_clip": "Wave",
+      "thickness_mean_min": 0.8906,
+      "thickness_mean_min_clip": "ArmsForward",
+      "area_p5": 0.3345,
+      "area_p5_clip": "Wave",
+      "collapsed": 0,
+      "collapsed_clip": "TPose",
+      "inverted": 7,
+      "inverted_clip": "ArmsForward",
+      "crease_max_deg": 169.98,
+      "crease_max_deg_clip": "ArmsForward",
+      "disagreement_p99": 1.042,
+      "disagreement_p99_clip": "Wave",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "upperarm_l": {
+      "vertices": 282,
+      "edges": 766,
+      "weight_step_p99": 0.0951,
+      "weight_step_max": 0.1061,
+      "share_step_ge_0.15": 0.0,
+      "rank_drops": 0,
+      "rank_drops_ge_0.05": 0,
+      "median_jump_ratio": null,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0423,
+      "mirror_weight_diff_max": 0.0766,
+      "thickness_p5": 0.9528,
+      "thickness_p5_clip": "SpineTwist",
+      "thickness_mean_min": 0.9999,
+      "thickness_mean_min_clip": "SpineTwist",
+      "area_p5": 0.9722,
+      "area_p5_clip": "SpineBend",
+      "collapsed": 0,
+      "collapsed_clip": "TPose",
+      "inverted": 0,
+      "inverted_clip": "TPose",
+      "crease_max_deg": 17.73,
+      "crease_max_deg_clip": "ArmsRaise",
+      "disagreement_p99": 0.3441,
+      "disagreement_p99_clip": "Shrug",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "elbow_l": {
+      "vertices": 131,
+      "edges": 342,
+      "weight_step_p99": 0.5001,
+      "weight_step_max": 0.6086,
+      "share_step_ge_0.15": 0.4503,
+      "rank_drops": 0,
+      "rank_drops_ge_0.05": 0,
+      "median_jump_ratio": null,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0787,
+      "mirror_weight_diff_max": 0.0805,
+      "thickness_p5": 0.4342,
+      "thickness_p5_clip": "ElbowBend",
+      "thickness_mean_min": 0.8092,
+      "thickness_mean_min_clip": "ElbowBend",
+      "area_p5": 0.1506,
+      "area_p5_clip": "ElbowBend",
+      "collapsed": 9,
+      "collapsed_clip": "ElbowBend",
+      "inverted": 39,
+      "inverted_clip": "ElbowBend",
+      "crease_max_deg": 175.7,
+      "crease_max_deg_clip": "ElbowBend",
+      "disagreement_p99": 2.1224,
+      "disagreement_p99_clip": "ElbowBend",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "forearm_l": {
+      "vertices": 281,
+      "edges": 801,
+      "weight_step_p99": 0.1614,
+      "weight_step_max": 0.2407,
+      "share_step_ge_0.15": 0.0175,
+      "rank_drops": 0,
+      "rank_drops_ge_0.05": 0,
+      "median_jump_ratio": null,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0489,
+      "mirror_weight_diff_max": 0.1067,
+      "thickness_p5": 0.7396,
+      "thickness_p5_clip": "ForearmTwist",
+      "thickness_mean_min": 0.9546,
+      "thickness_mean_min_clip": "ForearmTwist",
+      "area_p5": 0.81,
+      "area_p5_clip": "ForearmTwist",
+      "collapsed": 0,
+      "collapsed_clip": "TPose",
+      "inverted": 0,
+      "inverted_clip": "TPose",
+      "crease_max_deg": 42.01,
+      "crease_max_deg_clip": "ForearmTwist",
+      "disagreement_p99": 0.6993,
+      "disagreement_p99_clip": "ForearmTwist",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "shoulder_r": {
+      "vertices": 384,
+      "edges": 1087,
+      "weight_step_p99": 0.2184,
+      "weight_step_max": 0.2886,
+      "share_step_ge_0.15": 0.0478,
+      "rank_drops": 0,
+      "rank_drops_ge_0.05": 0,
+      "median_jump_ratio": null,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0587,
+      "mirror_weight_diff_max": 0.0974,
+      "thickness_p5": 0.693,
+      "thickness_p5_clip": "ArmsForward",
+      "thickness_mean_min": 0.8889,
+      "thickness_mean_min_clip": "ArmsForward",
+      "area_p5": 0.3704,
+      "area_p5_clip": "ArmsRaise",
+      "collapsed": 1,
+      "collapsed_clip": "ArmsForward",
+      "inverted": 1,
+      "inverted_clip": "ArmsRaise",
+      "crease_max_deg": 156.87,
+      "crease_max_deg_clip": "ArmsRaise",
+      "disagreement_p99": 1.0543,
+      "disagreement_p99_clip": "ArmsRaise",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "upperarm_r": {
+      "vertices": 282,
+      "edges": 768,
+      "weight_step_p99": 0.0933,
+      "weight_step_max": 0.1098,
+      "share_step_ge_0.15": 0.0,
+      "rank_drops": 0,
+      "rank_drops_ge_0.05": 0,
+      "median_jump_ratio": null,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0423,
+      "mirror_weight_diff_max": 0.0766,
+      "thickness_p5": 0.9751,
+      "thickness_p5_clip": "SpineTwist",
+      "thickness_mean_min": 1.0,
+      "thickness_mean_min_clip": "ArmsRaise",
+      "area_p5": 0.9736,
+      "area_p5_clip": "SpineBend",
+      "collapsed": 0,
+      "collapsed_clip": "TPose",
+      "inverted": 0,
+      "inverted_clip": "TPose",
+      "crease_max_deg": 16.47,
+      "crease_max_deg_clip": "ArmsRaise",
+      "disagreement_p99": 0.3515,
+      "disagreement_p99_clip": "Shrug",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "elbow_r": {
+      "vertices": 124,
+      "edges": 321,
+      "weight_step_p99": 0.5198,
+      "weight_step_max": 0.615,
+      "share_step_ge_0.15": 0.5857,
+      "rank_drops": 0,
+      "rank_drops_ge_0.05": 0,
+      "median_jump_ratio": null,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0789,
+      "mirror_weight_diff_max": 0.0805,
+      "thickness_p5": 0.4052,
+      "thickness_p5_clip": "ElbowBend",
+      "thickness_mean_min": 0.7939,
+      "thickness_mean_min_clip": "ElbowBend",
+      "area_p5": 0.1556,
+      "area_p5_clip": "ElbowBend",
+      "collapsed": 2,
+      "collapsed_clip": "ElbowBend",
+      "inverted": 34,
+      "inverted_clip": "ElbowBend",
+      "crease_max_deg": 156.27,
+      "crease_max_deg_clip": "ElbowBend",
+      "disagreement_p99": 2.1037,
+      "disagreement_p99_clip": "ElbowBend",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "forearm_r": {
+      "vertices": 288,
+      "edges": 826,
+      "weight_step_p99": 0.1601,
+      "weight_step_max": 0.2425,
+      "share_step_ge_0.15": 0.0169,
+      "rank_drops": 0,
+      "rank_drops_ge_0.05": 0,
+      "median_jump_ratio": null,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.0487,
+      "mirror_weight_diff_max": 0.1067,
+      "thickness_p5": 0.7418,
+      "thickness_p5_clip": "ForearmTwist",
+      "thickness_mean_min": 0.9558,
+      "thickness_mean_min_clip": "ForearmTwist",
+      "area_p5": 0.7887,
+      "area_p5_clip": "ForearmTwist",
+      "collapsed": 0,
+      "collapsed_clip": "TPose",
+      "inverted": 0,
+      "inverted_clip": "TPose",
+      "crease_max_deg": 43.45,
+      "crease_max_deg_clip": "ForearmTwist",
+      "disagreement_p99": 0.6991,
+      "disagreement_p99_clip": "ForearmTwist",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     },
+     "back": {
+      "vertices": 601,
+      "edges": 1696,
+      "weight_step_p99": 0.1064,
+      "weight_step_max": 0.1266,
+      "share_step_ge_0.15": 0.0,
+      "rank_drops": 0,
+      "rank_drops_ge_0.05": 0,
+      "median_jump_ratio": null,
+      "seam_mismatch_max": 0.0,
+      "mirror_twins_share": 1.0,
+      "mirror_weight_diff_p95": 0.059,
+      "mirror_weight_diff_max": 0.0736,
+      "thickness_p5": 0.9796,
+      "thickness_p5_clip": "SpineTwist",
+      "thickness_mean_min": 0.9852,
+      "thickness_mean_min_clip": "SpineTwist",
+      "area_p5": 0.7006,
+      "area_p5_clip": "SpineTwist",
+      "collapsed": 0,
+      "collapsed_clip": "TPose",
+      "inverted": 0,
+      "inverted_clip": "TPose",
+      "crease_max_deg": 8.05,
+      "crease_max_deg_clip": "Wave",
+      "disagreement_p99": 0.4266,
+      "disagreement_p99_clip": "SpineTwist",
+      "seam_gap_max": 0.0,
+      "seam_gap_max_clip": "TPose"
+     }
+    },
+    "left_right": {
+     "shoulder": {
+      "thickness_p5": [
+       0.6686,
+       0.693
+      ],
+      "thickness_mean_min": [
+       0.8906,
+       0.8889
+      ],
+      "area_p5": [
+       0.3345,
+       0.3704
+      ],
+      "inverted": [
+       7,
+       1
+      ],
+      "collapsed": [
+       0,
+       1
+      ],
+      "crease_max_deg": [
+       169.98,
+       156.87
+      ],
+      "disagreement_p99": [
+       1.042,
+       1.0543
+      ],
+      "weight_step_max": [
+       0.2574,
+       0.2886
+      ],
+      "rank_drops_ge_0.05": [
+       0,
+       0
+      ],
+      "mirror_weight_diff_p95": 0.0587
+     },
+     "upperarm": {
+      "thickness_p5": [
+       0.9528,
+       0.9751
+      ],
+      "thickness_mean_min": [
+       0.9999,
+       1.0
+      ],
+      "area_p5": [
+       0.9722,
+       0.9736
+      ],
+      "inverted": [
+       0,
+       0
+      ],
+      "collapsed": [
+       0,
+       0
+      ],
+      "crease_max_deg": [
+       17.73,
+       16.47
+      ],
+      "disagreement_p99": [
+       0.3441,
+       0.3515
+      ],
+      "weight_step_max": [
+       0.1061,
+       0.1098
+      ],
+      "rank_drops_ge_0.05": [
+       0,
+       0
+      ],
+      "mirror_weight_diff_p95": 0.0423
+     },
+     "elbow": {
+      "thickness_p5": [
+       0.4342,
+       0.4052
+      ],
+      "thickness_mean_min": [
+       0.8092,
+       0.7939
+      ],
+      "area_p5": [
+       0.1506,
+       0.1556
+      ],
+      "inverted": [
+       39,
+       34
+      ],
+      "collapsed": [
+       9,
+       2
+      ],
+      "crease_max_deg": [
+       175.7,
+       156.27
+      ],
+      "disagreement_p99": [
+       2.1224,
+       2.1037
+      ],
+      "weight_step_max": [
+       0.6086,
+       0.615
+      ],
+      "rank_drops_ge_0.05": [
+       0,
+       0
+      ],
+      "mirror_weight_diff_p95": 0.0787
+     },
+     "forearm": {
+      "thickness_p5": [
+       0.7396,
+       0.7418
+      ],
+      "thickness_mean_min": [
+       0.9546,
+       0.9558
+      ],
+      "area_p5": [
+       0.81,
+       0.7887
+      ],
+      "inverted": [
+       0,
+       0
+      ],
+      "collapsed": [
+       0,
+       0
+      ],
+      "crease_max_deg": [
+       42.01,
+       43.45
+      ],
+      "disagreement_p99": [
+       0.6993,
+       0.6991
+      ],
+      "weight_step_max": [
+       0.2407,
+       0.2425
+      ],
+      "rank_drops_ge_0.05": [
+       0,
+       0
+      ],
+      "mirror_weight_diff_p95": 0.0489
+     }
+    }
+   },
+   "flags": [
+    "curves: a clip has only 1.0 keys per second",
+    "curves: 1 clips end more than 2 degrees from their first pose (a pop if they loop): Wave",
+    "skin: 3.5% of edges carry a weight step of 0.15 or more",
+    "deform: up to 73 triangles fold over in 6 clips",
+    "deform: up to 378 edges stretch over 25% in a clip",
+    "region shoulder_l: 7 triangles fold over (ArmsForward)",
+    "region shoulder_l: a crease opens 170 degrees (ArmsForward)",
+    "region elbow_l: 39 triangles fold over (ElbowBend)",
+    "region elbow_l: 9 triangles collapse below 10% of their area (ElbowBend)",
+    "region elbow_l: pinches to 0.43 of its rest thickness (5th percentile) (ElbowBend)",
+    "region elbow_l: loses volume, mean thickness 0.81 of rest (ElbowBend)",
+    "region elbow_l: a crease opens 176 degrees (ElbowBend)",
+    "region shoulder_r: 1 triangles fold over (ArmsRaise)",
+    "region shoulder_r: 1 triangles collapse below 10% of their area (ArmsForward)",
+    "region shoulder_r: a crease opens 157 degrees (ArmsRaise)",
+    "region elbow_r: 34 triangles fold over (ElbowBend)",
+    "region elbow_r: 2 triangles collapse below 10% of their area (ElbowBend)",
+    "region elbow_r: pinches to 0.41 of its rest thickness (5th percentile) (ElbowBend)",
+    "region elbow_r: loses volume, mean thickness 0.79 of rest (ElbowBend)",
+    "region elbow_r: a crease opens 156 degrees (ElbowBend)",
+    "left/right shoulder: folds 7 on the left (ArmsForward) against 1 on the right (ArmsRaise); a one-sided clip folds one side by design"
+   ],
+   "pose_mirror_gap": {
+    "shoulder_l": {
+     "max": 0.00419,
+     "p99": 0.00327
+    },
+    "upperarm_l": {
+     "max": 0.00317,
+     "p99": 0.00277
+    },
+    "elbow_l": {
+     "max": 0.00489,
+     "p99": 0.00482
+    },
+    "forearm_l": {
+     "max": 0.00452,
+     "p99": 0.00332
+    },
+    "shoulder_r": {
+     "max": 0.00419,
+     "p99": 0.00327
+    },
+    "upperarm_r": {
+     "max": 0.00317,
+     "p99": 0.00277
+    },
+    "elbow_r": {
+     "max": 0.00489,
+     "p99": 0.00483
+    },
+    "forearm_r": {
+     "max": 0.00452,
+     "p99": 0.00332
+    },
+    "back": {
+     "max": 0.00224,
+     "p99": 0.00216
+    }
+   },
+   "label": "untruncated skin (up to 10 bones), far fade 0.05",
+   "top4": "none",
+   "far_fade": 0.05
+  }
+ },
+ "ablations": {},
+ "heat": "Blender bone heat from /tmp/claude-0/s/416001900130/scratchpad/v98/blender/heat_v98.npz",
+ "seconds": 33.5
+}

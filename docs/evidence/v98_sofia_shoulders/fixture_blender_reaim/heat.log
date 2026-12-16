@@ -1,0 +1,9 @@
+Blender 4.0.2
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.04s
+HEAT bones re-aimed 26 (largest correction 180.0 deg): thigh_l,thigh_r,calf_l,calf_r,foot_l,foot_r,clavicle_l,clavicle_r,ball_l,ball_r,upperarm_l,upperarm_r,ball_leaf_l,ball_leaf_r,lowerarm_l,lowerarm_r,hand_l,hand_r,middle_01_l,middle_01_r,middle_02_l,middle_02_r,middle_03_l,middle_03_r,middle_04_leaf_l,middle_04_leaf_r
+HEAT try voxel 0.0108 keep_largest True -> empty groups 4, proxy vertices 30340
+HEAT groups 33 empty 4 used voxel 0.0108 keep_largest True
+HEAT wrote /tmp/claude-0/s/416001900130/scratchpad/v98/blender/heat_reaim.npz vertices 9204 unweighted 0
+
+Blender quit

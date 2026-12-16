@@ -1,0 +1,8 @@
+r_blender_v97    plain_hardcut  root>0.01  2137  HipTilt inv  10 col   0 crease 177.53 dis99 0.8371 strain99 0.3793 | SpineBend inv 89
+r_blender_v97    smooth_fade    root>0.01  2158  HipTilt inv  20 col   0 crease 177.58 dis99 0.8597 strain99 0.3972 | SpineBend inv 37
+r_blender_reaim  plain_hardcut  root>0.01  1667  HipTilt inv  12 col   0 crease 96.11 dis99 0.867 strain99 0.3961 | SpineBend inv 4
+r_blender_reaim  smooth_fade    root>0.01  1660  HipTilt inv  17 col   0 crease 115.62 dis99 0.8883 strain99 0.4137 | SpineBend inv 2
+r_blender_v98    plain_hardcut  root>0.01     0  HipTilt inv   0 col   0 crease 0.0 dis99 0.0 strain99 0.0 | SpineBend inv 6
+r_blender_v98    smooth_fade    root>0.01     0  HipTilt inv   0 col   0 crease 0.0 dis99 0.0 strain99 0.0 | SpineBend inv 2
+r_numpy          plain_hardcut  root>0.01     0  HipTilt inv   0 col   0 crease 0.0 dis99 0.0 strain99 0.0 | SpineBend inv 33
+r_numpy          smooth_fade    root>0.01     0  HipTilt inv   0 col   0 crease 0.0 dis99 0.0 strain99 0.0 | SpineBend inv 5

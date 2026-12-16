@@ -1,0 +1,6 @@
+Vertices weighted by 5 or more bones among the highest 35% of the fixture's vertices (3,222 of 9,204),
+the definition of tests/test_shoulders_v98.py::test_heat_overlaps_five_bones_at_the_shoulders_and_upper_back:
+numpy heat (tests/shoulder_synth.py)          1564
+Blender heat, V9.7 script (heat.npz)           886
+Blender heat, re-aimed, root deforming        1071
+Blender heat, V9.8 script (heat_v98.npz)      1080

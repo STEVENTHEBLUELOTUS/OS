@@ -6,7 +6,10 @@ Each kit tool runs as Sigma would run it (its own `python3 -I` process, an empty
 made here from the kit's own fixtures (tests/*_synth.py), and its answer is checked against the known one:
 white_tris (1 near-white triangle, on a UV seam), finger_donor (finger weights back on a mitten rig), fluidity_audit
 (plain top-4 told from continuous; same curves, skin differs), fluidity_fix (writes a gated repair), garment_studio
-(clean trousers pass, a poke fails). Exit 0 when all pass, 3 otherwise.
+(clean trousers pass, a poke fails), and from V9.8 shoulders (Sofia's back/arms/shoulders: on the shoulder fixture,
+edon_fit_rig.py's V9.3 build --top4 plain --far-fade 0 folds the back in a spine twist and its default build folds
+nothing there, as fluidity_audit's regions measure). A check whose files are not in the kit is skipped.
+Exit 0 when all pass, 3 otherwise.
 """
 import json
 import subprocess
@@ -72,14 +75,41 @@ def garment_studio(d):
     return r.returncode == 0 and r2.returncode == 3 and not (d / "bad.glb").exists(), r
 
 
-CHECKS = [("white_tris", white_tris), ("finger_donor", finger_donor), ("fluidity_audit", fluidity_audit),
-          ("fluidity_fix", fluidity_fix), ("garment_studio", garment_studio)]
+def shoulders(d):
+    import shoulder_synth as ss
+    glb, tpl, heat = ss.prepared()
+    for f, b in (("s.glb", glb), ("t.glb", tpl), ("h.npz", heat)):
+        (d / f).write_bytes(b)
+    folds = {}
+    for name, extra in (("v93", ["--top4", "plain", "--far-fade", "0"]), ("v98", [])):
+        r = subprocess.run([sys.executable, "-I", str(HERE / "edon_fit_rig.py"), *map(str, (
+            d / "t.glb", d / "s.glb", d / f"{name}.glb", "--heat", d / "h.npz", *extra))], cwd=d,
+            capture_output=True, text=True, timeout=900)
+        if r.returncode:
+            return False, r
+        twist = ss.add_clips((d / f"{name}.glb").read_bytes(), clips={"SpineTwist": ss.CLIPS["SpineTwist"]})
+        (d / f"{name}_twist.glb").write_bytes(twist)
+        r = _run("fluidity_audit.py", "audit", d / f"{name}_twist.glb", "--clips", "SpineTwist", "--json",
+                 d / f"{name}.json", cwd=d)
+        if r.returncode:
+            return False, r
+        folds[name] = json.loads((d / f"{name}.json").read_text())["regions"]["worst"]["back"]["inverted"]
+    r.stdout += f"\nback folds in a spine twist: V9.3 build {folds['v93']}, V9.8 build {folds['v98']}"
+    return folds["v93"] >= 10 and folds["v98"] == 0, r
+
+
+CHECKS = [("white_tris", white_tris, ["acceptance/white_tris.py"]),
+          ("finger_donor", finger_donor, ["acceptance/finger_donor.py"]),
+          ("fluidity_audit", fluidity_audit, ["acceptance/fluidity_audit.py"]),
+          ("fluidity_fix", fluidity_fix, ["acceptance/fluidity_fix.py"]),
+          ("garment_studio", garment_studio, ["acceptance/garment_studio.py"]),
+          ("shoulders", shoulders, ["edon_fit_rig.py", "acceptance/fluidity_audit.py", "tests/shoulder_synth.py"])]
 
 
 def main():
     ok_all = True
-    for name, fn in CHECKS:
-        if not (HERE / "acceptance" / f"{name}.py").is_file():
+    for name, fn, needs in CHECKS:
+        if not all((HERE / n).is_file() for n in needs):
             print(f"SKIP {name}: not in this kit")
             continue
         with tempfile.TemporaryDirectory() as t:

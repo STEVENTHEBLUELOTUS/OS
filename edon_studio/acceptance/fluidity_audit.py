@@ -1,8 +1,10 @@
 """Animation fluidity audit (V9.7; Sigma, 2026-12-14: "lady Sofia should move fluid like the elder").
 
   python3 -I acceptance/fluidity_audit.py audit RIG.glb [--json OUT.json] [--clips A,B] [--deform-fps 10]
+                                                [--no-regions]
   python3 -I acceptance/fluidity_audit.py compare SUBJECT.glb REFERENCE.glb [--json OUT.json]
                                                   [--names Sofia,Elder] [--clips A,B] [--deform-fps 10]
+                                                  [--no-regions]
 
 Everything is measured from the GLB bytes (no renderer, no Blender):
 - curves, per clip: keys per second, interpolation, quaternion sign flips between keys, angular speed between keys,
@@ -15,6 +17,12 @@ Everything is measured from the GLB bytes (no renderer, no Blender):
 - deformation, by linear-blend skinning of every clip at --deform-fps: edge stretch, folded triangles, crease
   concentration (the share of all bending carried by the sharpest 1% of edges) and transform disagreement across
   edges (how differently the two ends of an edge are moved, per edge length).
+- regions (V9.8, Sofia's back/arms/shoulders brief), on UAL65 skeletons: shoulders, upper arms, elbows, forearms
+  (left and right) and the back, found from the bind skeleton (not the weights, so two rigs of one mesh are cut
+  alike). Per region: hard weight edges (steps, top-4 drops), UV-seam weight mismatch, left/right weight mirror
+  difference; per clip: collapse and pinch (thickness to the region's bones against rest: 5th percentile and the
+  mean, i.e. volume loss), triangle area, folds, creases, transform disagreement and seam cracks (how far UV-seam
+  copies of one vertex move apart); left against right side by side.
 `compare` audits both files, checks whether the clips with the same names have the same rotation curves, and ranks
 the differences by how much worse the subject is. Numbers are measurements; "flags" are review hints, not gates.
 Exit codes: 0 measured, 2 usage, 3 the file could not be read as a skinned GLB.
@@ -39,7 +47,7 @@ NZ = 1e-4                    # weights below this count as absent (edon_fit_rig.
 STEP_SMALL, STEP_BIG = 0.05, 0.15
 PLAIN_LIKE, CONT_LIKE = 1.6, 0.9          # median rank-boundary jump ratio (calibrated on tests/anim_synth.py)
 EDGE_CHUNK = 60000
-VERSION = "9.7"
+VERSION = "9.8"
 
 
 def _r(x, n=4):
@@ -109,6 +117,7 @@ def skin_metrics(rig, topo, hinges=None):
     Wv = dense_weights(rig)
     Ww = Wv[topo["rep"]]
     mis = 0.5 * np.abs(Wv - Ww[topo["inv"]]).sum(1)
+    topo["seam_mismatch"] = mis
     out["seam_mismatch"] = {"max": _r(mis.max()), "vertices_over_0.01": int((mis > 0.01).sum())}
     E, l0, H = topo["E"], topo["l0"], rig.height
     steps, grads = [], []
@@ -125,6 +134,10 @@ def skin_metrics(rig, topo, hinges=None):
                            "gradient_p99_per_height": _r(_pct(grads, 99))}
     out["rank_boundary"] = rank_boundary(Ww, topo["Q"], E, l0, K)
     out["hinges"] = hinge_metrics(rig, Ww, topo["Q"], hinges)
+    r = rig.joint("root")
+    if r is not None and rig.joint_parent[r] < 0:   # V9.8: the UAL65 motion root stands on the floor; a vertex it
+        rw = Wv[:, r]                               # weights stays behind when the hips move
+        out["root_weight"] = {"vertices_over_0.01": int((rw > 0.01).sum()), "max": _r(rw.max())}
     return out
 
 
@@ -334,10 +347,303 @@ def ldlj(x, dt):
     return -math.log(T ** 3 / vp ** 2 * integral)
 
 
+# ---------------------------------------------------------------- regions (V9.8)
+SIDES = ("l", "r")
+REGION_JOINTS = ("spine_01", "spine_02", "spine_03") + tuple(f"{b}_{s}" for b in ("clavicle", "upperarm", "lowerarm",
+                                                                                 "hand") for s in SIDES)
+SHOULDER_ZONE, ELBOW_ZONE = 0.07, 0.035     # zone radii around the shoulder and elbow joints, fraction of the height
+MIRROR_TOL = 0.005                          # a mirror twin must lie within this fraction of the height
+PAIRS = ("shoulder", "upperarm", "elbow", "forearm")
+LR_KEYS = ("thickness_p5", "thickness_mean_min", "area_p5", "inverted", "collapsed", "crease_max_deg",
+           "disagreement_p99")
+
+
+def _seg_dist(X, a, b):
+    ab = b - a
+    t = np.clip(((X - a) @ ab) / max(float(ab @ ab), 1e-12), 0, 1)
+    return np.linalg.norm(X - (a + t[:, None] * ab), axis=-1)
+
+
+def bone_segments(rig):
+    """Joint -> (joint, child) of its bone: the child most in line with the bone's own direction (spine_03 -> neck,
+    not a clavicle); leaf joints have none."""
+    X = rig.bind[:, :3, 3]
+    out = {}
+    for j in range(len(rig.joints)):
+        kids = [k for k in range(len(rig.joints)) if rig.joint_parent[k] == j]
+        if not kids:
+            continue
+        p = rig.joint_parent[j]
+        d = X[j] - X[p] if p >= 0 else np.array([0.0, 1.0, 0.0])
+        d = d / max(np.linalg.norm(d), 1e-12)
+        c = max(kids, key=lambda k: (X[k] - X[j]) @ d / max(np.linalg.norm(X[k] - X[j]), 1e-12))
+        if np.linalg.norm(X[c] - X[j]) > 1e-6:
+            out[j] = (j, c)
+    return out
+
+
+def regions(rig, topo):
+    """Welded-vertex masks of the shoulders, upper arms, elbows, forearms and back, from the bind skeleton; None
+    unless the UAL65 spine and arm joints are there. A vertex belongs to the bone segment nearest to it; the shoulder
+    zone is within 7% of the height of the shoulder joint (nearest to that side's clavicle, upper arm or the upper
+    spine), the elbow zone within 3.5% of the elbow joint, the back is the spine's vertices behind the spine (facing
+    from the feet), outside the shoulder zones. Each region keeps the bones its thickness is measured to."""
+    if any(rig.joint(n) is None for n in REGION_JOINTS):
+        return None
+    H, Q, X = rig.height, topo["Q"], rig.bind[:, :3, 3]
+    seg = bone_segments(rig)
+    ids = sorted(seg)
+    near = np.array(ids)[np.argmin(np.stack([_seg_dist(Q, X[seg[j][0]], X[seg[j][1]]) for j in ids], 1), 1)]
+    fwd = np.array([0.0, 0.0, 1.0])
+    if rig.joint("foot_l") is not None and rig.joint("ball_l") is not None:
+        f = X[rig.joint("ball_l")] - X[rig.joint("foot_l")]
+        f[1] = 0
+        if np.linalg.norm(f) > 1e-6:
+            fwd = f / np.linalg.norm(f)
+    spine = [rig.joint(n) for n in ("spine_01", "spine_02", "spine_03")]
+    mask, core = {}, {}
+    for s in SIDES:
+        cl, ua, la = (rig.joint(f"{b}_{s}") for b in ("clavicle", "upperarm", "lowerarm"))
+        sh = (np.linalg.norm(Q - X[ua], axis=1) < SHOULDER_ZONE * H) & np.isin(near, [cl, ua] + spine[1:])
+        el = (np.linalg.norm(Q - X[la], axis=1) < ELBOW_ZONE * H) & np.isin(near, [ua, la])
+        mask[f"shoulder_{s}"], core[f"shoulder_{s}"] = sh, [cl, ua, spine[2]]
+        mask[f"upperarm_{s}"], core[f"upperarm_{s}"] = (near == ua) & ~sh & ~el, [ua]
+        mask[f"elbow_{s}"], core[f"elbow_{s}"] = el, [ua, la]
+        mask[f"forearm_{s}"], core[f"forearm_{s}"] = (near == la) & ~el, [la]
+    mask["back"] = np.isin(near, spine) & ((Q - X[spine[1]]) @ fwd < 0) & ~mask["shoulder_l"] & ~mask["shoulder_r"]
+    core["back"] = spine
+    core = {k: [j for j in v if j in seg] for k, v in core.items()}
+    return {"mask": mask, "core": core, "segments": seg, "forward": fwd}
+
+
+def mirror_map(rig, topo, tol=MIRROR_TOL):
+    """Welded vertex -> its mirror twin across the body's mid-plane (between the shoulder joints), -1 if none lies
+    within tol * height; and the joint permutation that swaps _l and _r."""
+    from scipy.spatial import cKDTree
+    X = rig.bind[:, :3, 3]
+    ul, ur = X[rig.joint("upperarm_l")], X[rig.joint("upperarm_r")]
+    n = (ul - ur) / max(np.linalg.norm(ul - ur), 1e-12)
+    c = (ul + ur) / 2
+    Q = topo["Q"]
+    d, i = cKDTree(Q).query(Q - 2 * ((Q - c) @ n)[:, None] * n)
+    twin = np.where(d < tol * rig.height, i, -1)
+    perm = np.arange(len(rig.joints))
+    for k, nm in enumerate(rig.joint_names):
+        for a, b in (("_l", "_r"), ("_r", "_l")):
+            if nm.endswith(a) and rig.joint(nm[:-len(a)] + b) is not None:
+                perm[k] = rig.joint(nm[:-len(a)] + b)
+    return twin, perm
+
+
+def region_static(rig, topo, R, Ww, seam_mis):
+    """Per region: hard weight edges, UV-seam weight mismatch and the left/right weight mirror difference."""
+    E, Q, K = topo["E"], topo["Q"], rig.W.shape[1]
+    l0 = topo["l0"]
+    A, B, Kb = drops(Ww, E, K)
+    jump = Ww[A, Kb] if len(A) else np.zeros(0)
+    twin, perm = mirror_map(rig, topo)
+    ok = twin >= 0
+    asym = np.full(len(Q), np.nan)
+    asym[ok] = 0.5 * np.abs(Ww[ok] - Ww[twin[ok]][:, perm]).sum(1)
+    mis_w = np.zeros(len(Q))
+    np.maximum.at(mis_w, topo["inv"], seam_mis)
+    out = {}
+    for name, m in R["mask"].items():
+        e_in = m[E[:, 0]] & m[E[:, 1]]
+        st = 0.5 * np.abs(Ww[E[e_in, 0]] - Ww[E[e_in, 1]]).sum(1)
+        dr = m[A] & m[B] if len(A) else np.zeros(0, bool)
+        rec = {"vertices": int(m.sum()), "edges": int(e_in.sum()),
+               "weight_step_p99": _r(_pct(st, 99)), "weight_step_max": _r(st.max() if len(st) else None),
+               "share_step_ge_0.15": _r((st >= STEP_BIG).mean() if len(st) else None),
+               "rank_drops": int(dr.sum()), "rank_drops_ge_0.05": int((jump[dr] >= 0.05).sum()) if len(jump) else 0,
+               "median_jump_ratio": None,
+               "seam_mismatch_max": _r(mis_w[m].max() if m.any() else None),
+               "mirror_twins_share": _r(ok[m].mean() if m.any() else None),
+               "mirror_weight_diff_p95": _r(_pct(asym[m & ok], 95)),
+               "mirror_weight_diff_max": _r(np.nanmax(asym[m & ok]) if (m & ok).any() else None)}
+        if dr.sum() >= 20:
+            sub = rank_boundary(Ww, Q, E[e_in], l0[e_in], K)
+            rec["median_jump_ratio"] = sub["median_jump_ratio"]
+        out[name] = rec
+    return out
+
+
+class RegionAccumulator:
+    """Per-clip region deformation, fed one posed frame at a time by deform_metrics."""
+
+    def __init__(self, rig, topo, R):
+        self.rig, self.topo, self.R = rig, topo, R
+        H, Q, X = rig.height, topo["Q"], rig.bind[:, :3, 3]
+        F, pairs, E = topo["F"], topo["pairs"], topo["E"]
+        seg = R["segments"]
+        self.rest = {}
+        self.f_in, self.p_in, self.e_in = {}, {}, {}
+        for name, m in R["mask"].items():
+            core = R["core"][name]
+            self.rest[name] = (np.min(np.stack([_seg_dist(Q[m], X[seg[j][0]], X[seg[j][1]]) for j in core], 1), 1)
+                               if core and m.any() else None)
+            self.f_in[name] = m[F].all(1)
+            self.p_in[name] = self.f_in[name][pairs[:, 0]] & self.f_in[name][pairs[:, 1]] if len(pairs) else \
+                np.zeros(0, bool)
+            self.e_in[name] = m[E[:, 0]] & m[E[:, 1]]
+        inv = topo["inv"]
+        cnt = np.bincount(inv, minlength=topo["n"])
+        self.seam_rows = np.flatnonzero(cnt[inv] > 1)              # UV-seam copies (and their partners)
+        self.H = H
+
+    def start(self):
+        self.acc = {k: {"th": None, "th_mean": None, "area": None, "coll": None, "inv": None, "crease": 0.0,
+                        "crease_t": None, "dis": 0.0, "seam_gap": 0.0} for k in self.R["mask"]}
+
+    def frame(self, t, X, B, Xj, Mj_t, nt, at, inv_t, dth, dis):
+        rig, topo, R, seg = self.rig, self.topo, self.R, self.R["segments"]
+        a0 = np.linalg.norm(topo["n0"], axis=1)
+        gap = None
+        if len(self.seam_rows):
+            Bs = rig.blend(Mj_t, idx=self.seam_rows)[0]
+            Xs = np.einsum("vij,vj->vi", Bs[..., :3], rig.P[self.seam_rows]) + Bs[..., 3]
+            g = np.linalg.norm(Xs - X[topo["inv"][self.seam_rows]], axis=1) / self.H
+            gap = np.zeros(topo["n"])
+            np.maximum.at(gap, topo["inv"][self.seam_rows], g)
+        for name, m in R["mask"].items():
+            a = self.acc[name]
+            if not m.any():
+                continue
+            core = R["core"][name]
+            if self.rest[name] is not None:
+                th = np.min(np.stack([_seg_dist(X[m], Xj[seg[j][0]], Xj[seg[j][1]]) for j in core], 1), 1)
+                ratio = th / np.maximum(self.rest[name], 1e-4 * self.H)
+                a["th"] = ratio if a["th"] is None else np.minimum(a["th"], ratio)
+                mean = float(ratio.mean())
+                a["th_mean"] = mean if a["th_mean"] is None else min(a["th_mean"], mean)
+            fi = self.f_in[name]
+            if fi.any():
+                ar = at[fi] / np.maximum(a0[fi], 1e-12)
+                a["area"] = ar if a["area"] is None else np.minimum(a["area"], ar)
+                a["coll"] = (ar < 0.1) if a["coll"] is None else (a["coll"] | (ar < 0.1))
+                a["inv"] = inv_t[fi] if a["inv"] is None else (a["inv"] | inv_t[fi])
+            pi = self.p_in[name]
+            if len(pi) and pi.any():
+                c = float(np.degrees(dth[pi].max()))
+                if c > a["crease"]:
+                    a["crease"], a["crease_t"] = c, t
+            ei = self.e_in[name]
+            if ei.any():
+                a["dis"] = max(a["dis"], float(np.percentile(dis[ei], 99)))
+            if gap is not None:
+                a["seam_gap"] = max(a["seam_gap"], float(gap[m].max()))
+
+    def result(self, times):
+        out = {}
+        for name, a in self.acc.items():
+            if a["th"] is None and a["area"] is None:
+                continue
+            out[name] = {"thickness_p5": _r(_pct(a["th"], 5)) if a["th"] is not None else None,
+                         "thickness_min": _r(a["th"].min()) if a["th"] is not None else None,
+                         "thickness_mean_min": _r(a["th_mean"]),
+                         "area_p5": _r(_pct(a["area"], 5)) if a["area"] is not None else None,
+                         "collapsed": int(a["coll"].sum()) if a["coll"] is not None else 0,
+                         "inverted": int(a["inv"].sum()) if a["inv"] is not None else 0,
+                         "crease_max_deg": _r(a["crease"], 2),
+                         "crease_at_s": _r(times[a["crease_t"]], 3) if a["crease_t"] is not None else None,
+                         "disagreement_p99": _r(a["dis"]), "seam_gap_max": _r(a["seam_gap"], 5)}
+        return out
+
+
+def pose_mirror_gap(rig, topo, R, clips, fps=10, max_frames=48):
+    """For clips that move both sides alike (mirror images, such as both arms raised): per region, how far each
+    vertex lands from the mirror image of its twin, as a fraction of the height (max and 99th percentile over
+    frames). A symmetric character with a symmetric skin scores about 0; a one-sided skin difference shows up here
+    in motion even when the rest pose is symmetric."""
+    twin, _ = mirror_map(rig, topo)
+    X0 = rig.bind[:, :3, 3]
+    ul, ur = X0[rig.joint("upperarm_l")], X0[rig.joint("upperarm_r")]
+    n = (ul - ur) / max(np.linalg.norm(ul - ur), 1e-12)
+    c = (ul + ur) / 2
+    ok = twin >= 0
+    mx = {k: 0.0 for k in R["mask"]}
+    p99 = {k: 0.0 for k in R["mask"]}
+    for clip in clips:
+        times = rig.frames(clip, fps, lo=2, hi=max_frames)
+        _, Mj = rig.pose(clip, times)
+        for t in range(len(times)):
+            B = rig.blend(Mj[t:t + 1], idx=topo["rep"])[0]
+            X = np.einsum("vij,vj->vi", B[..., :3], topo["Q"]) + B[..., 3]
+            Xm = X - 2 * ((X - c) @ n)[:, None] * n
+            gap = np.full(len(X), np.nan)
+            gap[ok] = np.linalg.norm(X[ok] - Xm[twin[ok]], axis=1) / rig.height
+            for k, m in R["mask"].items():
+                g = gap[m & ok]
+                if len(g):
+                    mx[k] = max(mx[k], float(g.max()))
+                    p99[k] = max(p99[k], float(np.percentile(g, 99)))
+    return {k: {"max": _r(mx[k], 5), "p99": _r(p99[k], 5)} for k in R["mask"]}
+
+
+def posed_difference(rig, J2, W2, clips, fps=10, max_frames=48, masks=None, topo=None):
+    """How far another skin (J2, W2 for the same vertices) puts the welded vertices from where the rig's own skin
+    puts them, over the clips' frames, as a fraction of the height: rms, 99th percentile and max, for all vertices
+    and per mask (welded-vertex masks such as regions()["mask"]). Rest pose excluded: weights alone never move
+    the rest pose."""
+    topo = topo or topology(rig)
+    rep, Q, H = topo["rep"], topo["Q"], rig.height
+    J2, W2 = np.asarray(J2)[rep], np.asarray(W2)[rep]
+    masks = dict(masks or {})
+    masks["all"] = np.ones(len(Q), bool)
+    acc = {k: [] for k in masks}
+    for clip in clips:
+        times = rig.frames(clip, fps, lo=2, hi=max_frames)
+        _, Mj = rig.pose(clip, times)
+        for t in range(len(times)):
+            Ba = rig.blend(Mj[t:t + 1], idx=rep)[0]
+            Bb = rig.blend(Mj[t:t + 1], J=J2, W=W2)[0]
+            d = np.linalg.norm(np.einsum("vij,vj->vi", Ba[..., :3] - Bb[..., :3], Q) + Ba[..., 3] - Bb[..., 3],
+                               axis=1) / H
+            for k, m in masks.items():
+                if m.any():
+                    acc[k].append(d[m])
+    out = {}
+    for k, v in acc.items():
+        if not v:
+            continue
+        d = np.concatenate(v)
+        out[k] = {"rms": _r(np.sqrt((d ** 2).mean()), 6), "p99": _r(_pct(d, 99), 6), "max": _r(d.max(), 6)}
+    return out
+
+
+LOW_BETTER = ("thickness_p5", "thickness_min", "thickness_mean_min", "area_p5")
+
+
+def region_summary(static, per_clip):
+    """Worst value over clips per region (and the clip it came from), and left against right."""
+    worst = {}
+    for name, st in static.items():
+        row = dict(st)
+        for k in ("thickness_p5", "thickness_mean_min", "area_p5", "collapsed", "inverted", "crease_max_deg",
+                  "disagreement_p99", "seam_gap_max"):
+            vals = [(c["regions"][name][k], c["name"]) for c in per_clip
+                    if name in c.get("regions", {}) and c["regions"][name][k] is not None]
+            if not vals:
+                continue
+            v, clip = (min if k in LOW_BETTER else max)(vals, key=lambda x: x[0])
+            row[k], row[k + "_clip"] = v, clip
+        worst[name] = row
+    lr = {}
+    for p in PAIRS:
+        a, b = worst.get(f"{p}_l"), worst.get(f"{p}_r")
+        if a is None or b is None:
+            continue
+        lr[p] = {k: [a.get(k), b.get(k)] for k in LR_KEYS + ("weight_step_max", "rank_drops_ge_0.05")}
+        lr[p]["mirror_weight_diff_p95"] = a.get("mirror_weight_diff_p95")
+    return {"worst": worst, "left_right": lr}
+
+
 # ---------------------------------------------------------------- deformation
-def deform_metrics(rig, clip, topo, fps=10, max_frames=48):
+def deform_metrics(rig, clip, topo, fps=10, max_frames=48, regions_acc=None):
     times = rig.frames(clip, fps, lo=2, hi=max_frames)
-    _, Mj = rig.pose(clip, times)
+    G, Mj = rig.pose(clip, times)
+    if regions_acc is not None:
+        regions_acc.start()
     rep, E, l0, F, pairs, th0, mid = (topo[k] for k in ("rep", "E", "l0", "F", "pairs", "th0", "mid"))
     Pw = rig.P[rep]
     n0 = topo["n0"]
@@ -347,6 +653,7 @@ def deform_metrics(rig, clip, topo, fps=10, max_frames=48):
     collapsed = np.zeros(len(F), bool)
     crease_share, crease_max, dis_p99 = [], 0.0, 0.0
     k1 = max(1, int(math.ceil(0.01 * len(pairs))))
+    dth = np.zeros(len(pairs))
     for t in range(len(times)):
         B = rig.blend(Mj[t:t + 1], idx=rep)[0]
         X = np.einsum("vij,vj->vi", B[..., :3], Pw) + B[..., 3]
@@ -358,7 +665,8 @@ def deform_metrics(rig, clip, topo, fps=10, max_frames=48):
         Rt = (B[F[:, 0], :, :3] + B[F[:, 1], :, :3] + B[F[:, 2], :, :3]) / 3
         ne = np.einsum("fij,fj->fi", Rt, n0)
         at = np.linalg.norm(nt, axis=1)
-        inverted |= ((nt * ne).sum(1) < 0) & (at > 1e-12) & (a0 > 1e-12)
+        inv_t = ((nt * ne).sum(1) < 0) & (at > 1e-12) & (a0 > 1e-12)
+        inverted |= inv_t
         collapsed |= at < 0.1 * a0
         if len(pairs):
             dth = np.abs(_angle(nt[pairs[:, 0]], nt[pairs[:, 1]]) - th0)
@@ -368,15 +676,20 @@ def deform_metrics(rig, clip, topo, fps=10, max_frames=48):
             crease_max = max(crease_max, float(np.degrees(dth.max())))
         dis = np.linalg.norm(np.einsum("eij,ej->ei", B[E[:, 0]] - B[E[:, 1]], mid), axis=1) / l0
         dis_p99 = max(dis_p99, float(np.percentile(dis, 99)))
-    return {"name": clip.name, "frames": int(len(times)), "strain_p99": _r(strain_p99),
+        if regions_acc is not None:
+            regions_acc.frame(t, X, B, G[t, rig.joints][:, :3, 3], Mj[t:t + 1], nt, at, inv_t, dth, dis)
+    out = {"name": clip.name, "frames": int(len(times)), "strain_p99": _r(strain_p99),
             "strain_max": _r(strain_max), "edges_stretched_over_25pct": int((edge_max > 0.25).sum()),
             "inverted_triangles": int(inverted.sum()), "collapsed_triangles": int(collapsed.sum()),
             "crease_top1_share": _r(np.mean(crease_share) if crease_share else None),
             "crease_max_deg": _r(crease_max, 2), "disagreement_p99": _r(dis_p99)}
+    if regions_acc is not None:
+        out["regions"] = regions_acc.result(times)
+    return out
 
 
 # ---------------------------------------------------------------- audit
-def audit(raw, clips=None, deform_fps=10, curve_fps=60, hinges=None, rig=None):
+def audit(raw, clips=None, deform_fps=10, curve_fps=60, hinges=None, rig=None, with_regions=True):
     rig = rig or ea.Rig(raw)
     topo = topology(rig)
     sel = [c for c in rig.clips if clips is None or c.name in clips]
@@ -385,10 +698,18 @@ def audit(raw, clips=None, deform_fps=10, curve_fps=60, hinges=None, rig=None):
            "triangles": int(len(rig.F)), "joints": int(len(rig.joints)), "clips": len(rig.clips),
            "clips_audited": len(sel)}
     rep["skin"] = skin_metrics(rig, topo, hinges)
+    R = regions(rig, topo) if with_regions else None
+    acc = RegionAccumulator(rig, topo, R) if R is not None else None
     cur = [curve_metrics(rig, c, curve_fps) for c in sel]
-    dfm = [deform_metrics(rig, c, topo, deform_fps) for c in sel]
+    dfm = [deform_metrics(rig, c, topo, deform_fps, regions_acc=acc) for c in sel]
     rep["curves"] = {"per_clip": cur, "summary": _curve_summary(cur)}
     rep["deform"] = {"per_clip": dfm, "summary": _deform_summary(dfm)}
+    if R is not None:
+        Ww = dense_weights(rig)[topo["rep"]]
+        static = region_static(rig, topo, R, Ww, topo["seam_mismatch"])
+        rep["regions"] = region_summary(static, dfm)
+    else:
+        rep["regions"] = None
     rep["flags"] = flags(rep)
     return rep
 
@@ -461,6 +782,10 @@ def flags(rep):
     share = sk["weight_steps"][f"share_ge_{STEP_BIG}"]
     if share and share > 0.02:
         f.append(f"skin: {share * 100:.1f}% of edges carry a weight step of {STEP_BIG} or more")
+    rw = sk.get("root_weight")
+    if rw and rw["vertices_over_0.01"]:
+        f.append(f"skin: the root bone carries weight on {rw['vertices_over_0.01']} vertices (up to {rw['max']}): they "
+                 "stay with the floor bone, not the hips, when the pelvis moves")
     for name, h in sk["hinges"].items():
         if h["width_frac"] is not None and h["width_frac"] < 0.006 and h["vertices"] >= 8:
             f.append(f"skin: {name} blends over only {h['width_frac'] * 100:.2f}% of the height (a hard hinge)")
@@ -468,7 +793,70 @@ def flags(rep):
         f.append(f"deform: up to {ds['inverted_triangles_max']} triangles fold over in {ds['clips_with_inverted']} clips")
     if ds["edges_stretched_over_25pct_max"]:
         f.append(f"deform: up to {ds['edges_stretched_over_25pct_max']} edges stretch over 25% in a clip")
+    f += region_flags(rep.get("regions"))
     return f
+
+
+# review hints per region (V9.8); a hint names the clip with the worst value
+REGION_FLAG = {"pinch": 0.5, "volume": 0.85, "crease": 90.0, "seam_gap": 0.002, "mirror": 0.1, "drops": 20}
+
+
+def region_flags(reg):
+    if not reg:
+        return []
+    f = []
+    for name, w in reg["worst"].items():
+        where = (lambda k: f" ({w.get(k + '_clip')})" if w.get(k + "_clip") else "")
+        if w.get("inverted"):
+            f.append(f"region {name}: {w['inverted']} triangles fold over{where('inverted')}")
+        if w.get("collapsed"):
+            f.append(f"region {name}: {w['collapsed']} triangles collapse below 10% of their area"
+                     f"{where('collapsed')}")
+        if w.get("thickness_p5") is not None and w["thickness_p5"] < REGION_FLAG["pinch"]:
+            f.append(f"region {name}: pinches to {w['thickness_p5']:.2f} of its rest thickness (5th percentile)"
+                     f"{where('thickness_p5')}")
+        if w.get("thickness_mean_min") is not None and w["thickness_mean_min"] < REGION_FLAG["volume"]:
+            f.append(f"region {name}: loses volume, mean thickness {w['thickness_mean_min']:.2f} of rest"
+                     f"{where('thickness_mean_min')}")
+        if w.get("crease_max_deg") is not None and w["crease_max_deg"] > REGION_FLAG["crease"]:
+            f.append(f"region {name}: a crease opens {w['crease_max_deg']:.0f} degrees{where('crease_max_deg')}")
+        if w.get("seam_gap_max") is not None and w["seam_gap_max"] > REGION_FLAG["seam_gap"]:
+            f.append(f"region {name}: UV-seam copies move {w['seam_gap_max'] * 100:.2f}% of the height apart "
+                     f"(a seam crack){where('seam_gap_max')}")
+        if w.get("rank_drops_ge_0.05", 0) >= REGION_FLAG["drops"]:
+            f.append(f"region {name}: {w['rank_drops_ge_0.05']} top-4 drops of 0.05 or more (hard weight edges)")
+        if w.get("mirror_weight_diff_p95") is not None and w["mirror_weight_diff_p95"] > REGION_FLAG["mirror"] \
+                and not name.endswith("_r"):
+            f.append(f"region {name}: left and right weights differ by {w['mirror_weight_diff_p95']:.2f} "
+                     "(95th percentile over mirror twins)")
+    for pair, lr in reg["left_right"].items():
+        a, b = lr["inverted"]
+        if (a or 0) != (b or 0) and max(a or 0, b or 0) >= 5 and max(a or 0, b or 0) >= 2 * max(min(a or 0, b or 0), 1):
+            ca = reg["worst"][f"{pair}_l"].get("inverted_clip") or "-"
+            cb = reg["worst"][f"{pair}_r"].get("inverted_clip") or "-"
+            f.append(f"left/right {pair}: folds {a} on the left ({ca}) against {b} on the right ({cb}); a one-sided "
+                     "clip folds one side by design")
+    return f
+
+
+def region_table(reg):
+    """Printable rows: one per region, worst over clips."""
+    if not reg:
+        return []
+    cols = (("inverted", "fold", "{:>4}"), ("collapsed", "coll", "{:>4}"), ("thickness_p5", "th_p5", "{:>5.2f}"),
+            ("thickness_mean_min", "th_mn", "{:>5.2f}"), ("area_p5", "ar_p5", "{:>5.2f}"),
+            ("crease_max_deg", "crease", "{:>6.1f}"), ("disagreement_p99", "dis99", "{:>5.2f}"),
+            ("seam_gap_max", "seam", "{:>6.4f}"), ("weight_step_max", "stepmx", "{:>6.3f}"),
+            ("rank_drops_ge_0.05", "drops", "{:>5}"), ("mirror_weight_diff_p95", "mirr95", "{:>6.3f}"))
+    out = ["region       " + " ".join(f"{h:>{max(4, len(h))}}" for _, h, _ in cols)]
+    for name, w in reg["worst"].items():
+        cells = []
+        for k, h, fmt in cols:
+            v = w.get(k)
+            width = max(4, len(h))
+            cells.append(f"{'-':>{width}}" if v is None else fmt.format(v).rjust(width))
+        out.append(f"{name:<12} " + " ".join(cells))
+    return out
 
 
 # ---------------------------------------------------------------- compare
@@ -497,6 +885,7 @@ def same_curves(ra, rb, fps=30):
 
 # (path in the report, label, True when a higher value is worse)
 RANKED = [
+    ("skin.root_weight.vertices_over_0.01", "vertices weighted to the floor root bone", True),
     ("skin.weight_steps.share_ge_0.05", "edges with a weight step of 0.05 or more", True),
     ("skin.weight_steps.share_ge_0.15", "edges with a weight step of 0.15 or more", True),
     ("skin.weight_steps.p99", "weight step across an edge, 99th percentile", True),
@@ -535,11 +924,27 @@ def _get(rep, path):
     return cur
 
 
+REGION_RANKED = [("inverted", "triangles folded over", True), ("collapsed", "triangles collapsed", True),
+                 ("thickness_p5", "thickness to its bones, 5th percentile of rest (pinch)", False),
+                 ("thickness_mean_min", "mean thickness against rest (volume)", False),
+                 ("area_p5", "triangle area, 5th percentile of rest", False),
+                 ("crease_max_deg", "sharpest crease (degrees)", True),
+                 ("disagreement_p99", "transform disagreement, 99th percentile", True),
+                 ("seam_gap_max", "UV-seam crack (fraction of the height)", True),
+                 ("weight_step_max", "largest weight step across an edge", True),
+                 ("rank_drops_ge_0.05", "top-4 drops of 0.05 or more", True),
+                 ("mirror_weight_diff_p95", "left/right weight difference, 95th percentile", True)]
+
+
 def rank(ra, rb):
     rows = list(RANKED)
     for name in sorted(set(ra["skin"]["hinges"]) & set(rb["skin"]["hinges"])):
         rows.append((f"skin.hinges.{name}.width_frac", f"{name} blend width (fraction of the height)", False))
         rows.append((f"skin.hinges.{name}.blend_vertices", f"{name} vertices inside the blend", False))
+    if ra.get("regions") and rb.get("regions"):
+        for name in sorted(set(ra["regions"]["worst"]) & set(rb["regions"]["worst"])):
+            for key, label, hw in REGION_RANKED:
+                rows.append((f"regions.worst.{name}.{key}", f"{name}: {label}", hw))
     out = []
     for path, label, higher_worse in rows:
         a, b = _get(ra, path), _get(rb, path)
@@ -581,6 +986,13 @@ def compare(raw_a, raw_b, names=("subject", "reference"), **kw):
     ta, tb = a["skin"]["rank_boundary"]["inferred_top4"], b["skin"]["rank_boundary"]["inferred_top4"]
     if ta != tb:
         verdict.append(f"top-4 from the weights: {names[0]} {ta}, {names[1]} {tb}")
+    if a.get("regions") and b.get("regions"):
+        for name in ("back", "shoulder_l", "shoulder_r", "upperarm_l", "upperarm_r"):
+            wa, wb = a["regions"]["worst"].get(name), b["regions"]["worst"].get(name)
+            if wa and wb:
+                verdict.append(f"{name}: folds {wa.get('inverted')} vs {wb.get('inverted')}, crease "
+                               f"{wa.get('crease_max_deg')} vs {wb.get('crease_max_deg')} deg, top-4 drops >= 0.05 "
+                               f"{wa.get('rank_drops_ge_0.05')} vs {wb.get('rank_drops_ge_0.05')}")
     return {"tool": "fluidity_audit compare", "version": VERSION, "names": list(names), "subject": a,
             "reference": b, "same_curves": curves, "ranked": ranked, "verdict": verdict}
 
@@ -596,7 +1008,8 @@ def main(argv=None):
         print(__doc__)
         return 2
     clips = _opt(a, "--clips")
-    kw = {"clips": clips.split(",") if clips else None, "deform_fps": float(_opt(a, "--deform-fps", 10))}
+    kw = {"clips": clips.split(",") if clips else None, "deform_fps": float(_opt(a, "--deform-fps", 10)),
+          "with_regions": "--no-regions" not in a}
     try:
         if a[0] == "audit":
             raw = Path(a[1]).read_bytes()
@@ -609,6 +1022,8 @@ def main(argv=None):
                   f"crease share {d['crease_top1_share_mean']}; folded triangles (worst clip) {d['inverted_triangles_max']}")
             for x in rep["flags"]:
                 print("  - " + x)
+            for line in region_table(rep.get("regions")):
+                print("  " + line)
         else:
             names = tuple((_opt(a, "--names") or "subject,reference").split(",")[:2])
             rep = compare(Path(a[1]).read_bytes(), Path(a[2]).read_bytes(), names=names, **kw)

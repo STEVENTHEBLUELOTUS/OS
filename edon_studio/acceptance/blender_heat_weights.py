@@ -1,8 +1,24 @@
 """Bone-heat skin weights for a fitted rig, computed on a watertight voxel proxy (V9.2.11).
 
 blender -b --factory-startup --python acceptance/blender_heat_weights.py -- RIGGED.glb OUT.npz [--voxel V] [--keep-largest]
+    [--no-reaim] [--deform-root]
 (default: voxel sizes 0.53%, 0.8%, 1.1%, 1.6% of the height with floating islands removed, then 0.53% with
 islands kept, until Blender's heat solve succeeds)
+
+V9.8: bone heat heats each vertex from its nearest visible bone SEGMENT (head -> tail), and the glTF importer
+makes the tails up: its default points every bone along its joint's local +Y, which is right only for a
+skeleton authored with +Y along each bone (Blender's own convention). On a skeleton with other joint axes the
+thighs point up into the belly and back, the clavicles into the neck and the arms away from the elbow, and the
+heat puts thigh weight on the back and shoulders (tests/shoulder_synth.py's template; docs/evidence/
+v98_sofia_shoulders). So every bone whose imported direction is more than REAIM_DEG off the direction to its
+main child (the child most in line with the chain: spine_03 -> neck_01, hand -> middle_01) is pointed at that
+child before the solve; leaf bones then continue their parent's direction when they are that far off it. The
+root bone and correctly aimed bones are left as imported, so a skeleton with +Y along its bones solves as before.
+The "HEAT bones" line reports how many bones were re-aimed and the largest correction. --no-reaim: as before.
+V9.8: the motion root (a parentless bone at the floor: "root") is kept out of the solve. Its bone stands between
+the legs, so the heat gave it the inner thighs, the crotch and the lower torso (0.8 of their weight on the fixture),
+and the far-influence check (root -> pelvis segment) let that through: vertices that then follow the root and not
+the hips. --deform-root: as before.
 
 The fitted rig (edon_fit_rig.py) supplies the skeleton. Clothing layers (open shirts over tees, sleeve
 and trouser hems, shoe collars) make nearest-surface weights jump between neighbouring vertices, so
@@ -23,12 +39,87 @@ keep_largest = "--keep-largest" in argv     # drop floating islands of the voxel
 # bones a character may leave empty, e.g. a hand modelled fused to the thigh: it should follow the leg
 allow_missing = set(argv[argv.index("--allow-missing") + 1].split(",")) if "--allow-missing" in argv else set()
 
+REAIM_DEG = 30.0
+reaim = "--no-reaim" not in argv
+
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=src)
 arm = next(o for o in bpy.context.scene.objects if o.type == "ARMATURE")
 mesh = next(o for o in bpy.context.scene.objects if o.type == "MESH" and o.parent == arm)
 arm.animation_data_clear()
 arm.data.pose_position = "REST"
+
+
+def reaim_bones(arm, max_deg=REAIM_DEG):
+    """Point misaimed bones at their main child (see the module notes). Returns (re-aimed names, largest
+    correction in degrees)."""
+    import math
+    from mathutils import Vector
+    bpy.ops.object.select_all(action="DESELECT")
+    arm.select_set(True)
+    bpy.context.view_layer.objects.active = arm
+    bpy.ops.object.mode_set(mode="EDIT")
+    eb = arm.data.edit_bones
+    for b in eb:
+        b.use_connect = False                     # moving a tail must not drag a child's head
+    order, done, fixed, worst = [], set(), [], 0.0
+    stack = [b for b in eb if b.parent is None]
+    while stack:                                  # parents before children
+        b = stack.pop(0)
+        order.append(b)
+        stack.extend(b.children)
+
+    def chain_dir(b):
+        if b.parent is not None and (b.head - b.parent.head).length > 1e-6:
+            return (b.head - b.parent.head).normalized()
+        return Vector((0.0, 0.0, 1.0))
+
+    for b in order:
+        if b.parent is None:
+            continue                              # the root stays as imported
+        cur = (b.tail - b.head)
+        if cur.length < 1e-9:
+            continue
+        kids = [c for c in b.children if (c.head - b.head).length > 1e-6]
+        if kids:
+            d = chain_dir(b)
+            c = max(kids, key=lambda k: (k.head - b.head).normalized().dot(d))
+            want = (c.head - b.head).normalized()
+            length = (c.head - b.head).length
+        else:
+            want = (b.parent.tail - b.parent.head).normalized()
+            length = cur.length
+        ang = math.degrees(cur.normalized().angle(want))
+        if ang > max_deg:
+            b.tail = b.head + want * length
+            fixed.append(b.name)
+            worst = max(worst, ang)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    return fixed, worst
+
+
+if reaim:
+    fixed, worst = reaim_bones(arm)
+    print("HEAT bones re-aimed %d (largest correction %.1f deg): %s" % (len(fixed), worst, ",".join(fixed)))
+else:
+    print("HEAT bones re-aimed: off (--no-reaim)")
+
+
+def floor_roots(arm, frac=0.05):
+    """Parentless bones whose head is within frac of the armature's height of its lowest bone head: motion
+    roots, not body parts."""
+    heads = [b.head_local.z for b in arm.data.bones]
+    lo, hi = min(heads), max(heads)
+    return [b for b in arm.data.bones if b.parent is None and b.children and b.head_local.z <= lo + frac * (hi - lo)]
+
+
+if "--deform-root" not in argv:
+    roots = floor_roots(arm)
+    for b in roots:
+        b.use_deform = False
+    print("HEAT root bones kept out of the solve:", ",".join(b.name for b in roots) or "none")
+else:
+    print("HEAT root bones kept out of the solve: off (--deform-root)")
 for o in list(bpy.context.scene.objects):
     if o.type == "MESH" and o is not mesh:
         bpy.data.objects.remove(o, do_unlink=True)
@@ -142,5 +233,7 @@ for v in mesh.data.vertices:
             W[v.index, col[g.group]] = g.weight
 co = np.array([mesh.matrix_world @ v.co for v in mesh.data.vertices], np.float64)
 gltf = np.stack([co[:, 0], co[:, 2], -co[:, 1]], 1)   # Blender Z-up -> glTF Y-up
-np.savez_compressed(out, positions=gltf, weights=W, names=np.array(names), empty=np.array(empty))
+# V9.8 stamp: rig_batch reuses a heat file only when it was solved this way (bones re-aimed, root kept out)
+np.savez_compressed(out, positions=gltf, weights=W, names=np.array(names), empty=np.array(empty),
+                    heat_version=np.array("9.8"), reaim=np.array(reaim), deform_root=np.array("--deform-root" in argv))
 print("HEAT wrote", out, "vertices", n, "unweighted", int((W.sum(1) <= 0).sum()))

@@ -21,7 +21,12 @@ What this does instead (geometry is never changed or decimated; only a skin and 
 CLI: python3 -I edon_fit_rig.py TEMPLATE.glb STATIC.glb OUT.glb [--report R.json] [--png P.png]
      [--smooth N|auto] [--heat HEAT.npz] [--heat-smooth N|auto] [--markers ARMS.json] [--name NAME]
      [--heat-allow-missing bone,bone]   (bones a character may leave empty, e.g. a hand fused to the thigh)
-     [--top4 continuous|plain]           (how the four influences per vertex are kept; see top4)
+     [--top4 smooth|continuous|plain]    (how the four influences per vertex are kept; default smooth)
+     [--far-fade F]                      (a heat bone fades out between (0.2 - F) H and (0.2 + F) H from the vertex;
+                                          default 0.05; 0 = the V9.3 hard cut at 0.2 H)
+V9.8 (Sofia's back/arms/shoulders brief): the command line defaults to --top4 smooth --far-fade 0.05 (top4_smooth,
+reject_far_influences). "--top4 continuous --far-fade 0" rebuilds a V9.3 rig, "--top4 plain --far-fade 0" Sofia's.
+The Python build() keeps its V9.3 defaults (continuous, no fade) so older callers get the same bytes.
 Needs NumPy and SciPy (KD-tree, sparse matrices, morphology).
 """
 import json
@@ -800,6 +805,7 @@ def smooth_weights(D, F, P, iters, lam=0.5):
 
 
 TOP4_MODES = ("continuous", "plain")
+BUILD_TOP4_MODES = TOP4_MODES + ("smooth",)     # "smooth" needs the mesh: top4_smooth
 
 
 def top4(D, mode="continuous"):
@@ -828,6 +834,135 @@ def top4(D, mode="continuous"):
     W /= s
     J = np.where(W > 0, order, 0)
     return J.astype(np.uint8), W.astype(np.float32)
+
+
+# V9.8 smooth top-4 settings, chosen on the SYNTHETIC fixture tests/shoulder_synth.py with
+# acceptance/shoulder_fixture_report.py --ablations (docs/evidence/v98_sofia_shoulders): with far fade 0.05, radius
+# 0.03 and the skeleton tie-break fold no triangle in the back or upper arms (plain: 23 and 4 + 4) and open the
+# back's sharpest crease 15 degrees (plain 175, continuous 77, the untruncated skin 13); radius 0.045-0.06 leaves
+# fewer top-4 drops but the shoulders move less alike left and right (mirror gap 0.0059-0.0064 H against 0.0043,
+# untruncated 0.0040); no tie-break opens 58-degree creases in the upper arms (36 with it).
+TOP4_SMOOTH_RADIUS = 0.03     # taper length, fraction of the height
+TOP4_SMOOTH_MIN_EDGES = 3     # and at least this many median edges, so a low-poly mesh still tapers over a band
+TOP4_SMOOTH_FORCE = 0.25      # a bone with this much dense weight is always kept (at most four can have it)
+TOP4_SMOOTH_KIN_BIAS = 0.2    # near-ties go to the bone nearest the vertex's main bone in the skeleton
+FAR_FADE = 0.05               # V9.8 default for reject_far_influences (fade from 0.15 H to 0.25 H)
+
+
+def surface_graph(P, F):
+    """Welded vertex graph with each edge once, weighted by its length: (A, inv, n).
+
+    _welded_graph (V9.2.11, used by restrict_arm_influence) lists an edge once per triangle and the sparse matrix
+    sums the copies, so an edge between two triangles weighs twice its length: its surface distances are 2x the
+    true ones on closed meshes (the arm fade's keep/drop radii were tuned with that and are left as they are)."""
+    from scipy import sparse
+    key = np.round(P / 1e-6).astype(np.int64)
+    _, inv = np.unique(key, axis=0, return_inverse=True)
+    inv = inv.ravel()
+    n = int(inv.max()) + 1
+    Fw = inv[F]
+    e = np.sort(np.vstack([Fw[:, [0, 1]], Fw[:, [1, 2]], Fw[:, [2, 0]]]), axis=1)
+    e = np.unique(e[e[:, 0] != e[:, 1]], axis=0)
+    Q = np.zeros((n, 3))
+    Q[inv] = P
+    w = np.linalg.norm(Q[e[:, 0]] - Q[e[:, 1]], axis=1) + 1e-12
+    A = sparse.csr_matrix((np.r_[w, w], (np.r_[e[:, 0], e[:, 1]], np.r_[e[:, 1], e[:, 0]])), shape=(n, n))
+    return A, inv, n
+
+
+def _uniform_smoother(A, n):
+    from scipy import sparse
+    S = A.copy().tocsr()
+    S.data[:] = 1.0
+    deg = np.asarray(S.sum(1)).ravel()
+    deg[deg == 0] = 1
+    return sparse.diags(1.0 / deg) @ S
+
+
+def tree_distance(parent):
+    """Number of bones between every two joints of a skeleton (parent array), by breadth-first search."""
+    n = len(parent)
+    adj = [[] for _ in range(n)]
+    for c, p in enumerate(parent):
+        if p >= 0:
+            adj[c].append(int(p))
+            adj[int(p)].append(c)
+    T = np.full((n, n), n + 1, np.int64)
+    for s0 in range(n):
+        T[s0, s0] = 0
+        frontier = [s0]
+        while frontier:
+            nxt = []
+            for a in frontier:
+                for b in adj[a]:
+                    if T[s0, b] > T[s0, a] + 1:
+                        T[s0, b] = T[s0, a] + 1
+                        nxt.append(b)
+            frontier = nxt
+    return T
+
+
+def top4_smooth(D, P, F, H, radius=TOP4_SMOOTH_RADIUS, min_edges=TOP4_SMOOTH_MIN_EDGES, force=TOP4_SMOOTH_FORCE,
+                parent=None, kin_bias=TOP4_SMOOTH_KIN_BIAS):
+    """Top four influences with neither of the two old defects (V9.8, Sofia's back/arms/shoulders brief).
+
+    Where five or more bones overlap (shoulders, armpits, upper back, back of the neck), "plain" drops a bone that
+    still has weight on one vertex and keeps it on the next (a hard edge that creases and folds in poses, and that
+    falls on different vertices left and right), and "continuous" subtracts the fifth weight, which on near-equal
+    weights leaves small differences to be renormalised (steep gradients: the same creases, by other means).
+    1. Which four bones a vertex keeps: those with at least `force` of its dense weight, then the largest of the
+       dense weights diffused over r = max(radius * H, min_edges median edges), near-ties going to the bone nearest
+       the vertex's main bone in the skeleton (parent given; kin_bias up to +20%). Where several bones nearly tie the
+       kept set then changes along smooth lines instead of from vertex to vertex, and the same way on both sides.
+    2. Near the vertices where a bone was cut although it had weight, the kept copies of that bone lose the weight
+       that was cut at the nearest such vertex, tapered to nothing over r (smoothstep of the surface distance):
+       next to the cut the bone is down to about 0, so it leaves no step, and a bone that is large here but was
+       cut small over there loses only that small amount. Away from cuts the weights are the dense ones,
+       renormalised over the four kept bones.
+    UV-seam copies are welded and get one result. Returns (J, W) like top4."""
+    from scipy.sparse.csgraph import dijkstra
+    A, inv, n = surface_graph(P, F)
+    cnt = np.bincount(inv, minlength=n).astype(np.float64)
+    Dw = np.zeros((n, D.shape[1]))
+    np.add.at(Dw, inv, D)
+    Dw /= cnt[:, None]
+    s = Dw.sum(1, keepdims=True)
+    if (s <= 0).any():
+        raise FitRigError("vertex with no weight")
+    Dw /= s
+    e = A.data[A.data > 0]
+    edge = float(np.median(e)) if len(e) else H / 100
+    r = max(radius * H, min_edges * edge)
+    S = _uniform_smoother(A, n)
+    Ds = Dw.copy()
+    for _ in range(int(min(600, max(1, math.ceil(2 * (r / edge) ** 2))))):
+        Ds = 0.5 * Ds + 0.5 * (S @ Ds)
+    score = Ds.copy()
+    if parent is not None and kin_bias > 0:     # near-ties go to the bone nearest the vertex's main bone in the
+        T = tree_distance(np.asarray(parent))   # skeleton: the same rule on both sides of the body
+        score *= 1 + kin_bias / (1.0 + T[np.argmax(Dw, axis=1)])
+    score += 2.0 * (Dw >= force)                          # forced bones first, then the diffused ranking
+    order = np.argsort(-score, axis=1, kind="stable")
+    keep = np.zeros(Dw.shape, bool)
+    np.put_along_axis(keep, order[:, :4], True, axis=1)
+    keep &= Dw >= 1e-4
+    cut = ~keep & (Dw >= 1e-4)
+    W = np.where(keep, Dw, 0.0)
+    for b in np.flatnonzero(cut.any(0) & keep.any(0)):
+        dist, _, src = dijkstra(A, directed=False, indices=np.flatnonzero(cut[:, b]), min_only=True, limit=r,
+                                return_predecessors=True)
+        near = keep[:, b] & np.isfinite(dist)
+        x = np.clip(dist[near] / r, 0, 1)
+        level = Dw[src[near], b] * (1 - x * x * (3 - 2 * x))       # the weight cut nearby, tapered by distance
+        W[near, b] = np.maximum(W[near, b] - level, 0.0)
+    dead = W.sum(1) <= 1e-6                                 # every kept bone cut to 0: keep them as they were
+    W[dead] = np.where(keep[dead], Dw[dead], 0.0)
+    order = np.argsort(-W, axis=1, kind="stable")[:, :4]
+    W4 = np.take_along_axis(W, order, axis=1)
+    W4[W4 < 1e-4] = 0.0
+    W4 /= W4.sum(1, keepdims=True)
+    J4 = np.where(W4 > 0, order, 0)
+    return J4[inv].astype(np.uint8), W4[inv].astype(np.float32)
 
 
 # ---------------------------------------------------------------- clips
@@ -867,6 +1002,30 @@ def read_static(data):
     return g, blob, mesh_nodes[0], P, F
 
 
+def heat_file_info(npz, Dh, tpl):
+    """How a heat file was solved (acceptance/blender_heat_weights.py stamps it from V9.8 on) and the floor root's
+    share of its weight, with a warning for each problem: a file without the stamp was solved with the importer's
+    bone axes and the root in the solve (thigh weight on the back and shoulders of a skeleton whose bones are not
+    along +Y; root weight on the inner thighs and crotch: tests/shoulder_synth.py)."""
+    d = np.load(npz)
+    info = {"version": str(d["heat_version"]) if "heat_version" in d.files else None,
+            "bones_reaimed": bool(d["reaim"]) if "reaim" in d.files else None,
+            "root_in_solve": bool(d["deform_root"]) if "deform_root" in d.files else None}
+    r = tpl.k.get("root")
+    info["root_weight_vertices"] = int((Dh[:, r] > 0.01).sum()) if r is not None else 0
+    warn = []
+    if info["version"] is None:
+        warn.append("heat file has no V9.8 stamp (bone axes not checked, root in the solve): solve it again with "
+                    "acceptance/blender_heat_weights.py")
+    elif info["bones_reaimed"] is False or info["root_in_solve"]:
+        warn.append("heat file was solved with --no-reaim or --deform-root")
+    if info["root_weight_vertices"]:
+        warn.append(f"heat gives the floor root bone weight on {info['root_weight_vertices']} vertices: they follow "
+                    "the root, not the hips")
+    info["warnings"] = warn
+    return info
+
+
 def external_weights(npz, P, names):
     """Dense weights from a Blender heat run (blender_heat_weights.py), columns in template order."""
     d = np.load(npz)
@@ -895,15 +1054,33 @@ def bone_segment_distance(P, G, tpl):
     return D
 
 
-def reject_far_influences(Dh, Dt, P, G, tpl, H, limit=0.2):
+def reject_far_influences(Dh, Dt, P, G, tpl, H, limit=0.2, fade=0.0):
     """Drop heat influences from bones farther than limit*H from the vertex (bone heat sometimes
-    gives a far bone, e.g. head vertices to the pelvis); refill the lost mass from Dt."""
+    gives a far bone, e.g. head vertices to the pelvis).
+
+    fade=0 (V9.2.11): a hard cut at limit*H, the lost mass refilled from Dt (the template transfer).
+    fade>0 (V9.8): the far bone fades out between (limit - fade)*H and (limit + fade)*H and its mass goes to the
+    vertex's own remaining heat bones (Dt only if none is left). The hard cut left a step along the limit*H
+    contour, and the Dt refill brought the template transfer's own steps (nearest-surface weights jump in the
+    armpits) into the heat skin: the fixture's back and upper arm (tests/shoulder_synth.py)."""
     dist = bone_segment_distance(P, G, tpl)
-    far = (Dh > 0) & (dist > limit * H)
-    lost = np.where(far, Dh, 0).sum(1)
-    Dh = np.where(far, 0, Dh)
-    Dh = Dh + lost[:, None] * Dt
-    return Dh, int(far.any(1).sum())
+    if fade <= 0:
+        far = (Dh > 0) & (dist > limit * H)
+        lost = np.where(far, Dh, 0).sum(1)
+        Dh = np.where(far, 0, Dh)
+        Dh = Dh + lost[:, None] * Dt
+        return Dh, int(far.any(1).sum())
+    x = np.clip((dist / H - (limit - fade)) / (2 * fade), 0, 1)
+    keepf = 1 - x * x * (3 - 2 * x)
+    touched = ((Dh > 0) & (keepf < 1)).any(1)
+    before = Dh.sum(1)
+    Dh = Dh * keepf
+    left = Dh.sum(1)
+    empty = (left <= 1e-6) & (before > 1e-6)
+    ok = left > 1e-6
+    Dh[ok] *= (before[ok] / left[ok])[:, None]
+    Dh[empty] = Dt[empty] * before[empty, None]
+    return Dh, int(touched.sum())
 
 
 ARM_PARTS = ("upperarm", "lowerarm", "hand", "index", "middle", "ring", "pinky", "thumb")
@@ -1057,12 +1234,15 @@ def auto_smooth_iterations(P, F, H, radius_frac=0.013):
 
 def build(static_glb: bytes, template_glb: bytes, name="EdonFittedRig", smooth=2, tpl=None, heat=None,
           heat_smooth="auto", heat_mix=0.0, markers=None, hinges=True, arm_fade=True, rigid_hands_below=3000,
-          shoes_rigid=True, heat_allow_missing=(), top4_mode="continuous"):
+          shoes_rigid=True, heat_allow_missing=(), top4_mode="continuous", far_fade=0.0):
     """Return (rigged GLB bytes, report). The source mesh bytes are kept; skin and clips appended.
 
     smooth: smoothing passes for the template-transfer weights ("auto" = resolution-aware).
     heat: optional .npz from acceptance/blender_heat_weights.py; vertices it leaves unweighted keep
-    the template-transfer weights. Two light passes then blend the seams."""
+    the template-transfer weights. Two light passes then blend the seams.
+    top4_mode: "continuous", "plain" or "smooth" (V9.8, top4_smooth). far_fade: see reject_far_influences."""
+    if top4_mode not in BUILD_TOP4_MODES:
+        raise ValueError(f"top4 mode must be one of {BUILD_TOP4_MODES}, not {top4_mode!r}")
     tpl = tpl or Template(template_glb)
     static_glb, tangents_repaired = repair_degenerate_tangents(static_glb)   # V9.4: Khronos NON_UNIT
     g, blob, mesh_node, P, F = read_static(static_glb)
@@ -1074,10 +1254,11 @@ def build(static_glb: bytes, template_glb: bytes, name="EdonFittedRig", smooth=2
     if smooth == "auto":
         smooth = auto_smooth_iterations(P, F, lm["height"])
     weight_source = "template_transfer"
-    heat_unweighted = heat_rejected = arm_far = None
+    heat_unweighted = heat_rejected = arm_far = heat_info = None
     Dh = None
     if heat is not None:
         Dh = external_weights(heat, P, tpl.names)
+        heat_info = heat_file_info(heat, Dh, tpl)
         heat_unweighted = int((Dh.sum(1) <= 1e-6).sum())
         missing = [b for b in MAJOR_BONES if b in tpl.k and b not in heat_allow_missing and Dh[:, tpl.k[b]].max() <= 1e-6]
         if heat_unweighted > 0.5 * len(P) or missing:   # Blender's heat solve failed (fully or partly)
@@ -1094,7 +1275,7 @@ def build(static_glb: bytes, template_glb: bytes, name="EdonFittedRig", smooth=2
         if heat_smooth == "auto":
             heat_smooth = auto_smooth_iterations(P, F, lm["height"])
         Dh[~ok] = Dt[~ok]
-        Dh, heat_rejected = reject_far_influences(Dh, Dt, P, G, tpl, lm["height"])
+        Dh, heat_rejected = reject_far_influences(Dh, Dt, P, G, tpl, lm["height"], fade=far_fade)
         D = (1 - heat_mix) * Dh + heat_mix * Dt
         if arm_fade:
             D, arm_far = restrict_arm_influence(D, P, F, G, tpl, lm["height"])
@@ -1109,7 +1290,7 @@ def build(static_glb: bytes, template_glb: bytes, name="EdonFittedRig", smooth=2
     D, rigid_hands = rigid_low_poly_hands(D, tpl, rigid_hands_below)
     if shoes_rigid:
         D = rigid_shoes(D, tpl)
-    J, W = top4(D, top4_mode)
+    J, W = top4_smooth(D, P, F, lm["height"], parent=tpl.parent) if top4_mode == "smooth" else top4(D, top4_mode)
     s = retarget_translations(tpl, t_new, lm["scale_k"])
 
     parts = [bytes(blob)]
@@ -1202,7 +1383,8 @@ def build(static_glb: bytes, template_glb: bytes, name="EdonFittedRig", smooth=2
               "weight_source": weight_source, "smooth_iterations": smooth, "heat_unweighted_vertices": heat_unweighted,
               "heat_smooth_iterations": heat_smooth if heat is not None else None,
               "heat_far_influence_vertices": heat_rejected, "arm_weight_removed_far_vertices": arm_far,
-              "rigid_hands": rigid_hands, "top4": top4_mode, "tangents_repaired": int(tangents_repaired),
+              "rigid_hands": rigid_hands, "top4": top4_mode, "far_fade": far_fade, "heat_file": heat_info,
+              "tangents_repaired": int(tangents_repaired),
               "clips": len(anims), "flags": lm["flags"], "scale_k": float(lm["scale_k"]),
               "height": float(lm["height"]), "crotch_h": float(lm["crotch_h"] - lm["floor"]),
               "nearest_surface_m": {"mean": float(dist.mean()), "p95": float(np.percentile(dist, 95)),
@@ -1276,7 +1458,8 @@ def main(argv):
                                       heat=opt("--heat"), heat_smooth=hs if hs == "auto" else int(hs),
                                       markers=json.load(open(opt("--markers"))) if opt("--markers") else None,
                                       heat_allow_missing=tuple(opt("--heat-allow-missing", "").split(",")) if opt("--heat-allow-missing") else (),
-                                      top4_mode=opt("--top4", "continuous"))
+                                      top4_mode=opt("--top4", "smooth"),
+                                      far_fade=float(opt("--far-fade", FAR_FADE)))
     with open(out, "wb") as f:
         f.write(data)
     if opt("--report"):
@@ -1287,6 +1470,8 @@ def main(argv):
             f.write(skeleton_png(P, G, tpl))
     print(f"fit-rig {out}: {rep['triangles']} tris, {rep['clips']} clips, flags {rep['flags']}, "
           f"nearest mean {rep['nearest_surface_m']['mean']:.4f} m")
+    for w in (rep.get("heat_file") or {}).get("warnings", []):
+        print("fit-rig WARNING:", w)
     return 0
 
 

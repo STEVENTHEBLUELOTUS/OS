@@ -1,0 +1,4 @@
+FLUIDITY FIX fixture_plain_hardcut.glb radius 0.04 (5 hops): FAIL; 4479 vertices; jump median 0.049 -> 0.0209; disagreement p99 0.9151 -> 0.9151; crease share 0.4768 -> 0.4219; worse: Shrug: crease_max_deg 61.85 -> 63.38; HipTilt: crease_max_deg 96.11 -> 123.41; shoulder_l: inverted 7 -> 8
+FLUIDITY FIX fixture_plain_hardcut.glb radius 0.06 (7 hops): FAIL; 4990 vertices; jump median 0.049 -> 0.0195; disagreement p99 0.9151 -> 0.9151; crease share 0.4768 -> 0.4146; worse: Shrug: crease_max_deg 61.85 -> 63.42; HipTilt: crease_max_deg 96.11 -> 108.35; shoulder_l: inverted 7 -> 8
+FLUIDITY FIX fixture_plain_hardcut.glb radius 0.09 (10 hops): FAIL; 5432 vertices; jump median 0.049 -> 0.0203; disagreement p99 0.9151 -> 0.9151; crease share 0.4768 -> 0.4076; worse: Shrug: crease_max_deg 61.85 -> 63.51; HipTilt: crease_max_deg 96.11 -> 103.73; shoulder_l: inverted 7 -> 8
+FLUIDITY FIX fixture_plain_hardcut.glb: FAIL (nothing written)

@@ -1,0 +1,9 @@
+anim_synth.chain_glb(sigma_bones=1.1, top4='plain'): the V9.7 repair refused this rig (tests/test_fluidity_fix_v97.py)
+recut smooth: PASS (chosen radius 0.04)
+  radius 0.04: PASS; disagreement p99 0.2496 -> 0.1959; sharpest crease 10.15 -> 9.2; strain p99 0.0991 -> 0.1011; crease share 0.1108 -> 0.0908; worse: []
+  radius 0.06: PASS; disagreement p99 0.2496 -> 0.198; sharpest crease 10.15 -> 9.54; strain p99 0.0991 -> 0.1087; crease share 0.1108 -> 0.0924; worse: []
+  radius 0.09: FAIL; disagreement p99 0.2496 -> 0.2489; sharpest crease 10.15 -> 9.77; strain p99 0.0991 -> 0.1154; crease share 0.1108 -> 0.097; worse: ['Wave: strain_p99 0.0991 -> 0.1154']
+recut continuous: FAIL (chosen radius None)
+  radius 0.04: FAIL; disagreement p99 0.2496 -> 0.2249; sharpest crease 10.15 -> 14.19; strain p99 0.0991 -> 0.1085; crease share 0.1108 -> 0.1119; worse: ['Wave: crease_max_deg 10.15 -> 14.19']
+  radius 0.06: FAIL; disagreement p99 0.2496 -> 0.227; sharpest crease 10.15 -> 14.26; strain p99 0.0991 -> 0.113; crease share 0.1108 -> 0.1114; worse: ['Wave: crease_max_deg 10.15 -> 14.26', 'Wave: strain_p99 0.0991 -> 0.113']
+  radius 0.09: FAIL; disagreement p99 0.2496 -> 0.2301; sharpest crease 10.15 -> 14.41; strain p99 0.0991 -> 0.1169; crease share 0.1108 -> 0.1122; worse: ['Wave: crease_max_deg 10.15 -> 14.41', 'Wave: strain_p99 0.0991 -> 0.1169']

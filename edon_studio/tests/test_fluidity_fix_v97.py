@@ -3,6 +3,8 @@
 Synthetic chain rigs (tests/anim_synth.py) cut with plain top-4: where the drops are large (wide blends) the fix must
 pass its own gates and bring the deformation toward the continuous cut; where it cannot improve every metric it must
 refuse and write nothing. Only weight bytes may change, the rest pose must not move and UV-seam twins stay equal.
+V9.8 changed the default re-cut (smooth) and the gates (folds, collapses and creases strict; spread percentiles
+within 10%): the mild-drop case below documents the change; tests/test_shoulders_v98.py has the rest.
 """
 import json
 import shutil
@@ -48,10 +50,18 @@ def test_large_plain_drops_are_smoothed(fixed):
     assert after["flags"] == [] or not any("top-4 looks plain" in f for f in after["flags"])
 
 
-def test_refuses_when_not_every_metric_improves():
-    rep, out = ff.fix(an.chain_glb(sigma_bones=1.1, top4="plain"))
+def test_mild_drops_smooth_recut_passes_and_continuous_recut_refuses():
+    """V9.7 refused this rig: its continuous re-cut sharpens the crease (10.2 -> 14.2 degrees). V9.8 cuts with
+    top4_smooth by default, which improves the disagreement, crease share and sharpest crease with strain within
+    the 10% spread tolerance; the continuous re-cut is still refused (a sharper crease is a hard gate)."""
+    raw = an.chain_glb(sigma_bones=1.1, top4="plain")
+    rep, out = ff.fix(raw)
+    assert rep["result"] == "PASS" and out is not None and rep["recut"] == "smooth"
+    b, a = rep["before"]["deform"], rep["after"]["deform"]
+    assert a["disagreement_p99_max"] < b["disagreement_p99_max"] and a["crease_max_deg"] <= b["crease_max_deg"]
+    rep, out = ff.fix(raw, recut="continuous")
     assert rep["result"] == "FAIL" and out is None
-    assert all(t["result"] == "FAIL" and t["worse"] for t in rep["tries"])
+    assert all(t["result"] == "FAIL" and not t["gates"]["no_new_folds_or_creases"] for t in rep["tries"])
 
 
 def test_nothing_to_fix_on_one_bone_per_vertex():
@@ -67,7 +77,7 @@ def test_cli_exit_codes(tmp_path):
     assert p.returncode == 0, p.stdout + p.stderr
     assert (tmp_path / "out.glb").exists() and json.loads((tmp_path / "r.json").read_text())["result"] == "PASS"
     (tmp_path / "mild.glb").write_bytes(an.chain_glb(sigma_bones=1.1, top4="plain"))
-    p = run(tmp_path / "mild.glb", tmp_path / "mild_out.glb")
+    p = run(tmp_path / "mild.glb", tmp_path / "mild_out.glb", "--recut", "continuous")
     assert p.returncode == 3 and not (tmp_path / "mild_out.glb").exists() and "nothing written" in p.stdout
     (tmp_path / "rigid.glb").write_bytes(an.chain_glb(top4="rigid"))
     assert run(tmp_path / "rigid.glb", tmp_path / "r_out.glb").returncode == 4

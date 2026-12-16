@@ -1,0 +1,156 @@
+{
+ "blender_scripts": [
+  "edon_studio/acceptance/blender_heat_weights.py"
+ ],
+ "check": "python3 -I edon_studio/edon_kit.py check THIS.zip --selftest",
+ "doctor": "python3 -I edon_studio/edon_kit.py doctor",
+ "entries": [
+  "edon_studio/acceptance/white_tris.py",
+  "edon_studio/acceptance/finger_donor.py",
+  "edon_studio/acceptance/fluidity_audit.py",
+  "edon_studio/acceptance/fluidity_fix.py",
+  "edon_studio/acceptance/garment_studio.py",
+  "edon_studio/edon_textures.py",
+  "edon_studio/kit_selftest.py",
+  "edon_studio/edon_fit_rig.py",
+  "edon_studio/acceptance/rig_batch.py",
+  "edon_studio/acceptance/pocket_lock.py",
+  "edon_studio/acceptance/screen_multipart.py",
+  "edon_studio/acceptance/glb_strip_static.py",
+  "edon_studio/acceptance/shoulder_fixture_report.py"
+ ],
+ "external": {
+  "PIL": "lazy",
+  "numpy": "top",
+  "scipy": "lazy"
+ },
+ "files": [
+  {
+   "bytes": 11203,
+   "path": "edon_studio/acceptance/blender_heat_weights.py",
+   "sha256": "051bda5636e77e5a7d2071016b9026e21a21592c7a2c4ea68661c78e47f03099"
+  },
+  {
+   "bytes": 12608,
+   "path": "edon_studio/acceptance/finger_donor.py",
+   "sha256": "a12df362cf405943254c67b8e506f557c4a8fb1dba2ac53a00da90dc287745d1"
+  },
+  {
+   "bytes": 55134,
+   "path": "edon_studio/acceptance/fluidity_audit.py",
+   "sha256": "d517bd83b8a900ca0a52f80307ab48b56f15a14e6c02811a534cdcd90ef70724"
+  },
+  {
+   "bytes": 20705,
+   "path": "edon_studio/acceptance/fluidity_fix.py",
+   "sha256": "5955d03a343926ce42ce2b36bd0fb39c519acef450c53f5f499195c0040c1b56"
+  },
+  {
+   "bytes": 4971,
+   "path": "edon_studio/acceptance/garment_studio.py",
+   "sha256": "2ca8c5cf6792779451f210b4ce0fd1e2a9cd05ff8f2696086b5e46d2fe4bdde7"
+  },
+  {
+   "bytes": 2030,
+   "path": "edon_studio/acceptance/glb_strip_static.py",
+   "sha256": "2b78f6eaba787f5467c6cf037dbe86eee489da83d6bfa7da046022d7bea2e6b8"
+  },
+  {
+   "bytes": 10309,
+   "path": "edon_studio/acceptance/pocket_lock.py",
+   "sha256": "b61603c56fc0b6652a1ed3db775bef8a5106597b153c7a7c34600ba95f24728e"
+  },
+  {
+   "bytes": 11282,
+   "path": "edon_studio/acceptance/rig_batch.py",
+   "sha256": "6c9f3a80e0ffca1d190aa8fd53d32a0febd8750549d5d9235456c8fb27d2af17"
+  },
+  {
+   "bytes": 9072,
+   "path": "edon_studio/acceptance/screen_multipart.py",
+   "sha256": "d3bf0a6d0c944ddc51ab734640c0e77202bfe2417b781e6c2c252861c15d9184"
+  },
+  {
+   "bytes": 9508,
+   "path": "edon_studio/acceptance/shoulder_fixture_report.py",
+   "sha256": "c26c1b6a75eb7f27c7954dbb669a63f15009aedb1006a710175d97de3780303e"
+  },
+  {
+   "bytes": 7439,
+   "path": "edon_studio/acceptance/white_tris.py",
+   "sha256": "046d63c9d69c6e08614e03485a32771635b20468fbacd614d138ab72f39d9093"
+  },
+  {
+   "bytes": 14029,
+   "path": "edon_studio/edon_anim.py",
+   "sha256": "8f2f3fef7e9e3beba7070074a04e8eb5998d5d6597188f6cc57eba77f6baf23e"
+  },
+  {
+   "bytes": 70393,
+   "path": "edon_studio/edon_fit_rig.py",
+   "sha256": "a3297beb9e4af1eafb5e6b0501f5dcee1f732f4ee4ed6b8cfb90dc7728949254"
+  },
+  {
+   "bytes": 25960,
+   "path": "edon_studio/edon_garment.py",
+   "sha256": "9a9ffe7e9bfca28634b9caebca76ee990da16bfe9f3c46bdd668c58997ffb313"
+  },
+  {
+   "bytes": 20247,
+   "path": "edon_studio/edon_gltf_fix.py",
+   "sha256": "3a38c673adaf0a521933170d09598d3f4882cfb381390f4e79f37bc55af1bc67"
+  },
+  {
+   "bytes": 17671,
+   "path": "edon_studio/edon_kit.py",
+   "sha256": "42ecb0559e3f0caa38436de91dc1b3288cc512af51384ea1e116e518ef5c4cb5"
+  },
+  {
+   "bytes": 21574,
+   "path": "edon_studio/edon_textures.py",
+   "sha256": "ba3046b1c2d212cebacb881a269283f4a23140fe63709cc5ce97b4922a59018d"
+  },
+  {
+   "bytes": 4198,
+   "path": "edon_studio/edon_uv_cover.py",
+   "sha256": "a04515e91b0369ff65b98179ea6accaab7739fde3e00ee74d0112de2c6cc0736"
+  },
+  {
+   "bytes": 6212,
+   "path": "edon_studio/kit_selftest.py",
+   "sha256": "7dc3905e2a310dd2c6cfbe333584576da177e680743599a99855db739ec27a65"
+  },
+  {
+   "bytes": 7764,
+   "path": "edon_studio/tests/anim_synth.py",
+   "sha256": "ee19ce8fdfb41729ef522d062b18b1ad91afff2a2dbd82340a4d685aa171a597"
+  },
+  {
+   "bytes": 5097,
+   "path": "edon_studio/tests/finger_synth.py",
+   "sha256": "5e45a33eb892d49a494e960b4afc61e0b43e861eecd7657c5c1d0ef7d7d14229"
+  },
+  {
+   "bytes": 10094,
+   "path": "edon_studio/tests/fitrig_synth.py",
+   "sha256": "72d1749ce9268dabcb274ec8f4f45aadd547542f8a2028756eb59fa1bd5b5f66"
+  },
+  {
+   "bytes": 5830,
+   "path": "edon_studio/tests/garment_synth.py",
+   "sha256": "2147e77d424cc63f639ac20baf13add2eb3b76de1a5d8929705eb3732aca23ec"
+  },
+  {
+   "bytes": 14081,
+   "path": "edon_studio/tests/shoulder_synth.py",
+   "sha256": "a5576e1479cb52757165fecbaf5a56baa2aac8a1829b6285c10308e171f54273"
+  },
+  {
+   "bytes": 2046,
+   "path": "edon_studio/tests/tex_synth.py",
+   "sha256": "f5381a0d0f2e2c946ae43020a803b6921a568bb5645eb11759d82115d844681f"
+  }
+ ],
+ "kit": "9.8",
+ "packed_with_python": "3.13"
+}

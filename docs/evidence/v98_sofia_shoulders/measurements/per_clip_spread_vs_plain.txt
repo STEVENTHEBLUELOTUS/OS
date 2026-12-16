@@ -1,0 +1,22 @@
+== continuous_hardcut against plain
+  TPose disagreement_p99 0.258->0.273 (+5.8%); strain_p99 0.1463->0.1393 (-4.8%); crease_top1_share 0.4107->0.3189 (-22.4%); inverted_triangles 0->0; crease_max_deg 72.44->41.29 (-43.0%)
+  Wave disagreement_p99 0.4546->0.4589 (+0.9%); strain_p99 0.2835->0.2741 (-3.3%); crease_top1_share 0.4069->0.333 (-18.2%); inverted_triangles 0->0; crease_max_deg 94.63->94.63 (+0.0%)
+  ArmsRaise disagreement_p99 0.5124->0.547 (+6.8%); strain_p99 0.3608->0.3506 (-2.8%); crease_top1_share 0.4814->0.4094 (-15.0%); inverted_triangles 0->0; crease_max_deg 80.64->73.72 (-8.6%)
+  ArmsForward disagreement_p99 0.4918->0.5346 (+8.7%); strain_p99 0.3256->0.3341 (+2.6%); crease_top1_share 0.5069->0.4757 (-6.2%); inverted_triangles 8->7 (-12.5%); crease_max_deg 173.17->173.31 (+0.1%)
+  ElbowBend disagreement_p99 0.9151->0.9151 (+0.0%); strain_p99 0.3704->0.3704 (+0.0%); crease_top1_share 0.7412->0.7419 (+0.1%); inverted_triangles 73->73 (+0.0%); crease_max_deg 175.7->175.7 (+0.0%)
+  ForearmTwist disagreement_p99 0.3168->0.3168 (+0.0%); strain_p99 0.192->0.192 (+0.0%); crease_top1_share 0.4121->0.4129 (+0.2%); inverted_triangles 0->0; crease_max_deg 39.89->39.89 (+0.0%)
+  SpineBend disagreement_p99 0.6675->0.3763 (-43.6%); strain_p99 0.4144->0.3212 (-22.5%); crease_top1_share 0.5256->0.3708 (-29.5%); inverted_triangles 33->4 (-87.9%); crease_max_deg 172.77->155.12 (-10.2%)
+  SpineTwist disagreement_p99 0.8185->0.4679 (-42.8%); strain_p99 0.4109->0.2929 (-28.7%); crease_top1_share 0.5308->0.3093 (-41.7%); inverted_triangles 64->0 (-100.0%); crease_max_deg 174.96->90.79 (-48.1%)
+  Shrug disagreement_p99 0.5573->0.4385 (-21.3%); strain_p99 0.3898->0.3082 (-20.9%); crease_top1_share 0.3631->0.286 (-21.2%); inverted_triangles 0->0; crease_max_deg 79.31->47.13 (-40.6%)
+  HipTilt disagreement_p99 0.0->0.0; strain_p99 0.0->0.0; crease_top1_share 0.4769->0.4845 (+1.6%); inverted_triangles 0->0; crease_max_deg 0.0->0.0
+== smooth_fade against plain
+  TPose disagreement_p99 0.258->0.2724 (+5.6%); strain_p99 0.1463->0.1407 (-3.8%); crease_top1_share 0.4107->0.3062 (-25.4%); inverted_triangles 0->0; crease_max_deg 72.44->30.06 (-58.5%)
+  Wave disagreement_p99 0.4546->0.4707 (+3.5%); strain_p99 0.2835->0.2817 (-0.6%); crease_top1_share 0.4069->0.3217 (-20.9%); inverted_triangles 0->0; crease_max_deg 94.63->94.63 (+0.0%)
+  ArmsRaise disagreement_p99 0.5124->0.5429 (+6.0%); strain_p99 0.3608->0.3522 (-2.4%); crease_top1_share 0.4814->0.3948 (-18.0%); inverted_triangles 0->0; crease_max_deg 80.64->73.72 (-8.6%)
+  ArmsForward disagreement_p99 0.4918->0.5372 (+9.2%); strain_p99 0.3256->0.3365 (+3.3%); crease_top1_share 0.5069->0.4693 (-7.4%); inverted_triangles 8->7 (-12.5%); crease_max_deg 173.17->173.21 (+0.0%)
+  ElbowBend disagreement_p99 0.9151->0.9151 (+0.0%); strain_p99 0.3704->0.3704 (+0.0%); crease_top1_share 0.7412->0.7414 (+0.0%); inverted_triangles 73->73 (+0.0%); crease_max_deg 175.7->175.7 (+0.0%)
+  ForearmTwist disagreement_p99 0.3168->0.3168 (+0.0%); strain_p99 0.192->0.192 (+0.0%); crease_top1_share 0.4121->0.4123 (+0.0%); inverted_triangles 0->0; crease_max_deg 39.89->39.89 (+0.0%)
+  SpineBend disagreement_p99 0.6675->0.373 (-44.1%); strain_p99 0.4144->0.3177 (-23.3%); crease_top1_share 0.5256->0.3496 (-33.5%); inverted_triangles 33->5 (-84.8%); crease_max_deg 172.77->169.9 (-1.7%)
+  SpineTwist disagreement_p99 0.8185->0.4626 (-43.5%); strain_p99 0.4109->0.2757 (-32.9%); crease_top1_share 0.5308->0.2913 (-45.1%); inverted_triangles 64->0 (-100.0%); crease_max_deg 174.96->40.8 (-76.7%)
+  Shrug disagreement_p99 0.5573->0.4271 (-23.4%); strain_p99 0.3898->0.301 (-22.8%); crease_top1_share 0.3631->0.2718 (-25.1%); inverted_triangles 0->0; crease_max_deg 79.31->53.45 (-32.6%)
+  HipTilt disagreement_p99 0.0->0.0; strain_p99 0.0->0.0; crease_top1_share 0.4769->0.4784 (+0.3%); inverted_triangles 0->0; crease_max_deg 0.0->0.0

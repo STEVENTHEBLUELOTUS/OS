@@ -1,0 +1,8 @@
+old code (HEAD b6682c6, git worktree):
+plain fd65e83e46a1eb27 574112
+continuous 681b087b0631cb5c 574112
+default-no-heat 2ce33141171ae99d 574108
+V9.8 working tree:
+plain fd65e83e46a1eb27 574112
+continuous 681b087b0631cb5c 574112
+default-no-heat 2ce33141171ae99d 574108

@@ -1,0 +1,453 @@
+{
+ "tool": "fluidity_fix",
+ "version": "9.7",
+ "include_fingers": false,
+ "rank_boundary_drops": 2456,
+ "tries": [
+  {
+   "radius_frac": 0.04,
+   "hops": 5,
+   "iters": 15,
+   "band_welded_vertices": 3718,
+   "vertices_rewritten": 3718,
+   "rest_shift_m": 0.0,
+   "bytes_changed_outside_weights": 0,
+   "after": {
+    "rank_boundary": {
+     "drops": 2516,
+     "median_jump": 0.0162,
+     "median_jump_ratio": 0.414,
+     "drops_with_jump_ge_0.05": 430,
+     "inferred_top4": "continuous-like"
+    },
+    "weight_steps_p99": 0.1948,
+    "deform": {
+     "disagreement_p99_max": 0.9151,
+     "crease_top1_share_mean": 0.4064,
+     "crease_max_deg": 175.7,
+     "strain_p99_max": 0.3704,
+     "inverted_triangles_max": 73
+    },
+    "per_clip": [
+     {
+      "name": "TPose",
+      "disagreement_p99": 0.2669,
+      "crease_top1_share": 0.3077,
+      "crease_max_deg": 42.57,
+      "strain_p99": 0.1383
+     },
+     {
+      "name": "Wave",
+      "disagreement_p99": 0.4535,
+      "crease_top1_share": 0.3179,
+      "crease_max_deg": 73.52,
+      "strain_p99": 0.2795
+     },
+     {
+      "name": "ArmsRaise",
+      "disagreement_p99": 0.5348,
+      "crease_top1_share": 0.3903,
+      "crease_max_deg": 57.89,
+      "strain_p99": 0.3498
+     },
+     {
+      "name": "ArmsForward",
+      "disagreement_p99": 0.5193,
+      "crease_top1_share": 0.4535,
+      "crease_max_deg": 174.93,
+      "strain_p99": 0.3335
+     },
+     {
+      "name": "ElbowBend",
+      "disagreement_p99": 0.9151,
+      "crease_top1_share": 0.74,
+      "crease_max_deg": 175.7,
+      "strain_p99": 0.3704
+     },
+     {
+      "name": "ForearmTwist",
+      "disagreement_p99": 0.3168,
+      "crease_top1_share": 0.4109,
+      "crease_max_deg": 39.89,
+      "strain_p99": 0.192
+     },
+     {
+      "name": "SpineBend",
+      "disagreement_p99": 0.4038,
+      "crease_top1_share": 0.3704,
+      "crease_max_deg": 172.17,
+      "strain_p99": 0.3228
+     },
+     {
+      "name": "SpineTwist",
+      "disagreement_p99": 0.4879,
+      "crease_top1_share": 0.3294,
+      "crease_max_deg": 144.69,
+      "strain_p99": 0.3051
+     },
+     {
+      "name": "Shrug",
+      "disagreement_p99": 0.4252,
+      "crease_top1_share": 0.2792,
+      "crease_max_deg": 44.26,
+      "strain_p99": 0.3031
+     },
+     {
+      "name": "HipTilt",
+      "disagreement_p99": 0.0,
+      "crease_top1_share": 0.4642,
+      "crease_max_deg": 0.0,
+      "strain_p99": 0.0
+     }
+    ]
+   },
+   "worse": [
+    "TPose: disagreement_p99 0.258 -> 0.2669",
+    "Wave: edges_stretched_over_25pct 340 -> 350",
+    "ArmsRaise: disagreement_p99 0.5124 -> 0.5348",
+    "ArmsRaise: edges_stretched_over_25pct 517 -> 592",
+    "ArmsForward: disagreement_p99 0.4918 -> 0.5193",
+    "ArmsForward: crease_max_deg 173.17 -> 174.93",
+    "ArmsForward: strain_p99 0.3256 -> 0.3335",
+    "ArmsForward: edges_stretched_over_25pct 482 -> 547",
+    "SpineBend: edges_stretched_over_25pct 434 -> 501",
+    "Shrug: edges_stretched_over_25pct 489 -> 522"
+   ],
+   "gates": {
+    "jumps": true,
+    "deformation_not_worse": false,
+    "rest_pose": true,
+    "weights_only": true
+   },
+   "result": "FAIL"
+  },
+  {
+   "radius_frac": 0.06,
+   "hops": 7,
+   "iters": 21,
+   "band_welded_vertices": 4299,
+   "vertices_rewritten": 4299,
+   "rest_shift_m": 0.0,
+   "bytes_changed_outside_weights": 0,
+   "after": {
+    "rank_boundary": {
+     "drops": 2483,
+     "median_jump": 0.0145,
+     "median_jump_ratio": 0.407,
+     "drops_with_jump_ge_0.05": 357,
+     "inferred_top4": "continuous-like"
+    },
+    "weight_steps_p99": 0.1944,
+    "deform": {
+     "disagreement_p99_max": 0.9151,
+     "crease_top1_share_mean": 0.4005,
+     "crease_max_deg": 175.7,
+     "strain_p99_max": 0.3704,
+     "inverted_triangles_max": 73
+    },
+    "per_clip": [
+     {
+      "name": "TPose",
+      "disagreement_p99": 0.2652,
+      "crease_top1_share": 0.3012,
+      "crease_max_deg": 38.86,
+      "strain_p99": 0.1363
+     },
+     {
+      "name": "Wave",
+      "disagreement_p99": 0.447,
+      "crease_top1_share": 0.3116,
+      "crease_max_deg": 60.74,
+      "strain_p99": 0.2801
+     },
+     {
+      "name": "ArmsRaise",
+      "disagreement_p99": 0.5306,
+      "crease_top1_share": 0.3815,
+      "crease_max_deg": 48.53,
+      "strain_p99": 0.3501
+     },
+     {
+      "name": "ArmsForward",
+      "disagreement_p99": 0.5109,
+      "crease_top1_share": 0.4444,
+      "crease_max_deg": 175.09,
+      "strain_p99": 0.3281
+     },
+     {
+      "name": "ElbowBend",
+      "disagreement_p99": 0.9151,
+      "crease_top1_share": 0.7398,
+      "crease_max_deg": 175.7,
+      "strain_p99": 0.3704
+     },
+     {
+      "name": "ForearmTwist",
+      "disagreement_p99": 0.3168,
+      "crease_top1_share": 0.4107,
+      "crease_max_deg": 39.89,
+      "strain_p99": 0.192
+     },
+     {
+      "name": "SpineBend",
+      "disagreement_p99": 0.3914,
+      "crease_top1_share": 0.3589,
+      "crease_max_deg": 175.21,
+      "strain_p99": 0.319
+     },
+     {
+      "name": "SpineTwist",
+      "disagreement_p99": 0.4759,
+      "crease_top1_share": 0.319,
+      "crease_max_deg": 143.51,
+      "strain_p99": 0.2972
+     },
+     {
+      "name": "Shrug",
+      "disagreement_p99": 0.4139,
+      "crease_top1_share": 0.276,
+      "crease_max_deg": 44.33,
+      "strain_p99": 0.3038
+     },
+     {
+      "name": "HipTilt",
+      "disagreement_p99": 0.0,
+      "crease_top1_share": 0.4621,
+      "crease_max_deg": 0.0,
+      "strain_p99": 0.0
+     }
+    ]
+   },
+   "worse": [
+    "TPose: disagreement_p99 0.258 -> 0.2652",
+    "Wave: edges_stretched_over_25pct 340 -> 352",
+    "ArmsRaise: disagreement_p99 0.5124 -> 0.5306",
+    "ArmsRaise: edges_stretched_over_25pct 517 -> 608",
+    "ArmsForward: disagreement_p99 0.4918 -> 0.5109",
+    "ArmsForward: crease_max_deg 173.17 -> 175.09",
+    "ArmsForward: collapsed_triangles 0 -> 1",
+    "ArmsForward: edges_stretched_over_25pct 482 -> 542",
+    "SpineBend: crease_max_deg 172.77 -> 175.21",
+    "SpineBend: edges_stretched_over_25pct 434 -> 502"
+   ],
+   "gates": {
+    "jumps": true,
+    "deformation_not_worse": false,
+    "rest_pose": true,
+    "weights_only": true
+   },
+   "result": "FAIL"
+  },
+  {
+   "radius_frac": 0.09,
+   "hops": 10,
+   "iters": 30,
+   "band_welded_vertices": 4926,
+   "vertices_rewritten": 4926,
+   "rest_shift_m": 0.0,
+   "bytes_changed_outside_weights": 0,
+   "after": {
+    "rank_boundary": {
+     "drops": 2480,
+     "median_jump": 0.0122,
+     "median_jump_ratio": 0.41,
+     "drops_with_jump_ge_0.05": 303,
+     "inferred_top4": "continuous-like"
+    },
+    "weight_steps_p99": 0.1933,
+    "deform": {
+     "disagreement_p99_max": 0.9151,
+     "crease_top1_share_mean": 0.3936,
+     "crease_max_deg": 175.7,
+     "strain_p99_max": 0.3704,
+     "inverted_triangles_max": 73
+    },
+    "per_clip": [
+     {
+      "name": "TPose",
+      "disagreement_p99": 0.2636,
+      "crease_top1_share": 0.2902,
+      "crease_max_deg": 35.16,
+      "strain_p99": 0.1358
+     },
+     {
+      "name": "Wave",
+      "disagreement_p99": 0.4414,
+      "crease_top1_share": 0.301,
+      "crease_max_deg": 49.56,
+      "strain_p99": 0.2825
+     },
+     {
+      "name": "ArmsRaise",
+      "disagreement_p99": 0.529,
+      "crease_top1_share": 0.3689,
+      "crease_max_deg": 47.8,
+      "strain_p99": 0.3529
+     },
+     {
+      "name": "ArmsForward",
+      "disagreement_p99": 0.5074,
+      "crease_top1_share": 0.4336,
+      "crease_max_deg": 174.74,
+      "strain_p99": 0.3272
+     },
+     {
+      "name": "ElbowBend",
+      "disagreement_p99": 0.9151,
+      "crease_top1_share": 0.7396,
+      "crease_max_deg": 175.7,
+      "strain_p99": 0.3704
+     },
+     {
+      "name": "ForearmTwist",
+      "disagreement_p99": 0.3168,
+      "crease_top1_share": 0.4105,
+      "crease_max_deg": 39.89,
+      "strain_p99": 0.192
+     },
+     {
+      "name": "SpineBend",
+      "disagreement_p99": 0.3794,
+      "crease_top1_share": 0.3515,
+      "crease_max_deg": 166.73,
+      "strain_p99": 0.3117
+     },
+     {
+      "name": "SpineTwist",
+      "disagreement_p99": 0.4671,
+      "crease_top1_share": 0.3081,
+      "crease_max_deg": 139.51,
+      "strain_p99": 0.2955
+     },
+     {
+      "name": "Shrug",
+      "disagreement_p99": 0.4057,
+      "crease_top1_share": 0.2731,
+      "crease_max_deg": 44.3,
+      "strain_p99": 0.301
+     },
+     {
+      "name": "HipTilt",
+      "disagreement_p99": 0.0,
+      "crease_top1_share": 0.4599,
+      "crease_max_deg": 0.0,
+      "strain_p99": 0.0
+     }
+    ]
+   },
+   "worse": [
+    "TPose: disagreement_p99 0.258 -> 0.2636",
+    "Wave: edges_stretched_over_25pct 340 -> 360",
+    "ArmsRaise: disagreement_p99 0.5124 -> 0.529",
+    "ArmsRaise: edges_stretched_over_25pct 517 -> 613",
+    "ArmsForward: disagreement_p99 0.4918 -> 0.5074",
+    "ArmsForward: collapsed_triangles 0 -> 1",
+    "ArmsForward: edges_stretched_over_25pct 482 -> 544",
+    "SpineBend: edges_stretched_over_25pct 434 -> 493"
+   ],
+   "gates": {
+    "jumps": true,
+    "deformation_not_worse": false,
+    "rest_pose": true,
+    "weights_only": true
+   },
+   "result": "FAIL"
+  }
+ ],
+ "median_edge_m": 0.02,
+ "excluded_rigid": 1785,
+ "excluded_finger": 0,
+ "before": {
+  "rank_boundary": {
+   "drops": 2456,
+   "median_jump": 0.0973,
+   "median_jump_ratio": 4.575,
+   "drops_with_jump_ge_0.05": 1860,
+   "inferred_top4": "plain-like"
+  },
+  "weight_steps_p99": 0.2059,
+  "deform": {
+   "disagreement_p99_max": 0.9151,
+   "crease_top1_share_mean": 0.4856,
+   "crease_max_deg": 175.7,
+   "strain_p99_max": 0.4144,
+   "inverted_triangles_max": 73
+  },
+  "per_clip": [
+   {
+    "name": "TPose",
+    "disagreement_p99": 0.258,
+    "crease_top1_share": 0.4107,
+    "crease_max_deg": 72.44,
+    "strain_p99": 0.1463
+   },
+   {
+    "name": "Wave",
+    "disagreement_p99": 0.4546,
+    "crease_top1_share": 0.4069,
+    "crease_max_deg": 94.63,
+    "strain_p99": 0.2835
+   },
+   {
+    "name": "ArmsRaise",
+    "disagreement_p99": 0.5124,
+    "crease_top1_share": 0.4814,
+    "crease_max_deg": 80.64,
+    "strain_p99": 0.3608
+   },
+   {
+    "name": "ArmsForward",
+    "disagreement_p99": 0.4918,
+    "crease_top1_share": 0.5069,
+    "crease_max_deg": 173.17,
+    "strain_p99": 0.3256
+   },
+   {
+    "name": "ElbowBend",
+    "disagreement_p99": 0.9151,
+    "crease_top1_share": 0.7412,
+    "crease_max_deg": 175.7,
+    "strain_p99": 0.3704
+   },
+   {
+    "name": "ForearmTwist",
+    "disagreement_p99": 0.3168,
+    "crease_top1_share": 0.4121,
+    "crease_max_deg": 39.89,
+    "strain_p99": 0.192
+   },
+   {
+    "name": "SpineBend",
+    "disagreement_p99": 0.6675,
+    "crease_top1_share": 0.5256,
+    "crease_max_deg": 172.77,
+    "strain_p99": 0.4144
+   },
+   {
+    "name": "SpineTwist",
+    "disagreement_p99": 0.8185,
+    "crease_top1_share": 0.5308,
+    "crease_max_deg": 174.96,
+    "strain_p99": 0.4109
+   },
+   {
+    "name": "Shrug",
+    "disagreement_p99": 0.5573,
+    "crease_top1_share": 0.3631,
+    "crease_max_deg": 79.31,
+    "strain_p99": 0.3898
+   },
+   {
+    "name": "HipTilt",
+    "disagreement_p99": 0.0,
+    "crease_top1_share": 0.4769,
+    "crease_max_deg": 0.0,
+    "strain_p99": 0.0
+   }
+  ]
+ },
+ "result": "FAIL",
+ "chosen": null,
+ "input": "fixture_plain_hardcut.glb",
+ "output": null
+}
