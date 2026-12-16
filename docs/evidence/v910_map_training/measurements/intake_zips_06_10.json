@@ -1,0 +1,1057 @@
+{
+ "format": "edon-pack-intake/2",
+ "outer": [
+  {
+   "zip": "Zip 06.zip",
+   "path": "/mnt/user-data/uploads/a2ce85df-2b2d-4414-b2f9-a03b7486aa6f/Zip 06.zip",
+   "bytes": 76444674,
+   "sha256": "2921d0b4107094d947597643ebf814d2819eeb02a00123577bb2f1876eaeec5a",
+   "crc": "OK",
+   "bad_members": [],
+   "members": [
+    {
+     "name": "characters76/EDON_V9_5_GAME_BUILDS_4300_part4of6_92_5ovm.zip",
+     "bytes": 24262021
+    },
+    {
+     "name": "characters76/EDON_V9_5_GAME_BUILDS_4300_part5of6_88_qd5x.zip",
+     "bytes": 23622916
+    },
+    {
+     "name": "characters76/EDON_V9_5_GAME_BUILDS_4300_part6of6_86_vm5z.zip",
+     "bytes": 3188276
+    },
+    {
+     "name": "characters76/EZRA76_FINGER_SAMPLE.zip",
+     "bytes": 10980223
+    },
+    {
+     "name": "characters76/IDENTITY_FIX_GRADE.zip",
+     "bytes": 14319955
+    },
+    {
+     "name": "characters76/EZRA76_VERIFY_REPORT.md",
+     "bytes": 881
+    },
+    {
+     "name": "characters76/EZRA76_MANIFEST.json",
+     "bytes": 69206
+    }
+   ],
+   "key_named_skipped": 0
+  },
+  {
+   "zip": "Zip 07.zip",
+   "path": "/mnt/user-data/uploads/b8f8329a-2f82-447b-87c1-8a1ba9d1ae97/Zip 07.zip",
+   "bytes": 73892693,
+   "sha256": "c4331a6b2d8972ce0964b0343aa3092a8a2308ad6d9caeec0bb4f56fa5d90da0",
+   "crc": "OK",
+   "bad_members": [],
+   "members": [
+    {
+     "name": "maps/MAP_MAKER_BORIKEN_REAL_GRADE.zip.part_aa",
+     "bytes": 25165824
+    },
+    {
+     "name": "maps/MAP_MAKER_BORIKEN_REAL_GRADE.zip.part_ab",
+     "bytes": 3545982
+    },
+    {
+     "name": "maps/MAP_MAKER_BORIKEN_REAL_GRADE.zip.REJOIN.txt",
+     "bytes": 121
+    },
+    {
+     "name": "maps/MAP_MAKER_BORIKEN_ROUND2_GRADE.zip.part_aa",
+     "bytes": 25165824
+    },
+    {
+     "name": "maps/MAP_MAKER_BORIKEN_ROUND2_GRADE.zip.part_ab",
+     "bytes": 14835560
+    },
+    {
+     "name": "maps/MAP_MAKER_BORIKEN_ROUND2_GRADE.zip.REJOIN.txt",
+     "bytes": 125
+    },
+    {
+     "name": "maps/MAP_MAKER_BORIKEN_GRADE.zip",
+     "bytes": 5178075
+    }
+   ],
+   "key_named_skipped": 0
+  },
+  {
+   "zip": "Zip 08.zip",
+   "path": "/mnt/user-data/uploads/12ccf2a5-9820-446a-bb02-fb29948a71f7/Zip 08.zip",
+   "bytes": 98038436,
+   "sha256": "94318d1a65127f253f71e6e2a72d0b04f0daa892ce8a1b11a70b87232db3ec27",
+   "crc": "OK",
+   "bad_members": [],
+   "members": [
+    {
+     "name": "maps/VC_SA_GRAPHICS5_GRADE.zip.part_aa",
+     "bytes": 25165824
+    },
+    {
+     "name": "maps/VC_SA_GRAPHICS5_GRADE.zip.part_ab",
+     "bytes": 25165824
+    },
+    {
+     "name": "maps/VC_SA_GRAPHICS5_GRADE.zip.part_ac",
+     "bytes": 25165824
+    },
+    {
+     "name": "maps/VC_SA_GRAPHICS5_GRADE.zip.part_ad",
+     "bytes": 22537158
+    },
+    {
+     "name": "maps/VC_SA_GRAPHICS5_GRADE.zip.REJOIN.txt",
+     "bytes": 107
+    },
+    {
+     "name": "maps/VC_SA_GRAPHICS5_REPORT.md",
+     "bytes": 2775
+    }
+   ],
+   "key_named_skipped": 0
+  },
+  {
+   "zip": "Zip 09.zip",
+   "path": "/mnt/user-data/uploads/cf8a6664-27a8-4e82-92d6-f5f60be62158/Zip 09.zip",
+   "bytes": 88961191,
+   "sha256": "cf462d804db2c9500228c7e34c681748e840b2828a8733d7fec47c86f8c9aa27",
+   "crc": "OK",
+   "bad_members": [],
+   "members": [
+    {
+     "name": "vehicles/VEHICLES_GRADE.zip",
+     "bytes": 19717994
+    },
+    {
+     "name": "animals/ANIMALS_BORIKEN_WILDLIFE_GRADE.zip",
+     "bytes": 16897622
+    },
+    {
+     "name": "maps/VC_SA_GRAPHICS2_GRADE.zip.part_aa",
+     "bytes": 25165824
+    },
+    {
+     "name": "maps/VC_SA_GRAPHICS2_GRADE.zip.part_ab",
+     "bytes": 25165824
+    },
+    {
+     "name": "maps/VC_SA_GRAPHICS2_GRADE.zip.part_ac",
+     "bytes": 2012894
+    },
+    {
+     "name": "maps/VC_SA_GRAPHICS2_GRADE.zip.REJOIN.txt",
+     "bytes": 107
+    }
+   ],
+   "key_named_skipped": 0
+  },
+  {
+   "zip": "Zip 10.zip",
+   "path": "/mnt/user-data/uploads/5198e702-b46e-464c-8396-e02343059e16/Zip 10.zip",
+   "bytes": 97586751,
+   "sha256": "bd7d5bcad2d17d2ca53adbf7adc707fc86de9cfbe8dffb8583fff333933af288",
+   "crc": "OK",
+   "bad_members": [],
+   "members": [
+    {
+     "name": "reports/COUNCIL_HANDOFF_V2.zip",
+     "bytes": 4856189
+    },
+    {
+     "name": "lady/LADY_ANATOMY.zip",
+     "bytes": 17559690
+    },
+    {
+     "name": "lady/LADY_ORION_PACK.zip",
+     "bytes": 15996279
+    },
+    {
+     "name": "maps/MAP_MAKER_MOM_GRADE.zip",
+     "bytes": 18219797
+    },
+    {
+     "name": "maps/BORIKEN_PLAYTEST_GRADE.zip.part_aa",
+     "bytes": 25165824
+    },
+    {
+     "name": "maps/BORIKEN_PLAYTEST_GRADE.zip.part_ab",
+     "bytes": 15773757
+    },
+    {
+     "name": "maps/BORIKEN_PLAYTEST_GRADE.zip.REJOIN.txt",
+     "bytes": 109
+    },
+    {
+     "name": "reports/vehicles_2026-12-15_REPORT.md",
+     "bytes": 3636
+    },
+    {
+     "name": "reports/animals_2026-12-15_REPORT.md",
+     "bytes": 3455
+    },
+    {
+     "name": "reports/map_maker_boriken_real_2026-12-15_REPORT.md",
+     "bytes": 3260
+    },
+    {
+     "name": "reports/vc_sa_graphics_2026-12-16_REPORT.md",
+     "bytes": 3117
+    }
+   ],
+   "key_named_skipped": 0
+  }
+ ],
+ "inner": [
+  {
+   "file": "ANIMALS_BORIKEN_WILDLIFE_GRADE.zip",
+   "parts": null,
+   "from": [
+    "Zip 09.zip"
+   ],
+   "part_gaps": [],
+   "bytes": 16897622,
+   "sha256": "fbfcafab0827f3b619f35b01b964c4d614fa5844f413f9cb5d7a6894f41294c9",
+   "status": "MATCH",
+   "entry": "ANIMALS_BORIKEN_WILDLIFE_2026-12-15_GRADE.zip",
+   "crc": "OK",
+   "bad_members": [],
+   "key_named_skipped": 0,
+   "contents": {
+    ".gd": [
+     1,
+     12068
+    ],
+    ".glb": [
+     138,
+     97859472
+    ],
+    ".godot": [
+     1,
+     427
+    ],
+    ".import": [
+     138,
+     127579
+    ],
+    ".json": [
+     2,
+     105624
+    ],
+    ".md": [
+     1,
+     3455
+    ],
+    ".png": [
+     13,
+     5581265
+    ],
+    ".py": [
+     6,
+     48676
+    ],
+    ".tscn": [
+     1,
+     171
+    ],
+    ".uid": [
+     1,
+     20
+    ]
+   }
+  },
+  {
+   "file": "BORIKEN_PLAYTEST_GRADE.zip",
+   "parts": [
+    "aa",
+    "ab"
+   ],
+   "from": [
+    "Zip 10.zip"
+   ],
+   "part_gaps": [],
+   "bytes": 40939581,
+   "sha256": "cebf39eb968be0db36517a7881999963ea4f052e25dadaec04f8f7546c8ffab2",
+   "status": "MATCH",
+   "entry": "BORIKEN_PLAYTEST_2026-12-16_GRADE.zip",
+   "crc": "OK",
+   "bad_members": [],
+   "key_named_skipped": 0,
+   "contents": {
+    ".gd": [
+     1,
+     21556
+    ],
+    ".glb": [
+     32,
+     12274836
+    ],
+    ".godot": [
+     1,
+     498
+    ],
+    ".import": [
+     78,
+     65118
+    ],
+    ".md": [
+     1,
+     687
+    ],
+    ".mp4": [
+     1,
+     7839712
+    ],
+    ".png": [
+     53,
+     30197223
+    ],
+    ".tscn": [
+     1,
+     157
+    ],
+    ".uid": [
+     1,
+     20
+    ]
+   }
+  },
+  {
+   "file": "COUNCIL_HANDOFF_V2.zip",
+   "parts": null,
+   "from": [
+    "Zip 10.zip"
+   ],
+   "part_gaps": [],
+   "bytes": 4856189,
+   "sha256": "0e648d26ee4171095e43687138e65d62cd4b3e27bb0a3de5509872e0457d8f21",
+   "status": "NOT IN MANIFEST",
+   "entry": null,
+   "crc": "OK",
+   "bad_members": [],
+   "key_named_skipped": 0,
+   "contents": {
+    ".gd": [
+     1,
+     32668
+    ],
+    ".godot": [
+     1,
+     686
+    ],
+    ".json": [
+     5,
+     1329605
+    ],
+    ".md": [
+     18,
+     49971
+    ],
+    ".png": [
+     2,
+     4508066
+    ],
+    ".py": [
+     2,
+     8569
+    ]
+   }
+  },
+  {
+   "file": "EDON_V9_5_GAME_BUILDS_4300_part4of6_92_5ovm.zip",
+   "parts": null,
+   "from": [
+    "Zip 06.zip"
+   ],
+   "part_gaps": [],
+   "bytes": 24262021,
+   "sha256": "808c4d3ba51437150c7fe3b39318b1e0fa5a6ef9ef55533c5aabd49d1f765488",
+   "status": "NOT IN MANIFEST",
+   "entry": null,
+   "crc": "OK",
+   "bad_members": [],
+   "key_named_skipped": 0,
+   "contents": {
+    ".glb": [
+     16,
+     57115960
+    ],
+    ".json": [
+     1,
+     3657
+    ]
+   }
+  },
+  {
+   "file": "EDON_V9_5_GAME_BUILDS_4300_part5of6_88_qd5x.zip",
+   "parts": null,
+   "from": [
+    "Zip 06.zip"
+   ],
+   "part_gaps": [],
+   "bytes": 23622916,
+   "sha256": "b72b9f6251434fb8d1914cdc887a749ef8f65aa78b92261bcaaa672500c33ae2",
+   "status": "NOT IN MANIFEST",
+   "entry": null,
+   "crc": "OK",
+   "bad_members": [],
+   "key_named_skipped": 0,
+   "contents": {
+    ".glb": [
+     14,
+     52905152
+    ],
+    ".json": [
+     1,
+     3014
+    ]
+   }
+  },
+  {
+   "file": "EDON_V9_5_GAME_BUILDS_4300_part6of6_86_vm5z.zip",
+   "parts": null,
+   "from": [
+    "Zip 06.zip"
+   ],
+   "part_gaps": [],
+   "bytes": 3188276,
+   "sha256": "2871b49d01582cb3cbbc0be7a97548a3583b5eaa720bc93a97b2593d5afa3f4b",
+   "status": "NOT IN MANIFEST",
+   "entry": null,
+   "crc": "OK",
+   "bad_members": [],
+   "key_named_skipped": 0,
+   "contents": {
+    ".glb": [
+     2,
+     7171288
+    ],
+    ".json": [
+     1,
+     631
+    ]
+   }
+  },
+  {
+   "file": "EZRA76_FINGER_SAMPLE.zip",
+   "parts": null,
+   "from": [
+    "Zip 06.zip"
+   ],
+   "part_gaps": [],
+   "bytes": 10980223,
+   "sha256": "b0b037c7c075a9bd537295d74d8e127b43a92358dd08064f2485f69fcdb9cab0",
+   "status": "NOT IN MANIFEST",
+   "entry": null,
+   "crc": "OK",
+   "bad_members": [],
+   "key_named_skipped": 0,
+   "contents": {
+    ".gd": [
+     1,
+     884
+    ],
+    ".glb": [
+     6,
+     20158732
+    ],
+    ".godot": [
+     1,
+     177
+    ],
+    ".import": [
+     15,
+     15719
+    ],
+    ".json": [
+     78,
+     176702
+    ],
+    ".md": [
+     1,
+     3859
+    ],
+    ".png": [
+     9,
+     2494329
+    ],
+    ".py": [
+     7,
+     39716
+    ],
+    ".tscn": [
+     1,
+     149
+    ]
+   }
+  },
+  {
+   "file": "IDENTITY_FIX_GRADE.zip",
+   "parts": null,
+   "from": [
+    "Zip 06.zip"
+   ],
+   "part_gaps": [],
+   "bytes": 14319955,
+   "sha256": "f428990b89eeec970989b8e56f2bc86aa87761c161d0955afedfa10f8b6be08b",
+   "status": "NOT IN MANIFEST",
+   "entry": null,
+   "crc": "OK",
+   "bad_members": [],
+   "key_named_skipped": 0,
+   "contents": {
+    ".glb": [
+     7,
+     28424580
+    ],
+    ".json": [
+     3,
+     14509
+    ],
+    ".log": [
+     1,
+     1756
+    ],
+    ".md": [
+     1,
+     5056
+    ],
+    ".png": [
+     9,
+     2785989
+    ],
+    ".py": [
+     3,
+     40260
+    ]
+   }
+  },
+  {
+   "file": "LADY_ANATOMY.zip",
+   "parts": null,
+   "from": [
+    "Zip 10.zip"
+   ],
+   "part_gaps": [],
+   "bytes": 17559690,
+   "sha256": "2fad9ccb80fd8fb0b9fe8fda59fa39b493144238854ab8c979b4f66a12b1c0e3",
+   "status": "NOT IN MANIFEST",
+   "entry": null,
+   "crc": "OK",
+   "bad_members": [],
+   "key_named_skipped": 0,
+   "contents": {
+    ".cfg": [
+     1,
+     1555
+    ],
+    ".gd": [
+     2,
+     50902
+    ],
+    ".glb": [
+     4,
+     20650656
+    ],
+    ".godot": [
+     1,
+     3332
+    ],
+    ".import": [
+     20,
+     17228
+    ],
+    ".json": [
+     1,
+     3776
+    ],
+    ".log": [
+     3,
+     10051
+    ],
+    ".md": [
+     1,
+     3524
+    ],
+    ".png": [
+     29,
+     5899781
+    ],
+    ".py": [
+     1,
+     10672
+    ],
+    ".tscn": [
+     2,
+     350
+    ],
+    ".uid": [
+     2,
+     40
+    ],
+    ".wav": [
+     1,
+     1924408
+    ]
+   }
+  },
+  {
+   "file": "LADY_ORION_PACK.zip",
+   "parts": null,
+   "from": [
+    "Zip 10.zip"
+   ],
+   "part_gaps": [],
+   "bytes": 15996279,
+   "sha256": "71f1be9a72c54107efc97ade8b88b4b47bb244949daeb6ce0885c9f8e1ad83db",
+   "status": "NOT IN MANIFEST",
+   "entry": null,
+   "crc": "OK",
+   "bad_members": [],
+   "key_named_skipped": 0,
+   "contents": {
+    ".glb": [
+     2,
+     7762416
+    ],
+    ".json": [
+     2,
+     4952
+    ],
+    ".md": [
+     1,
+     4040
+    ],
+    ".mp4": [
+     1,
+     7621334
+    ],
+    ".png": [
+     25,
+     4714968
+    ]
+   }
+  },
+  {
+   "file": "MAP_MAKER_BORIKEN_GRADE.zip",
+   "parts": null,
+   "from": [
+    "Zip 07.zip"
+   ],
+   "part_gaps": [],
+   "bytes": 5178075,
+   "sha256": "b1d260b8a9f041464a89e992b02434285e0fbd18f2e5789f1857f1094c79c482",
+   "status": "MATCH",
+   "entry": "MAP_MAKER_BORIKEN_2026-12-15_GRADE.zip",
+   "crc": "OK",
+   "bad_members": [],
+   "key_named_skipped": 0,
+   "contents": {
+    ".gd": [
+     1,
+     7967
+    ],
+    ".json": [
+     1,
+     1823822
+    ],
+    ".md": [
+     1,
+     1649
+    ],
+    ".png": [
+     9,
+     4862637
+    ],
+    ".py": [
+     1,
+     6963
+    ],
+    ".tscn": [
+     1,
+     163
+    ],
+    ".uid": [
+     1,
+     19
+    ]
+   }
+  },
+  {
+   "file": "MAP_MAKER_BORIKEN_REAL_GRADE.zip",
+   "parts": [
+    "aa",
+    "ab"
+   ],
+   "from": [
+    "Zip 07.zip"
+   ],
+   "part_gaps": [],
+   "bytes": 28711806,
+   "sha256": "3c05c903ff6c5ed544a0cb31d1dcc40b02857909be2efb665b420c7fce4f52b6",
+   "status": "MATCH",
+   "entry": "MAP_MAKER_BORIKEN_REAL_2026-12-15_GRADE.zip",
+   "crc": "OK",
+   "bad_members": [],
+   "key_named_skipped": 0,
+   "contents": {
+    ".gd": [
+     1,
+     11911
+    ],
+    ".godot": [
+     1,
+     430
+    ],
+    ".import": [
+     2,
+     1588
+    ],
+    ".json": [
+     6,
+     17265423
+    ],
+    ".md": [
+     1,
+     3260
+    ],
+    ".png": [
+     12,
+     25680783
+    ],
+    ".py": [
+     1,
+     12181
+    ],
+    ".tif": [
+     1,
+     525158
+    ],
+    ".tscn": [
+     1,
+     163
+    ],
+    ".uid": [
+     1,
+     20
+    ]
+   }
+  },
+  {
+   "file": "MAP_MAKER_BORIKEN_ROUND2_GRADE.zip",
+   "parts": [
+    "aa",
+    "ab"
+   ],
+   "from": [
+    "Zip 07.zip"
+   ],
+   "part_gaps": [],
+   "bytes": 40001384,
+   "sha256": "ca91ab71726821b5b03f9a3254cff34c783519ee1099e3a010e47d9e8d738f3f",
+   "status": "MATCH",
+   "entry": "MAP_MAKER_BORIKEN_ROUND2_2026-12-15_GRADE.zip",
+   "crc": "OK",
+   "bad_members": [],
+   "key_named_skipped": 0,
+   "contents": {
+    ".gd": [
+     1,
+     22442
+    ],
+    ".godot": [
+     1,
+     430
+    ],
+    ".import": [
+     24,
+     18676
+    ],
+    ".json": [
+     1,
+     6443258
+    ],
+    ".md": [
+     1,
+     3095
+    ],
+    ".png": [
+     35,
+     39051051
+    ],
+    ".py": [
+     1,
+     7595
+    ],
+    ".tscn": [
+     1,
+     163
+    ],
+    ".uid": [
+     1,
+     20
+    ]
+   }
+  },
+  {
+   "file": "MAP_MAKER_MOM_GRADE.zip",
+   "parts": null,
+   "from": [
+    "Zip 10.zip"
+   ],
+   "part_gaps": [],
+   "bytes": 18219797,
+   "sha256": "17bb67b72d79fad878d588876bd61e101177f0126d0bf67e514bb7a8f171c5e2",
+   "status": "NOT IN MANIFEST",
+   "entry": null,
+   "crc": "OK",
+   "bad_members": [],
+   "key_named_skipped": 0,
+   "contents": {
+    ".gd": [
+     1,
+     17415
+    ],
+    ".godot": [
+     1,
+     536
+    ],
+    ".import": [
+     54,
+     41438
+    ],
+    ".json": [
+     10,
+     9705068
+    ],
+    ".md": [
+     1,
+     7262
+    ],
+    ".png": [
+     68,
+     17596259
+    ],
+    ".py": [
+     8,
+     128851
+    ],
+    ".tscn": [
+     1,
+     193
+    ],
+    ".uid": [
+     1,
+     19
+    ]
+   }
+  },
+  {
+   "file": "VC_SA_GRAPHICS2_GRADE.zip",
+   "parts": [
+    "aa",
+    "ab",
+    "ac"
+   ],
+   "from": [
+    "Zip 09.zip"
+   ],
+   "part_gaps": [],
+   "bytes": 52344542,
+   "sha256": "1c303a05c6d110636974dca287f39ccc3dd493d736d3cf7d016680fb58213818",
+   "status": "MATCH",
+   "entry": "VC_SA_GRAPHICS2_2026-12-16_GRADE.zip",
+   "crc": "OK",
+   "bad_members": [],
+   "key_named_skipped": 0,
+   "contents": {
+    ".gd": [
+     1,
+     20400
+    ],
+    ".glb": [
+     31,
+     8172608
+    ],
+    ".godot": [
+     1,
+     498
+    ],
+    ".import": [
+     76,
+     63345
+    ],
+    ".md": [
+     1,
+     1590
+    ],
+    ".png": [
+     62,
+     51502259
+    ],
+    ".tscn": [
+     1,
+     157
+    ],
+    ".uid": [
+     1,
+     20
+    ]
+   }
+  },
+  {
+   "file": "VC_SA_GRAPHICS5_GRADE.zip",
+   "parts": [
+    "aa",
+    "ab",
+    "ac",
+    "ad"
+   ],
+   "from": [
+    "Zip 08.zip"
+   ],
+   "part_gaps": [],
+   "bytes": 98034630,
+   "sha256": "345533d5f42a343d2ab53347ae1f0944a680f2b5245960922195f2d792853bbf",
+   "status": "MATCH",
+   "entry": "VC_SA_GRAPHICS5_2026-12-16_GRADE.zip",
+   "crc": "OK",
+   "bad_members": [],
+   "key_named_skipped": 0,
+   "contents": {
+    ".gd": [
+     1,
+     32668
+    ],
+    ".glb": [
+     31,
+     8172608
+    ],
+    ".godot": [
+     1,
+     686
+    ],
+    ".import": [
+     108,
+     88978
+    ],
+    ".json": [
+     4,
+     1317860
+    ],
+    ".md": [
+     1,
+     2775
+    ],
+    ".png": [
+     77,
+     96910084
+    ],
+    ".py": [
+     2,
+     8569
+    ],
+    ".tscn": [
+     1,
+     157
+    ],
+    ".uid": [
+     1,
+     20
+    ]
+   }
+  },
+  {
+   "file": "VEHICLES_GRADE.zip",
+   "parts": null,
+   "from": [
+    "Zip 09.zip"
+   ],
+   "part_gaps": [],
+   "bytes": 19717994,
+   "sha256": "22227353b0365cffb22248b90b5c210d6cb73a52f68fab6ffeb8f9052f354e0c",
+   "status": "MATCH",
+   "entry": "VEHICLES_2026-12-15_GRADE.zip",
+   "crc": "OK",
+   "bad_members": [],
+   "key_named_skipped": 0,
+   "contents": {
+    ".bin": [
+     1,
+     27839616
+    ],
+    ".gd": [
+     1,
+     8843
+    ],
+    ".glb": [
+     330,
+     40174780
+    ],
+    ".godot": [
+     1,
+     438
+    ],
+    ".json": [
+     2,
+     170314
+    ],
+    ".md": [
+     1,
+     3636
+    ],
+    ".png": [
+     13,
+     11343074
+    ],
+    ".py": [
+     2,
+     47923
+    ],
+    ".tscn": [
+     1,
+     193
+    ]
+   }
+  }
+ ],
+ "training_files": {
+  "arrays": [],
+  "safetensors": [],
+  "pickles": [],
+  "errors": []
+ },
+ "manifest_entries": 47,
+ "manifest_zips_not_received": [
+  "GPU_DATA_V2.zip",
+  "IPMAN_PINO_2026-12-16_GRADE.zip",
+  "MAP_MAKER_ROUND10_2026-12-15_GRADE.zip",
+  "MAP_MAKER_ROUND11_2026-12-15_GRADE.zip",
+  "MAP_MAKER_ROUND8_2026-12-15_GRADE.zip",
+  "MAP_MAKER_ROUND9_2026-12-15_GRADE.zip",
+  "ORION_ARCH_2026-12-15_GRADE.zip",
+  "VC_SA_GRAPHICS3_2026-12-16_GRADE.zip",
+  "VC_SA_GRAPHICS4_2026-12-16_GRADE.zip",
+  "VC_SA_GRAPHICS_2026-12-16_GRADE.zip",
+  "VIEWSKIT_PINO_2026-12-16_GRADE.zip"
+ ],
+ "summary": {
+  "zips": 5,
+  "crc_bad": 0,
+  "inner": 17,
+  "match": 8,
+  "mismatch": 0,
+  "not_in_manifest": 9,
+  "unreadable": 0,
+  "inner_not_whole": 0,
+  "array_files": 0,
+  "safetensors": 0,
+  "pickles": 0,
+  "read_errors": 0,
+  "manifest_zips_not_received": 11
+ },
+ "pass": true
+}

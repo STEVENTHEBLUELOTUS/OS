@@ -1,0 +1,31 @@
+{
+ "format": "edon-mipmap-audit/1",
+ "project": "maps/gfx5",
+ "texture_imports": 77,
+ "with_mipmaps": 59,
+ "without_mipmaps": [
+  "godot_project/renders/render_01_hero_street.png.import",
+  "godot_project/renders/render_02_convertible_close.png.import",
+  "godot_project/renders/render_03_plaza_dalmatians.png.import",
+  "godot_project/renders/render_04_beach_boats.png.import",
+  "godot_project/renders/render_05_street_aerial.png.import",
+  "godot_project/renders/render_06_signs_neon.png.import",
+  "godot_project/renders/render_07_interior_colmado.png.import",
+  "godot_project/renders/render_08_facade_depth.png.import",
+  "godot_project/renders/render_09_scan_vsj_aerial.png.import",
+  "godot_project/renders/render_10_scan_vsj_street.png.import",
+  "godot_project/renders/render_11_scan_vsj_naip.png.import",
+  "godot_project/renders/render_17_vsj_scaled_aerial.png.import",
+  "godot_project/renders/render_18_santurce_scaled_aerial.png.import",
+  "godot_project/renders/render_19_ponce_scaled_aerial.png.import",
+  "godot_project/renders/render_20_mayaguez_scaled_aerial.png.import",
+  "godot_project/renders/render_21_four_tiles_scaled.png.import",
+  "godot_project/renders/render_22_vsj_scaled_street.png.import",
+  "godot_project/renders/render_23_santurce_scaled_street.png.import"
+ ],
+ "skipped": {
+  "folders": [],
+  "texture_imports": 0
+ },
+ "pass": false
+}

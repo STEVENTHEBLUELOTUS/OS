@@ -1,0 +1,1277 @@
+{
+ "format": "edon-world-provenance/1",
+ "inputs": {
+  "round5": "$SCRATCH/maps/gfx5/godot_project",
+  "round2": "$SCRATCH/maps/round2/godot_project",
+  "anchors": "$SCRATCH/maps/world_final/anchors.json"
+ },
+ "anchors_inputs_sha256": {
+  "boriken_real.json": "3a1b8d13df903aa5bd767cce64cea8cf7a242a689abdb4eb03e6814b964b53a6",
+  "vsj_scan.json": "8d3513a32adef254c661eaf8e43a1baf4711f02881f3b3bd4111cbbbe662ccdf",
+  "santurce_scan.json": "2c913a383fb1d81894e82c38100b7baeb1e04e4ad53643834272b61b108674ce",
+  "ponce_scan.json": "3a0acf5deb94ebbc60b039debbe03438c0c68ca450a4c2a7c9875ded69826c47",
+  "mayaguez_scan.json": "80277e680a92e969c6e8c6d3a5e92fa48f12d4ecd8d2068543516662169fc2ac"
+ },
+ "files": [
+  {
+   "path": "scripts/main.gd",
+   "sha256": "f6678250667bfebc9aad9aadb96f6119f8dc6264f8cc25372e2deb1ec81ebc99",
+   "bytes": 32668,
+   "from": "round5:scripts/main.gd",
+   "rewritten": false
+  },
+  {
+   "path": "data/vsj_scan.json",
+   "sha256": "8d3513a32adef254c661eaf8e43a1baf4711f02881f3b3bd4111cbbbe662ccdf",
+   "bytes": 269536,
+   "from": "round5:data/vsj_scan.json",
+   "rewritten": false
+  },
+  {
+   "path": "data/santurce_scan.json",
+   "sha256": "2c913a383fb1d81894e82c38100b7baeb1e04e4ad53643834272b61b108674ce",
+   "bytes": 393075,
+   "from": "round5:data/santurce_scan.json",
+   "rewritten": false
+  },
+  {
+   "path": "data/ponce_scan.json",
+   "sha256": "3a0acf5deb94ebbc60b039debbe03438c0c68ca450a4c2a7c9875ded69826c47",
+   "bytes": 331274,
+   "from": "round5:data/ponce_scan.json",
+   "rewritten": false
+  },
+  {
+   "path": "data/mayaguez_scan.json",
+   "sha256": "80277e680a92e969c6e8c6d3a5e92fa48f12d4ecd8d2068543516662169fc2ac",
+   "bytes": 323975,
+   "from": "round5:data/mayaguez_scan.json",
+   "rewritten": false
+  },
+  {
+   "path": "island/data/boriken_real.json",
+   "sha256": "3a1b8d13df903aa5bd767cce64cea8cf7a242a689abdb4eb03e6814b964b53a6",
+   "bytes": 6443258,
+   "from": "round2:data/boriken_real.json",
+   "rewritten": false
+  },
+  {
+   "path": "island/boriken_island.gd",
+   "sha256": "b8f67c40100cbe99ca038156143ff8f77ddd19fb6f2a7fd1ee397216eb447555",
+   "bytes": 22624,
+   "from": "round2:scripts/boriken.gd",
+   "rewritten": true
+  },
+  {
+   "path": "textures/adoquin.png",
+   "sha256": "84f2250bf1aa1f11a11a93c3e1e49450fa9a4c4c2560642511917f6a78005053",
+   "bytes": 1101659,
+   "from": "round5:textures/adoquin.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/adoquin.png.import",
+   "sha256": "45dc1dbda17c25fdc877be3c26892ec5d9da15cfa093092330be760ef724746d",
+   "bytes": 763,
+   "from": "round5:textures/adoquin.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/adoquin_normal.png",
+   "sha256": "8b8de2d655d3ef4cb2b6219542ade6a352ff5b312c032d5aa6efce433e145ac3",
+   "bytes": 2103274,
+   "from": "round5:textures/adoquin_normal.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/adoquin_normal.png.import",
+   "sha256": "5db53588c9ca9d89ee8e19b090ce1fe934642e7847fbe66afa0b66a3c1a21ec3",
+   "bytes": 784,
+   "from": "round5:textures/adoquin_normal.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/asphalt.png",
+   "sha256": "27eb065780aed1769242abfde84cfe64752c3077253fcfacc874931a1544461b",
+   "bytes": 1321261,
+   "from": "round5:textures/asphalt.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/asphalt.png.import",
+   "sha256": "5f3bd98f674edaca21d2fe6c1797e9f1150b7c19f3a43aea684056193870778a",
+   "bytes": 763,
+   "from": "round5:textures/asphalt.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/asphalt_normal.png",
+   "sha256": "87f41206baea86a2ce9971f866c0ce125ccb6c259d10a17108b580ce44a11241",
+   "bytes": 1835832,
+   "from": "round5:textures/asphalt_normal.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/asphalt_normal.png.import",
+   "sha256": "b6b141e20c99a2f382d9645733c2e8ca01a969fa305600b0c40f73f6f0c51202",
+   "bytes": 783,
+   "from": "round5:textures/asphalt_normal.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/awning_0.png",
+   "sha256": "4bb8dcac4799151d8cd910f45fc3a8bc9f1b93a6b6fb755ad26f720814c42b89",
+   "bytes": 270207,
+   "from": "round5:textures/awning_0.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/awning_0.png.import",
+   "sha256": "8982e9945f730d7696085d6ef75db099b2180bd4d7e8e4e725bc64af55c4abc3",
+   "bytes": 765,
+   "from": "round5:textures/awning_0.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/awning_1.png",
+   "sha256": "5b9f84e79543fd107476ef998ef5735c540a22ca85d0082e400f087153c4f46b",
+   "bytes": 271167,
+   "from": "round5:textures/awning_1.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/awning_1.png.import",
+   "sha256": "7ede14dabab351f3487e6514e7f8b2ad6055d6728ae4225631e67ef27813a068",
+   "bytes": 766,
+   "from": "round5:textures/awning_1.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/awning_2.png",
+   "sha256": "3e1797a5435b96aeb1473760614a2b3662660c8d40c32469169090ea26dabc13",
+   "bytes": 248412,
+   "from": "round5:textures/awning_2.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/awning_2.png.import",
+   "sha256": "110b99d59cf4ad3302c02765db8bba0a9957f4f4cbe6223c6353b854ff5e3381",
+   "bytes": 766,
+   "from": "round5:textures/awning_2.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/awning_3.png",
+   "sha256": "48fec289c4b9d1879caf03f4b43f54d6c2c909eb0b3881be79110c60e046f781",
+   "bytes": 274436,
+   "from": "round5:textures/awning_3.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/awning_3.png.import",
+   "sha256": "9fe0b231b7d7331dddddd0607ff9b80fb42ab6bf5670ce933d2d10378dd482cb",
+   "bytes": 766,
+   "from": "round5:textures/awning_3.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/concrete.png",
+   "sha256": "a15d018ed06e58b35c24c871d7d0ad854e3ed292e8f01d13275b00f576f43aa9",
+   "bytes": 1319459,
+   "from": "round5:textures/concrete.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/concrete.png.import",
+   "sha256": "b5da9769e3a91aae4c29b85f91bcb1593e133808088dd4c88f0548f04b273dea",
+   "bytes": 766,
+   "from": "round5:textures/concrete.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/concrete_normal.png",
+   "sha256": "f509d1ee4fe4476caaa726683903fdabc91bbdf24f5e14bbff8cb3239fddbf15",
+   "bytes": 1870580,
+   "from": "round5:textures/concrete_normal.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/concrete_normal.png.import",
+   "sha256": "d43f259b56081637579797b7815786fb0d9e489502ecf95f8f5175ac1a4091c5",
+   "bytes": 787,
+   "from": "round5:textures/concrete_normal.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/decal_graffiti.png",
+   "sha256": "abf5ffac3a6f24d0a46a94fc36844fc5288c375df79d2ef166d15eef14078f0c",
+   "bytes": 2555,
+   "from": "round5:textures/decal_graffiti.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/decal_graffiti.png.import",
+   "sha256": "5354d5aecadaecce3d065db82bce876ea7806ea1493d0a1d58dfe84434ea650c",
+   "bytes": 783,
+   "from": "round5:textures/decal_graffiti.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/decal_manhole.png",
+   "sha256": "d2fcdef24be149d6138a45ef5fd38d57345913305120b2f3d88c5f72b3185a0e",
+   "bytes": 4352,
+   "from": "round5:textures/decal_manhole.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/decal_manhole.png.import",
+   "sha256": "6deba5be0fed1730fc556412b3e8d2a4949ebed1e09a56cdd9fd96dd17fae3c9",
+   "bytes": 781,
+   "from": "round5:textures/decal_manhole.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/decal_poster.png",
+   "sha256": "fa985d35842bcfebc407d02453fc5ff9c32241ccb5078086eb9205189d61f90a",
+   "bytes": 2937,
+   "from": "round5:textures/decal_poster.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/decal_poster.png.import",
+   "sha256": "e063156ec620fde1883428c88f8ab71567cf00d04a4cdbf09d1c7f50aa3b637a",
+   "bytes": 778,
+   "from": "round5:textures/decal_poster.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/facade_0.png",
+   "sha256": "4cbfe8043c1ac4b153f1f08ee63847d92a492842700d16fcea38cd2967e29404",
+   "bytes": 309512,
+   "from": "round5:textures/facade_0.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/facade_0.png.import",
+   "sha256": "0f8f721caaa5abf0b089c1dd8593efec55bda9283bd381445dde14bad53b06fa",
+   "bytes": 766,
+   "from": "round5:textures/facade_0.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/facade_0_normal.png",
+   "sha256": "67249f095e66f8629df5275bc2c88ca3f529c7ccb777dc62346faf3b539dca65",
+   "bytes": 356336,
+   "from": "round5:textures/facade_0_normal.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/facade_0_normal.png.import",
+   "sha256": "5891d5dfe7bd60f25c375fcaa10cedc830ab3637266dfd4d6ab183bf8e9052fd",
+   "bytes": 787,
+   "from": "round5:textures/facade_0_normal.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/facade_1.png",
+   "sha256": "b6bfba15ac9f1ff94dcebede858d3221de0f69d1bfd6e620eade3964a75b689a",
+   "bytes": 296515,
+   "from": "round5:textures/facade_1.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/facade_1.png.import",
+   "sha256": "2d388024f17f15eeccd53d4a18a06999657e5a20cabea49e385a1964466fb5cc",
+   "bytes": 766,
+   "from": "round5:textures/facade_1.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/facade_1_normal.png",
+   "sha256": "83663944e41dcd22d6c1681c9f8f4f892210f7c9047858184f7ad2ec9d59213e",
+   "bytes": 362941,
+   "from": "round5:textures/facade_1_normal.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/facade_1_normal.png.import",
+   "sha256": "4247ed3afebe577f756834b7bfeb4720940d1f08809b30f0b9a10fc6bfa1f260",
+   "bytes": 786,
+   "from": "round5:textures/facade_1_normal.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/facade_2.png",
+   "sha256": "23a03a022af06beb319b38135ff575ea64dd1d54a8b93f9501ab15319e2bfd7b",
+   "bytes": 329774,
+   "from": "round5:textures/facade_2.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/facade_2.png.import",
+   "sha256": "cbb9387a92e74a2c61085301edeeb6450ae6c6247a42f1c7ee3236a3d43cfeb6",
+   "bytes": 765,
+   "from": "round5:textures/facade_2.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/facade_2_normal.png",
+   "sha256": "22063f48e016011e6a9b8710def920e920f4cd7f3c80889a2ca0cd689b0bb932",
+   "bytes": 355077,
+   "from": "round5:textures/facade_2_normal.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/facade_2_normal.png.import",
+   "sha256": "f317e990115c58da70221815c6631956eb5f67e5ed6c1b549e755ca3bfbde434",
+   "bytes": 787,
+   "from": "round5:textures/facade_2_normal.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/facade_3.png",
+   "sha256": "db0f207a2062ca4a1bf5d333ec266b6991410a83b120afbf9727bda089984443",
+   "bytes": 309154,
+   "from": "round5:textures/facade_3.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/facade_3.png.import",
+   "sha256": "d41a19f15f27ccfaca9a3a20604b2b0f383b3ea32104e11051dafdbd8143d678",
+   "bytes": 766,
+   "from": "round5:textures/facade_3.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/facade_3_normal.png",
+   "sha256": "bb2e5974244cf8dfa1f3314959fb7e7401bb35b99b0d05e3dcdb9c37678b0714",
+   "bytes": 362250,
+   "from": "round5:textures/facade_3_normal.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/facade_3_normal.png.import",
+   "sha256": "6adb3c9644bdb158e3f269f3998ee90fb7890a9327cd1c758f17c11380571f4d",
+   "bytes": 786,
+   "from": "round5:textures/facade_3_normal.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/facade_4.png",
+   "sha256": "211b7719ffb21488ccee57a5ce29e9ea0fa879e75575e4428e05ce016dacfab2",
+   "bytes": 311302,
+   "from": "round5:textures/facade_4.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/facade_4.png.import",
+   "sha256": "0857974b6fd88c032a3d7e0115cd741f3d6e059dc9161b86b0949d4792203b39",
+   "bytes": 766,
+   "from": "round5:textures/facade_4.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/facade_4_normal.png",
+   "sha256": "1551165dd754c306fb97390ded86cba60f58c444d01515440e96fad96fdfeda6",
+   "bytes": 359449,
+   "from": "round5:textures/facade_4_normal.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/facade_4_normal.png.import",
+   "sha256": "96c98cd8eb463e2428125601932500958d05053d05325b2998a6c28370181735",
+   "bytes": 786,
+   "from": "round5:textures/facade_4_normal.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/facade_5.png",
+   "sha256": "bfb3e82b8c10e9cdc769c3b8ccaa5d31f49582cf1b4b4b8580ab583adcc7d117",
+   "bytes": 305910,
+   "from": "round5:textures/facade_5.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/facade_5.png.import",
+   "sha256": "6faca0fcf5732eb18eecafd7d47de6d55169eb9787b7809e6c842bf642672c31",
+   "bytes": 766,
+   "from": "round5:textures/facade_5.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/facade_5_normal.png",
+   "sha256": "56c8d18b75b9d928138625c19b4330fcf794709bf449b85aed56c17ec951977b",
+   "bytes": 358821,
+   "from": "round5:textures/facade_5_normal.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/facade_5_normal.png.import",
+   "sha256": "a28ef41b2e21f4d2463fe7b77d763f091ed6a107f65b2f96244f82f3ed2c470c",
+   "bytes": 787,
+   "from": "round5:textures/facade_5_normal.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/facade_6.png",
+   "sha256": "d47f90366e18f619fffe25ab7df7272c2da8d89edd69c2bfe0fd4d4fa7ec6483",
+   "bytes": 324954,
+   "from": "round5:textures/facade_6.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/facade_6.png.import",
+   "sha256": "4daf5a8c9bcddf14de4f13b2a362f7b5a91d40602d079d977232b78cd799f433",
+   "bytes": 766,
+   "from": "round5:textures/facade_6.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/facade_6_normal.png",
+   "sha256": "b299beda87f2b9e9818ca6c541ff9a8a4913d8244b522039d6d42d5146440236",
+   "bytes": 403517,
+   "from": "round5:textures/facade_6_normal.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/facade_6_normal.png.import",
+   "sha256": "d17770a946ce8c66ee00bcc58709a925257f9492cb43792307f0b2d9eac6a167",
+   "bytes": 787,
+   "from": "round5:textures/facade_6_normal.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/facade_7.png",
+   "sha256": "d84cc8a32bcc815dd40fa3ab60cdc467aa58715a0451336495de99c486001507",
+   "bytes": 331159,
+   "from": "round5:textures/facade_7.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/facade_7.png.import",
+   "sha256": "896fb8145d0b3685204f4cbfe7ee9e8fecb17492a2317ee47700b10cf8877d6f",
+   "bytes": 765,
+   "from": "round5:textures/facade_7.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/facade_7_normal.png",
+   "sha256": "8362d4defc24631619fa4a053dd63ef79769b70517884b67b53b8a64ea63fa89",
+   "bytes": 408160,
+   "from": "round5:textures/facade_7_normal.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/facade_7_normal.png.import",
+   "sha256": "2bd989e4e3c6e089f7b99b5eb14d0ca6e8f78a5c20b15643be0843a13d3e7195",
+   "bytes": 786,
+   "from": "round5:textures/facade_7_normal.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/facade_8.png",
+   "sha256": "33a083bd4492a8126b85ab4af8d09341edf60e6cdfa9f1900538e59b453003fc",
+   "bytes": 335299,
+   "from": "round5:textures/facade_8.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/facade_8.png.import",
+   "sha256": "c1cd86edd03f343157ad0cd14ef9bc3346f7e0ab05e60e522c990f1249d4c0eb",
+   "bytes": 766,
+   "from": "round5:textures/facade_8.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/facade_8_normal.png",
+   "sha256": "4ec9a70b564a00750c0ad690a3a0b3db5f1e39cb5276bee4a9c7661e6c49e793",
+   "bytes": 412603,
+   "from": "round5:textures/facade_8_normal.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/facade_8_normal.png.import",
+   "sha256": "4b92f6ec9640f9dcac6728fd2c1a5c9de1ffc280ae1db591ed736fd7f87c840b",
+   "bytes": 786,
+   "from": "round5:textures/facade_8_normal.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/facade_9.png",
+   "sha256": "ef602e3f1a0a9a5996f9fb36579ea8aa799cc38222f71d4514ea22973567d09d",
+   "bytes": 320551,
+   "from": "round5:textures/facade_9.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/facade_9.png.import",
+   "sha256": "6975a03dce3896c53df131177d1cafe5a5ffedccc469a2e9dae5ac9bfd126987",
+   "bytes": 766,
+   "from": "round5:textures/facade_9.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/facade_9_normal.png",
+   "sha256": "f34a9035570013a318d0609dcc652f296f5fb2a732830a5504b98f43e918f64d",
+   "bytes": 399472,
+   "from": "round5:textures/facade_9_normal.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/facade_9_normal.png.import",
+   "sha256": "64088471e1068668b8d92cc48a8da0906887a223a75a5cbdb4625bb36073baf9",
+   "bytes": 787,
+   "from": "round5:textures/facade_9_normal.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/facade_atlas.png",
+   "sha256": "a84164edd4955ac3c4c6b639e834c557e9a6e49bb78068699b5c623ab10824dc",
+   "bytes": 1722325,
+   "from": "round5:textures/facade_atlas.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/facade_atlas.png.import",
+   "sha256": "60f74fe98747545804c2c3152a880b931c8fee29ba5d87d881d6f27072afbd1d",
+   "bytes": 778,
+   "from": "round5:textures/facade_atlas.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/facade_atlas_normal.png",
+   "sha256": "9bc64a5e8029434bc01fc7ca69ecf1050695b1e57daeb1565cf2e8b54216b8e6",
+   "bytes": 1569068,
+   "from": "round5:textures/facade_atlas_normal.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/facade_atlas_normal.png.import",
+   "sha256": "1f0f2dd6294d8bbb6cfdd85fd361112d0b356e05f40323ab007c50b5477014c0",
+   "bytes": 799,
+   "from": "round5:textures/facade_atlas_normal.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/grass.png",
+   "sha256": "00e255fd9772803a3475e4c6b794222777fedda3648006bb5b7e42a3ae633498",
+   "bytes": 1595843,
+   "from": "round5:textures/grass.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/grass.png.import",
+   "sha256": "2b0762587f59d619a08c695abd22fccfb8c49ef4b4c6ab7187316e2275a2286d",
+   "bytes": 757,
+   "from": "round5:textures/grass.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/grass_normal.png",
+   "sha256": "aaafee1c77b1933901c216b773e0b379fc22865c2ed1bad7a02bea07793b0ee0",
+   "bytes": 2189191,
+   "from": "round5:textures/grass_normal.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/grass_normal.png.import",
+   "sha256": "f689c837459a1888f44efc6da6784bca8e350ba8c3423a6d4ee156b0b371eddf",
+   "bytes": 778,
+   "from": "round5:textures/grass_normal.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/leaf_canopy.png",
+   "sha256": "3c844ff16ee59546d0bdbf3c851fa51fd4614b98aa2732e8dfb1e8cbbacea9eb",
+   "bytes": 52775,
+   "from": "round5:textures/leaf_canopy.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/leaf_canopy.png.import",
+   "sha256": "23e966a6a4b24d3fd9202de5d8dd0f17b01b1f92cfe72b5df845a06fc17bb475",
+   "bytes": 774,
+   "from": "round5:textures/leaf_canopy.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/mural.png",
+   "sha256": "6bdcdc6084f892662b8416b00745d6a093f531d8c73a9ff9b028581ffbc6574b",
+   "bytes": 18515,
+   "from": "round5:textures/mural.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/mural.png.import",
+   "sha256": "ea60a4e0fc874ec2450a51714e9ab5dcc6d20733e8bdb4a9a832fec392fb3829",
+   "bytes": 757,
+   "from": "round5:textures/mural.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/naip_mayaguez.png",
+   "sha256": "09f52107c94f85ac89d7fd0eee8d7b54c92a0821116628b68a1d63a392e1723e",
+   "bytes": 4196148,
+   "from": "round5:textures/naip_mayaguez.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/naip_mayaguez.png.import",
+   "sha256": "6ed71328fc1c590cdda354cbd0e545cf374022ae7eaaa2c1f6f78da9295c008c",
+   "bytes": 780,
+   "from": "round5:textures/naip_mayaguez.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/naip_ponce.png",
+   "sha256": "deb7594b72b12c45c467bcf55b513b5eb749147880551fcbd3e67f54cdcfbb6a",
+   "bytes": 4120624,
+   "from": "round5:textures/naip_ponce.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/naip_ponce.png.import",
+   "sha256": "392ee14d512286660b16bc929bce59728f672507bc5d21030976b9bc3a35ed32",
+   "bytes": 772,
+   "from": "round5:textures/naip_ponce.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/naip_santurce.png",
+   "sha256": "e4d5240ba9536e9553f91ce5089da283d8baccb1b2190c2467db7c0315cc7577",
+   "bytes": 4237878,
+   "from": "round5:textures/naip_santurce.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/naip_santurce.png.import",
+   "sha256": "418ce0d7bcb66bfe8e88972e89ce239f2752c1f752394ef9d1e7e8e312298e70",
+   "bytes": 781,
+   "from": "round5:textures/naip_santurce.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/naip_vsj.png",
+   "sha256": "99b1e2a51ec790e6f2081f371db9387920a81449ff94131108b1499447efd725",
+   "bytes": 5895494,
+   "from": "round5:textures/naip_vsj.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/naip_vsj.png.import",
+   "sha256": "d8a06bcdc5cd7fd5aa5803b1231fec71f516f2c2368cf65fdb7e2a0d4c6f4218",
+   "bytes": 766,
+   "from": "round5:textures/naip_vsj.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/palm_frond.png",
+   "sha256": "4e8dea9758ff19bbaea223c78925c2b9017bacf00163e9c2131cede895aa8788",
+   "bytes": 10820,
+   "from": "round5:textures/palm_frond.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/palm_frond.png.import",
+   "sha256": "9045dfff2e5e834c9fbab304cf0f07c7bac9b54635f7cfbcd4e5a4b68c2dad0d",
+   "bytes": 772,
+   "from": "round5:textures/palm_frond.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/roof_tile.png",
+   "sha256": "c0b05a035cf193afad5872ab036c84e139c9f16b306dec30dfd4f375d58d5d2f",
+   "bytes": 273254,
+   "from": "round5:textures/roof_tile.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/roof_tile.png.import",
+   "sha256": "9b248375da7dd2caf67a323d5c8aadfa4d9a94cc19cf350556bc6331b7604727",
+   "bytes": 769,
+   "from": "round5:textures/roof_tile.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/sand.png",
+   "sha256": "19b6f47c148043d3c1ffd6e1138d9caf4f1083d3bad974a5fc85a07b0521d1b7",
+   "bytes": 1297050,
+   "from": "round5:textures/sand.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/sand.png.import",
+   "sha256": "0fde3373ac504994282776d6d823e6f0c55a892a843f19095659e5febe0f985f",
+   "bytes": 753,
+   "from": "round5:textures/sand.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/sand_normal.png",
+   "sha256": "c08201f1ec52f7027419e1e882a56ffe5bfe18a9f3f0d90fd005d8070360767d",
+   "bytes": 1866505,
+   "from": "round5:textures/sand_normal.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/sand_normal.png.import",
+   "sha256": "2e1e0568b75296bb66bfe5d2bfb29e5c4b37657e325ef7665ea1a7a05c9cbcba",
+   "bytes": 775,
+   "from": "round5:textures/sand_normal.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/sidewalk.png",
+   "sha256": "46a3a2842ecaccdf3bc42dde6e0d878a52e3e2811809b7c4ea72c1bbfdfcc425",
+   "bytes": 1255188,
+   "from": "round5:textures/sidewalk.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/sidewalk.png.import",
+   "sha256": "3678cd4145b250cb734f57e83f1a97a0461acc2069da82c56cf9d4e505ca359d",
+   "bytes": 766,
+   "from": "round5:textures/sidewalk.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/sidewalk_normal.png",
+   "sha256": "a3370517042ce80ba9372c524910a0449a90c023557cc71e6f5fafe4bdf672af",
+   "bytes": 1919243,
+   "from": "round5:textures/sidewalk_normal.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/sidewalk_normal.png.import",
+   "sha256": "08b3c5ef5eff8ace50da63bcd7d1fcd20637dcf4836ac74434990c5e7621ab32",
+   "bytes": 786,
+   "from": "round5:textures/sidewalk_normal.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/sign_0.png",
+   "sha256": "2baccf25ff235622c3002d6653d45fdb717219a4f334bce19edfece55f49d67c",
+   "bytes": 12647,
+   "from": "round5:textures/sign_0.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/sign_0.png.import",
+   "sha256": "d89842c1d78832b0f5f901f8e26e9461acb645104d9f4044b4088642eb0110af",
+   "bytes": 759,
+   "from": "round5:textures/sign_0.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/sign_1.png",
+   "sha256": "bedd3969f1760ad25e2f0781af8b2cc6cf2fa3705a48188ac4ba44bd6c743720",
+   "bytes": 11310,
+   "from": "round5:textures/sign_1.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/sign_1.png.import",
+   "sha256": "0afde5e05b487abf6cfacd83dbf2f10eeb7f9127061d5bdd2ac1d209ac4d94c8",
+   "bytes": 760,
+   "from": "round5:textures/sign_1.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/sign_2.png",
+   "sha256": "35084d5eb6337ce60f473db6f942d715e1fdf3cf66fd7b9a059af642f5a9e513",
+   "bytes": 6870,
+   "from": "round5:textures/sign_2.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/sign_2.png.import",
+   "sha256": "8c23f7f207e528cbe341b0d18ffeecd52574d38306d6fafd8938fac466afeb73",
+   "bytes": 760,
+   "from": "round5:textures/sign_2.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/sign_3.png",
+   "sha256": "b151887db0eaf0a75eac9b4482a1a27534a679750244f5ee9cf663726b66492e",
+   "bytes": 8291,
+   "from": "round5:textures/sign_3.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/sign_3.png.import",
+   "sha256": "9c9936c312fbf9e1ffaa55140e9ed77d6766de8f25ac5890784f2b9c17b5d66e",
+   "bytes": 759,
+   "from": "round5:textures/sign_3.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/sign_4.png",
+   "sha256": "aeb1aff116c60cb3cbe16b9ac419886dc6f571214b051c334e82859dcefc0aad",
+   "bytes": 8166,
+   "from": "round5:textures/sign_4.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/sign_4.png.import",
+   "sha256": "5c11319640dea0e332bfda07cefaa17ae805ca90a970e2ba6a32db85be75912c",
+   "bytes": 760,
+   "from": "round5:textures/sign_4.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/sign_5.png",
+   "sha256": "8ea66ba96fc318819b58209a8ab94e6d516b21875df6bfc4901d0cd6b38a1824",
+   "bytes": 10517,
+   "from": "round5:textures/sign_5.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/sign_5.png.import",
+   "sha256": "0b9c109c34b5ee6a72d0c8484002e4f8cbe848109461cfb606369191d141c3be",
+   "bytes": 759,
+   "from": "round5:textures/sign_5.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/sign_6.png",
+   "sha256": "c7198852a4c5893577fa50268096dab3fcce199762d36b3c91efafa80f63e5ff",
+   "bytes": 8961,
+   "from": "round5:textures/sign_6.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/sign_6.png.import",
+   "sha256": "fdc32aba7c424c23898746582ceaea7eb56dcdf9312ca9c140e5e41ec088fe6c",
+   "bytes": 760,
+   "from": "round5:textures/sign_6.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/sign_7.png",
+   "sha256": "a744231379ebcc7196a74389fa52ce0c054eaae54826452ce65fb983f8e43e13",
+   "bytes": 6448,
+   "from": "round5:textures/sign_7.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/sign_7.png.import",
+   "sha256": "8c978fdfa98d1938d3fc138dd34646519655b4fed81b57ad2b2c0e73ac58ddcc",
+   "bytes": 760,
+   "from": "round5:textures/sign_7.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/water.png",
+   "sha256": "2ad001ca949593efd2eeafdc5bedbb0dfeeedd32904dd153465d8e614517654e",
+   "bytes": 45326,
+   "from": "round5:textures/water.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/water.png.import",
+   "sha256": "462e940994cd86db1942d24af0635a7c3069ebb3f1d004e2eba1595c4f4f94e1",
+   "bytes": 756,
+   "from": "round5:textures/water.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "textures/water_normal.png",
+   "sha256": "4cf88ccece453a8333d2e2e53f3ac5acf1eb0d658c807fcdf436cac23bef1caf",
+   "bytes": 116326,
+   "from": "round5:textures/water_normal.png",
+   "rewritten": false
+  },
+  {
+   "path": "textures/water_normal.png.import",
+   "sha256": "9ca5829e6c068defdf56a0eeff39294b668c82a0c508aa009537afc2bad9332a",
+   "bytes": 778,
+   "from": "round5:textures/water_normal.png.import",
+   "rewritten": false
+  },
+  {
+   "path": "island/textures/awning.png",
+   "sha256": "25c6f61d7b7c65c1ba5d507643f784be857b3ca753b78b04922abd1dae3b954f",
+   "bytes": 144035,
+   "from": "round2:textures/awning.png",
+   "rewritten": false
+  },
+  {
+   "path": "island/textures/awning.png.import",
+   "sha256": "de1f35230291b907431ac12bc2cec576220946432501c959b312967def4437b2",
+   "bytes": 767,
+   "from": "round2:textures/awning.png.import",
+   "rewritten": true
+  },
+  {
+   "path": "island/textures/bark.png",
+   "sha256": "5bca08e4af9354fcecd52ed361f1b796bc3ddbdf6fffc23bb1c37a207cd33ac5",
+   "bytes": 21788,
+   "from": "round2:textures/bark.png",
+   "rewritten": false
+  },
+  {
+   "path": "island/textures/bark.png.import",
+   "sha256": "dfe2de0cb885749e8e84e5596a59f0624e61835618bef2a7f4a8496a2db5e85e",
+   "bytes": 761,
+   "from": "round2:textures/bark.png.import",
+   "rewritten": true
+  },
+  {
+   "path": "island/textures/beach_water.png",
+   "sha256": "d3e16b028cda5d10fa58a733345961a456562511491ac8967152d811ffba9b43",
+   "bytes": 1993113,
+   "from": "round2:textures/beach_water.png",
+   "rewritten": false
+  },
+  {
+   "path": "island/textures/beach_water.png.import",
+   "sha256": "0ff7e02bd13f24973006ccf99d2a16cde265490ebdfae8c43dd82220a12a98b5",
+   "bytes": 782,
+   "from": "round2:textures/beach_water.png.import",
+   "rewritten": true
+  },
+  {
+   "path": "island/textures/colmado_poster.png",
+   "sha256": "2f1c943b1e49f0c6a1aecfa2d0c1c3062f6d46ff324e111ce7d45b2013e953d9",
+   "bytes": 88421,
+   "from": "round2:textures/colmado_poster.png",
+   "rewritten": false
+  },
+  {
+   "path": "island/textures/colmado_poster.png.import",
+   "sha256": "c54c2ca75f784f1625a723f97fd3b66d2f1dbd8a480c406038c1cd8d8af041de",
+   "bytes": 790,
+   "from": "round2:textures/colmado_poster.png.import",
+   "rewritten": true
+  },
+  {
+   "path": "island/textures/facade_win_v0.png",
+   "sha256": "617194e81261ff36ccada065c26332e170b3b408335fe12c03e425ce620fdab4",
+   "bytes": 418992,
+   "from": "round2:textures/facade_win_v0.png",
+   "rewritten": false
+  },
+  {
+   "path": "island/textures/facade_win_v0.png.import",
+   "sha256": "d0fc7d13e60d834b5d7f21a18d63868af279ed8bbbb4a481b15e29332ea2a9b1",
+   "bytes": 788,
+   "from": "round2:textures/facade_win_v0.png.import",
+   "rewritten": true
+  },
+  {
+   "path": "island/textures/facade_win_v1.png",
+   "sha256": "5fdb78ae6aa9fd352a6d98cad19a9ffd9fdb8cee94fe6939eb6fffb66f93ca7e",
+   "bytes": 382752,
+   "from": "round2:textures/facade_win_v1.png",
+   "rewritten": false
+  },
+  {
+   "path": "island/textures/facade_win_v1.png.import",
+   "sha256": "df8d1b9d572f45b6baa607dec4dfe34f7ed2ccd5aa4dfd6f5951599b3232cf2e",
+   "bytes": 788,
+   "from": "round2:textures/facade_win_v1.png.import",
+   "rewritten": true
+  },
+  {
+   "path": "island/textures/facade_win_v2.png",
+   "sha256": "05a2e350364da6e76514651ae0f65d86d666ed79a688f88df7fbd9737af7af5d",
+   "bytes": 418924,
+   "from": "round2:textures/facade_win_v2.png",
+   "rewritten": false
+  },
+  {
+   "path": "island/textures/facade_win_v2.png.import",
+   "sha256": "f90924d820c3e272833f6bf381a0ee069d1a89c1a84c2dfd316e7d17f89a6749",
+   "bytes": 787,
+   "from": "round2:textures/facade_win_v2.png.import",
+   "rewritten": true
+  },
+  {
+   "path": "island/textures/facade_win_v3.png",
+   "sha256": "bbbe371ce66a4a852a114fbbcc5f421eb0dfa39936f5489c9ff91d83817c8b54",
+   "bytes": 391998,
+   "from": "round2:textures/facade_win_v3.png",
+   "rewritten": false
+  },
+  {
+   "path": "island/textures/facade_win_v3.png.import",
+   "sha256": "49d7be324b84b792615aa4cad0b5cfdbbfb48c1aa20e616ddd134ac4ad1875c9",
+   "bytes": 788,
+   "from": "round2:textures/facade_win_v3.png.import",
+   "rewritten": true
+  },
+  {
+   "path": "island/textures/facade_win_v4.png",
+   "sha256": "8ea02f298a654e4629756b190d69a4ce97a1ab0c36dacba501b2dd4b0d8b77f7",
+   "bytes": 542162,
+   "from": "round2:textures/facade_win_v4.png",
+   "rewritten": false
+  },
+  {
+   "path": "island/textures/facade_win_v4.png.import",
+   "sha256": "24b29daf19db93be0523d022fec7e39698db4a4807b198a3f762127fa4b21aff",
+   "bytes": 788,
+   "from": "round2:textures/facade_win_v4.png.import",
+   "rewritten": true
+  },
+  {
+   "path": "island/textures/facade_win_v5.png",
+   "sha256": "307c20aa634be9020ca1f1e4f82bf2e15de8fd689243b6af456bad16ce4536e5",
+   "bytes": 492340,
+   "from": "round2:textures/facade_win_v5.png",
+   "rewritten": false
+  },
+  {
+   "path": "island/textures/facade_win_v5.png.import",
+   "sha256": "5c6e56d48025a9faa74c2bcb4aa5021be0c6e9b70f2fdaa8ce1d0f1db0355c53",
+   "bytes": 788,
+   "from": "round2:textures/facade_win_v5.png.import",
+   "rewritten": true
+  },
+  {
+   "path": "island/textures/facade_win_v6.png",
+   "sha256": "f3ab2e3043111a832f235890dc3aa76c66aceece042729edf341b94b345aa256",
+   "bytes": 537409,
+   "from": "round2:textures/facade_win_v6.png",
+   "rewritten": false
+  },
+  {
+   "path": "island/textures/facade_win_v6.png.import",
+   "sha256": "28c8e11af44c21e7bcc1ccc30d22391f2ee8473646a1a6c1f401535e8ce2f735",
+   "bytes": 788,
+   "from": "round2:textures/facade_win_v6.png.import",
+   "rewritten": true
+  },
+  {
+   "path": "island/textures/facade_win_v7.png",
+   "sha256": "bcf1aff03bd24c405e5f9bea073b3bb29a0d4aa4819a0057aa548da5caa665da",
+   "bytes": 508017,
+   "from": "round2:textures/facade_win_v7.png",
+   "rewritten": false
+  },
+  {
+   "path": "island/textures/facade_win_v7.png.import",
+   "sha256": "2c3cc6fa16c165f61018a91548b3522c5c200dd73d41ae2225b9b1006d09cf31",
+   "bytes": 788,
+   "from": "round2:textures/facade_win_v7.png.import",
+   "rewritten": true
+  },
+  {
+   "path": "island/textures/leaf_canopy.png",
+   "sha256": "bba04f517a5ce9746131782795d018a0f252d18f30f99332eea73580d824c97b",
+   "bytes": 645698,
+   "from": "round2:textures/leaf_canopy.png",
+   "rewritten": false
+  },
+  {
+   "path": "island/textures/leaf_canopy.png.import",
+   "sha256": "ea0a1916d4cd0a5a862b8b3bcf9e366bb7fbe9cad1aa955bd59721571100c6ad",
+   "bytes": 782,
+   "from": "round2:textures/leaf_canopy.png.import",
+   "rewritten": true
+  },
+  {
+   "path": "island/textures/lifeguard_sign.png",
+   "sha256": "5124ec746eef17bcf7c3c16600109fbaa637936a72de782e7627b866d2d51d39",
+   "bytes": 95809,
+   "from": "round2:textures/lifeguard_sign.png",
+   "rewritten": false
+  },
+  {
+   "path": "island/textures/lifeguard_sign.png.import",
+   "sha256": "7d93b72c412bc014dd8855dd14d506c9e04a8a7b5d4877175432d7ceb2bc2554",
+   "bytes": 790,
+   "from": "round2:textures/lifeguard_sign.png.import",
+   "rewritten": true
+  },
+  {
+   "path": "island/textures/naip_island.png",
+   "sha256": "a33e52484106c40fac4df543c035bb1f84bdc7b447b358a76832261a1ec32415",
+   "bytes": 2416431,
+   "from": "round2:textures/naip_island.png",
+   "rewritten": false
+  },
+  {
+   "path": "island/textures/naip_island.png.import",
+   "sha256": "570ff2e16b8bc84c68c6931093ea7390d414efcc321263cf5c81c747b8404d7b",
+   "bytes": 781,
+   "from": "round2:textures/naip_island.png.import",
+   "rewritten": true
+  },
+  {
+   "path": "island/textures/r9_menu_cafe.png",
+   "sha256": "923fd8a51cb8863a93e41e7153fccc2113f80692054ece97e5ab8eed39788f5c",
+   "bytes": 23814,
+   "from": "round2:textures/r9_menu_cafe.png",
+   "rewritten": false
+  },
+  {
+   "path": "island/textures/r9_menu_cafe.png.import",
+   "sha256": "aa7ed925af6481de6d0d034aaced3acee54c29a4f572d3bb8b506bc501f262cb",
+   "bytes": 785,
+   "from": "round2:textures/r9_menu_cafe.png.import",
+   "rewritten": true
+  },
+  {
+   "path": "island/textures/r9_sign_barberia.png",
+   "sha256": "2e007cb068b37e7ce4d9aab8cdc2a256c6d335685a8715dcfe9339161461b94a",
+   "bytes": 6281,
+   "from": "round2:textures/r9_sign_barberia.png",
+   "rewritten": false
+  },
+  {
+   "path": "island/textures/r9_sign_barberia.png.import",
+   "sha256": "70bee3996f3b4e8330eba8fd2e3076081c4e81b4137b6f0f87028ea7fdb457ee",
+   "bytes": 797,
+   "from": "round2:textures/r9_sign_barberia.png.import",
+   "rewritten": true
+  },
+  {
+   "path": "island/textures/r9_sign_cafeteria.png",
+   "sha256": "62232217167d191980739c3a5ac2ea04002951855f0cd2c4ff856cbaf53dc83c",
+   "bytes": 6423,
+   "from": "round2:textures/r9_sign_cafeteria.png",
+   "rewritten": false
+  },
+  {
+   "path": "island/textures/r9_sign_cafeteria.png.import",
+   "sha256": "bf3775a03d46204ae098dd9e73d65f9afcab37b8ccc267b7b170ce1a93a7cedf",
+   "bytes": 799,
+   "from": "round2:textures/r9_sign_cafeteria.png.import",
+   "rewritten": true
+  },
+  {
+   "path": "island/textures/r9_sign_colmado.png",
+   "sha256": "de5a2b5438d8b5911e287c73365cb5252eca0d16d398e6b0c6046735149ae6e8",
+   "bytes": 9478,
+   "from": "round2:textures/r9_sign_colmado.png",
+   "rewritten": false
+  },
+  {
+   "path": "island/textures/r9_sign_colmado.png.import",
+   "sha256": "7205368aaa17df74c66f0c31f7964027cd2789e1ee6b9a47a61bed736632f218",
+   "bytes": 794,
+   "from": "round2:textures/r9_sign_colmado.png.import",
+   "rewritten": true
+  },
+  {
+   "path": "island/textures/r9_sign_farmacia.png",
+   "sha256": "13271e506bda2d52934fce1209f88dc350760d8c03de2787c517d6ad90ce912d",
+   "bytes": 7562,
+   "from": "round2:textures/r9_sign_farmacia.png",
+   "rewritten": false
+  },
+  {
+   "path": "island/textures/r9_sign_farmacia.png.import",
+   "sha256": "b31fad7eb65cf5aeb8696feaa495ba6ec4cc57a9a59e6b3031c74d037171999c",
+   "bytes": 796,
+   "from": "round2:textures/r9_sign_farmacia.png.import",
+   "rewritten": true
+  },
+  {
+   "path": "island/textures/roof_tile.png",
+   "sha256": "cda605312d682c11882ebec406651c397052c6cf3dd74dbb4f51c1e55bd0c00d",
+   "bytes": 543178,
+   "from": "round2:textures/roof_tile.png",
+   "rewritten": false
+  },
+  {
+   "path": "island/textures/roof_tile.png.import",
+   "sha256": "12f27100b7dc3bfa842cd583826a0ad1b4cf5fd6d07950c2c8ba7e8e0261d806",
+   "bytes": 776,
+   "from": "round2:textures/roof_tile.png.import",
+   "rewritten": true
+  },
+  {
+   "path": "island/textures/sand.png",
+   "sha256": "306416f482f4c3cd817ca5e3f9002934c9c3b564c3ff0456fc4a2e2f7848d25a",
+   "bytes": 2109951,
+   "from": "round2:textures/sand.png",
+   "rewritten": false
+  },
+  {
+   "path": "island/textures/sand.png.import",
+   "sha256": "f5ed334e8bf2e647e040b65dfaa0ebfa275ed40a334a3d3c900b5ccfb325feba",
+   "bytes": 760,
+   "from": "round2:textures/sand.png.import",
+   "rewritten": true
+  },
+  {
+   "path": "island/textures/satellite_viejo_san_juan.png",
+   "sha256": "bc11c89bed95b47cbbe2616303c40f2a56fc84c31dbbdfa37a9b817ad4a985ab",
+   "bytes": 7107302,
+   "from": "round2:textures/satellite_viejo_san_juan.png",
+   "rewritten": false
+  },
+  {
+   "path": "island/textures/satellite_viejo_san_juan.png.import",
+   "sha256": "206e56b84c1ca77390fa3dcc81634a03ce44f7cac05b9a87bc255035c7df2ed6",
+   "bytes": 821,
+   "from": "round2:textures/satellite_viejo_san_juan.png.import",
+   "rewritten": true
+  },
+  {
+   "path": "island/textures/wood.png",
+   "sha256": "35e2c261a0a11c3f873827092928886c773e8fce7f216feff89b63a0334f9ec1",
+   "bytes": 522486,
+   "from": "round2:textures/wood.png",
+   "rewritten": false
+  },
+  {
+   "path": "island/textures/wood.png.import",
+   "sha256": "662cb106d408d45c7b9e8ee8d049667762284e1d3a296d71315b59df5233bb0a",
+   "bytes": 760,
+   "from": "round2:textures/wood.png.import",
+   "rewritten": true
+  },
+  {
+   "path": "scripts/scan_tile_node.gd",
+   "sha256": "aa2cbe3f30851ae9dd78e04b852bc8a229ffb0f3ffe43e972b2342eae01c3773",
+   "bytes": 902,
+   "from": "edon:map_maker/godot/scan_tile_node.gd",
+   "rewritten": false
+  },
+  {
+   "path": "scripts/tile_streamer.gd",
+   "sha256": "c9041215be2bf087efdd84ec6995aeaa3da20baf02fac2bbfbda92bb95e48c79",
+   "bytes": 16395,
+   "from": "edon:map_maker/godot/tile_streamer.gd",
+   "rewritten": false
+  },
+  {
+   "path": "scripts/world.gd",
+   "sha256": "813544810019fd7e2a42bbacaec1be92c04a4526e06565b02cea8f237a711e85",
+   "bytes": 9336,
+   "from": "edon:map_maker/godot/world.gd",
+   "rewritten": false
+  },
+  {
+   "path": "data/anchors.json",
+   "sha256": "ce8d2cb8e5f53f121dff758c52504ae7a29941188a82505c1fe170487f4c151a",
+   "bytes": 9485,
+   "from": "edon:anchors (boriken_anchors.py)",
+   "rewritten": false
+  },
+  {
+   "path": "project.godot",
+   "sha256": "1080f2ca4ed3ad6fc5eac000d964b001afbc8911a32b7550edc2a07fc631c1be",
+   "bytes": 627,
+   "from": "generated",
+   "rewritten": false
+  },
+  {
+   "path": "scenes/world.tscn",
+   "sha256": "78f8ea3dac7b17c61e48e4fa416d4d2dd949a0c0ec8dbbc7b7f671e31ab97fef",
+   "bytes": 161,
+   "from": "generated",
+   "rewritten": false
+  }
+ ],
+ "counts": {
+  "files": 179,
+  "rewritten": 25,
+  "round5_textures": 59,
+  "island_textures": 24
+ },
+ "attribution": "(c) OpenStreetMap contributors (ODbL); USGS 3DEP/NAIP public domain; no Google data"
+}

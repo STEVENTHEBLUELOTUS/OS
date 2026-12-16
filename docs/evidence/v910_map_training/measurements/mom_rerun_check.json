@@ -1,0 +1,29 @@
+{
+ "method": "the as-shipped Mom project rendered twice with the same inputs (mom_shots_run vs mom_shots_run2)",
+ "renders": [
+  {
+   "render": "render_05_city_aerial.png",
+   "pixels_changed_pct": 0.0
+  },
+  {
+   "render": "render_06_city_street.png",
+   "pixels_changed_pct": 0.0
+  },
+  {
+   "render": "render_09_colmado.png",
+   "pixels_changed_pct": 0.0
+  },
+  {
+   "render": "render_10_calle_loiza_trolley.png",
+   "pixels_changed_pct": 0.0
+  },
+  {
+   "render": "render_11_playa.png",
+   "pixels_changed_pct": 0.0
+  },
+  {
+   "render": "render_12_barrio_arch_candidate.png",
+   "pixels_changed_pct": 0.0
+  }
+ ]
+}

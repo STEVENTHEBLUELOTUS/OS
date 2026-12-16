@@ -1,0 +1,12 @@
+{
+ "format": "edon-mipmap-audit/1",
+ "project": "evid/playtest_x",
+ "texture_imports": 46,
+ "with_mipmaps": 46,
+ "without_mipmaps": [],
+ "skipped": {
+  "folders": [],
+  "texture_imports": 0
+ },
+ "pass": true
+}

@@ -1,0 +1,12 @@
+{
+ "format": "edon-mipmap-audit/1",
+ "project": "maps/world_final/project",
+ "texture_imports": 83,
+ "with_mipmaps": 83,
+ "without_mipmaps": [],
+ "skipped": {
+  "folders": [],
+  "texture_imports": 0
+ },
+ "pass": true
+}

@@ -1,0 +1,38 @@
+INTAKE Zip 06.zip: 76,444,674 bytes, sha256 2921d0b41070..., 7 members, CRC OK
+INTAKE Zip 07.zip: 73,892,693 bytes, sha256 c4331a6b2d89..., 7 members, CRC OK
+INTAKE Zip 08.zip: 98,038,436 bytes, sha256 94318d1a6512..., 6 members, CRC OK
+INTAKE Zip 09.zip: 88,961,191 bytes, sha256 cf462d804db2..., 6 members, CRC OK
+INTAKE Zip 10.zip: 97,586,751 bytes, sha256 bd7d5bcad2d1..., 11 members, CRC OK
+INTAKE   MATCH           ANIMALS_BORIKEN_WILDLIFE_GRADE.zip (whole from Zip 09.zip, 16,897,622 bytes, CRC OK) = ANIMALS_BORIKEN_WILDLIFE_2026-12-15_GRADE.zip
+INTAKE   MATCH           BORIKEN_PLAYTEST_GRADE.zip (2 parts from Zip 10.zip, 40,939,581 bytes, CRC OK) = BORIKEN_PLAYTEST_2026-12-16_GRADE.zip
+INTAKE   NOT IN MANIFEST COUNCIL_HANDOFF_V2.zip (whole from Zip 10.zip, 4,856,189 bytes, CRC OK)
+INTAKE   NOT IN MANIFEST EDON_V9_5_GAME_BUILDS_4300_part4of6_92_5ovm.zip (whole from Zip 06.zip, 24,262,021 bytes, CRC OK)
+INTAKE   NOT IN MANIFEST EDON_V9_5_GAME_BUILDS_4300_part5of6_88_qd5x.zip (whole from Zip 06.zip, 23,622,916 bytes, CRC OK)
+INTAKE   NOT IN MANIFEST EDON_V9_5_GAME_BUILDS_4300_part6of6_86_vm5z.zip (whole from Zip 06.zip, 3,188,276 bytes, CRC OK)
+INTAKE   NOT IN MANIFEST EZRA76_FINGER_SAMPLE.zip (whole from Zip 06.zip, 10,980,223 bytes, CRC OK)
+INTAKE   NOT IN MANIFEST IDENTITY_FIX_GRADE.zip (whole from Zip 06.zip, 14,319,955 bytes, CRC OK)
+INTAKE   NOT IN MANIFEST LADY_ANATOMY.zip (whole from Zip 10.zip, 17,559,690 bytes, CRC OK)
+INTAKE   NOT IN MANIFEST LADY_ORION_PACK.zip (whole from Zip 10.zip, 15,996,279 bytes, CRC OK)
+INTAKE   MATCH           MAP_MAKER_BORIKEN_GRADE.zip (whole from Zip 07.zip, 5,178,075 bytes, CRC OK) = MAP_MAKER_BORIKEN_2026-12-15_GRADE.zip
+INTAKE   MATCH           MAP_MAKER_BORIKEN_REAL_GRADE.zip (2 parts from Zip 07.zip, 28,711,806 bytes, CRC OK) = MAP_MAKER_BORIKEN_REAL_2026-12-15_GRADE.zip
+INTAKE   MATCH           MAP_MAKER_BORIKEN_ROUND2_GRADE.zip (2 parts from Zip 07.zip, 40,001,384 bytes, CRC OK) = MAP_MAKER_BORIKEN_ROUND2_2026-12-15_GRADE.zip
+INTAKE   NOT IN MANIFEST MAP_MAKER_MOM_GRADE.zip (whole from Zip 10.zip, 18,219,797 bytes, CRC OK)
+INTAKE   MATCH           VC_SA_GRAPHICS2_GRADE.zip (3 parts from Zip 09.zip, 52,344,542 bytes, CRC OK) = VC_SA_GRAPHICS2_2026-12-16_GRADE.zip
+INTAKE   MATCH           VC_SA_GRAPHICS5_GRADE.zip (4 parts from Zip 08.zip, 98,034,630 bytes, CRC OK) = VC_SA_GRAPHICS5_2026-12-16_GRADE.zip
+INTAKE   MATCH           VEHICLES_GRADE.zip (whole from Zip 09.zip, 19,717,994 bytes, CRC OK) = VEHICLES_2026-12-15_GRADE.zip
+INTAKE   not received: GPU_DATA_V2.zip
+INTAKE   not received: IPMAN_PINO_2026-12-16_GRADE.zip
+INTAKE   not received: MAP_MAKER_ROUND10_2026-12-15_GRADE.zip
+INTAKE   not received: MAP_MAKER_ROUND11_2026-12-15_GRADE.zip
+INTAKE   not received: MAP_MAKER_ROUND8_2026-12-15_GRADE.zip
+INTAKE   not received: MAP_MAKER_ROUND9_2026-12-15_GRADE.zip
+INTAKE   not received: ORION_ARCH_2026-12-15_GRADE.zip
+INTAKE   not received: VC_SA_GRAPHICS3_2026-12-16_GRADE.zip
+INTAKE   not received: VC_SA_GRAPHICS4_2026-12-16_GRADE.zip
+INTAKE   not received: VC_SA_GRAPHICS_2026-12-16_GRADE.zip
+INTAKE   not received: VIEWSKIT_PINO_2026-12-16_GRADE.zip
+INTAKE PASS: 5 zips (0 damaged), 17 inner files: 8 MATCH, 0 MISMATCH, 9 not in the manifests, 0 unreadable, 0 not whole; training files: 0 array, 0 safetensors, 0 pickle checkpoint(s), 0 unreadable; 11 manifest zip(s) not received (47 manifest entries)
+
+real	0m2.942s
+user	0m2.444s
+sys	0m0.805s

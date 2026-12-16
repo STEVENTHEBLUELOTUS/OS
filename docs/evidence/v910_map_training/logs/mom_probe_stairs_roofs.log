@@ -1,0 +1,61 @@
+
+== block: elements=3977 buildings=12 pitched=7 flat=5 flights=6 ==
+PASS  block pitched count  7>=7
+PASS  block meta pitched matches  
+PASS  block gables == 2/roof  14
+PASS  block eave_fascia count  14==14
+PASS  block ridge_cap count  7==7
+PASS  block gable_vent count  14==14
+PASS  block prism geometry (6v/6tri/ridge/overhang>=0.4/seated on wall top)  bad=[]
+PASS  block no parapet/flat-slab on pitched buildings  []
+PASS  block flat buildings keep parapets (no regression)  20
+PASS  block gable triangles seated + stucco  bad=[]
+PASS  block flight count  6>=6
+PASS  block flight 0 (hero): 16 treads rise=0.1770 run=0.28 ground=0.09 landing=3.1  
+PASS  block flight 1 (shop): 17 treads rise=0.1720 run=0.28 ground=0.0 landing=3.1  
+PASS  block flight 2 (shop): 16 treads rise=0.1770 run=0.28 ground=0.09 landing=3.1  
+PASS  block flight 3 (shop): 17 treads rise=0.1720 run=0.28 ground=0.0 landing=3.1  
+PASS  block flight 4 (shop): 17 treads rise=0.1720 run=0.28 ground=0.0 landing=3.1  
+PASS  block flight 5 (shop): 17 treads rise=0.1720 run=0.28 ground=0.0 landing=3.1  
+
+== city: elements=12773 buildings=156 pitched=121 flat=35 flights=6 ==
+PASS  city pitched count  121>=100
+PASS  city meta pitched matches  
+PASS  city gables == 2/roof  242
+PASS  city eave_fascia count  242==242
+PASS  city ridge_cap count  121==121
+PASS  city gable_vent count  242==242
+PASS  city prism geometry (6v/6tri/ridge/overhang>=0.4/seated on wall top)  bad=[]
+PASS  city no parapet/flat-slab on pitched buildings  []
+PASS  city gable triangles seated + stucco  bad=[]
+PASS  city flight count  6>=6
+PASS  city flight 0 (hero): 16 treads rise=0.1770 run=0.28 ground=0.09 landing=3.1  
+PASS  city flight 1 (shop): 17 treads rise=0.1720 run=0.28 ground=0.0 landing=3.1  
+PASS  city flight 2 (shop): 17 treads rise=0.1720 run=0.28 ground=0.0 landing=3.1  
+PASS  city flight 3 (shop): 16 treads rise=0.1770 run=0.28 ground=0.09 landing=3.1  
+PASS  city flight 4 (shop): 17 treads rise=0.1720 run=0.28 ground=0.0 landing=3.1  
+PASS  city flight 5 (shop): 16 treads rise=0.1770 run=0.28 ground=0.09 landing=3.1  
+
+== building: elements=318 buildings=1 pitched=1 flat=0 flights=1 ==
+PASS  building pitched count  1>=1
+PASS  building meta pitched matches  
+PASS  building gables == 2/roof  2
+PASS  building eave_fascia count  2==2
+PASS  building ridge_cap count  1==1
+PASS  building gable_vent count  2==2
+PASS  building prism geometry (6v/6tri/ridge/overhang>=0.4/seated on wall top)  bad=[]
+PASS  building no parapet/flat-slab on pitched buildings  []
+PASS  building gable triangles seated + stucco  bad=[]
+PASS  building flight count  1>=1
+PASS  building flight 0 (hero): 17 treads rise=0.1720 run=0.28 ground=0.0 landing=3.1  
+PASS  block sign elements >=12 (SA baseline)  12
+PASS  12 Spanish sign textures on disk  
+PASS  block storefronts >=11 (SA baseline)  
+PASS  block shutters/balconies intact  
+PASS  hero furnished interior intact  36 furniture elements
+PASS  all used textures on disk  52 used, missing=[]
+PASS  block elements > SA 2785  3977
+PASS  deterministic regeneration  
+PASS  OBJ export verts/faces  {'verts': 95112, 'faces': 47528}
+
+PROBE PASS checks=53 fails=0

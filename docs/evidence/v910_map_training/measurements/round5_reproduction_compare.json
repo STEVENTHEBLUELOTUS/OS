@@ -1,0 +1,87 @@
+{
+ "method": "Sigma's round-5 project (zip 08, VC_SA_GRAPHICS5) rerun here with Godot 4.4.1 under xvfb/llvmpipe; each render compared pixel by pixel with the render Sigma shipped in godot_project/renders",
+ "renders": [
+  {
+   "render": "render_01_hero_street.png",
+   "size": [
+    1080,
+    1920
+   ],
+   "pixels_changed": 0,
+   "sha256_mine": "0e8b8dcff7029e90",
+   "sha256_sigma": "0e8b8dcff7029e90"
+  },
+  {
+   "render": "render_17_vsj_scaled_aerial.png",
+   "size": [
+    1080,
+    1920
+   ],
+   "pixels_changed": 0,
+   "sha256_mine": "8bdee08158463263",
+   "sha256_sigma": "8bdee08158463263"
+  },
+  {
+   "render": "render_18_santurce_scaled_aerial.png",
+   "size": [
+    1080,
+    1920
+   ],
+   "pixels_changed": 0,
+   "sha256_mine": "7709941b7aa1fc22",
+   "sha256_sigma": "7709941b7aa1fc22"
+  },
+  {
+   "render": "render_19_ponce_scaled_aerial.png",
+   "size": [
+    1080,
+    1920
+   ],
+   "pixels_changed": 0,
+   "sha256_mine": "e0d95087708500f6",
+   "sha256_sigma": "e0d95087708500f6"
+  },
+  {
+   "render": "render_20_mayaguez_scaled_aerial.png",
+   "size": [
+    1080,
+    1920
+   ],
+   "pixels_changed": 0,
+   "sha256_mine": "783409d2074f2244",
+   "sha256_sigma": "783409d2074f2244"
+  },
+  {
+   "render": "render_21_four_tiles_scaled.png",
+   "size": [
+    1080,
+    1920
+   ],
+   "pixels_changed": 0,
+   "sha256_mine": "6a37166f3f9d467e",
+   "sha256_sigma": "6a37166f3f9d467e"
+  },
+  {
+   "render": "render_22_vsj_scaled_street.png",
+   "size": [
+    1080,
+    1920
+   ],
+   "pixels_changed": 0,
+   "sha256_mine": "18d1dd55ec500a9c",
+   "sha256_sigma": "18d1dd55ec500a9c"
+  },
+  {
+   "render": "render_23_santurce_scaled_street.png",
+   "size": [
+    1080,
+    1920
+   ],
+   "pixels_changed": 0,
+   "sha256_mine": "88b5fa7cb34eda1d",
+   "sha256_sigma": "88b5fa7cb34eda1d"
+  }
+ ],
+ "identical": 8,
+ "of": 8
+}

@@ -1,0 +1,17 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:360)
+OpenGL API 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 20.1.2, 256 bits)
+
+BORIKEN_ROUND2_TEST PASS rivers=22 lakes=14 beaches=15 extra_trees=4211 rocks=213 lamps=4134 boats=187 roads=4632 buildings=7917 trees=4595 cities=77 tile_prisms=1198 coast_rings=8 naip=true
+SHOT w01_island_overview.png (1920, 1080) shown []
+SHOT w02_vsj_tile_in_place.png (1920, 1080) shown ["vsj"]
+SHOT w03_vsj_island_without_tile.png (1920, 1080) shown []
+SHOT w04_santurce_tile_in_place.png (1920, 1080) shown ["santurce"]
+SHOT w05_santurce_island_without_tile.png (1920, 1080) shown []
+SHOT w06_ponce_tile_in_place.png (1920, 1080) shown ["ponce"]
+SHOT w07_ponce_island_without_tile.png (1920, 1080) shown []
+SHOT w08_mayaguez_tile_in_place.png (1920, 1080) shown ["mayaguez"]
+SHOT w09_mayaguez_island_without_tile.png (1920, 1080) shown []
+SHOT w10_ponce_street.png (1920, 1080) shown ["ponce"]
+SHOT w11_mayaguez_edge_from_the_east.png (1920, 1080) shown ["mayaguez"]

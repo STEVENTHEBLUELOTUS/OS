@@ -1,0 +1,69 @@
+PASS  block: mom meta present
+PASS  block: colmado sign+awning+blade
+PASS  block: colmado shelves/goods/fridges/counter  [shelves=3 goods=117 fridges=4]
+PASS  block: colmado interior inside footprint  [125 interior elements]
+PASS  block: colmado produce crates outside front
+PASS  block: Calle Loiza road/sidewalks/curbs
+PASS  block: Calle Loiza street signs >=4  [10]
+PASS  block: Calle Loiza markings (centre/dashes/crosswalks)  [dashes=30 crosswalk=14]
+PASS  block: storefronts along Calle Loiza >=5 with signs/awnings  [bldgs=5]
+PASS  block: trolley rails+ties+wire+poles  [ties=71 poles=14]
+PASS  block: trolley wheels seated on rail top  [wheel bottoms=[0.2, 0.2] rail_top=0.2]
+PASS  block: rails straddle trolley centre at gauge 1.5
+PASS  block: trolley pole shoe at contact wire
+PASS  block: trolley body/livery/ends/route signs/headlights
+PASS  block: parada shelter/bench/sign
+PASS  block: playa boardwalk<sand<water adjacency (north to south)
+PASS  block: playa tops (boardwalk/sand/water heights)
+PASS  block: playa umbrellas/towels/chairs/palms/foam  [umb=7 palms=7 foam=48]
+PASS  block: lifeguard stand hut/sign/steps/ring
+PASS  block: candidate arch pillars seated, beam spans Calle Loiza
+PASS  block: 'bardiorioti' flagged UNCERTAIN, candidate only
+PASS  block: all used textures on disk  [52 used, missing=[]]
+PASS  block: texture colmado_sign used
+PASS  block: texture calle_loiza_sign used
+PASS  block: texture trolley_side used
+PASS  block: texture beach_water used
+PASS  block: texture barrio_obrero_sign used
+PASS  block: texture stucco used
+PASS  block: texture asphalt used
+PASS  city: mom meta present
+PASS  city: colmado sign+awning+blade
+PASS  city: colmado shelves/goods/fridges/counter  [shelves=3 goods=117 fridges=4]
+PASS  city: colmado interior inside footprint  [125 interior elements]
+PASS  city: colmado produce crates outside front
+PASS  city: Calle Loiza road/sidewalks/curbs
+PASS  city: Calle Loiza street signs >=4  [10]
+PASS  city: Calle Loiza markings (centre/dashes/crosswalks)  [dashes=30 crosswalk=14]
+PASS  city: storefronts along Calle Loiza >=5 with signs/awnings  [bldgs=5]
+PASS  city: trolley rails+ties+wire+poles  [ties=71 poles=14]
+PASS  city: trolley wheels seated on rail top  [wheel bottoms=[0.2, 0.2] rail_top=0.2]
+PASS  city: rails straddle trolley centre at gauge 1.5
+PASS  city: trolley pole shoe at contact wire
+PASS  city: trolley body/livery/ends/route signs/headlights
+PASS  city: parada shelter/bench/sign
+PASS  city: playa boardwalk<sand<water adjacency (north to south)
+PASS  city: playa tops (boardwalk/sand/water heights)
+PASS  city: playa umbrellas/towels/chairs/palms/foam  [umb=7 palms=7 foam=48]
+PASS  city: lifeguard stand hut/sign/steps/ring
+PASS  city: candidate arch pillars seated, beam spans Calle Loiza
+PASS  city: 'bardiorioti' flagged UNCERTAIN, candidate only
+PASS  city: all used textures on disk  [54 used, missing=[]]
+PASS  city: texture colmado_sign used
+PASS  city: texture calle_loiza_sign used
+PASS  city: texture trolley_side used
+PASS  city: texture beach_water used
+PASS  city: texture barrio_obrero_sign used
+PASS  city: texture stucco used
+PASS  city: texture asphalt used
+PASS  block SA signs >=12 / storefronts >=11  [signs=12 storefronts=11]
+PASS  block pitched roofs/gables/treads intact  [pitched=7 treads=100]
+PASS  block hero furnished interior intact  [36]
+PASS  block elements > stairs/roofs 3149  [3977]
+PASS  city elements > stairs/roofs 11945  [12773]
+PASS  building tier unchanged (no mom district)
+PASS  deterministic regeneration
+PASS  generator checks all pass
+PASS  OBJ export verts/faces  [{'verts': 95112, 'faces': 47528}]
+
+PROBE PASS checks=67 fails=0

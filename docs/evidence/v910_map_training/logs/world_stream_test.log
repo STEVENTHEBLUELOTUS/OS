@@ -1,0 +1,20 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:360)
+OpenGL API 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 20.1.2, 256 bits)
+
+BORIKEN_ROUND2_TEST PASS rivers=22 lakes=14 beaches=15 extra_trees=4211 rocks=213 lamps=4134 boats=187 roads=4632 buildings=7917 trees=4595 cities=77 tile_prisms=1198 coast_rings=8 naip=true
+STREAM_TEST island: multimesh instances { "buildings": 7917, "trees": 8806, "rocks": 213, "lamps": 4134 }, 50 merged meshes (97580 vertices), 1998 other meshes, 52 labels, inset 15 nodes
+STREAM_TEST at island centre { "vsj": "unloaded", "santurce": "unloaded", "ponce": "unloaded", "mayaguez": "unloaded" }
+STREAM_TEST at mayaguez, inside r_load, outside r_show { "vsj": "unloaded", "santurce": "unloaded", "ponce": "unloaded", "mayaguez": "loaded" }
+STREAM_TEST at mayaguez { "vsj": "unloaded", "santurce": "unloaded", "ponce": "unloaded", "mayaguez": "shown" } | tile built [2101, 268] | island instances hidden 253 (centred over the tile { "buildings": 180, "trees": 24, "rocks": 0, "lamps": 39, "other": 0 } of { "buildings": 184.0, "trees": 24.0, "rocks": 0.0, "lamps": 39.0 } there) | merged-mesh vertices lowered 222 | above the floor now { "instances": 0, "vertices": 0, "nodes": [] } | inset visible true
+STREAM_TEST at ponce { "vsj": "unloaded", "santurce": "unloaded", "ponce": "shown", "mayaguez": "unloaded" } | tile built [2352, 149] | island instances hidden 406 (centred over the tile { "buildings": 129, "trees": 16, "rocks": 0, "lamps": 250, "other": 0 } of { "buildings": 145.0, "trees": 16.0, "rocks": 0.0, "lamps": 250.0 } there) | merged-mesh vertices lowered 178 | above the floor now { "instances": 0, "vertices": 0, "nodes": [] } | inset visible true
+STREAM_TEST at viejo san juan { "vsj": "shown", "santurce": "loaded", "ponce": "unloaded", "mayaguez": "unloaded" } | tile built [1232, 459] | island instances hidden 73 (centred over the tile { "buildings": 0, "trees": 0, "rocks": 0, "lamps": 71, "other": 0 } of { "buildings": 0.0, "trees": 0.0, "rocks": 0.0, "lamps": 71.0 } there) | merged-mesh vertices lowered 117 | above the floor now { "instances": 0, "vertices": 0, "nodes": [] } | inset visible false
+STREAM_TEST at santurce { "vsj": "loaded", "santurce": "shown", "ponce": "unloaded", "mayaguez": "unloaded" } | tile built [1805, 480] | island instances hidden 222 (centred over the tile { "buildings": 0, "trees": 0, "rocks": 0, "lamps": 220, "other": 0 } of { "buildings": 0.0, "trees": 0.0, "rocks": 0.0, "lamps": 220.0 } there) | merged-mesh vertices lowered 134 | above the floor now { "instances": 0, "vertices": 0, "nodes": [] } | inset visible false
+STREAM_TEST at island centre again { "vsj": "unloaded", "santurce": "unloaded", "ponce": "unloaded", "mayaguez": "unloaded" }
+STREAM_TEST build ms [tile, swap lists] vsj [[375, 26]]
+STREAM_TEST build ms [tile, swap lists] santurce [[215, 23]]
+STREAM_TEST build ms [tile, swap lists] ponce [[514, 22], [451, 22]]
+STREAM_TEST build ms [tile, swap lists] mayaguez [[385, 20]]
+STREAM_TEST events [[16, "ponce", "load"], [35, "ponce", "free"], [61, "mayaguez", "load"], [72, "mayaguez", "show"], [85, "mayaguez", "hide"], [92, "mayaguez", "free"], [113, "ponce", "load"], [118, "ponce", "show"], [131, "ponce", "hide"], [138, "ponce", "free"], [168, "vsj", "load"], [170, "santurce", "load"], [173, "vsj", "show"], [184, "vsj", "hide"], [184, "santurce", "show"], [197, "santurce", "hide"], [204, "santurce", "free"], [204, "vsj", "free"]]
+STREAM_TEST PASS checks=70 frames=257

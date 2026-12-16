@@ -1,5 +1,10 @@
 # Edon 3-D Labs & Studios — notes for Claude Code (and Ezra / Mifrenzi)
 
+Start with `docs/evidence/v910_map_training/README.md` (V9.10, newest, local only: Sigma's 12-16 focus is the map
+maker and training all the neural networks; the scan tiles placed at their Boriken anchors and streamed in Godot
+(STREAM_TEST 70/70), the ten-zip accounting (06-10 received, 01-05 not), the pack intake, the training lane's blockers;
+the texture re-bake is parked in `docs/evidence/v910_council_pack/PARKED.md`).
+
 Read `docs/evidence/v99_council_handoff/README.md` (latest, V9.9, local only, SYNTHETIC proof: Council handoff v2 checked (28/28), gutter dilation in the texture cap against the white triangles (`--gutter auto`, rollback `--gutter off` = V9.5 bytes), the mip-chain check, `texture_swap.py`, a real-file check on two CC0 Khronos models (border bleed, islands untouched), kit 9.9.1, the big3 runbook and the files the blocked lanes need: Sofia's real files, the PINO grade zips + chaos rows, Kaggle's metrics_v8_merged.json + v7b checkpoints), then `docs/evidence/v98_sofia_shoulders/README.md` (V9.8, local only, SYNTHETIC proof: Sofia's back/arms/shoulders: smooth top-4, far fade, heat re-aim and root out, the region audit, the rebuild runbook and the files Steven/Sigma must supply), then `docs/evidence/v97_overnight/README.md` (V9.7, local only: the closure-checked tool kit `edon_kit.py` for Sigma, the fluidity audit + gated weight repair for "Sofia moves like the elder", Garment Studio V1), then `docs/evidence/v96_council/README.md` (V9.6: Sigma's council brief of 12-13: the 76 game GLBs to Sigma
 with `edon_transfer.py`, joint zones for hands/neck/knees in the decimator, UV-seam modes and the white-triangle
 counter, finger weights back on mitten rigs with `acceptance/finger_donor.py`, the preset-cast spec), then
@@ -95,6 +100,15 @@ node tools/node/fbx_probe.mjs out.fbx # three.js FBXLoader: meshes/triangles/bon
 - V9.7: `edon_studio/edon_kit.py` (`pack` a tool with its import closure + SHA-256 KIT.json, `check KIT.zip --selftest` starts every tool with `python3 -I` in an empty folder, `doctor`); `edon_anim.py` (numpy glTF sampler + skinning); `acceptance/fluidity_audit.py audit|compare` (curves, skin top-4 jumps, deformation; compare says whether two rigs share their curves); `acceptance/fluidity_fix.py` (gated repair of plain top-4 jumps, weight bytes only); `edon_garment.py` + `acceptance/garment_studio.py fit|variant|swatch` (Garment Studio V1: weights from the body, poke-through at rest and in poses, --cull, hems, knees, GTA_SA name gate). Tools run with `python3 -I` must put their own folder on sys.path (`-I` does not).
 - V9.8: `edon_fit_rig.top4_smooth` (CLI default `--top4 smooth --far-fade 0.05`; the Python `build` keeps the V9.3 defaults, `--top4 plain --far-fade 0` rebuilds V9.3 byte for byte), `blender_heat_weights.py` re-aims bones more than 30 degrees off their child, keeps the floor root out and stamps the npz (rig_batch re-solves unstamped heat; `--top4 auto` keeps smooth unless another passes 2 more screen clips), `fluidity_audit.py` regions (back, shoulders, upper arms, elbows, forearms L/R) + root-weight flag, `fluidity_fix.py --recut smooth` with the region, hand/finger and garment gates, kit 9.8 (Blender scripts ride along). Fixture: `tests/shoulder_synth.py`.
 - V9.9: `edon_textures` gutter dilation (`--gutter off|auto`; CLI and runner default auto, the Python `downscale_glb_textures` default off = V9.5 bytes): seeds from `edon_uv_cover.coverage_mask(corners=False)`, rings 4 x the shrink factor (8-64), then the islands' mean; skipped with a reason for tiling UVs, KHR_texture_transform, extension slots, unsampled or unfiltered images. `acceptance/texture_swap.py DONOR TARGET OUT` (a master's texture back on its capped build, paired by material slot or `--map`; only image bytes change; the big3 runbook needs no Blender). Kit 9.9.1 self-tests `gutter`, `texture_swap`. Fixture: `tests/gutter_synth.py`.
+- V9.10: `edon_studio/map_maker/`: `boriken_anchors.py` (Sigma's scan tiles placed at their cities on the round-2
+  island with Sigma's projection; what each footprint covers; exclusive pairs), `assemble_world.py build|verify` (both
+  projects copied into one, the island namespaced, refuses anchors from other files and imports without mipmaps),
+  `mipmap_audit.py` (every texture import must generate mipmaps; `--skip` paths are relative to the project;
+  `--fix-copy`), `godot/tile_streamer.gd` (load/show/free by distance; the island gives way under a shown tile and is
+  restored exactly), `godot/world.gd --stream-test|--shots`, `run_world.sh` end to end. `edon_studio/pack_intake.py`
+  (Sigma's pack zips: CRC of every member, split parts rejoined across zips, manifest MATCH/MISMATCH, missing parts and
+  zips named, training files listed from headers only, never unpickled; key-named members never read). Parked: the
+  texture re-bake (`edon_rebake.py`, `acceptance/texture_rebake.py`, `texture_fidelity.py`; kit 9.10 self-test).
 - `edon_studio/edon_region_alloc.py` + `acceptance/blender_region_decimate.py` — Fix #11 (Sigma's design): regions
   (face core / hair / body), weld, density normalization, planner (face priority, 35% body floor, waterfill,
   honest INFEASIBLE), per-region collapse with locked seams and small islands, floor re-plan, then the gates:
@@ -113,6 +127,8 @@ node tools/node/fbx_probe.mjs out.fbx # three.js FBXLoader: meshes/triangles/bon
 - Never commit the on-device `audit_report.json` / `AUDIT_SUMMARY.md` v1 files: they list key-file names.
 
 ## Next work, in order
+Focus (Sigma, 12-16): the map maker, then training all the neural networks on the Ip-Man_Sensei corpus; character and
+re-bake work is parked. Training waits on zips 01-05, the Kaggle V9 output and a GPU (V9.10 evidence, section 7).
 0. Steven's 38 original characters and 38 new ones (12-12) are rigged with `edon_fit_rig.py` + `rig_batch.py`.
    Tier 2 (human visual sign-off) is open for all of them. Steven re-generated the pocket teals in an A-pose and
    the poncho man without the cape: all three 43/43 with free arms (V9.5 evidence). Next: retarget the Mixamo clips

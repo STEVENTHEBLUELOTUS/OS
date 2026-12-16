@@ -1,0 +1,14 @@
+{
+ "format": "edon-mipmap-audit/1",
+ "project": "maps/gfx5",
+ "texture_imports": 59,
+ "with_mipmaps": 59,
+ "without_mipmaps": [],
+ "skipped": {
+  "folders": [
+   "godot_project/renders"
+  ],
+  "texture_imports": 18
+ },
+ "pass": true
+}

@@ -1,0 +1,80 @@
+[
+ {
+  "render": "render_05_city_aerial.png",
+  "size": [
+   720,
+   1280
+  ],
+  "pixels_changed_pct": 31.41,
+  "mean_abs_diff": 4.485,
+  "hf_energy_original": 30.935,
+  "hf_energy_fixed": 20.015,
+  "hf_energy_top_half_original": 15.538,
+  "hf_energy_top_half_fixed": 10.605
+ },
+ {
+  "render": "render_06_city_street.png",
+  "size": [
+   720,
+   1280
+  ],
+  "pixels_changed_pct": 16.01,
+  "mean_abs_diff": 2.205,
+  "hf_energy_original": 15.582,
+  "hf_energy_fixed": 12.653,
+  "hf_energy_top_half_original": 17.374,
+  "hf_energy_top_half_fixed": 14.466
+ },
+ {
+  "render": "render_09_colmado.png",
+  "size": [
+   720,
+   1280
+  ],
+  "pixels_changed_pct": 13.42,
+  "mean_abs_diff": 1.704,
+  "hf_energy_original": 14.748,
+  "hf_energy_fixed": 12.201,
+  "hf_energy_top_half_original": 12.717,
+  "hf_energy_top_half_fixed": 9.462
+ },
+ {
+  "render": "render_10_calle_loiza_trolley.png",
+  "size": [
+   720,
+   1280
+  ],
+  "pixels_changed_pct": 14.46,
+  "mean_abs_diff": 1.706,
+  "hf_energy_original": 15.523,
+  "hf_energy_fixed": 13.039,
+  "hf_energy_top_half_original": 10.151,
+  "hf_energy_top_half_fixed": 8.27
+ },
+ {
+  "render": "render_11_playa.png",
+  "size": [
+   720,
+   1280
+  ],
+  "pixels_changed_pct": 23.5,
+  "mean_abs_diff": 3.038,
+  "hf_energy_original": 17.451,
+  "hf_energy_fixed": 12.795,
+  "hf_energy_top_half_original": 14.273,
+  "hf_energy_top_half_fixed": 10.593
+ },
+ {
+  "render": "render_12_barrio_arch_candidate.png",
+  "size": [
+   720,
+   1280
+  ],
+  "pixels_changed_pct": 14.15,
+  "mean_abs_diff": 1.773,
+  "hf_energy_original": 13.509,
+  "hf_energy_fixed": 10.704,
+  "hf_energy_top_half_original": 8.444,
+  "hf_energy_top_half_fixed": 6.376
+ }
+]

@@ -1,0 +1,71 @@
+{
+ "method": "first run (maps/world) vs final run (maps/world_final), same inputs; a pixel is sea-coloured when blue > red + 20 and blue >= green in both renders",
+ "renders": [
+  {
+   "render": "w01_island_overview.png",
+   "pixels_changed_pct": 42.785,
+   "changed_pixels_sea_coloured_pct": 99.91,
+   "max_abs_diff": 8
+  },
+  {
+   "render": "w02_vsj_tile_in_place.png",
+   "pixels_changed_pct": 35.549,
+   "changed_pixels_sea_coloured_pct": 99.98,
+   "max_abs_diff": 9
+  },
+  {
+   "render": "w03_vsj_island_without_tile.png",
+   "pixels_changed_pct": 32.775,
+   "changed_pixels_sea_coloured_pct": 99.91,
+   "max_abs_diff": 13
+  },
+  {
+   "render": "w04_santurce_tile_in_place.png",
+   "pixels_changed_pct": 25.339,
+   "changed_pixels_sea_coloured_pct": 99.96,
+   "max_abs_diff": 12
+  },
+  {
+   "render": "w05_santurce_island_without_tile.png",
+   "pixels_changed_pct": 27.329,
+   "changed_pixels_sea_coloured_pct": 99.9,
+   "max_abs_diff": 18
+  },
+  {
+   "render": "w06_ponce_tile_in_place.png",
+   "pixels_changed_pct": 1.295,
+   "changed_pixels_sea_coloured_pct": 100.0,
+   "max_abs_diff": 5
+  },
+  {
+   "render": "w07_ponce_island_without_tile.png",
+   "pixels_changed_pct": 1.587,
+   "changed_pixels_sea_coloured_pct": 100.0,
+   "max_abs_diff": 11
+  },
+  {
+   "render": "w08_mayaguez_tile_in_place.png",
+   "pixels_changed_pct": 23.637,
+   "changed_pixels_sea_coloured_pct": 99.97,
+   "max_abs_diff": 15
+  },
+  {
+   "render": "w09_mayaguez_island_without_tile.png",
+   "pixels_changed_pct": 22.782,
+   "changed_pixels_sea_coloured_pct": 100.0,
+   "max_abs_diff": 7
+  },
+  {
+   "render": "w10_ponce_street.png",
+   "pixels_changed_pct": 0.0,
+   "changed_pixels_sea_coloured_pct": null,
+   "max_abs_diff": 0
+  },
+  {
+   "render": "w11_mayaguez_edge_from_the_east.png",
+   "pixels_changed_pct": 3.875,
+   "changed_pixels_sea_coloured_pct": 99.83,
+   "max_abs_diff": 11
+  }
+ ]
+}

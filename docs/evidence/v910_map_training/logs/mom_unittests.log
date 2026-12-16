@@ -1,0 +1,16 @@
+test_mom_block (test_map_maker.MomLocations.test_mom_block) ... ok
+test_mom_city_and_uncertain (test_map_maker.MomLocations.test_mom_city_and_uncertain) ... ok
+test_mom_no_regression (test_map_maker.MomLocations.test_mom_no_regression) ... ok
+test_sa_detail_block (test_map_maker.SA.test_sa_detail_block) ... ok
+test_pitched_roofs_and_stairs_block (test_map_maker.StairsRoofs.test_pitched_roofs_and_stairs_block) ... ok
+test_sa_no_regression (test_map_maker.StairsRoofs.test_sa_no_regression) ... ok
+test_all_tiers (test_map_maker.T.test_all_tiers) ... ok
+test_deterministic (test_map_maker.T.test_deterministic) ... ok
+test_hero_interior (test_map_maker.T.test_hero_interior) ... ok
+test_seed_changes (test_map_maker.T.test_seed_changes) ... ok
+test_terrain_towns (test_map_maker.T.test_terrain_towns) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.726s
+
+OK
