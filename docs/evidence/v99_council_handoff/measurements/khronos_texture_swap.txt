@@ -1,0 +1,4 @@
+texture_swap.py outputs (fixture; builders in tests/test_texture_swap_v99.py): swapped = the master's 256 texture on the plain-capped build; swapped_dilated = that file re-capped to 32 with --gutter auto; two_images_reordered = base colour + emissive, target images in the other order. Khronos gltf-validator (tools/node/validate.mjs), output as printed:
+swapped.glb errors 0 warnings 0
+swapped_dilated.glb errors 0 warnings 0
+two_images_reordered.glb errors 0 warnings 0

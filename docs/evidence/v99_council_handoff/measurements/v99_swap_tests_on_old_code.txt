@@ -1,0 +1,6 @@
+tests/test_texture_swap_v99.py (6 tests) run against 520027c (V9.9 gutter commit, before texture_swap.py; git worktree):
+=========================== short test summary info ============================
+ERROR tests/test_texture_swap_v99.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.18s
+The collection error, as printed: "E   ModuleNotFoundError: No module named 'texture_swap'" (acceptance/texture_swap.py does not exist before this change).

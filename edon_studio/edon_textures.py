@@ -404,7 +404,8 @@ def _apply_gutter(arr, gutter_fn, ow, oh, row):
         return arr
     out, info = dilate_gutter(arr, masks[0], gutter_passes(w, h, ow, oh), keep=masks[1])
     row["gutter"] = {"mode": "auto", "action": "dilated", **info,
-                     "gutter_share": round(1 - info["island_texels"] / (w * h), 4), "seconds": round(time.time() - t0, 2)}
+                     "gutter_share": round(1 - info["island_texels"] / (w * h), 4),
+                     "seconds": round(time.time() - t0, 2)}
     return out
 
 
@@ -528,6 +529,27 @@ def _align4(n: int) -> int:
     return n + (-n % 4)
 
 
+def relay_bin(gltf: dict, bin_chunk: bytes, new_view_bytes: dict, glb_buffer: int = 0) -> bytes:
+    """Re-lay the GLB's buffer: every view keeps its bytes (or takes its replacement from new_view_bytes, {view
+    index: bytes}), 4-byte aligned, in the original byte order. Bytes no view refers to are dropped. Updates the
+    views' byteOffset/byteLength and the buffer's byteLength in gltf; returns the new BIN chunk."""
+    views = gltf.get("bufferViews", [])
+    order = sorted((i for i, v in enumerate(views) if v.get("buffer", 0) == glb_buffer),
+                   key=lambda i: views[i].get("byteOffset", 0))
+    out = bytearray()
+    for vi in order:
+        v = views[vi]
+        off = v.get("byteOffset", 0)
+        chunk = new_view_bytes.get(vi, bin_chunk[off:off + v["byteLength"]])
+        out += b"\x00" * (_align4(len(out)) - len(out))
+        v["byteOffset"] = len(out)
+        v["byteLength"] = len(chunk)
+        out += chunk
+    out += b"\x00" * (_align4(len(out)) - len(out))
+    gltf["buffers"][glb_buffer]["byteLength"] = len(out)
+    return bytes(out)
+
+
 def downscale_glb_textures(data: bytes, max_texture: int, use_pillow=None, nearest: bool = False, gutter="off"):
     """Cap every image in a GLB at max_texture px (longer side). Returns (new_glb_bytes, report).
 
@@ -604,22 +626,7 @@ def downscale_glb_textures(data: bytes, max_texture: int, use_pillow=None, neare
                 t["sampler"] = len(samplers) - 1
 
     if new_view_bytes:
-        # Re-lay buffer 0: every view keeps its bytes (or gets its new image), 4-byte aligned,
-        # in the original byte order. Bytes no view refers to are dropped.
-        order = sorted((i for i, v in enumerate(views) if v.get("buffer", 0) == glb_buffer),
-                       key=lambda i: views[i].get("byteOffset", 0))
-        out = bytearray()
-        for vi in order:
-            v = views[vi]
-            off = v.get("byteOffset", 0)
-            chunk = new_view_bytes.get(vi, bin_chunk[off:off + v["byteLength"]])
-            out += b"\x00" * (_align4(len(out)) - len(out))
-            v["byteOffset"] = len(out)
-            v["byteLength"] = len(chunk)
-            out += chunk
-        out += b"\x00" * (_align4(len(out)) - len(out))
-        bin_chunk = bytes(out)
-        buffers[glb_buffer]["byteLength"] = len(bin_chunk)
+        bin_chunk = relay_bin(gltf, bin_chunk, new_view_bytes, glb_buffer)
 
     changed = bool(new_view_bytes) or samplers_set or any(
         r.get("action") == "resized" for r in rows)

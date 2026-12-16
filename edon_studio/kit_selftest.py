@@ -10,7 +10,9 @@ white_tris (1 near-white triangle, on a UV seam), finger_donor (finger weights b
 edon_fit_rig.py's V9.3 build --top4 plain --far-fade 0 folds the back in a spine twist and its default build folds
 nothing there, as fluidity_audit's regions measure), and from V9.9 gutter (the texture cap on the gutter fixture:
 edon_textures.py --gutter off leaves near-white triangles along the island borders, its default --gutter auto
-leaves none, as white_tris counts). A check whose files are not in the kit is skipped.
+leaves none, as white_tris counts) and texture_swap (the big3 runbook on the fixture: the capped build has near-white
+triangles, the master's texture put back on it by texture_swap.py has none, and its re-cap with gutter dilation has
+none). A check whose files are not in the kit is skipped.
 Exit 0 when all pass, 3 otherwise.
 """
 import json
@@ -118,13 +120,37 @@ def gutter(d):
     return white["off"] >= 150 and white["auto"] == 0, r
 
 
+def texture_swap(d):
+    import gutter_synth as gs
+    (d / "master.glb").write_bytes(gs.glb())
+    cap = ["--max-texture", gs.CAP]
+    for tool, *args in (("edon_textures.py", d / "master.glb", d / "build.glb", *cap, "--gutter", "off"),
+                        ("acceptance/texture_swap.py", d / "master.glb", d / "build.glb", d / "swapped.glb"),
+                        ("edon_textures.py", d / "swapped.glb", d / "dilated.glb", *cap)):
+        r = subprocess.run([sys.executable, "-I", str(HERE / tool), *map(str, args)], cwd=d,
+                           capture_output=True, text=True, timeout=900)
+        if r.returncode:
+            return False, r
+    white = {}
+    for name in ("build", "swapped", "dilated"):
+        r = _run("white_tris.py", d / f"{name}.glb", "--json", d / f"{name}.json", cwd=d)
+        if r.returncode:
+            return False, r
+        white[name] = json.loads((d / f"{name}.json").read_text())["white_triangles"]
+    r.stdout += (f"\nnear-white triangles: capped build {white['build']}, master texture on it {white['swapped']}, "
+                 f"re-capped with gutter dilation {white['dilated']}")
+    return white["build"] >= 150 and white["swapped"] == 0 and white["dilated"] == 0, r
+
+
 CHECKS = [("white_tris", white_tris, ["acceptance/white_tris.py"]),
           ("finger_donor", finger_donor, ["acceptance/finger_donor.py"]),
           ("fluidity_audit", fluidity_audit, ["acceptance/fluidity_audit.py"]),
           ("fluidity_fix", fluidity_fix, ["acceptance/fluidity_fix.py"]),
           ("garment_studio", garment_studio, ["acceptance/garment_studio.py"]),
           ("shoulders", shoulders, ["edon_fit_rig.py", "acceptance/fluidity_audit.py", "tests/shoulder_synth.py"]),
-          ("gutter", gutter, ["edon_textures.py", "acceptance/white_tris.py", "tests/gutter_synth.py"])]
+          ("gutter", gutter, ["edon_textures.py", "acceptance/white_tris.py", "tests/gutter_synth.py"]),
+          ("texture_swap", texture_swap, ["acceptance/texture_swap.py", "edon_textures.py", "acceptance/white_tris.py",
+                                          "tests/gutter_synth.py"])]
 
 
 def main():

@@ -147,7 +147,9 @@ def test_pack_is_byte_identical_twice(tmp_path):
                                   # V9.8 kit: the rebuild path (rig_batch printed a traceback, not its usage)
                                   "edon_fit_rig.py", "acceptance/rig_batch.py", "acceptance/pocket_lock.py",
                                   "acceptance/screen_multipart.py", "acceptance/glb_strip_static.py",
-                                  "acceptance/shoulder_fixture_report.py"])
+                                  "acceptance/shoulder_fixture_report.py",
+                                  # V9.9 kit: the master's texture back on a capped build (big3 runbook)
+                                  "acceptance/texture_swap.py"])
 def test_each_kit_tool_starts_alone_with_isolated_python(tool, tmp_path):
     """python3 -I does not put the script's folder on sys.path (3.11+): a tool must find its own modules. The V9.7
     kit check found edon_textures.py stopping on "No module named 'edon_gltf_fix'" when run this way."""

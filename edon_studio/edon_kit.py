@@ -31,7 +31,7 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-KIT_VERSION = "9.9"
+KIT_VERSION = "9.9.1"
 HERE = Path(__file__).resolve().parent            # edon_studio/
 REPO = HERE.parent
 SEARCH = ("", "acceptance", "tests", "fight_lab", "sport_lab")   # under edon_studio/, after the importer's own dir

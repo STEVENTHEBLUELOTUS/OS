@@ -1,6 +1,6 @@
 {
- "kit": "9.9",
- "files": 26,
+ "kit": "9.9.1",
+ "files": 27,
  "hash_mismatch": [],
  "not_in_zip": [],
  "unlisted": [],
@@ -83,6 +83,12 @@
    "ok": true,
    "exit": 2,
    "error": null
+  },
+  {
+   "entry": "edon_studio/acceptance/texture_swap.py",
+   "ok": true,
+   "exit": 2,
+   "error": null
   }
  ],
  "selftest": {
@@ -96,10 +102,11 @@
    "PASS garment_studio: GARMENT pants.glb on leg.glb: PASS; pokes at rest 0, in poses 0 (1 clips); body faces culled 1024; hems [(16, 'closed'), (16, 'closed')]; knees {'l': (128, 5)};",
    "PASS shoulders: back folds in a spine twist: V9.3 build 23, V9.8 build 0",
    "PASS gutter: near-white triangles after the cap: --gutter off 188, default (auto) 0",
+   "PASS texture_swap: near-white triangles: capped build 188, master texture on it 0, re-capped with gutter dilation 0",
    "SELFTEST PASS"
   ],
   "error": []
  },
  "ok": true
 }
-KIT CHECK PASS: 26 files, 0 changed, gaps none, tools failing to start: none, selftest PASS
+KIT CHECK PASS: 27 files, 0 changed, gaps none, tools failing to start: none, selftest PASS

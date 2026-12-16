@@ -17,7 +17,8 @@
   "edon_studio/acceptance/pocket_lock.py",
   "edon_studio/acceptance/screen_multipart.py",
   "edon_studio/acceptance/glb_strip_static.py",
-  "edon_studio/acceptance/shoulder_fixture_report.py"
+  "edon_studio/acceptance/shoulder_fixture_report.py",
+  "edon_studio/acceptance/texture_swap.py"
  ],
  "external": {
   "PIL": "lazy",
@@ -76,6 +77,11 @@
    "sha256": "c26c1b6a75eb7f27c7954dbb669a63f15009aedb1006a710175d97de3780303e"
   },
   {
+   "bytes": 9809,
+   "path": "edon_studio/acceptance/texture_swap.py",
+   "sha256": "cbaa90718156fab70302bcc97e240ae90913818b9799bb12ddaea1907729ff2d"
+  },
+  {
    "bytes": 7439,
    "path": "edon_studio/acceptance/white_tris.py",
    "sha256": "046d63c9d69c6e08614e03485a32771635b20468fbacd614d138ab72f39d9093"
@@ -101,14 +107,14 @@
    "sha256": "3a38c673adaf0a521933170d09598d3f4882cfb381390f4e79f37bc55af1bc67"
   },
   {
-   "bytes": 17671,
+   "bytes": 17673,
    "path": "edon_studio/edon_kit.py",
-   "sha256": "9041e7f6d29516991c27a0d673e42fe997611f1e9ea7f312e77ffa2101b7a435"
+   "sha256": "dc7011ff2130ca0fbd4046edb3b5a369bc8af23be95196653e9282576fa94f7f"
   },
   {
-   "bytes": 31010,
+   "bytes": 31341,
    "path": "edon_studio/edon_textures.py",
-   "sha256": "1b670265fb1c607e4d5dd626f9a85f8574536fe4a05ab9fb22be049f53867e99"
+   "sha256": "47d96cf485e85c6567c76d5008b0ebf03021a31f7058b7fbc071bfb388f3ee49"
   },
   {
    "bytes": 4657,
@@ -116,9 +122,9 @@
    "sha256": "ec5bda205a2c831c2cc3f35e0e60c3a63bf859815e33533b5bee9da3fc599291"
   },
   {
-   "bytes": 7391,
+   "bytes": 9013,
    "path": "edon_studio/kit_selftest.py",
-   "sha256": "28582aae303a8e55502d441659444333b565791c69c631572ee6c7b85a5f22c5"
+   "sha256": "74c7bb09b2bbeb02f14d5efc6a4912ac3756ed280f26b46a5907b85f779d9c50"
   },
   {
    "bytes": 7764,
@@ -156,6 +162,6 @@
    "sha256": "f5381a0d0f2e2c946ae43020a803b6921a568bb5645eb11759d82115d844681f"
   }
  ],
- "kit": "9.9",
+ "kit": "9.9.1",
  "packed_with_python": "3.13"
 }

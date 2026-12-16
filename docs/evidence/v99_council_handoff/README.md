@@ -1,7 +1,8 @@
 # V9.9: Council handoff v2, gutter dilation against the white triangles (Ezra, 2026-12-16)
 
-**Status: local only.** This is a local commit on `claude/edon-runner-packager-setup-u9923k`, on top of V9.8 (ff5fc51)
-and V9.7 (b6682c6). None of the three is pushed: no push is approved ("No pushes without Steven").
+**Status: local only.** Two local commits on `claude/edon-runner-packager-setup-u9923k`: 520027c (gutter
+dilation) and the texture swap on top of it. They sit on V9.8 (ff5fc51) and V9.7 (b6682c6). None of these is pushed:
+no push is approved ("No pushes without Steven").
 
 **Proof is SYNTHETIC.** Everything measured here comes from fixtures built in code. It shows the mechanism and the
 fix, not big3's numbers. The fixtures are test data, not training data. No real Meshy file is in this session.
@@ -117,6 +118,29 @@ trap)" still applies on the import side.
 - **Time:** 0.27 s on the 256² fixture, 32 rings; 4.56 s on the 2048² atlas, 16 rings.
 - **Gutter share:** the gutter is 0.98 of the fixture and 0.86 of the atlas.
 
+## The texture swap: big3's check without Blender
+The delivered 4,300 builds are already capped at 512, so capping them again filters nothing. Until now a real
+before/after needed the build from before its texture cap, or a new Blender decimation.
+
+`acceptance/texture_swap.py` puts the master's full-resolution texture back on its build. It needs only stdlib and
+the studio's own modules, no Blender: VERIFIED by running it with numpy blocked.
+- **Pairing:** images pair by the material slot that samples them (material index and slot), or by `--map` index.
+- **What changes:** only the paired images' bytes and mimeType. Every other bufferView keeps its bytes; the tool
+  re-reads its output to check, and writes nothing if the check fails.
+- **Refused, nothing written:** another aspect ratio (another atlas), two donor images for one target image,
+  image bytes outside the GLB, or no image paired.
+
+The swapped build answers V9.6's open question, mesh or texture. If the white triangles are gone with the master's
+texture on the same mesh, the cap made them. The swapped build is also the input for the re-cap, plain and dilated
+(runbook below).
+
+**On the fixture** (the master is the 256² atlas, the build its plain cap):
+- near-white triangles: build 188, master's texture on it 0, re-capped plain 188, re-capped dilated 0;
+- the plain re-cap gives the build's image byte for byte;
+- the geometry bufferViews are byte-identical.
+- Khronos validator: errors 0, warnings 0 on the swapped build, its dilated re-cap and the two-image swap
+  (`measurements/khronos_texture_swap.txt`).
+
 ## Tests
 - **`tests/test_gutter_v99.py`, 9 tests,** with the fixture in `tests/gutter_synth.py`. On ff5fc51: 8 failed,
   1 passed (`measurements/v99_tests_on_old_code.txt`). The one that passes is the reproduction: the plain cap turns
@@ -129,17 +153,33 @@ trap)" still applies on the import side.
   - off is the default, and a bad mode is refused;
   - the Pillow path;
   - the CLI and the runner.
-- **Full suite:** 376 passed in 156 s, exit 0 (`pytest_full.txt`). V9.8 had 367; the 9 new ones are the gutter tests.
+- **`tests/test_texture_swap_v99.py`, 6 tests.** On 520027c they stop at collection: "No module named
+  'texture_swap'" (`measurements/v99_swap_tests_on_old_code.txt`). The tests cover:
+  - the master's texture on the build, 188 → 0;
+  - the plain and dilated re-caps;
+  - pairing by material slot when the image order differs;
+  - refusal for another atlas, with nothing written;
+  - `--map` for an unsampled image, and a target image paired twice refused;
+  - usage.
+- **Full suite:** 383 passed in 170 s, exit 0 (`pytest_full.txt`). It was 376 at 520027c, before the swap tool. V9.8 had 367; the new ones are the 9 gutter and 6 swap tests, plus
+  the kit's isolated-start test for `texture_swap.py`.
 
-## The kit for Sigma: EDON_V9_9_KIT.zip
-See `kit/`: `kit_pack.txt` lists the files and `kit_sha256.txt` the zip's SHA-256 (`1256207f…4534985`).
-- **Contents:** the V9.8 kit plus one new file, `tests/gutter_synth.py`. The texture cap now also needs
-  `edon_uv_cover.py` and `edon_fit_rig.py`. The import closure found both, and both were already in the kit.
-- **New self-test check `gutter`:** `edon_textures.py --gutter off` leaves 188 near-white triangles on the fixture,
-  and the default leaves 0.
-- **`check --selftest` from a clean extraction:** PASS, 26 files, 0 changed, no gaps, every tool starts alone,
-  self-test 7/7 (`kit/kit_check.txt`).
-- **`doctor`:** OK, kit 9.9, 24 of 24 modules import (`kit/kit_doctor.txt`).
+## The kit for Sigma: EDON_V9_9_1_KIT.zip
+See `kit/`: `kit_pack.txt` lists the files and `kit_sha256.txt` the zip's SHA-256 (`a1172c7c…aa3defd6`).
+
+It replaces the first V9.9 kit (9.9, `1256207f…4534985`, 26 files), which went out in the first V9.9 backup without
+the swap tool.
+- **Contents:** the V9.8 kit plus two new files, `tests/gutter_synth.py` and the tool `acceptance/texture_swap.py`.
+  The texture cap now also needs `edon_uv_cover.py` and `edon_fit_rig.py`. The import closure found both, and both
+  were already in the kit.
+- **New self-test checks:**
+  - `gutter`: `edon_textures.py --gutter off` leaves 188 near-white triangles on the fixture, and the default
+    leaves 0;
+  - `texture_swap`: the big3 runbook on the fixture. Capped build 188, master's texture on it 0, re-capped with
+    gutter dilation 0.
+- **`check --selftest` from a clean extraction:** PASS, 27 files, 0 changed, no gaps, every tool starts alone,
+  self-test 8/8 (`kit/kit_check.txt`).
+- **`doctor`:** OK, kit 9.9.1, 25 of 25 modules import (`kit/kit_doctor.txt`).
 
 ## Runbook: big3's real file
 Run from an extracted kit or `edon_studio/`. Ids and SHA-256 are from `docs/evidence/v95_new_characters/delivery_manifest.json`:
@@ -152,17 +192,29 @@ python3 -I edon_studio/acceptance/white_tris.py BIG3_4300.glb --json big3_4300_w
 python3 -I edon_studio/acceptance/white_tris.py BIG3_MASTER.glb --json big3_master_white.json
 ```
 
-**2. Re-cap from full resolution, plain and dilated.** The delivered 4,300 build is already capped at 512, so
-capping it again filters nothing: the report says "image not filtered". Start from the decimated build before its
-texture cap (the output of `blender_region_decimate.py`), or re-run the V9.6 decimation from the master.
+**2. Mesh or texture: the master's texture on the build.** The delivered build is already capped at 512, so
+capping it again filters nothing: the report would say "image not filtered".
 ```
-./run_edon.sh textures BIG3_4300_FULLRES.glb big3_off.glb --max-texture 512 --nearest --gutter off
-./run_edon.sh textures BIG3_4300_FULLRES.glb big3_auto.glb --max-texture 512 --nearest
+python3 -I edon_studio/acceptance/texture_swap.py BIG3_MASTER.glb BIG3_4300.glb big3_4300_master_tex.glb --json big3_swap.json
+python3 -I edon_studio/acceptance/white_tris.py big3_4300_master_tex.glb --json big3_swap_white.json
+```
+- **Refused for another aspect ratio:** it is another atlas. Use the build from before its cap.
+- **Refused because no image paired** (the materials differ): pair them by index with `--map TARGET:DONOR`.
+- **No white triangles with the master's texture:** the cap made them.
+
+**3. Re-cap, plain and dilated.**
+```
+python3 -I edon_studio/edon_textures.py big3_4300_master_tex.glb big3_off.glb --max-texture 512 --nearest --gutter off
+python3 -I edon_studio/edon_textures.py big3_4300_master_tex.glb big3_auto.glb --max-texture 512 --nearest
 python3 -I edon_studio/acceptance/white_tris.py big3_off.glb --json big3_off_white.json
 python3 -I edon_studio/acceptance/white_tris.py big3_auto.glb --json big3_auto_white.json
 ```
+- **`big3_off` should come close to the delivered build's count.** It is the V9.5 cap again, on the master's
+  texture.
+- **`big3_auto` is the fix.** The decimated build from before its cap, if one was kept, can stand in for the
+  swapped file.
 
-**3. Read the reports.** `big3_auto.textures.json` holds a `gutter` entry per image: dilated with its counts, or
+**4. Read the reports.** `big3_auto.textures.json` holds a `gutter` entry per image: dilated with its counts, or
 skipped with the reason. Steven's visual grade decides.
 
 ## Blocked: what to supply
@@ -176,8 +228,8 @@ None of these files is in the two uploads.
    - `UAL_65_Production_Template.glb`;
    - the V9.2 QA overlay folder with `edon_v92_qa.py`;
    - any garment GLBs fitted to her.
-2. **Gutter dilation on a real file (big3).** big3's 4,300 build and master (above), plus the pre-cap build if one
-   was kept.
+2. **Gutter dilation on a real file (big3).** Only big3's 4,300 build and master (above). Both were delivered, and
+   with the texture swap nothing else is needed.
 3. **PINO Torch/PennyLane parity gate.**
    - **`IPMAN_PINO_2026-12-16_GRADE.zip`** (17,750 bytes, `d977dfd4…f8d073`). Its report lists `ipman_pino.py`,
      `torch_pennylane_kaggle.py`, `test_ipman_pino.py`, `run_real_audit.py` and `metrics.json`.
@@ -198,13 +250,18 @@ None of these files is in the two uploads.
 
 ## Files
 - **Changed:**
-  - `edon_studio/edon_textures.py`: gutter dilation, `--gutter off|auto`, a per-image `gutter` row in the report;
+  - `edon_studio/edon_textures.py`: gutter dilation, `--gutter off|auto`, a per-image `gutter` row in the report,
+    and `relay_bin` (the BIN re-lay, shared with the swap tool; off still gives the V9.5 bytes, rechecked after
+    this change);
   - `edon_studio/edon_uv_cover.py`: non-square masks and the `corners` switch, backward compatible;
   - `edon_studio/edon_studio_runner.py`: `textures --gutter`;
-  - `edon_studio/edon_kit.py`: kit 9.9;
-  - `edon_studio/kit_selftest.py`: the `gutter` check;
+  - `edon_studio/edon_kit.py`: kit 9.9.1;
+  - `edon_studio/kit_selftest.py`: the `gutter` and `texture_swap` checks;
+  - `edon_studio/tests/test_kit_v97.py`: `texture_swap.py` starts alone with `python3 -I`;
   - `CLAUDE.md`.
 - **New:**
+  - `edon_studio/acceptance/texture_swap.py`;
   - `edon_studio/tests/gutter_synth.py`;
   - `edon_studio/tests/test_gutter_v99.py`;
+  - `edon_studio/tests/test_texture_swap_v99.py`;
   - this folder: `measurements/`, `probes/` (probe_gutter, probe_rim, probe_mips), `kit/` and `pytest_full.txt`.
