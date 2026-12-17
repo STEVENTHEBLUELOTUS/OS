@@ -1,0 +1,30 @@
+PARITY PASS: {'ipman_param_count': 1791, 'mine_param_count': 1791, 'block_forward_max_diff': 1.3322676295501878e-15, 'quantum_forward_max_diff': 8.881784197001252e-16, 'param_shift_vs_adjoint_max_diff': 9.658940314238862e-15, 'pass': True}
+  pino epoch 1 val rmse 0.43524 (best 0.43524 @ 1) 5s
+  pino epoch 10 val rmse 0.35066 (best 0.33126 @ 4) 63s
+  pino epoch 20 val rmse 0.34732 (best 0.33126 @ 4) 114s
+AB batch  seed 42 pino  rmse 0.38100 mae 0.29362 r2 -0.3701 (1788 test rows, 138.6s)
+  pino epoch 1 val rmse 0.69911 (best 0.69911 @ 1) 6s
+  pino epoch 10 val rmse 0.54789 (best 0.49595 @ 9) 51s
+  pino epoch 20 val rmse 0.43718 (best 0.41667 @ 16) 92s
+  pino epoch 30 val rmse 0.40748 (best 0.39924 @ 29) 143s
+  pino epoch 40 val rmse 0.40756 (best 0.38056 @ 31) 192s
+  pino epoch 50 val rmse 0.39126 (best 0.35563 @ 44) 253s
+  pino epoch 60 val rmse 0.42528 (best 0.35563 @ 44) 311s
+AB batch  seed 43 pino  rmse 0.58792 mae 0.41201 r2 -4.8444 (1080 test rows, 335.9s)
+  pino epoch 1 val rmse 0.67402 (best 0.67402 @ 1) 5s
+  pino epoch 10 val rmse 0.17208 (best 0.16522 @ 9) 56s
+  pino epoch 20 val rmse 0.13561 (best 0.13509 @ 18) 111s
+  pino epoch 30 val rmse 0.13060 (best 0.13060 @ 30) 157s
+  pino epoch 40 val rmse 0.13778 (best 0.13060 @ 30) 196s
+  pino epoch 50 val rmse 0.13837 (best 0.13060 @ 30) 233s
+AB batch  seed 44 pino  rmse 0.55081 mae 0.40336 r2 -5.2852 (1742 test rows, 233.3s)
+  pino epoch 1 val rmse 0.66777 (best 0.66777 @ 1) 3s
+  pino epoch 10 val rmse 0.14140 (best 0.13636 @ 7) 32s
+  pino epoch 20 val rmse 0.14540 (best 0.13636 @ 7) 65s
+AB batch  seed 45 pino  rmse 0.26552 mae 0.18181 r2 -0.0568 (2446 test rows, 89.0s)
+  pino epoch 1 val rmse 0.39224 (best 0.18700 @ 0) 4s
+  pino epoch 10 val rmse 0.38688 (best 0.18700 @ 0) 47s
+  pino epoch 20 val rmse 0.34634 (best 0.18700 @ 0) 99s
+AB batch  seed 46 pino  rmse 0.46354 mae 0.39279 r2 -3.5049 (1330 test rows, 99.6s)
+AB SUMMARY batch/pino     rmse 0.44976 +- 0.11676 (min 0.26552, max 0.58792) not under the bar 0.173957 on every seed; seen inputs - (0% of test), unseen 0.44976
+AB FLOOR: 4,757 of 7,018 rows repeat an input; IoU spread at identical inputs 0.1768 (leave-one-out group mean rmse 0.1894)

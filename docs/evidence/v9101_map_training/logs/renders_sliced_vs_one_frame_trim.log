@@ -1,0 +1,11 @@
+w01_island_overview.png: differing pixels 43.15%, over 24 levels 0.00%, differing pixels that are blue in A 99.9%, max level diff 8
+w02_vsj_tile_in_place.png: differing pixels 41.94%, over 24 levels 0.00%, differing pixels that are blue in A 100.0%, max level diff 7
+w03_vsj_island_without_tile.png: differing pixels 10.98%, over 24 levels 0.00%, differing pixels that are blue in A 100.0%, max level diff 5
+w04_santurce_tile_in_place.png: differing pixels 32.13%, over 24 levels 0.00%, differing pixels that are blue in A 100.0%, max level diff 8
+w05_santurce_island_without_tile.png: differing pixels 22.58%, over 24 levels 0.00%, differing pixels that are blue in A 100.0%, max level diff 8
+w06_ponce_tile_in_place.png: differing pixels 1.61%, over 24 levels 0.00%, differing pixels that are blue in A 100.0%, max level diff 12
+w07_ponce_island_without_tile.png: differing pixels 1.58%, over 24 levels 0.00%, differing pixels that are blue in A 100.0%, max level diff 9
+w08_mayaguez_tile_in_place.png: differing pixels 24.84%, over 24 levels 0.00%, differing pixels that are blue in A 100.0%, max level diff 10
+w09_mayaguez_island_without_tile.png: differing pixels 25.46%, over 24 levels 0.00%, differing pixels that are blue in A 100.0%, max level diff 7
+w10_ponce_street.png: differing pixels 0.00%, over 24 levels 0.00%, differing pixels that are blue in A 0.0%, max level diff 0
+w11_mayaguez_edge_from_the_east.png: differing pixels 4.27%, over 24 levels 0.00%, differing pixels that are blue in A 99.7%, max level diff 10

@@ -1,0 +1,3 @@
+enmd_full: rows 57830, non-zero target rows 57216, non-zero rows whose exact target also occurs in another clip 11112 (19.2%), clips 443, clips whose whole target sequence equals another clip's 56
+  clips with the most shared rows: [('Fight_WingChun_SideKick_1', 358, 360), ('Fight_WingChun_SideKick_1', 358, 360), ('Fight_WingChun_StepPunch_1', 298, 300), ('Fight_WingChun_StepPunch_1', 298, 300), ('Fight_MuayThai_Knee_1', 296, 298), ('Fight_MuayThai_Knee_1_paired', 296, 298)]
+enmd_bodies76: rows 94772, non-zero target rows 85701, non-zero rows whose exact target also occurs in another clip 0 (0.0%), clips 43, clips whose whole target sequence equals another clip's 4

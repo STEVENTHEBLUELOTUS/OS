@@ -1,0 +1,45 @@
+PARITY PASS: {'ipman_param_count': 1791, 'mine_param_count': 1791, 'block_forward_max_diff': 1.3322676295501878e-15, 'quantum_forward_max_diff': 8.881784197001252e-16, 'param_shift_vs_adjoint_max_diff': 9.658940314238862e-15, 'pass': True}
+  pino epoch 1 val rmse 0.60069 (best 0.60069 @ 1) 7s
+  pino epoch 10 val rmse 0.17680 (best 0.17680 @ 10) 69s
+  pino epoch 20 val rmse 0.18033 (best 0.17408 @ 12) 135s
+  pino epoch 30 val rmse 0.17427 (best 0.17158 @ 29) 184s
+  pino epoch 40 val rmse 0.17180 (best 0.17156 @ 39) 242s
+  pino epoch 50 val rmse 0.17216 (best 0.16956 @ 46) 290s
+  pino epoch 60 val rmse 0.17027 (best 0.16878 @ 56) 335s
+  pino epoch 70 val rmse 0.16964 (best 0.16804 @ 68) 380s
+  pino epoch 80 val rmse 0.16865 (best 0.16713 @ 73) 439s
+  pino epoch 90 val rmse 0.16723 (best 0.16713 @ 73) 496s
+AB random seed 42 pino  rmse 0.17851 mae 0.11407 r2 0.2939 (1053 test rows, 511.6s)
+  pino epoch 1 val rmse 0.48475 (best 0.48475 @ 1) 4s
+  pino epoch 10 val rmse 0.17344 (best 0.16826 @ 8) 51s
+  pino epoch 20 val rmse 0.17150 (best 0.16826 @ 8) 102s
+  pino epoch 30 val rmse 0.16850 (best 0.16653 @ 28) 149s
+  pino epoch 40 val rmse 0.17593 (best 0.16653 @ 39) 196s
+  pino epoch 50 val rmse 0.16957 (best 0.16653 @ 39) 242s
+AB random seed 43 pino  rmse 0.17593 mae 0.11342 r2 0.2661 (1053 test rows, 285.1s)
+  pino epoch 1 val rmse 0.58003 (best 0.58003 @ 1) 4s
+  pino epoch 10 val rmse 0.17842 (best 0.17842 @ 10) 52s
+  pino epoch 20 val rmse 0.17187 (best 0.17187 @ 20) 108s
+  pino epoch 30 val rmse 0.17293 (best 0.17021 @ 25) 166s
+  pino epoch 40 val rmse 0.16971 (best 0.16971 @ 40) 226s
+  pino epoch 50 val rmse 0.17085 (best 0.16971 @ 40) 275s
+  pino epoch 60 val rmse 0.17111 (best 0.16892 @ 51) 330s
+  pino epoch 70 val rmse 0.17098 (best 0.16890 @ 65) 373s
+  pino epoch 80 val rmse 0.16940 (best 0.16890 @ 65) 428s
+AB random seed 44 pino  rmse 0.16577 mae 0.10782 r2 0.1754 (1053 test rows, 453.2s)
+  pino epoch 1 val rmse 0.55813 (best 0.55813 @ 1) 4s
+  pino epoch 10 val rmse 0.18660 (best 0.18660 @ 10) 57s
+  pino epoch 20 val rmse 0.17580 (best 0.17580 @ 20) 101s
+  pino epoch 30 val rmse 0.18108 (best 0.17580 @ 20) 149s
+  pino epoch 40 val rmse 0.17757 (best 0.17571 @ 35) 207s
+  pino epoch 50 val rmse 0.17880 (best 0.17555 @ 45) 258s
+  pino epoch 60 val rmse 0.17980 (best 0.17555 @ 45) 309s
+AB random seed 45 pino  rmse 0.17153 mae 0.11233 r2 0.2927 (1053 test rows, 338.8s)
+  pino epoch 1 val rmse 0.54482 (best 0.54482 @ 1) 4s
+  pino epoch 10 val rmse 0.18417 (best 0.18417 @ 10) 53s
+  pino epoch 20 val rmse 0.18311 (best 0.18309 @ 15) 102s
+  pino epoch 30 val rmse 0.18096 (best 0.17839 @ 22) 157s
+  pino epoch 40 val rmse 0.18237 (best 0.17839 @ 22) 206s
+AB random seed 46 pino  rmse 0.16702 mae 0.11071 r2 0.2718 (1053 test rows, 215.1s)
+AB SUMMARY random/pino    rmse 0.17175 +- 0.00492 (min 0.16577, max 0.17851) not under the bar 0.173957 on every seed; seen inputs 0.20114 (68% of test), unseen 0.08095
+AB FLOOR: 4,757 of 7,018 rows repeat an input; IoU spread at identical inputs 0.1768 (leave-one-out group mean rmse 0.1894)

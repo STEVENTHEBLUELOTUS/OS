@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 # V9.10 world, end to end: anchors -> assemble -> Godot import -> import/mipmap checks -> stream test -> renders.
+# V9.10.1: anchors with trimmed plates (boriken_anchors.py's default), tile builds spread over frames (world.gd's
+# default 4 ms; the stream test also runs at --slice-ms 0, V9.10's one-frame build, for the timing comparison), and the
+# slice check (every tile built with a yield at every slice point is exactly the one-call build).
 #   edon_studio/map_maker/run_world.sh ROUND5_PROJECT ROUND2_PROJECT OUT_DIR GODOT_BIN
 # ROUND5_PROJECT: Sigma's VC/SA graphics 5 godot_project; ROUND2_PROJECT: Sigma's Boriken round 2 godot_project.
 # OUT_DIR must not exist. The stream test and the renders need a display: xvfb-run with Mesa llvmpipe is enough.
@@ -20,5 +23,13 @@ if ! run --resolution 960x540 -- --stream-test > "$OUT/stream_test.log" 2>&1; th
   grep "STREAM_TEST" "$OUT/stream_test.log" | tail -5; exit 1
 fi
 grep "STREAM_TEST PASS" "$OUT/stream_test.log"
+if ! run --resolution 960x540 -- --stream-test --slice-ms 0 > "$OUT/stream_test_one_frame.log" 2>&1; then
+  grep "STREAM_TEST" "$OUT/stream_test_one_frame.log" | tail -5; exit 1
+fi
+grep -h "STREAM_TEST frame work" "$OUT/stream_test.log" "$OUT/stream_test_one_frame.log" | cut -c1-160
+if ! run --resolution 320x180 -- --slice-check > "$OUT/slice_check.log" 2>&1; then
+  grep "SLICE_CHECK" "$OUT/slice_check.log" | tail -5; exit 1
+fi
+grep "SLICE_CHECK PASS" "$OUT/slice_check.log"
 run -- --shots > "$OUT/shots.log" 2>&1
 echo "renders: $(grep -c '^SHOT' "$OUT/shots.log") in $OUT/project/renders"

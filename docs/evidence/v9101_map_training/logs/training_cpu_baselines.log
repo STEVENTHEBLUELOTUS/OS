@@ -1,0 +1,21 @@
+anim_screener_v2/hgb/bal_acc 0.974902 +- 0.0275
+anim_screener_v2/hgb/acc 0.987879 +- 0.012677
+map_collision/hgb/bal_acc 0.998738 +- 0.001423
+map_collision/hgb/acc 0.999231 +- 0.000804
+map_tag/rf200/bal_acc 0.806937 +- 0.024941
+map_tag/rf200/acc 0.983728 +- 0.003206
+garment_verts/rf200/bal_acc 0.777099 +- 0.005896
+enmd_full/random/ridge_rmse 0.039686 +- 0.000288
+enmd_full/random/no_motion_rmse 0.0402 +- 0.000306
+enmd_full/random/test_targets_seen_in_train 0.173668 +- 0.004894
+enmd_full/clip_holdout/ridge_rmse 0.041492 +- 0.002209
+enmd_full/clip_holdout/no_motion_rmse 0.041907 +- 0.002194
+enmd_full/clip_holdout/test_targets_seen_in_train 0.194194 +- 0.026108
+enmd_bodies76/random/ridge_rmse 0.024773 +- 0.000502
+enmd_bodies76/random/no_motion_rmse 0.036015 +- 0.000799
+enmd_bodies76/random/test_targets_seen_in_train 0.092206 +- 0.002775
+enmd_bodies76/clip_holdout/ridge_rmse 0.162475 +- 0.128774
+enmd_bodies76/clip_holdout/no_motion_rmse 0.031488 +- 0.015841
+enmd_bodies76/clip_holdout/test_targets_seen_in_train 0.100181 +- 0.091453
+done 43.3 s
+(5 sklearn warnings 'y_pred contains classes not in y_true' removed: map_tag test sets lack some rare tags; balanced accuracy averages recall over the tags present in the test set)

@@ -1,7 +1,7 @@
 # V9.10: the map maker at Boriken anchors, the pack intake, and where training stands (2026-12-16)
 
-**Local only, not pushed** (Steven approves every push). **Tablet NOT RUN.** The renders here are for Steven's visual
-grade, which governs; nothing in this folder is a visual sign-off.
+**Pushed 12-16** (commits 85bd058 + ac81796, with Steven's approval; it was local only when written). **Tablet NOT
+RUN.** The renders here are for Steven's visual grade, which governs; nothing in this folder is a visual sign-off.
 
 Focus, as Sigma corrected it on 12-16 (relayed by Steven): **(1) the map maker, (2) training all the neural networks
 on the Ip-Man_Sensei corpus.** Characters and the texture re-bake are parked; the re-bake's finished state is recorded

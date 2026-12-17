@@ -1,0 +1,447 @@
+{
+ "format": "edon-training-ledger/1",
+ "data_dir": "pack/intake_0204/rejoined",
+ "report": "pack/x02/data_v2/REAL_DATA_V2_REPORT.json",
+ "datasets": {
+  "enmd_full": {
+   "file": "enmd_full.npz",
+   "bytes": 52150208,
+   "arrays": {
+    "x": [
+     [
+      57830,
+      195
+     ],
+     "float32"
+    ],
+    "y": [
+     [
+      57830,
+      195
+     ],
+     "float32"
+    ],
+    "clip_id": [
+     [
+      57830
+     ],
+     "int32"
+    ],
+    "names": [
+     [
+      443
+     ],
+     "<U40"
+    ]
+   },
+   "shape_mismatches": [],
+   "rows": 57830,
+   "row_mismatches": [],
+   "non_finite": {},
+   "float_stats": {
+    "y": {
+     "min": -1.999979019165039,
+     "max": 1.999967336654663,
+     "mean": -2.6712110369922027e-06,
+     "std": 0.04023636016944824
+    }
+   },
+   "ids": {
+    "clip_id": {
+     "table": "names",
+     "groups": 443,
+     "min": 0,
+     "max": 442,
+     "out_of_range": 0,
+     "unmapped_minus_1": 0,
+     "largest_group_share": 0.01354
+    }
+   }
+  },
+  "anim_screener_v2": {
+   "file": "anim_screener_v2.npz",
+   "bytes": 24769,
+   "arrays": {
+    "x": [
+     [
+      443,
+      18
+     ],
+     "float32"
+    ],
+    "y": [
+     [
+      443,
+      1
+     ],
+     "float32"
+    ],
+    "names": [
+     [
+      443
+     ],
+     "<U40"
+    ]
+   },
+   "shape_mismatches": [],
+   "rows": 443,
+   "row_mismatches": [],
+   "non_finite": {},
+   "float_stats": {
+    "y": {
+     "min": 0.0,
+     "max": 1.0,
+     "mean": 0.27313769751693,
+     "std": 0.4455709771877878
+    }
+   },
+   "ids": {},
+   "label_balance": {
+    "positive": 121,
+    "negative": 322,
+    "other_values": 0
+   }
+  },
+  "enmd_bodies76": {
+   "file": "enmd_bodies76.npz",
+   "bytes": 90143505,
+   "arrays": {
+    "x": [
+     [
+      94772,
+      260
+     ],
+     "float32"
+    ],
+    "y": [
+     [
+      94772,
+      195
+     ],
+     "float32"
+    ],
+    "body_id": [
+     [
+      94772
+     ],
+     "int32"
+    ],
+    "clip_id": [
+     [
+      94772
+     ],
+     "int32"
+    ],
+    "bodies": [
+     [
+      76
+     ],
+     "<U86"
+    ],
+    "clips": [
+     [
+      43
+     ],
+     "<U22"
+    ],
+    "bone_lengths": [
+     [
+      76,
+      65
+     ],
+     "float32"
+    ]
+   },
+   "shape_mismatches": [],
+   "rows": 94772,
+   "row_mismatches": [],
+   "non_finite": {},
+   "float_stats": {
+    "y": {
+     "min": -0.6531099677085876,
+     "max": 1.263304591178894,
+     "mean": -0.0003624593810550229,
+     "std": 0.03608402335019295
+    }
+   },
+   "ids": {
+    "body_id": {
+     "table": "bodies",
+     "groups": 76,
+     "min": 0,
+     "max": 75,
+     "out_of_range": 0,
+     "unmapped_minus_1": 0,
+     "largest_group_share": 0.013158
+    },
+    "clip_id": {
+     "table": "clips",
+     "groups": 43,
+     "min": 0,
+     "max": 42,
+     "out_of_range": 0,
+     "unmapped_minus_1": 0,
+     "largest_group_share": 0.023256
+    }
+   }
+  },
+  "weightnet": {
+   "file": "weightnet.npz",
+   "bytes": 12586863,
+   "arrays": {
+    "x": [
+     [
+      478553,
+      12
+     ],
+     "float32"
+    ],
+    "y_joints": [
+     [
+      478553,
+      4
+     ],
+     "int16"
+    ],
+    "y_weights": [
+     [
+      478553,
+      4
+     ],
+     "float32"
+    ],
+    "source_id": [
+     [
+      478553
+     ],
+     "int32"
+    ],
+    "sources": [
+     [
+      99
+     ],
+     "<U93"
+    ],
+    "joint_names": [
+     [
+      65
+     ],
+     "<U16"
+    ]
+   },
+   "shape_mismatches": [],
+   "rows": 478553,
+   "row_mismatches": [],
+   "non_finite": {},
+   "float_stats": {
+    "y_weights": {
+     "min": 0.0,
+     "max": 1.0,
+     "mean": 0.2500000000109077,
+     "std": 0.35078946375874875
+    }
+   },
+   "ids": {
+    "source_id": {
+     "table": "sources",
+     "groups": 99,
+     "min": 0,
+     "max": 98,
+     "out_of_range": 0,
+     "unmapped_minus_1": 0,
+     "largest_group_share": 0.016184
+    },
+    "y_joints": {
+     "table": "joint_names",
+     "groups": 64,
+     "min": 0,
+     "max": 64,
+     "out_of_range": 0,
+     "unmapped_minus_1": 0,
+     "largest_group_share": 0.305886
+    }
+   },
+   "weight_row_sum": {
+    "min": 0.9999999515712261,
+    "max": 1.000000050291419,
+    "max_abs_dev": 5.029141902923584e-08
+   }
+  },
+  "garment_verts": {
+   "file": "garment_verts.npz",
+   "bytes": 594085,
+   "arrays": {
+    "x": [
+     [
+      43761,
+      9
+     ],
+     "float32"
+    ],
+    "y": [
+     [
+      43761
+     ],
+     "int32"
+    ],
+    "garments": [
+     [
+      64
+     ],
+     "<U30"
+    ]
+   },
+   "shape_mismatches": [],
+   "rows": 43761,
+   "row_mismatches": [],
+   "non_finite": {},
+   "float_stats": {},
+   "ids": {
+    "y": {
+     "table": "garments",
+     "groups": 64,
+     "min": 0,
+     "max": 63,
+     "out_of_range": 0,
+     "unmapped_minus_1": 0,
+     "largest_group_share": 0.291081
+    }
+   }
+  },
+  "map_elements": {
+   "file": "map_elements.npz",
+   "bytes": 205688,
+   "arrays": {
+    "x": [
+     [
+      20814,
+      23
+     ],
+     "float32"
+    ],
+    "y_collision": [
+     [
+      20814,
+      1
+     ],
+     "float32"
+    ],
+    "y_tag": [
+     [
+      20814
+     ],
+     "int32"
+    ],
+    "kinds": [
+     [
+      5
+     ],
+     "<U8"
+    ],
+    "tiers": [
+     [
+      7
+     ],
+     "<U8"
+    ],
+    "tags": [
+     [
+      298
+     ],
+     "<U29"
+    ]
+   },
+   "shape_mismatches": [],
+   "rows": 20814,
+   "row_mismatches": [],
+   "non_finite": {},
+   "float_stats": {
+    "y_collision": {
+     "min": 0.0,
+     "max": 1.0,
+     "mean": 0.16306332276352456,
+     "std": 0.3694234366317914
+    }
+   },
+   "ids": {
+    "y_tag": {
+     "table": "tags",
+     "groups": 298,
+     "min": 0,
+     "max": 297,
+     "out_of_range": 0,
+     "unmapped_minus_1": 0,
+     "largest_group_share": 0.237629
+    }
+   },
+   "label_balance": {
+    "positive": 3394,
+    "negative": 17420,
+    "other_values": 0
+   },
+   "tag_rows": {
+    "tags_with_rows": 298,
+    "tags_under_10_rows": 179,
+    "largest_tag_share": 0.237629
+   }
+  },
+  "chaos_control_v2": {
+   "file": "chaos_control_v2.npz",
+   "bytes": 63961,
+   "arrays": {
+    "x": [
+     [
+      7018,
+      39
+     ],
+     "float32"
+    ],
+    "y": [
+     [
+      7018,
+      1
+     ],
+     "float32"
+    ],
+    "param_keys": [
+     [
+      28
+     ],
+     "<U22"
+    ],
+    "axes": [
+     [
+      10
+     ],
+     "<U14"
+    ]
+   },
+   "shape_mismatches": [],
+   "rows": 7018,
+   "row_mismatches": [],
+   "non_finite": {},
+   "float_stats": {
+    "y": {
+     "min": 0.0,
+     "max": 1.0,
+     "mean": 0.7952473637365083,
+     "std": 0.20901318551436743
+    }
+   },
+   "ids": {},
+   "x_columns": {
+    "columns": 39,
+    "dials": 28,
+    "axis_one_hot": 10,
+    "other": 1
+   }
+  }
+ },
+ "rows_total": 703191,
+ "expect_rows": {
+  "expected": 703191,
+  "measured": 703191,
+  "ok": true
+ },
+ "pass": true
+}

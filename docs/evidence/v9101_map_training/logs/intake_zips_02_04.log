@@ -1,0 +1,47 @@
+INTAKE 5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip: 17,476,807 bytes, sha256 61780f8eb1ba..., 24 members, CRC OK
+INTAKE COUNCIL_FULL_PACK_03of10_2026-12-16.zip: 90,144,334 bytes, sha256 70e8bcd7a157..., 5 members, CRC OK
+INTAKE COUNCIL_FULL_PACK_04of10_2026-12-16.zip: 52,382,976 bytes, sha256 1c1f3bb56bb8..., 7 members, CRC OK
+INTAKE   MATCH           IPMAN_PINO_2026-12-16_GRADE.zip (whole from 5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip, 17,750 bytes, CRC OK) = IPMAN_PINO_2026-12-16_GRADE.zip [handoff_v2/MANIFEST_SHA256.json]
+INTAKE   MATCH           ORION_ARCH_2026-12-15_GRADE.zip (whole from 5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip, 19,390 bytes, CRC OK) = ORION_ARCH_2026-12-15_GRADE.zip [handoff_v2/MANIFEST_SHA256.json]
+INTAKE   MATCH           VIEWSKIT_PINO_2026-12-16_GRADE.zip (whole from 5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip, 49,401 bytes, CRC OK) = VIEWSKIT_PINO_2026-12-16_GRADE.zip [handoff_v2/MANIFEST_SHA256.json]
+INTAKE   NOT IN MANIFEST anim_screener_v2.npz (whole from COUNCIL_FULL_PACK_04of10_2026-12-16.zip, 24,769 bytes, CRC OK)
+INTAKE   NOT IN MANIFEST chaos_control_v2.npz (whole from 5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip, 63,961 bytes, CRC OK)
+INTAKE   NOT IN MANIFEST enmd_bodies76.npz (4 parts from COUNCIL_FULL_PACK_03of10_2026-12-16.zip, 90,143,505 bytes, CRC OK)
+INTAKE   NOT IN MANIFEST enmd_full.npz (3 parts from COUNCIL_FULL_PACK_04of10_2026-12-16.zip, 52,150,208 bytes, CRC OK)
+INTAKE   NOT IN MANIFEST garment_verts.npz (whole from 5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip, 594,085 bytes, CRC OK)
+INTAKE   NOT IN MANIFEST map_elements.npz (whole from COUNCIL_FULL_PACK_04of10_2026-12-16.zip, 205,688 bytes, CRC OK)
+INTAKE   NOT IN MANIFEST sample64_chaos_control_v2.npz (whole from 5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip, 14,246 bytes, CRC OK)
+INTAKE   NOT IN MANIFEST sample64_garment_verts.npz (whole from 5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip, 10,978 bytes, CRC OK)
+INTAKE   NOT IN MANIFEST sample64_weightnet.npz (whole from 5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip, 34,272 bytes, CRC OK)
+INTAKE   NOT IN MANIFEST weightnet.npz (whole from 5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip, 12,586,863 bytes, CRC OK)
+INTAKE   arrays 5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip:data_v2/chaos_control_v2.npz (7,018 rows): x [7018, 39] float32, y [7018, 1] float32, param_keys [28] <U22, axes [10] <U14
+INTAKE   arrays 5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip:data_v2/weightnet.npz (478,553 rows): x [478553, 12] float32, y_joints [478553, 4] int16, y_weights [478553, 4] float32, source_id [478553] int32, sources [99] <U93, joint_names [65] <U16
+INTAKE   arrays 5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip:data_v2/garment_verts.npz (43,761 rows): x [43761, 9] float32, y [43761] int32, garments [64] <U30
+INTAKE   arrays 5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip:samples64/sample64_weightnet.npz (64 rows): x [64, 12] float32, y_joints [64, 4] int16, y_weights [64, 4] float32, source_id [64] int32, sources [64] <U93, joint_names [64] <U16
+INTAKE   arrays 5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip:samples64/sample64_garment_verts.npz (64 rows): x [64, 9] float32, y [64] int32, garments [64] <U30
+INTAKE   arrays 5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip:samples64/sample64_chaos_control_v2.npz (64 rows): x [64, 39] float32, y [64, 1] float32, param_keys [28] <U22, axes [10] <U14
+INTAKE   arrays COUNCIL_FULL_PACK_04of10_2026-12-16.zip:data_v2/map_elements.npz (20,814 rows): x [20814, 23] float32, y_collision [20814, 1] float32, y_tag [20814] int32, kinds [5] <U8, tiers [7] <U8, tags [298] <U29
+INTAKE   arrays COUNCIL_FULL_PACK_04of10_2026-12-16.zip:data_v2/anim_screener_v2.npz (443 rows): x [443, 18] float32, y [443, 1] float32, names [443] <U40
+INTAKE   arrays enmd_bodies76.npz (94,772 rows): x [94772, 260] float32, y [94772, 195] float32, body_id [94772] int32, clip_id [94772] int32, bodies [76] <U86, clips [43] <U22 +1 more
+INTAKE   arrays enmd_full.npz (57,830 rows): x [57830, 195] float32, y [57830, 195] float32, clip_id [57830] int32, names [443] <U40
+INTAKE   not received: ANIMALS_BORIKEN_WILDLIFE_2026-12-15_GRADE.zip
+INTAKE   not received: BORIKEN_PLAYTEST_2026-12-16_GRADE.zip
+INTAKE   not received: GPU_DATA_V2.zip
+INTAKE   not received: GPU_DATA_V2_part1of4.zip
+INTAKE   not received: GPU_DATA_V2_part2of4.zip
+INTAKE   not received: GPU_DATA_V2_part3of4.zip
+INTAKE   not received: GPU_DATA_V2_part4of4.zip
+INTAKE   not received: MAP_MAKER_BORIKEN_2026-12-15_GRADE.zip
+INTAKE   not received: MAP_MAKER_BORIKEN_REAL_2026-12-15_GRADE.zip
+INTAKE   not received: MAP_MAKER_BORIKEN_ROUND2_2026-12-15_GRADE.zip
+INTAKE   not received: MAP_MAKER_ROUND10_2026-12-15_GRADE.zip
+INTAKE   not received: MAP_MAKER_ROUND11_2026-12-15_GRADE.zip
+INTAKE   not received: MAP_MAKER_ROUND8_2026-12-15_GRADE.zip
+INTAKE   not received: MAP_MAKER_ROUND9_2026-12-15_GRADE.zip
+INTAKE   not received: VC_SA_GRAPHICS2_2026-12-16_GRADE.zip
+INTAKE   not received: VC_SA_GRAPHICS3_2026-12-16_GRADE.zip
+INTAKE   not received: VC_SA_GRAPHICS4_2026-12-16_GRADE.zip
+INTAKE   not received: VC_SA_GRAPHICS5_2026-12-16_GRADE.zip
+INTAKE   not received: VC_SA_GRAPHICS_2026-12-16_GRADE.zip
+INTAKE   not received: VEHICLES_2026-12-15_GRADE.zip
+INTAKE PASS: 3 zips (0 damaged), 13 inner files: 3 MATCH, 0 MISMATCH, 10 not in the manifests, 0 unreadable, 0 not whole, 0 unchecked; training files: 10 array, 0 safetensors, 0 pickle checkpoint(s), 0 unreadable; 20 manifest zip(s) not received (52 manifest entries, 0 manifest error(s))

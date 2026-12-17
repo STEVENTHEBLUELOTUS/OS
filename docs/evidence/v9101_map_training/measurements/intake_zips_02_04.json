@@ -1,0 +1,897 @@
+{
+ "format": "edon-pack-intake/3",
+ "outer": [
+  {
+   "zip": "5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip",
+   "path": "/root/.claude/uploads/0c7b4027-013e-5861-8e2b-8c53c1fca102/5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip",
+   "bytes": 17476807,
+   "sha256": "61780f8eb1baaeaaa86eeeb228bc93c9b398e63b0018bc249d7274b12e268c9c",
+   "crc": "OK",
+   "bad_members": [],
+   "members": [
+    {
+     "name": "big3/big3__1212__4300_UAL65_tex512.glb",
+     "bytes": 4009124
+    },
+    {
+     "name": "pino/IPMAN_PINO_2026-12-16_GRADE.zip",
+     "bytes": 17750
+    },
+    {
+     "name": "pino/VIEWSKIT_PINO_2026-12-16_GRADE.zip",
+     "bytes": 49401
+    },
+    {
+     "name": "pino/ipman/ipman_pino.py",
+     "bytes": 16286
+    },
+    {
+     "name": "pino/ipman/torch_pennylane_kaggle.py",
+     "bytes": 7012
+    },
+    {
+     "name": "pino/ipman/run_real_audit.py",
+     "bytes": 3029
+    },
+    {
+     "name": "pino/ipman/REPORT.md",
+     "bytes": 5116
+    },
+    {
+     "name": "pino/ipman/metrics.json",
+     "bytes": 2807
+    },
+    {
+     "name": "data_v2/chaos_control_v2.npz",
+     "bytes": 63961
+    },
+    {
+     "name": "data_v2/weightnet.npz",
+     "bytes": 12586863
+    },
+    {
+     "name": "data_v2/garment_verts.npz",
+     "bytes": 594085
+    },
+    {
+     "name": "data_v2/README_DATA_V2.md",
+     "bytes": 1694
+    },
+    {
+     "name": "data_v2/REAL_DATA_V2_REPORT.json",
+     "bytes": 1874
+    },
+    {
+     "name": "training_code/edon_gpu_train.py",
+     "bytes": 4286
+    },
+    {
+     "name": "training_code/export_real_data_v2.py",
+     "bytes": 13134
+    },
+    {
+     "name": "training_code/export_real_data.py",
+     "bytes": 3439
+    },
+    {
+     "name": "training_code/scaled_models.py",
+     "bytes": 2333
+    },
+    {
+     "name": "training_code/SCALE_PLAN.md",
+     "bytes": 6468
+    },
+    {
+     "name": "training_code/README.md",
+     "bytes": 3293
+    },
+    {
+     "name": "training_code/edon_gpu_training.ipynb",
+     "bytes": 2632
+    },
+    {
+     "name": "training_code/ORION_ARCH_2026-12-15_GRADE.zip",
+     "bytes": 19390
+    },
+    {
+     "name": "samples64/sample64_weightnet.npz",
+     "bytes": 34272
+    },
+    {
+     "name": "samples64/sample64_garment_verts.npz",
+     "bytes": 10978
+    },
+    {
+     "name": "samples64/sample64_chaos_control_v2.npz",
+     "bytes": 14246
+    }
+   ],
+   "key_named_skipped": 0
+  },
+  {
+   "zip": "COUNCIL_FULL_PACK_03of10_2026-12-16.zip",
+   "path": "/mnt/user-data/uploads/4018965f-af91-4b68-adea-b8f8e4043064/COUNCIL_FULL_PACK_03of10_2026-12-16.zip",
+   "bytes": 90144334,
+   "sha256": "70e8bcd7a157a12f3953ff09ee70de4f9c49df42df6893ea9a123c9969df7dbd",
+   "crc": "OK",
+   "bad_members": [],
+   "members": [
+    {
+     "name": "data_v2/enmd_bodies76.npz.part_aa",
+     "bytes": 25165824
+    },
+    {
+     "name": "data_v2/enmd_bodies76.npz.part_ab",
+     "bytes": 25165824
+    },
+    {
+     "name": "data_v2/enmd_bodies76.npz.part_ac",
+     "bytes": 25165824
+    },
+    {
+     "name": "data_v2/enmd_bodies76.npz.part_ad",
+     "bytes": 14646033
+    },
+    {
+     "name": "data_v2/enmd_bodies76.npz.REJOIN.txt",
+     "bytes": 91
+    }
+   ],
+   "key_named_skipped": 0
+  },
+  {
+   "zip": "COUNCIL_FULL_PACK_04of10_2026-12-16.zip",
+   "path": "/mnt/user-data/uploads/5d92ec29-ac21-484f-8562-dbf0e975075b/COUNCIL_FULL_PACK_04of10_2026-12-16.zip",
+   "bytes": 52382976,
+   "sha256": "1c1f3bb56bb8ac49fc800e9a32806d5c5416a8c5f35dfbc25f7eac2a0eeaaa7c",
+   "crc": "OK",
+   "bad_members": [],
+   "members": [
+    {
+     "name": "data_v2/enmd_full.npz.part_aa",
+     "bytes": 25165824
+    },
+    {
+     "name": "data_v2/enmd_full.npz.part_ab",
+     "bytes": 25165824
+    },
+    {
+     "name": "data_v2/enmd_full.npz.part_ac",
+     "bytes": 1818560
+    },
+    {
+     "name": "data_v2/enmd_full.npz.REJOIN.txt",
+     "bytes": 83
+    },
+    {
+     "name": "data_v2/map_elements.npz",
+     "bytes": 205688
+    },
+    {
+     "name": "data_v2/anim_screener_v2.npz",
+     "bytes": 24769
+    },
+    {
+     "name": "data_v2/GPU_DATA_V2_PARTS_MANIFEST.json",
+     "bytes": 1254
+    }
+   ],
+   "key_named_skipped": 0
+  }
+ ],
+ "inner": [
+  {
+   "file": "IPMAN_PINO_2026-12-16_GRADE.zip",
+   "parts": null,
+   "from": [
+    "5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip"
+   ],
+   "part_gaps": [],
+   "bytes": 17750,
+   "sha256": "d977dfd4831bcb03c26c46b66f256db3a10456b201d8bc5c80d4f46318f8d073",
+   "status": "MATCH",
+   "entry": "IPMAN_PINO_2026-12-16_GRADE.zip",
+   "entry_source": "handoff_v2/MANIFEST_SHA256.json",
+   "crc": "OK",
+   "bad_members": [],
+   "key_named_skipped": 0,
+   "contents": {
+    ".json": [
+     1,
+     2807
+    ],
+    ".md": [
+     1,
+     5116
+    ],
+    ".py": [
+     4,
+     34384
+    ],
+    ".txt": [
+     1,
+     1366
+    ]
+   }
+  },
+  {
+   "file": "ORION_ARCH_2026-12-15_GRADE.zip",
+   "parts": null,
+   "from": [
+    "5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip"
+   ],
+   "part_gaps": [],
+   "bytes": 19390,
+   "sha256": "0b832e0026b405b96c5782ad6a3f26a13b095ced7404e09ce08122b579890dd4",
+   "status": "MATCH",
+   "entry": "ORION_ARCH_2026-12-15_GRADE.zip",
+   "entry_source": "handoff_v2/MANIFEST_SHA256.json",
+   "crc": "OK",
+   "bad_members": [],
+   "key_named_skipped": 0,
+   "contents": {
+    ".json": [
+     1,
+     3189
+    ],
+    ".md": [
+     2,
+     7709
+    ],
+    ".py": [
+     5,
+     31730
+    ]
+   }
+  },
+  {
+   "file": "VIEWSKIT_PINO_2026-12-16_GRADE.zip",
+   "parts": null,
+   "from": [
+    "5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip"
+   ],
+   "part_gaps": [],
+   "bytes": 49401,
+   "sha256": "32cea0bf93d2844348e6e39a0bf58f1983a5e1b89b93e3a3dd8f9caaa25c2901",
+   "status": "MATCH",
+   "entry": "VIEWSKIT_PINO_2026-12-16_GRADE.zip",
+   "entry_source": "handoff_v2/MANIFEST_SHA256.json",
+   "crc": "OK",
+   "bad_members": [],
+   "key_named_skipped": 0,
+   "contents": {
+    ".md": [
+     1,
+     2826
+    ],
+    ".py": [
+     17,
+     129046
+    ],
+    ".qasm": [
+     1,
+     5435
+    ],
+    ".txt": [
+     1,
+     909
+    ]
+   }
+  },
+  {
+   "file": "anim_screener_v2.npz",
+   "parts": null,
+   "from": [
+    "COUNCIL_FULL_PACK_04of10_2026-12-16.zip"
+   ],
+   "part_gaps": [],
+   "bytes": 24769,
+   "sha256": "69b3cad91f837368c94135e599c6f6aaec2394c011234ae3c4dd44d0285e0587",
+   "status": "NOT IN MANIFEST",
+   "entry": null,
+   "crc": "OK",
+   "bad_members": [],
+   "key_named_skipped": 0
+  },
+  {
+   "file": "chaos_control_v2.npz",
+   "parts": null,
+   "from": [
+    "5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip"
+   ],
+   "part_gaps": [],
+   "bytes": 63961,
+   "sha256": "93e60e8f706ab200724b86b37e7ed01afe143d2ea3766a805267b8ae21bab9b8",
+   "status": "NOT IN MANIFEST",
+   "entry": null,
+   "crc": "OK",
+   "bad_members": [],
+   "key_named_skipped": 0
+  },
+  {
+   "file": "enmd_bodies76.npz",
+   "parts": [
+    "aa",
+    "ab",
+    "ac",
+    "ad"
+   ],
+   "from": [
+    "COUNCIL_FULL_PACK_03of10_2026-12-16.zip"
+   ],
+   "part_gaps": [],
+   "bytes": 90143505,
+   "sha256": "e422cf6d1e071b5a0b60c7f2dcd58e209aba19534ddf4e171721fd7b86a04870",
+   "status": "NOT IN MANIFEST",
+   "entry": null,
+   "crc": "OK",
+   "bad_members": [],
+   "key_named_skipped": 0
+  },
+  {
+   "file": "enmd_full.npz",
+   "parts": [
+    "aa",
+    "ab",
+    "ac"
+   ],
+   "from": [
+    "COUNCIL_FULL_PACK_04of10_2026-12-16.zip"
+   ],
+   "part_gaps": [],
+   "bytes": 52150208,
+   "sha256": "54c9a3c2aa5b82aaab2c35803913229c611ed25db1b3bf2a586efbf5d1d9e7e4",
+   "status": "NOT IN MANIFEST",
+   "entry": null,
+   "crc": "OK",
+   "bad_members": [],
+   "key_named_skipped": 0
+  },
+  {
+   "file": "garment_verts.npz",
+   "parts": null,
+   "from": [
+    "5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip"
+   ],
+   "part_gaps": [],
+   "bytes": 594085,
+   "sha256": "2ecb4861fa86ea84fc6f54c888e5fde95370c5bed2a077820fb36337269c24da",
+   "status": "NOT IN MANIFEST",
+   "entry": null,
+   "crc": "OK",
+   "bad_members": [],
+   "key_named_skipped": 0
+  },
+  {
+   "file": "map_elements.npz",
+   "parts": null,
+   "from": [
+    "COUNCIL_FULL_PACK_04of10_2026-12-16.zip"
+   ],
+   "part_gaps": [],
+   "bytes": 205688,
+   "sha256": "1cf644bbacd67350392cb7eabacb7f05281700597dd2f2da6b2bf73c2ca2699a",
+   "status": "NOT IN MANIFEST",
+   "entry": null,
+   "crc": "OK",
+   "bad_members": [],
+   "key_named_skipped": 0
+  },
+  {
+   "file": "sample64_chaos_control_v2.npz",
+   "parts": null,
+   "from": [
+    "5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip"
+   ],
+   "part_gaps": [],
+   "bytes": 14246,
+   "sha256": "f471034e1e8a6893bc4799eb9bc7dbfb5c9a0784889e42b43babeaaa7193d51a",
+   "status": "NOT IN MANIFEST",
+   "entry": null,
+   "crc": "OK",
+   "bad_members": [],
+   "key_named_skipped": 0
+  },
+  {
+   "file": "sample64_garment_verts.npz",
+   "parts": null,
+   "from": [
+    "5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip"
+   ],
+   "part_gaps": [],
+   "bytes": 10978,
+   "sha256": "15d7d85a9ce6bacef48dfd3261bfb0518df88d23d1bfb4d3c1484e6221a2d2fe",
+   "status": "NOT IN MANIFEST",
+   "entry": null,
+   "crc": "OK",
+   "bad_members": [],
+   "key_named_skipped": 0
+  },
+  {
+   "file": "sample64_weightnet.npz",
+   "parts": null,
+   "from": [
+    "5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip"
+   ],
+   "part_gaps": [],
+   "bytes": 34272,
+   "sha256": "4778f529c08cacea0f3d04f74d8eca263c52a067551cf4370d48b8be79a23422",
+   "status": "NOT IN MANIFEST",
+   "entry": null,
+   "crc": "OK",
+   "bad_members": [],
+   "key_named_skipped": 0
+  },
+  {
+   "file": "weightnet.npz",
+   "parts": null,
+   "from": [
+    "5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip"
+   ],
+   "part_gaps": [],
+   "bytes": 12586863,
+   "sha256": "11f90a20982f5c2f8324f56d0565f1b717e2d215e9deaddd72cf6cf9aadacccc",
+   "status": "NOT IN MANIFEST",
+   "entry": null,
+   "crc": "OK",
+   "bad_members": [],
+   "key_named_skipped": 0
+  }
+ ],
+ "training_files": {
+  "arrays": [
+   {
+    "file": "5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip:data_v2/chaos_control_v2.npz",
+    "arrays": {
+     "x": {
+      "shape": [
+       7018,
+       39
+      ],
+      "dtype": "float32",
+      "object_array": false
+     },
+     "y": {
+      "shape": [
+       7018,
+       1
+      ],
+      "dtype": "float32",
+      "object_array": false
+     },
+     "param_keys": {
+      "shape": [
+       28
+      ],
+      "dtype": "<U22",
+      "object_array": false
+     },
+     "axes": {
+      "shape": [
+       10
+      ],
+      "dtype": "<U14",
+      "object_array": false
+     }
+    },
+    "rows": 7018
+   },
+   {
+    "file": "5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip:data_v2/weightnet.npz",
+    "arrays": {
+     "x": {
+      "shape": [
+       478553,
+       12
+      ],
+      "dtype": "float32",
+      "object_array": false
+     },
+     "y_joints": {
+      "shape": [
+       478553,
+       4
+      ],
+      "dtype": "int16",
+      "object_array": false
+     },
+     "y_weights": {
+      "shape": [
+       478553,
+       4
+      ],
+      "dtype": "float32",
+      "object_array": false
+     },
+     "source_id": {
+      "shape": [
+       478553
+      ],
+      "dtype": "int32",
+      "object_array": false
+     },
+     "sources": {
+      "shape": [
+       99
+      ],
+      "dtype": "<U93",
+      "object_array": false
+     },
+     "joint_names": {
+      "shape": [
+       65
+      ],
+      "dtype": "<U16",
+      "object_array": false
+     }
+    },
+    "rows": 478553
+   },
+   {
+    "file": "5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip:data_v2/garment_verts.npz",
+    "arrays": {
+     "x": {
+      "shape": [
+       43761,
+       9
+      ],
+      "dtype": "float32",
+      "object_array": false
+     },
+     "y": {
+      "shape": [
+       43761
+      ],
+      "dtype": "int32",
+      "object_array": false
+     },
+     "garments": {
+      "shape": [
+       64
+      ],
+      "dtype": "<U30",
+      "object_array": false
+     }
+    },
+    "rows": 43761
+   },
+   {
+    "file": "5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip:samples64/sample64_weightnet.npz",
+    "arrays": {
+     "x": {
+      "shape": [
+       64,
+       12
+      ],
+      "dtype": "float32",
+      "object_array": false
+     },
+     "y_joints": {
+      "shape": [
+       64,
+       4
+      ],
+      "dtype": "int16",
+      "object_array": false
+     },
+     "y_weights": {
+      "shape": [
+       64,
+       4
+      ],
+      "dtype": "float32",
+      "object_array": false
+     },
+     "source_id": {
+      "shape": [
+       64
+      ],
+      "dtype": "int32",
+      "object_array": false
+     },
+     "sources": {
+      "shape": [
+       64
+      ],
+      "dtype": "<U93",
+      "object_array": false
+     },
+     "joint_names": {
+      "shape": [
+       64
+      ],
+      "dtype": "<U16",
+      "object_array": false
+     }
+    },
+    "rows": 64
+   },
+   {
+    "file": "5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip:samples64/sample64_garment_verts.npz",
+    "arrays": {
+     "x": {
+      "shape": [
+       64,
+       9
+      ],
+      "dtype": "float32",
+      "object_array": false
+     },
+     "y": {
+      "shape": [
+       64
+      ],
+      "dtype": "int32",
+      "object_array": false
+     },
+     "garments": {
+      "shape": [
+       64
+      ],
+      "dtype": "<U30",
+      "object_array": false
+     }
+    },
+    "rows": 64
+   },
+   {
+    "file": "5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip:samples64/sample64_chaos_control_v2.npz",
+    "arrays": {
+     "x": {
+      "shape": [
+       64,
+       39
+      ],
+      "dtype": "float32",
+      "object_array": false
+     },
+     "y": {
+      "shape": [
+       64,
+       1
+      ],
+      "dtype": "float32",
+      "object_array": false
+     },
+     "param_keys": {
+      "shape": [
+       28
+      ],
+      "dtype": "<U22",
+      "object_array": false
+     },
+     "axes": {
+      "shape": [
+       10
+      ],
+      "dtype": "<U14",
+      "object_array": false
+     }
+    },
+    "rows": 64
+   },
+   {
+    "file": "COUNCIL_FULL_PACK_04of10_2026-12-16.zip:data_v2/map_elements.npz",
+    "arrays": {
+     "x": {
+      "shape": [
+       20814,
+       23
+      ],
+      "dtype": "float32",
+      "object_array": false
+     },
+     "y_collision": {
+      "shape": [
+       20814,
+       1
+      ],
+      "dtype": "float32",
+      "object_array": false
+     },
+     "y_tag": {
+      "shape": [
+       20814
+      ],
+      "dtype": "int32",
+      "object_array": false
+     },
+     "kinds": {
+      "shape": [
+       5
+      ],
+      "dtype": "<U8",
+      "object_array": false
+     },
+     "tiers": {
+      "shape": [
+       7
+      ],
+      "dtype": "<U8",
+      "object_array": false
+     },
+     "tags": {
+      "shape": [
+       298
+      ],
+      "dtype": "<U29",
+      "object_array": false
+     }
+    },
+    "rows": 20814
+   },
+   {
+    "file": "COUNCIL_FULL_PACK_04of10_2026-12-16.zip:data_v2/anim_screener_v2.npz",
+    "arrays": {
+     "x": {
+      "shape": [
+       443,
+       18
+      ],
+      "dtype": "float32",
+      "object_array": false
+     },
+     "y": {
+      "shape": [
+       443,
+       1
+      ],
+      "dtype": "float32",
+      "object_array": false
+     },
+     "names": {
+      "shape": [
+       443
+      ],
+      "dtype": "<U40",
+      "object_array": false
+     }
+    },
+    "rows": 443
+   },
+   {
+    "file": "enmd_bodies76.npz",
+    "arrays": {
+     "x": {
+      "shape": [
+       94772,
+       260
+      ],
+      "dtype": "float32",
+      "object_array": false
+     },
+     "y": {
+      "shape": [
+       94772,
+       195
+      ],
+      "dtype": "float32",
+      "object_array": false
+     },
+     "body_id": {
+      "shape": [
+       94772
+      ],
+      "dtype": "int32",
+      "object_array": false
+     },
+     "clip_id": {
+      "shape": [
+       94772
+      ],
+      "dtype": "int32",
+      "object_array": false
+     },
+     "bodies": {
+      "shape": [
+       76
+      ],
+      "dtype": "<U86",
+      "object_array": false
+     },
+     "clips": {
+      "shape": [
+       43
+      ],
+      "dtype": "<U22",
+      "object_array": false
+     },
+     "bone_lengths": {
+      "shape": [
+       76,
+       65
+      ],
+      "dtype": "float32",
+      "object_array": false
+     }
+    },
+    "rows": 94772
+   },
+   {
+    "file": "enmd_full.npz",
+    "arrays": {
+     "x": {
+      "shape": [
+       57830,
+       195
+      ],
+      "dtype": "float32",
+      "object_array": false
+     },
+     "y": {
+      "shape": [
+       57830,
+       195
+      ],
+      "dtype": "float32",
+      "object_array": false
+     },
+     "clip_id": {
+      "shape": [
+       57830
+      ],
+      "dtype": "int32",
+      "object_array": false
+     },
+     "names": {
+      "shape": [
+       443
+      ],
+      "dtype": "<U40",
+      "object_array": false
+     }
+    },
+    "rows": 57830
+   }
+  ],
+  "safetensors": [],
+  "pickles": [],
+  "errors": []
+ },
+ "manifest_entries": 52,
+ "manifest_sources": [
+  "handoff_v2/MANIFEST_SHA256.json",
+  "COUNCIL_FULL_PACK_04of10_2026-12-16.zip:data_v2/GPU_DATA_V2_PARTS_MANIFEST.json"
+ ],
+ "manifest_errors": [],
+ "manifest_zips_not_received": [
+  "ANIMALS_BORIKEN_WILDLIFE_2026-12-15_GRADE.zip",
+  "BORIKEN_PLAYTEST_2026-12-16_GRADE.zip",
+  "GPU_DATA_V2.zip",
+  "GPU_DATA_V2_part1of4.zip",
+  "GPU_DATA_V2_part2of4.zip",
+  "GPU_DATA_V2_part3of4.zip",
+  "GPU_DATA_V2_part4of4.zip",
+  "MAP_MAKER_BORIKEN_2026-12-15_GRADE.zip",
+  "MAP_MAKER_BORIKEN_REAL_2026-12-15_GRADE.zip",
+  "MAP_MAKER_BORIKEN_ROUND2_2026-12-15_GRADE.zip",
+  "MAP_MAKER_ROUND10_2026-12-15_GRADE.zip",
+  "MAP_MAKER_ROUND11_2026-12-15_GRADE.zip",
+  "MAP_MAKER_ROUND8_2026-12-15_GRADE.zip",
+  "MAP_MAKER_ROUND9_2026-12-15_GRADE.zip",
+  "VC_SA_GRAPHICS2_2026-12-16_GRADE.zip",
+  "VC_SA_GRAPHICS3_2026-12-16_GRADE.zip",
+  "VC_SA_GRAPHICS4_2026-12-16_GRADE.zip",
+  "VC_SA_GRAPHICS5_2026-12-16_GRADE.zip",
+  "VC_SA_GRAPHICS_2026-12-16_GRADE.zip",
+  "VEHICLES_2026-12-15_GRADE.zip"
+ ],
+ "summary": {
+  "zips": 3,
+  "crc_bad": 0,
+  "inner": 13,
+  "match": 3,
+  "mismatch": 0,
+  "not_in_manifest": 10,
+  "unreadable": 0,
+  "inner_not_whole": 0,
+  "inner_unchecked": 0,
+  "array_files": 10,
+  "safetensors": 0,
+  "pickles": 0,
+  "read_errors": 0,
+  "manifest_errors": 0,
+  "manifest_zips_not_received": 20
+ },
+ "pass": true
+}

@@ -1,9 +1,14 @@
 # Edon 3-D Labs & Studios — notes for Claude Code (and Ezra / Mifrenzi)
 
-Start with `docs/evidence/v910_map_training/README.md` (V9.10, newest, local only: Sigma's 12-16 focus is the map
-maker and training all the neural networks; the scan tiles placed at their Boriken anchors and streamed in Godot
-(STREAM_TEST 70/70), the ten-zip accounting (06-10 received, 01-05 not), the pack intake, the training lane's blockers;
-the texture re-bake is parked in `docs/evidence/v910_council_pack/PARKED.md`).
+Start with `docs/evidence/v9101_map_training/README.md` (V9.10.1, newest, local commit: the base plates trimmed to
+the buildings at quarter scale, tile builds spread over frames (worst frame 12.43 ms of streamer work vs 863.59 ms;
+`--slice-check` proves the meshes identical), zips 02-04 taken in (703,191 rows VERIFIED, 648,322 distinct; 262.5M
+still REPORTED), the PINO/chaos comparison against 0.173957 and its noise floor, CPU models vs the reported V9 nets)
+and its `AUDIT.md` (progress toward replacing Meshy/Tripo/Blender/Sculpt+/Nomad/Unreal/Unity/Godot, and the next
+Kaggle run: eval-only). Then `docs/evidence/v910_map_training/README.md` (V9.10, pushed 12-16 as 85bd058 + ac81796:
+Sigma's 12-16 focus is the map maker and training all the neural networks; the scan tiles placed at their Boriken
+anchors and streamed in Godot (STREAM_TEST 70/70), the ten-zip accounting (06-10 received, 01-05 not), the pack
+intake, the training lane's blockers; the texture re-bake is parked in `docs/evidence/v910_council_pack/PARKED.md`).
 
 Read `docs/evidence/v99_council_handoff/README.md` (latest, V9.9, local only, SYNTHETIC proof: Council handoff v2 checked (28/28), gutter dilation in the texture cap against the white triangles (`--gutter auto`, rollback `--gutter off` = V9.5 bytes), the mip-chain check, `texture_swap.py`, a real-file check on two CC0 Khronos models (border bleed, islands untouched), kit 9.9.1, the big3 runbook and the files the blocked lanes need: Sofia's real files, the PINO grade zips + chaos rows, Kaggle's metrics_v8_merged.json + v7b checkpoints), then `docs/evidence/v98_sofia_shoulders/README.md` (V9.8, local only, SYNTHETIC proof: Sofia's back/arms/shoulders: smooth top-4, far fade, heat re-aim and root out, the region audit, the rebuild runbook and the files Steven/Sigma must supply), then `docs/evidence/v97_overnight/README.md` (V9.7, local only: the closure-checked tool kit `edon_kit.py` for Sigma, the fluidity audit + gated weight repair for "Sofia moves like the elder", Garment Studio V1), then `docs/evidence/v96_council/README.md` (V9.6: Sigma's council brief of 12-13: the 76 game GLBs to Sigma
 with `edon_transfer.py`, joint zones for hands/neck/knees in the decimator, UV-seam modes and the white-triangle
@@ -109,6 +114,15 @@ node tools/node/fbx_probe.mjs out.fbx # three.js FBXLoader: meshes/triangles/bon
   (Sigma's pack zips: CRC of every member, split parts rejoined across zips, manifest MATCH/MISMATCH, missing parts and
   zips named, training files listed from headers only, never unpickled; key-named members never read). Parked: the
   texture re-bake (`edon_rebake.py`, `acceptance/texture_rebake.py`, `texture_fidelity.py`; kit 9.10 self-test).
+- V9.10.1: `map_maker/plate_trim.py` + `boriken_anchors.py --plate trim|rect` (CLI default trim, the Python
+  `anchors()` default rect = V9.10; `--dilate`): each scan tile's plate is the ground near its buildings (marching
+  squares, holes filled, give-way grid); `scan_tile_node.gd trim_to_plate()` drops street life not wholly on it.
+  Sliced builds: `scan_tile_sliced()` is Sigma's `scan_tile()` text plus 12 whole yield lines and nothing else (the
+  streamer checks it against main.gd at setup, SHA-256 in `SCAN_TILE_SHA256`; if Sigma's main.gd changes, refresh the
+  copy and the hash), textures preloaded on loader threads, `world.gd --slice-ms N` (default 4; 0 = one frame; the
+  streamer's own default 0) and `--slice-check` (one-call vs sliced builds compared exactly). `training_ledger.py`
+  (rows, shapes, groups of the data v2 npz from bytes), `neural/tools/chaos_ab.py` (mean/ridge/HGB/PINO on
+  random/config/batch splits with the PINO parity gate; constant columns zeroed), `pack_intake.py` format /3.
 - `edon_studio/edon_region_alloc.py` + `acceptance/blender_region_decimate.py` — Fix #11 (Sigma's design): regions
   (face core / hair / body), weld, density normalization, planner (face priority, 35% body floor, waterfill,
   honest INFEASIBLE), per-region collapse with locked seams and small islands, floor re-plan, then the gates:
@@ -128,7 +142,9 @@ node tools/node/fbx_probe.mjs out.fbx # three.js FBXLoader: meshes/triangles/bon
 
 ## Next work, in order
 Focus (Sigma, 12-16): the map maker, then training all the neural networks on the Ip-Man_Sensei corpus; character and
-re-bake work is parked. Training waits on zips 01-05, the Kaggle V9 output and a GPU (V9.10 evidence, section 7).
+re-bake work is parked. Training waits on zips 01 and 05, the Kaggle V9 output and a GPU (V9.10.1 evidence, section
+9). The next Kaggle run is eval-only (V9.10.1 `AUDIT.md`, section 5): checkpoints, parameter counts, group holdouts,
+trivial baselines, safetensors parts.
 0. Steven's 38 original characters and 38 new ones (12-12) are rigged with `edon_fit_rig.py` + `rig_batch.py`.
    Tier 2 (human visual sign-off) is open for all of them. Steven re-generated the pocket teals in an A-pose and
    the poncho man without the cape: all three 43/43 with free arms (V9.5 evidence). Next: retarget the Mixamo clips

@@ -1,0 +1,2 @@
+138 model entries (138 distinct) in 0 zips | measured 678,253 / 200,000,000 tris | unmeasured 0 | skipped key files 0 | certified True -> $SCRATCH/audit/assets/audit_animals.json
+Certified: every distinct model was measured and the total fits the ceiling.

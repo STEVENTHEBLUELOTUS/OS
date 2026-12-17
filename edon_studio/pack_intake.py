@@ -1,23 +1,28 @@
-"""Intake of Sigma's council pack (V9.10): what arrived, whether it is whole, and what its training files hold.
+"""Intake of Sigma's council pack (V9.10, V9.10.1): what arrived, whether it is whole, and what its training files hold.
 
     python3 -I edon_studio/pack_intake.py OUT_DIR ZIP [ZIP ...] [--manifest MANIFEST_SHA256.json ...]
 
 For every outer zip: bytes, SHA-256, a CRC check of every member (every damaged member is named, not only the first)
 and its members. Inner files split into NAME.part_aa, .part_ab, ... (Sigma's REJOIN notes: "cat NAME.part_* > NAME;
-sha256 whole file in MANIFEST_SHA256.json") are rejoined in part order, across all the outer zips given (a split file
-may straddle two of them), into OUT_DIR/rejoined/NAME; whole inner .zip files are copied there too. Each one is then
-matched against the manifests: MATCH (an entry has its SHA-256 and size), MISMATCH (an entry has its name, dates
-aside, but other bytes: a part is missing or damaged), NOT IN MANIFEST, or UNREADABLE (one of its parts failed the
-CRC check in its outer zip, so nothing is rejoined). A MANIFEST_SHA256.json inside an outer zip is used too, and
-every .zip a manifest lists that did not arrive is named. Members named like key files (*Meshy_API*, .env, the v1
-audit reports) are never read, extracted or named in the report; they are only counted.
+sha256 whole file in MANIFEST_SHA256.json"), whatever NAME is (a .zip, or since V9.10.1 an .npz, .npy or anything
+else), are rejoined in part order, across all the outer zips given (a split file may straddle two of them), into
+OUT_DIR/rejoined/NAME; whole inner .zip files and whole training files (.npz, .npy, .safetensors, checkpoints) are
+copied there too. Each one is checked for wholeness (crc: a zip or .npz by the CRC of every member; an .npy or
+.safetensors by its header against its size: SIZE MISMATCH; anything else UNCHECKED: only a manifest can vouch for it)
+and matched against the manifests: MATCH (an entry has its SHA-256 and size; entry_source names the manifest),
+MISMATCH (an entry has its name, dates aside, but other bytes: a part is missing or damaged), NOT IN MANIFEST, or
+UNREADABLE (one of its parts failed the CRC check in its outer zip, so nothing is rejoined). Manifests inside an outer
+zip are used too (MANIFEST_SHA256.json and *_MANIFEST.json; entries by "file" or "zip" with "sha256", or "original"
+with "original_sha256"); one that does not parse is named in manifest_errors and fails the intake. Every .zip a
+manifest lists that did not arrive is named. Members named like key files (*Meshy_API*, .env, the v1 audit reports)
+are never read, extracted or named in the report; they are only counted.
 
 Training files in the outer zips and in the rejoined zips (and in zips inside those, two levels down) are listed
 without loading any data: .npz/.npy from their .npy headers (names, shapes, dtypes; object arrays are flagged, never
 unpickled), .safetensors from their JSON header (tensors, parameters per dtype), and pickle-based checkpoints
 (.pt/.pth/.ckpt/.pkl) by size, plus the storage bytes of a zip-format torch file. Nothing is ever unpickled.
-Writes OUT_DIR/INTAKE.json. Exit 0 when every CRC is good, every inner file is whole and nothing is a MISMATCH;
-3 otherwise or when refused; 2 usage.
+Writes OUT_DIR/INTAKE.json. Exit 0 when every CRC is good, every inner file is whole (or UNCHECKED), nothing is a
+MISMATCH and every manifest parses; 3 otherwise or when refused; 2 usage.
 """
 from __future__ import annotations
 
@@ -38,6 +43,9 @@ PART = re.compile(r"^(?P<base>.+)\.part_(?P<part>[a-z]{2})$")
 DATE = re.compile(r"_\d{4}-\d{2}-\d{2}")
 NAME_OK = re.compile(r"[\w.+-]+")
 PICKLE_EXT = (".pt", ".pth", ".ckpt", ".pkl", ".pickle")
+READY_EXT = (".zip", ".npz", ".npy", ".safetensors") + PICKLE_EXT   # whole members copied to rejoined/
+MANIFEST_NAME = re.compile(r"(^|[_-])MANIFEST(_SHA256)?\.json$", re.I)
+WHOLE_OK = ("OK", "UNCHECKED")
 MAX_DEPTH = 2                       # zips inside a rejoined zip are listed, and zips inside those
 MAX_ST_HEADER = 100 << 20           # a safetensors JSON header larger than this is not read
 READ_ERRORS = (zipfile.BadZipFile, zlib.error, EOFError, ValueError, KeyError, TypeError, OSError,
@@ -53,14 +61,22 @@ def is_key_name(name: str) -> bool:
     return any(k in low for k in KEY_NAMES)
 
 
-def manifest_entries(obj) -> list:
-    """Every {"file", "sha256"[, "bytes"]} entry anywhere in a manifest."""
+ENTRY_KEYS = (("file", "sha256", "bytes"), ("zip", "sha256", "bytes"), ("original", "original_sha256", "original_bytes"))
+
+
+def manifest_entries(obj, source: str = "") -> list:
+    """Every entry anywhere in a manifest: {"file"|"zip", "sha256"[, "bytes"]} (MANIFEST_SHA256.json, a parts list) or
+    {"original", "original_sha256"[, "original_bytes"]} (a parts manifest's whole file). A size that is not an integer
+    counts as unknown. source says which manifest it came from."""
     out = []
 
     def walk(o):
         if isinstance(o, dict):
-            if isinstance(o.get("file"), str) and isinstance(o.get("sha256"), str):
-                out.append({"file": o["file"].rsplit("/", 1)[-1], "sha256": o["sha256"].lower(), "bytes": o.get("bytes")})
+            for name, digest, size in ENTRY_KEYS:
+                if isinstance(o.get(name), str) and isinstance(o.get(digest), str):
+                    b = o.get(size)
+                    out.append({"file": o[name].replace("\\", "/").rsplit("/", 1)[-1], "sha256": o[digest].lower(),
+                                "bytes": b if isinstance(b, int) and not isinstance(b, bool) else None, "source": source})
             for v in o.values():
                 walk(v)
         elif isinstance(o, list):
@@ -73,11 +89,12 @@ def manifest_entries(obj) -> list:
 def match(entries: list, name: str, sha: str, size: int) -> dict:
     for e in entries:
         if e["sha256"] == sha and e["bytes"] in (None, size):
-            return {"status": "MATCH", "entry": e["file"]}
+            return {"status": "MATCH", "entry": e["file"], "entry_source": e.get("source", "")}
     key = DATE.sub("", name)
     for e in entries:
         if DATE.sub("", e["file"]) == key:
-            return {"status": "MISMATCH", "entry": e["file"], "expected_sha256": e["sha256"], "expected_bytes": e["bytes"]}
+            return {"status": "MISMATCH", "entry": e["file"], "expected_sha256": e["sha256"], "expected_bytes": e["bytes"],
+                    "entry_source": e.get("source", "")}
     return {"status": "NOT IN MANIFEST", "entry": None}
 
 
@@ -99,6 +116,7 @@ def npy_header(f) -> dict:
 
 
 def npz_inventory(fileobj, name: str) -> dict:
+    """Array names, shapes and dtypes from the .npy headers; rows = the first dimension of x when there is one."""
     arrays = {}
     with zipfile.ZipFile(fileobj) as z:
         for i in z.infolist():
@@ -108,7 +126,27 @@ def npz_inventory(fileobj, name: str) -> dict:
                         arrays[i.filename[:-4]] = npy_header(f)
                     except ValueError as e:
                         arrays[i.filename[:-4]] = {"error": str(e)}
-    return {"file": name, "arrays": arrays}
+    x = arrays.get("x", {}).get("shape")
+    return {"file": name, "arrays": arrays, "rows": x[0] if x else None}
+
+
+def npy_whole(f, size: int) -> str:
+    """OK when the bytes after an .npy header are exactly its array's size; an object array cannot be sized."""
+    version = np.lib.format.read_magic(f)
+    read = np.lib.format.read_array_header_1_0 if version == (1, 0) else np.lib.format.read_array_header_2_0
+    shape, _, dtype = read(f)
+    if dtype.hasobject:
+        return "UNCHECKED"
+    return "OK" if f.tell() + math.prod(shape) * dtype.itemsize == size else "SIZE MISMATCH"
+
+
+def safetensors_whole(f, size: int) -> str:
+    (n,) = struct.unpack("<Q", f.read(8))
+    if n > MAX_ST_HEADER:
+        raise ValueError(f"safetensors header of {n:,} bytes")
+    head = json.loads(f.read(n).decode("utf-8"))
+    end = max([v["data_offsets"][1] for k, v in head.items() if k != "__metadata__"] + [0])
+    return "OK" if 8 + n + end == size else "SIZE MISMATCH"
 
 
 def safetensors_header(f) -> dict:
@@ -182,6 +220,43 @@ def check_members(z: zipfile.ZipFile) -> tuple:
     return members, bad, keys
 
 
+def check_file(path: Path, name: str) -> dict:
+    """Wholeness of a rejoined or copied file that is not a .zip: crc OK / BAD (+ bad_members) / NOT A ZIP for an .npz
+    or a zip-format checkpoint, OK / SIZE MISMATCH for .npy and .safetensors, UNCHECKED for anything else."""
+    low, size = name.lower(), path.stat().st_size
+    try:
+        if low.endswith(".npz") or (low.endswith(PICKLE_EXT) and zipfile.is_zipfile(path)):
+            with zipfile.ZipFile(path) as z:
+                _, bad, keys = check_members(z)
+            return {"crc": "OK" if not bad else "BAD", "bad_members": bad, "key_named_skipped": keys}
+        if low.endswith(".npy"):
+            with open(path, "rb") as f:
+                return {"crc": npy_whole(f, size)}
+        if low.endswith(".safetensors"):
+            with open(path, "rb") as f:
+                return {"crc": safetensors_whole(f, size)}
+    except READ_ERRORS:
+        return {"crc": "NOT A ZIP" if low.endswith((".npz",) + PICKLE_EXT) else "SIZE MISMATCH"}
+    return {"crc": "UNCHECKED"}
+
+
+def inventory(path: Path, name: str, found: dict) -> None:
+    """A rejoined training file's headers into found, as scan() lists them from inside a zip."""
+    low = name.lower()
+    try:
+        with open(path, "rb") as f:
+            if low.endswith(".npz"):
+                found["arrays"].append(npz_inventory(f, name))
+            elif low.endswith(".npy"):
+                found["arrays"].append({"file": name, "arrays": {"": npy_header(f)}})
+            elif low.endswith(".safetensors"):
+                found["safetensors"].append({"file": name, **safetensors_header(f)})
+            elif low.endswith(PICKLE_EXT):
+                found["pickles"].append({"file": name, **pickle_checkpoint(f, path.stat().st_size)})
+    except READ_ERRORS as e:
+        found["errors"].append({"file": name, "error": f"{type(e).__name__}: {e}"})
+
+
 def contents(z: zipfile.ZipFile) -> dict:
     """{extension: [files, bytes]} of a zip's members (key-named ones left out)."""
     h = {}
@@ -212,7 +287,7 @@ def _stream(src, dst, h) -> int:
 
 def _manifest(text: str, where: str) -> list:
     try:
-        return manifest_entries(json.loads(text))
+        return manifest_entries(json.loads(text), where)
     except ValueError as e:
         raise IntakeRefused(f"manifest {where} does not parse: {e}") from None
 
@@ -221,9 +296,10 @@ def intake(out_dir: Path, zips: list, manifests: list = ()) -> dict:
     out_dir = Path(out_dir)
     if out_dir.exists() and any(out_dir.iterdir()):
         raise IntakeRefused(f"{out_dir} exists and is not empty")
-    entries = []
+    entries, sources, manifest_errors = [], [], []
     for m in manifests:
         entries += _manifest(Path(m).read_text(encoding="utf-8"), str(m))
+        sources.append(str(m))
     found = {"arrays": [], "safetensors": [], "pickles": [], "errors": []}
     outer, groups, bad_src, seen = [], {}, set(), {}
     for zp in map(Path, zips):
@@ -248,13 +324,20 @@ def intake(out_dir: Path, zips: list, manifests: list = ()) -> dict:
                 if n.endswith("/") or is_key_name(n):
                     continue
                 base = n.rsplit("/", 1)[-1]
-                if base == "MANIFEST_SHA256.json" and n not in bad:
-                    entries += _manifest(z.read(n).decode("utf-8"), f"{zp.name}:{n}")
+                if MANIFEST_NAME.search(base):
+                    where = f"{zp.name}:{n}"
+                    try:
+                        if n in bad:
+                            raise ValueError("its member is damaged")
+                        entries += manifest_entries(json.loads(z.read(n).decode("utf-8")), where)
+                        sources.append(where)
+                    except ValueError as e:              # UnicodeDecodeError and JSONDecodeError are ValueErrors
+                        manifest_errors.append({"manifest": where, "error": str(e)[:200]})
                 # a damaged part still joins its group, so the inner file shows as UNREADABLE instead of vanishing
                 m = PART.match(base)
-                if m and m.group("base").endswith(".zip"):
+                if m:
                     groups.setdefault(m.group("base"), []).append((m.group("part"), zp, n))
-                elif base.endswith(".zip"):
+                elif base.lower().endswith(READY_EXT):
                     groups.setdefault(base, []).append(("", zp, n))
             scan(z, zp.name, found, 0)          # inner zips are listed after rejoining, not here
         outer.append({**row, "crc": "OK" if not bad else "BAD", "bad_members": bad, "members": members,
@@ -287,6 +370,12 @@ def intake(out_dir: Path, zips: list, manifests: list = ()) -> dict:
                 with zipfile.ZipFile(zp) as z, z.open(member) as f:
                     size += _stream(f, g, h)
         row.update(bytes=size, sha256=h.hexdigest(), **match(entries, name, h.hexdigest(), size))
+        if not name.lower().endswith(".zip"):
+            row.update(check_file(dest, name))
+            if letters:                         # whole ones were listed from their outer zip already
+                inventory(dest, name, found)
+            inner.append(row)
+            continue
         try:
             z = zipfile.ZipFile(dest)
         except READ_ERRORS:
@@ -304,13 +393,15 @@ def intake(out_dir: Path, zips: list, manifests: list = ()) -> dict:
     count = lambda status: sum(r["status"] == status for r in inner)  # noqa: E731
     s = {"zips": len(outer), "crc_bad": sum(o["crc"] != "OK" for o in outer), "inner": len(inner),
          "match": count("MATCH"), "mismatch": count("MISMATCH"), "not_in_manifest": count("NOT IN MANIFEST"),
-         "unreadable": count("UNREADABLE"), "inner_not_whole": sum(r["crc"] != "OK" for r in inner),
+         "unreadable": count("UNREADABLE"), "inner_not_whole": sum(r["crc"] not in WHOLE_OK for r in inner),
+         "inner_unchecked": sum(r["crc"] == "UNCHECKED" for r in inner),
          "array_files": len(found["arrays"]), "safetensors": len(found["safetensors"]),
          "pickles": len(found["pickles"]), "read_errors": len(found["errors"]),
-         "manifest_zips_not_received": len(not_received)}
-    rep = {"format": "edon-pack-intake/2", "outer": outer, "inner": inner, "training_files": found,
-           "manifest_entries": len(entries), "manifest_zips_not_received": not_received, "summary": s,
-           "pass": s["crc_bad"] == 0 and s["mismatch"] == 0 and s["inner_not_whole"] == 0}
+         "manifest_errors": len(manifest_errors), "manifest_zips_not_received": len(not_received)}
+    rep = {"format": "edon-pack-intake/3", "outer": outer, "inner": inner, "training_files": found,
+           "manifest_entries": len(entries), "manifest_sources": sources, "manifest_errors": manifest_errors,
+           "manifest_zips_not_received": not_received, "summary": s,
+           "pass": s["crc_bad"] == 0 and s["mismatch"] == 0 and s["inner_not_whole"] == 0 and not manifest_errors}
     (out_dir / "INTAKE.json").write_text(json.dumps(rep, indent=1), encoding="utf-8")
     return rep
 
@@ -347,10 +438,12 @@ def main(argv=None) -> int:
         parts = f"{len(r['parts'])} parts" if r["parts"] else "whole"
         size = f"{r['bytes']:,} bytes" if r["bytes"] is not None else "not rejoined"
         print(f"INTAKE   {r['status']:<15} {r['file']} ({parts} from {', '.join(r['from'])}, {size}, CRC {r['crc']})"
-              + (f" = {r['entry']}" if r["entry"] else "") + (f" GAPS {r['part_gaps']}" if r["part_gaps"] else ""))
+              + (f" = {r['entry']} [{r.get('entry_source', '')}]" if r["entry"] else "")
+              + (f" GAPS {r['part_gaps']}" if r["part_gaps"] else ""))
     t = rep["training_files"]
     for n in t["arrays"]:
-        print(f"INTAKE   arrays {n['file']}: {_arrays_line(n)}")
+        rows = f" ({n['rows']:,} rows)" if n.get("rows") is not None else ""
+        print(f"INTAKE   arrays {n['file']}{rows}: {_arrays_line(n)}")
     for n in t["safetensors"]:
         print(f"INTAKE   safetensors {n['file']}: {n['tensors']} tensors, {n['params']:,} parameters {n['params_by_dtype']}")
     for n in t["pickles"]:
@@ -358,14 +451,17 @@ def main(argv=None) -> int:
         print(f"INTAKE   checkpoint {n['file']}: {n['bytes']:,} bytes, {n['format']}{extra} (not unpickled)")
     for n in t["errors"]:
         print(f"INTAKE   unreadable {n['file']}: {n['error']}")
+    for m in rep["manifest_errors"]:
+        print(f"INTAKE   manifest error {m['manifest']}: {m['error']}")
     for f in rep["manifest_zips_not_received"]:
         print(f"INTAKE   not received: {f}")
     s = rep["summary"]
     print(f"INTAKE {'PASS' if rep['pass'] else 'FAIL'}: {s['zips']} zips ({s['crc_bad']} damaged), {s['inner']} inner "
           f"files: {s['match']} MATCH, {s['mismatch']} MISMATCH, {s['not_in_manifest']} not in the manifests, "
-          f"{s['unreadable']} unreadable, {s['inner_not_whole']} not whole; training files: {s['array_files']} array, "
-          f"{s['safetensors']} safetensors, {s['pickles']} pickle checkpoint(s), {s['read_errors']} unreadable; "
-          f"{s['manifest_zips_not_received']} manifest zip(s) not received ({rep['manifest_entries']} manifest entries)")
+          f"{s['unreadable']} unreadable, {s['inner_not_whole']} not whole, {s['inner_unchecked']} unchecked; training files: "
+          f"{s['array_files']} array, {s['safetensors']} safetensors, {s['pickles']} pickle checkpoint(s), "
+          f"{s['read_errors']} unreadable; {s['manifest_zips_not_received']} manifest zip(s) not received "
+          f"({rep['manifest_entries']} manifest entries, {s['manifest_errors']} manifest error(s))")
     return 0 if rep["pass"] else 3
 
 

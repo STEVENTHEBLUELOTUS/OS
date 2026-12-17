@@ -1,0 +1,39 @@
+{
+ "enmd_full": {
+  "rows": 57830,
+  "exact_repeat_rows": 5647,
+  "clips_repeating_an_earlier_clip": 30,
+  "rows_in_those_clips": 5410
+ },
+ "anim_screener_v2": {
+  "rows": 443,
+  "exact_repeat_rows": 28
+ },
+ "enmd_bodies76": {
+  "rows": 94772,
+  "exact_repeat_rows": 8516,
+  "clips_repeating_an_earlier_clip": 3,
+  "rows_in_those_clips": 6612
+ },
+ "weightnet": {
+  "rows": 478553,
+  "exact_repeat_rows": 33669
+ },
+ "garment_verts": {
+  "rows": 43761,
+  "exact_repeat_rows": 6030
+ },
+ "map_elements": {
+  "rows": 20814,
+  "exact_repeat_rows": 129
+ },
+ "chaos_control_v2": {
+  "rows": 7018,
+  "exact_repeat_rows": 850
+ },
+ "total": {
+  "rows": 703191,
+  "exact_repeat_rows": 54869,
+  "rows_in_repeated_clips": 12022
+ }
+}

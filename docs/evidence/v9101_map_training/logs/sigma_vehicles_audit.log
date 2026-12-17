@@ -1,0 +1,2 @@
+330 model entries (330 distinct) in 0 zips | measured 331,424 / 200,000,000 tris | unmeasured 0 | skipped key files 0 | certified True -> $SCRATCH/audit/assets/audit_vehicles.json
+Certified: every distinct model was measured and the total fits the ceiling.

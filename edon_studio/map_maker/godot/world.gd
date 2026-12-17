@@ -4,9 +4,15 @@ extends Node3D
 #   godot --path PROJECT -- --stream-test   flies a camera over the four cities and asserts the swap at each stop;
 #                                            exit 0 only if every check passes (STREAM_TEST PASS / FAIL lines)
 #   godot --path PROJECT -- --shots          renders the island, each tile in place and the island without it
+#   godot --path PROJECT -- --slice-check    V9.10.1: each tile built sliced (yielding at every slice point) and in one
+#                                            call compared exactly (meshes, materials, nodes, counts, trim, swap lists)
+#   --slice-ms N (with any mode): tile builds spread over frames, N ms of work per frame (default 4); 0: one-frame
+#                                 builds, as V9.10
 # Data: (c) OpenStreetMap contributors (ODbL); USGS 3DEP/NAIP (public domain). No Google data.
 
 const FLY_STEP := 90.0             # units per frame along the flight: the streamer sees every point on the way
+const SLICE_MS := 4.0              # default work per frame for a tile build (V9.10.1); --slice-ms 0 = V9.10
+const SETTLE_FRAMES := 4000
 
 var island: Node3D
 var streamer
@@ -14,6 +20,10 @@ var cam: Camera3D
 var anchors: Dictionary
 var checks := 0
 var fails: Array = []
+var frame_ms := {}                 # process frame -> its wall time in ms, clock to clock (delta is smoothed): process + render
+var last_us := 0
+var test_frames := {}              # frames in which the test itself ran checks (left out of the frame-time figures)
+var tag := "STREAM_TEST"           # the prefix of check lines (SLICE_CHECK in --slice-check)
 
 
 func _ready() -> void:
@@ -30,23 +40,35 @@ func _ready() -> void:
 	add_child(streamer)
 	streamer.setup(anchors, island, cam)
 	var args := OS.get_cmdline_user_args()
+	streamer.slice_ms = SLICE_MS
+	var k := args.find("--slice-ms")
+	if k >= 0 and k + 1 < args.size():
+		streamer.slice_ms = float(args[k + 1])
 	if "--stream-test" in args:
 		await run_test()
 	elif "--shots" in args:
 		await run_shots()
+	elif "--slice-check" in args:
+		var c := args.find("--check-us")
+		await run_slice_check(int(args[c + 1]) if c >= 0 and c + 1 < args.size() else 1)
 
 
 func _process(_delta: float) -> void:
 	# the near plane follows the height: street views and the whole-island view both keep their depth precision
 	if cam != null:
 		cam.near = clampf(cam.position.y * 0.008, 0.3, 20.0)
+	var now := Time.get_ticks_usec()
+	if last_us > 0:
+		frame_ms[Engine.get_process_frames() - 1] = (now - last_us) / 1000.0
+	last_us = now
 
 
 func check(ok: bool, what: String) -> void:
+	test_frames[Engine.get_process_frames()] = true
 	checks += 1
 	if not ok:
 		fails.append(what)
-		print("STREAM_TEST FAIL ", what)
+		print(tag, " FAIL ", what)
 
 
 func at(t: String, dx := 0.0, height := 220.0) -> Vector3:
@@ -61,14 +83,15 @@ func aim(look: Vector3) -> void:
 
 
 func settle() -> void:
-	# wait until the streamer has had nothing to do for 6 frames
+	# wait until the streamer has finished any build and had nothing to do for 6 frames
 	var quiet := 0
 	var n := 0
-	while quiet < 6 and n < 600:
+	while (quiet < 6 or streamer.building != "") and n < SETTLE_FRAMES:
 		var before: int = streamer.events.size()
 		await get_tree().process_frame
 		n += 1
 		quiet = quiet + 1 if streamer.events.size() == before else 0
+	check(n < SETTLE_FRAMES, "the streamer was still busy after %d frames" % n)
 
 
 func fly_to(pos: Vector3, look: Vector3) -> void:
@@ -84,11 +107,12 @@ func fly_to(pos: Vector3, look: Vector3) -> void:
 func states() -> Dictionary:
 	var out := {}
 	for t in streamer.state:
-		out[t] = ["unloaded", "loaded", "shown"][streamer.state[t]]
+		out[t] = ["unloaded", "loaded", "shown", "building"][streamer.state[t]]
 	return out
 
 
 func expect(where: String, t: String, want: Dictionary) -> void:
+	test_frames[Engine.get_process_frames()] = true
 	var got := states()
 	for k in want:
 		check(got[k] == want[k], "%s: %s is %s, expected %s" % [where, k, got[k], want[k]])
@@ -101,7 +125,10 @@ func expect(where: String, t: String, want: Dictionary) -> void:
 		check(ch[kind] == int(a.island_instances_hidden[kind]), "%s: %d island %s centred over %s are hidden, anchors.json counts %d reaching above its floor" % [
 			where, ch[kind], kind, t, int(a.island_instances_hidden[kind])])
 	var pk: Dictionary = streamer.poke_through(t)
-	check(pk.instances == 0 and pk.vertices == 0 and pk.nodes.is_empty(), "%s: island still above %s's floor: %s" % [where, t, str(pk)])
+	check(pk.instances == 0 and pk.vertices == 0 and pk.triangles == 0 and pk.nodes.is_empty(),
+		"%s: island still above %s's floor: %s" % [where, t, str(pk)])
+	if a.has("plate"):
+		expect_plate(where, t)
 	var bc: Array = streamer.nodes[t].built_counts()
 	check(bc == [int(a.scan_buildings), int(a.scan_roads)], "%s: tile built %s, scan file has [%d, %d]" % [
 		where, str(bc), int(a.scan_buildings), int(a.scan_roads)])
@@ -112,6 +139,35 @@ func expect(where: String, t: String, want: Dictionary) -> void:
 	print("STREAM_TEST at ", where, " ", got, " | tile built ", bc, " | island instances hidden ", streamer.hidden_instances(),
 		" (centred over the tile ", ch, " of ", a.island_instances_over, " there) | merged-mesh vertices lowered ", streamer.lowered_vertices(),
 		" | above the floor now ", pk, " | inset visible ", streamer.embed_visible())
+
+
+func expect_plate(where: String, t: String) -> void:
+	# V9.10.1: the tile stands on its trimmed plate, built in Godot from the same f grid as plate_trim.py
+	var p = anchors.tiles[t].plate
+	var n = streamer.nodes[t]
+	var tr: Dictionary = n.trim
+	check(not tr.has("error") and tr.has("plate_triangles_fan"), "%s: %s not trimmed: %s" % [where, t, str(tr.get("error", "no plate"))])
+	if tr.has("error") or not tr.has("plate_triangles_fan"):
+		return
+	check(int(tr.plate_triangles_fan) == int(p.triangles_fan) and int(tr.plate_cells) == int(p.cells_with_plate),
+		"%s: %s plate %d triangles in %d cells, plate_trim.py %d in %d" % [where, t, tr.plate_triangles_fan, tr.plate_cells,
+		int(p.triangles_fan), int(p.cells_with_plate)])
+	check(absf(float(tr.plate_area_scan) - float(p.area_scan)) <= 1e-6 * float(p.area_scan) + 1e-3
+		and absf(float(tr.plate_boundary_scan) - float(p.boundary_length_scan)) <= 1e-6 * float(p.boundary_length_scan) + 1e-3,
+		"%s: %s plate area %f / outline %f, plate_trim.py %f / %f" % [where, t, tr.plate_area_scan, tr.plate_boundary_scan,
+		float(p.area_scan), float(p.boundary_length_scan)])
+	check(int(tr.building_vertices_outside) == 0, "%s: %d of %s's building vertices are off its plate" % [where, tr.building_vertices_outside, t])
+	var left := 0
+	for c in n.get_children():
+		if c is MeshInstance3D and (c.mesh is QuadMesh or c.mesh is BoxMesh):
+			left += 1
+	check(left == 0, "%s: %s still has %d of round 5's ground quad / slab" % [where, t, left])
+	check(streamer.swap[t].get("warnings", []).is_empty(), "%s: %s give-way: %s" % [where, t, str(streamer.swap[t].get("warnings", []))])
+	var drops := 0
+	for e in streamer.swap[t].get("drop", []):
+		drops += e[1].size()
+	print("STREAM_TEST plate ", t, ": ", tr, " | bands ", streamer.bands[t], " | island instances moved down ", drops,
+		", other meshes moved down ", streamer.swap[t].get("pdrop", []).size())
 
 
 func run_test() -> void:
@@ -170,13 +226,162 @@ func run_test() -> void:
 	check(loads >= 4 and loads == frees, "tile loads %d, frees %d" % [loads, frees])
 	check(vsj_hide == santurce_show, "vsj -> santurce swap in one frame (vsj hidden on frame %d, santurce shown on %d)" % [
 		vsj_hide, santurce_show])
+	var sliced: bool = streamer.slice_ms > 0.0
+	if sliced:
+		check(streamer.slice_copy_ok, "the sliced build is Sigma's scan_tile() plus yield lines: " + streamer.slice_note)
 	for t in streamer.builds:
-		print("STREAM_TEST build ms [tile, swap lists] ", t, " ", streamer.builds[t])
+		for b in streamer.builds[t]:
+			check(not sliced or int(b[2]) > 1, "%s: a sliced build ran in one frame %s" % [t, str(b)])
+		print("STREAM_TEST build [tile ms, swap lists ms, frames, slices, longest slice ms] ", t, " ", streamer.builds[t])
+	report_frames()
 	print("STREAM_TEST events ", streamer.events)
 	if fails.is_empty():
 		print("STREAM_TEST PASS checks=%d frames=%d" % [checks, streamer.frame])
 	else:
 		print("STREAM_TEST FAIL %d of %d checks" % [fails.size(), checks])
+	get_tree().quit(0 if fails.is_empty() else 1)
+
+
+func report_frames() -> void:
+	# the streamer's own work per frame (its _process plus resumed build slices) and the engine's process time per frame
+	var fw: Dictionary = streamer.frame_work
+	var top: Array = fw.keys()
+	top.sort_custom(func(a, b): return fw[a] > fw[b])
+	var worst: Array = []
+	for f in top.slice(0, 5):
+		worst.append([f, snappedf(fw[f] / 1000.0, 0.01)])
+	var over := 0
+	for f in fw:
+		if fw[f] > streamer.slice_ms * 1000.0 * 2.0:
+			over += 1
+	# whole frames (process + render), leaving out the first 10 frames and the frames in which the test ran checks
+	var ft: Array = []
+	var slow: Array = []
+	for f in frame_ms:
+		if f > 10 and not test_frames.has(f):
+			ft.append(frame_ms[f])
+			slow.append([f, snappedf(frame_ms[f], 0.1)])
+	ft.sort()
+	slow.sort_custom(func(a, b): return a[1] > b[1])
+	var n := ft.size()
+	print("STREAM_TEST frame work: slice_ms %.1f, sliced copy ok %s %s, frames %d, streamer work max %.2f ms (worst %s), frames over 2x slice_ms %d" % [
+		streamer.slice_ms, streamer.slice_copy_ok, streamer.slice_note, fw.size(), (fw[top[0]] / 1000.0) if top.size() > 0 else 0.0,
+		str(worst), over])
+	if n > 0:
+		print("STREAM_TEST frame time (whole frames, %d without test checks): median %.1f ms, 99th percentile %.1f ms, max %.1f ms, slowest %s" % [
+			n, ft[n / 2], ft[mini(n - 1, int(n * 0.99))], ft[n - 1], str(slow.slice(0, 5))])
+
+
+func same(a, b, path: String, diffs: Array) -> void:
+	# exact and recursive: nodes by class, storage properties (not names or script variables) and children in order;
+	# resources with a path by path, others by their storage properties; ArrayMesh surfaces by their arrays
+	if diffs.size() >= 12:
+		return
+	if typeof(a) != typeof(b):
+		diffs.append("%s: %s vs %s" % [path, type_string(typeof(a)), type_string(typeof(b))])
+		return
+	if typeof(a) == TYPE_OBJECT:
+		if a == b:
+			return
+		if a == null or b == null or a.get_class() != b.get_class() or a.get_script() != b.get_script():
+			diffs.append("%s: %s vs %s" % [path, str(a), str(b)])
+			return
+		if a is Resource and (a.resource_path != "" or b.resource_path != ""):
+			if a.resource_path != b.resource_path:
+				diffs.append("%s: %s vs %s" % [path, a.resource_path, b.resource_path])
+			return
+		for p in a.get_property_list():
+			if not (p.usage & PROPERTY_USAGE_STORAGE) or (p.usage & PROPERTY_USAGE_SCRIPT_VARIABLE) or p.name == "name":
+				continue
+			same(a.get(p.name), b.get(p.name), path + "." + p.name, diffs)
+		if a is ArrayMesh:
+			if a.get_surface_count() != b.get_surface_count():
+				diffs.append("%s: %d vs %d surfaces" % [path, a.get_surface_count(), b.get_surface_count()])
+				return
+			for i in a.get_surface_count():
+				var sp := "%s.surface%d" % [path, i]
+				same([a.surface_get_format(i), a.surface_get_primitive_type(i)], [b.surface_get_format(i), b.surface_get_primitive_type(i)], sp, diffs)
+				same(a.surface_get_arrays(i), b.surface_get_arrays(i), sp, diffs)
+				same(a.surface_get_material(i), b.surface_get_material(i), sp + ".material", diffs)
+		if a is Node:
+			if a.get_child_count() != b.get_child_count():
+				diffs.append("%s: %d vs %d children" % [path, a.get_child_count(), b.get_child_count()])
+				return
+			for i in a.get_child_count():
+				same(a.get_child(i), b.get_child(i), "%s/%d:%s" % [path, i, a.get_child(i).get_class()], diffs)
+		return
+	if typeof(a) == TYPE_ARRAY:
+		if a.size() != b.size():
+			diffs.append("%s: %d vs %d items" % [path, a.size(), b.size()])
+			return
+		for i in a.size():
+			same(a[i], b[i], "%s[%d]" % [path, i], diffs)
+		return
+	if typeof(a) == TYPE_DICTIONARY:
+		if a.keys() != b.keys():
+			diffs.append("%s: keys %s vs %s" % [path, str(a.keys()), str(b.keys())])
+			return
+		for key in a:
+			same(a[key], b[key], "%s.%s" % [path, str(key)], diffs)
+		return
+	if a != b:
+		diffs.append("%s: %s vs %s" % [path, str(a).left(60), str(b).left(60)])
+
+
+func run_slice_check(us: int) -> void:
+	# V9.10.1: a tile built in slices (us of work per slice; 1 = a yield at every slice point) is exactly the tile
+	# built in one call, and so are its swap lists
+	tag = "SLICE_CHECK"
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	island.visible = false
+	cam.position = Vector3(0, 30000, 0)
+	cam.rotation = Vector3(PI / 2.0, 0, 0)          # nothing in view: cheap frames
+	check(streamer.layout_error == "", "island layout: " + streamer.layout_error)
+	check(streamer.slice_copy_ok, "scan_tile_sliced() is Sigma's scan_tile() plus yield lines: " + streamer.slice_note)
+	var Slicer = load("res://scripts/scan_tile_node.gd").Slicer
+	for t in anchors.tiles:
+		var t0 := Time.get_ticks_msec()
+		var mono: Node3D = streamer.make_tile(t, null)
+		add_child(mono)                                  # Sigma's scan_tile() and the trim, in this call
+		var sl = Slicer.new(us)
+		var cut: Node3D = streamer.make_tile(t, sl)
+		cut.sliced_copy = true
+		add_child(cut)
+		await cut.build()
+		var build_slices: int = sl.slices.size() + 1
+		var diffs: Array = []
+		same(mono, cut, t, diffs)
+		same(mono.tile_counts, cut.tile_counts, t + ".tile_counts", diffs)
+		same(mono.counts, cut.counts, t + ".counts", diffs)
+		var tm: Dictionary = mono.trim.duplicate()
+		var tc: Dictionary = cut.trim.duplicate()
+		tm.erase("ms")
+		tc.erase("ms")
+		same(tm, tc, t + ".trim", diffs)
+		var s0: Dictionary = await streamer._swap_lists(t, Slicer.new(0))
+		var b0: Dictionary = streamer.bands.get(t, {}).duplicate(true)
+		var sl2 = Slicer.new(us)
+		var s1: Dictionary = await streamer._swap_lists(t, sl2)
+		var b1: Dictionary = streamer.bands.get(t, {}).duplicate(true)
+		same(s0, s1, t + ".swap", diffs)
+		same(b0, b1, t + ".bands", diffs)
+		var swap_slices: int = sl2.slices.size() + 1
+		check(diffs.is_empty(), "%s: the sliced build differs from the one-call build: %s" % [t, str(diffs)])
+		check(build_slices > 1 and (swap_slices > 1 or not anchors.tiles[t].has("plate")),
+			"%s: the check did not slice (%d build slices, %d swap list slices)" % [t, build_slices, swap_slices])
+		var kids := 0
+		for c in cut.get_children():
+			kids += 1
+		print("SLICE_CHECK ", t, ": ", "identical" if diffs.is_empty() else "DIFFERENT", " (", kids, " children, meshes, materials, counts ", cut.tile_counts.get(t),
+			", trim, ", s1.get("inst", []).size(), " instance lists, ", s1.get("low", []).size(), " lowered meshes) | build slices ",
+			build_slices, ", swap list slices ", swap_slices, " | ", Time.get_ticks_msec() - t0, " ms")
+		mono.queue_free()
+		cut.queue_free()
+		await get_tree().process_frame
+	if fails.is_empty():
+		print("SLICE_CHECK PASS checks=%d us=%d" % [checks, us])
+	else:
+		print("SLICE_CHECK FAIL %d of %d checks" % [fails.size(), checks])
 	get_tree().quit(0 if fails.is_empty() else 1)
 
 

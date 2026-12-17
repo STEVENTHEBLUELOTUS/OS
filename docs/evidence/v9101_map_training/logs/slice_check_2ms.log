@@ -1,0 +1,15 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:360)
+OpenGL API 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 20.1.2, 256 bits)
+
+BORIKEN_ROUND2_TEST PASS rivers=22 lakes=14 beaches=15 extra_trees=4211 rocks=213 lamps=4134 boats=187 roads=4632 buildings=7917 trees=4595 cities=77 tile_prisms=1198 coast_rings=8 naip=true
+SLICE_CHECK vsj: identical (8 children, meshes, materials, counts [1232, 459], trim, 0 instance lists, 3 lowered meshes) | build slices 103, swap list slices 30 | 1580 ms
+SLICE_CHECK santurce: identical (8 children, meshes, materials, counts [1805, 480], trim, 1 instance lists, 3 lowered meshes) | build slices 123, swap list slices 31 | 1491 ms
+SLICE_CHECK ponce: identical (8 children, meshes, materials, counts [2352, 149], trim, 9 instance lists, 2 lowered meshes) | build slices 153, swap list slices 27 | 1672 ms
+SLICE_CHECK mayaguez: identical (8 children, meshes, materials, counts [2101, 268], trim, 10 instance lists, 4 lowered meshes) | build slices 121, swap list slices 25 | 1414 ms
+SLICE_CHECK PASS checks=10 us=2000
+
+real	0m9.632s
+user	0m9.517s
+sys	0m1.111s

@@ -1,0 +1,70 @@
+{
+ "format": "edon-cpu-knn/1",
+ "results": {
+  "enmd_full": {
+   "rows": 57830,
+   "zero_target_rows_share": 0.010617,
+   "random": [
+    {
+     "seed": 42,
+     "knn1_rmse": 0.040323,
+     "no_motion_rmse": 0.040213,
+     "neighbour_same_clip_share": 0.7665
+    },
+    {
+     "seed": 43,
+     "knn1_rmse": 0.040386,
+     "no_motion_rmse": 0.03986,
+     "neighbour_same_clip_share": 0.7646
+    }
+   ],
+   "clip_holdout": [
+    {
+     "seed": 42,
+     "knn1_rmse": 0.057354,
+     "no_motion_rmse": 0.041835,
+     "neighbour_same_clip_share": 0.0
+    },
+    {
+     "seed": 43,
+     "knn1_rmse": 0.053173,
+     "no_motion_rmse": 0.038252,
+     "neighbour_same_clip_share": 0.0
+    }
+   ]
+  },
+  "enmd_bodies76": {
+   "rows": 94772,
+   "zero_target_rows_share": 0.095714,
+   "random": [
+    {
+     "seed": 42,
+     "knn1_rmse": 0.012213,
+     "no_motion_rmse": 0.036629,
+     "neighbour_same_clip_share": 0.9297
+    },
+    {
+     "seed": 43,
+     "knn1_rmse": 0.012362,
+     "no_motion_rmse": 0.036438,
+     "neighbour_same_clip_share": 0.9256
+    }
+   ],
+   "clip_holdout": [
+    {
+     "seed": 42,
+     "knn1_rmse": 0.069665,
+     "no_motion_rmse": 0.035317,
+     "neighbour_same_clip_share": 0.0
+    },
+    {
+     "seed": 43,
+     "knn1_rmse": 0.071259,
+     "no_motion_rmse": 0.025947,
+     "neighbour_same_clip_share": 0.0
+    }
+   ]
+  }
+ },
+ "seconds": 27.8
+}

@@ -1,0 +1,54 @@
+{
+ "enmd_full": {
+  "rows": 57830,
+  "zero_rmse_all": 0.0402363602581164,
+  "zero_rmse_clip_holdout_seeds42_46": [
+   0.03717794533426807,
+   0.03750289835550166,
+   0.03770820756854995,
+   0.03668411010569942,
+   0.038741785617766006
+  ],
+  "train_mean_rmse_note": "predicting the per-dim train mean instead of 0 changes it by <1%"
+ },
+ "enmd_bodies76": {
+  "rows": 94772,
+  "zero_rmse_all": 0.0360858437332451
+ },
+ "anim_screener_v2": {
+  "rows": 443,
+  "positive_share": 0.27313769751693,
+  "majority_accuracy": 0.72686230248307,
+  "majority_balanced_accuracy": 0.5
+ },
+ "map_collision": {
+  "rows": 20814,
+  "positive_share": 0.16306332276352456,
+  "majority_accuracy": 0.8369366772364755,
+  "majority_balanced_accuracy": 0.5
+ },
+ "map_tag": {
+  "rows": 20814,
+  "classes_present": 298,
+  "majority_share": 0.23762851926587875,
+  "majority_balanced_accuracy": 0.003355704697986577,
+  "classes_with_under_10_rows": 179
+ },
+ "garment_verts": {
+  "rows": 43761,
+  "classes_present": 64,
+  "majority_share": 0.2910810996092411,
+  "majority_balanced_accuracy": 0.015625
+ },
+ "weightnet": {
+  "rows": 478553,
+  "top1_weight_mean": 0.8065614331573638,
+  "rigid_share_top1_ge_0_999": 0.2447189757456332,
+  "weights_sum_mean": 1.0000000000436309
+ },
+ "chaos_control_v2": {
+  "rows": 7018,
+  "std": 0.20901318551436743,
+  "mean_rmse_all": 0.20901318551436743
+ }
+}

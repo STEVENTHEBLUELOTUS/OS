@@ -1,0 +1,9 @@
+enmd_full random {'seed': 42, 'knn1_rmse': 0.040323, 'no_motion_rmse': 0.040213, 'neighbour_same_clip_share': 0.7665}
+enmd_full random {'seed': 43, 'knn1_rmse': 0.040386, 'no_motion_rmse': 0.03986, 'neighbour_same_clip_share': 0.7646}
+enmd_full clip_holdout {'seed': 42, 'knn1_rmse': 0.057354, 'no_motion_rmse': 0.041835, 'neighbour_same_clip_share': 0.0}
+enmd_full clip_holdout {'seed': 43, 'knn1_rmse': 0.053173, 'no_motion_rmse': 0.038252, 'neighbour_same_clip_share': 0.0}
+enmd_bodies76 random {'seed': 42, 'knn1_rmse': 0.012213, 'no_motion_rmse': 0.036629, 'neighbour_same_clip_share': 0.9297}
+enmd_bodies76 random {'seed': 43, 'knn1_rmse': 0.012362, 'no_motion_rmse': 0.036438, 'neighbour_same_clip_share': 0.9256}
+enmd_bodies76 clip_holdout {'seed': 42, 'knn1_rmse': 0.069665, 'no_motion_rmse': 0.035317, 'neighbour_same_clip_share': 0.0}
+enmd_bodies76 clip_holdout {'seed': 43, 'knn1_rmse': 0.071259, 'no_motion_rmse': 0.025947, 'neighbour_same_clip_share': 0.0}
+done 27.8 s

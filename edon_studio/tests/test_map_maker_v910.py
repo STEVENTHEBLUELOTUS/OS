@@ -167,7 +167,12 @@ def test_cli_exit_codes(inputs, tmp_path):
     ip, sd = inputs
     out = tmp_path / "anchors.json"
     assert ba.main([str(ip), str(sd), str(out)]) == 0
+    # V9.10.1: the CLI default is the trimmed plate (Steven 12-16); --plate rect writes V9.10's anchors
+    assert json.loads(out.read_text(encoding="utf-8"))["format"] == "edon-boriken-anchors/2"
+    assert ba.main([str(ip), str(sd), str(out), "--plate", "rect"]) == 0
+    assert json.loads(out.read_text(encoding="utf-8")) == json.loads(json.dumps(ba.anchors(ip, sd)))
     assert json.loads(out.read_text(encoding="utf-8"))["format"] == "edon-boriken-anchors/1"
+    assert ba.main([str(ip), str(sd), str(out), "--plate", "round"]) == 2
     assert ba.main([str(ip), str(sd)]) == 2
     assert ba.main([str(ip), str(sd), str(out), "--tile-scale", "2"]) == 2
     (sd / "ponce_scan.json").unlink()
