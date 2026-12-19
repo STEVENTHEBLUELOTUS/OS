@@ -84,7 +84,7 @@ def load_street(dump_dir, tile: str, tile_scale: float) -> dict:
     t = meta["tiles"][tile]
     if float(t.get("tile_scale", -1)) != float(tile_scale):
         raise StreetDumpRefused(f"street dump tile scale {t.get('tile_scale')} is not {tile_scale}")
-    polys, points, items, digests = [], [], {}, {}
+    polys, points, items, digests, per_kind = [], [], {}, {}, {}
     for kind in STREET_KINDS:
         r = t["street"].get(kind)
         if r is None:
@@ -101,8 +101,31 @@ def load_street(dump_dir, tile: str, tile_scale: float) -> dict:
         points.append(xz)
         items[kind] = int(r["items"])
         digests[r["file"]] = r["sha256"]
+        per_kind[kind] = xz.reshape(-1, per, 2)
     return {"polys": polys, "points": np.concatenate(points) if points else np.zeros((0, 2)), "items": items,
-            "sha256": digests, "scan_tile_sha256": meta.get("scan_tile_sha256"), "godot": meta.get("godot")}
+            "sha256": digests, "scan_tile_sha256": meta.get("scan_tile_sha256"), "godot": meta.get("godot"),
+            "xz": per_kind}
+
+
+def street_subset(street: dict, keep: dict) -> dict:
+    """The street life with only the items keep[kind] (a bool per item, in the dump's order) marks; the other fields are
+    kept. Item i of a kind is street["xz"][kind][i]; polys and points follow the kinds in STREET_KINDS order."""
+    polys, points, items, xz = [], [], {}, {}
+    k = 0
+    for kind in STREET_KINDS:
+        arr = street["xz"].get(kind, np.zeros((0, 1, 2)))
+        m = np.asarray(keep.get(kind, np.ones(len(arr), bool)), bool)
+        if len(m) != len(arr):
+            raise ValueError(f"{kind}: {len(m)} keep flags for {len(arr)} items")
+        polys += [street["polys"][k + i] for i in np.flatnonzero(m)]
+        k += len(arr)
+        xz[kind] = arr[m]
+        points.append(arr[m].reshape(-1, 2))
+        items[kind] = int(m.sum())
+    if k != len(street["polys"]):
+        raise ValueError(f"{len(street['polys'])} hulls for {k} items")
+    return {**street, "polys": polys, "points": np.concatenate(points) if points else np.zeros((0, 2)),
+            "items": items, "xz": xz}
 
 
 def grid_axes(ground: float, extent_lo: float, extent_hi: float, cell: float, dilate: float) -> tuple:

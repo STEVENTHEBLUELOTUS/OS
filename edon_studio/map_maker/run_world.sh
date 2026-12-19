@@ -4,8 +4,10 @@
 # default 4 ms; the stream test also runs at --slice-ms 0, V9.10's one-frame build, for the timing comparison), and the
 # slice check (every tile built with a yield at every slice point is exactly the one-call build).
 # V9.10.2: two passes for the plates: the first project is built with V9.10.1's anchors, Godot dumps every tile's street
-# life as built (--street-dump), the anchors are made again with --street (the plates also cover that street life:
-# nothing trimmed) and put into the project (assemble_world.py anchors). Exterior v2 is world.gd's default; the stream
+# life as built (--street-dump), the anchors are made again with --street (the plates also cover that street life)
+# and put into the project (assemble_world.py anchors). Road strips (Steven 12-19): --street clips by default
+# (--water-clip past-quad): an item whose plate growth past the photo quad would lie over the island's water is left
+# off, and the anchors list each one; the stream test fails on any other item dropped. Exterior v2 is world.gd's default; the stream
 # test also runs with --exterior sigma (round 5's exterior as built) for the comparison. Then the interior test (a
 # character walked into a building in Ponce, upstairs, and out) and the renders.
 #   edon_studio/map_maker/run_world.sh ROUND5_PROJECT ROUND2_PROJECT OUT_DIR GODOT_BIN

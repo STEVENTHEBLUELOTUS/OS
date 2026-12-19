@@ -30,7 +30,7 @@ var frame_ms := {}                 # process frame -> its wall time in ms, clock
 var last_us := 0
 var test_frames := {}              # frames in which the test itself ran checks (left out of the frame-time figures)
 var tag := "STREAM_TEST"           # the prefix of check lines (SLICE_CHECK in --slice-check)
-var retention := {}                # V9.10.2: tile -> {kind: [kept, built]} street life after the trim
+var retention := {}                # V9.10.2: tile -> {kind: [kept, built, left off over water]} street life after the trim
 var frame_parts := {}              # V9.10.2: frame -> [process ms, render CPU ms, render GPU ms] (Godot's own timers)
 
 
@@ -194,15 +194,28 @@ func expect_plate(where: String, t: String) -> void:
 			left += 1
 	check(left == 0, "%s: %s still has %d of round 5's ground quad / slab" % [where, t, left])
 	check(streamer.swap[t].get("warnings", []).is_empty(), "%s: %s give-way: %s" % [where, t, str(streamer.swap[t].get("warnings", []))])
-	# V9.10.2: street life kept whole after the trim; a street-aware plate (anchors --street) may drop none of it
+	# V9.10.2: street life kept whole after the trim; a street-aware plate (anchors --street) may drop none of it, and
+	# with the water clip (Steven 12-19, the road strips) exactly the items the anchors list as left off over water
 	var rt := {}
 	for what in ["roads", "trees", "cars", "lamps"]:
 		var kb: Array = tr.get(what, [0, 0])
-		rt[what] = [int(kb[0]), int(kb[1])]
+		var got: PackedInt32Array = n.trim_dropped.get(what, PackedInt32Array())
+		var want := PackedInt32Array()
+		if p.has("street") and p.street.has("water_clip"):
+			for i in p.street.water_clip.dropped[what]:
+				want.append(int(i))
+		var wet := 0
+		for i in got:
+			if want.has(i):
+				wet += 1
+		rt[what] = [int(kb[0]), int(kb[1]), wet]
+		check(got.size() == int(kb[1]) - int(kb[0]), "%s: %s dropped %d %s, kept %d of %d" % [where, t, got.size(), what,
+			int(kb[0]), int(kb[1])])
 		if p.has("street"):
-			check(int(kb[0]) == int(kb[1]) and int(kb[1]) == int(p.street.items[what]),
-				"%s: %s keeps %d of %d %s (street dump %d): %d permanently missing" % [where, t, int(kb[0]), int(kb[1]), what,
-				int(p.street.items[what]), int(kb[1]) - int(kb[0])])
+			check(int(kb[1]) == int(p.street.items[what]) and got == want,
+				"%s: %s keeps %d of %d %s (street dump %d); dropped %d, the anchors' water list %d: %d lost (dropped, not listed), %d listed but kept" % [
+				where, t, int(kb[0]), int(kb[1]), what, int(p.street.items[what]), got.size(), want.size(), got.size() - wet,
+				want.size() - wet])
 	retention[t] = rt
 	var drops := 0
 	for e in streamer.swap[t].get("drop", []):
@@ -275,17 +288,21 @@ func run_test() -> void:
 			check(not sliced or int(b[2]) > 1, "%s: a sliced build ran in one frame %s" % [t, str(b)])
 		print("STREAM_TEST build [tile ms, swap lists ms, frames, slices, longest slice ms, longest slices [ms, from step, to step]] ", t, " ", streamer.builds[t])
 	report_frames()
-	# V9.10.2 (AgentGPT 12-19): permanently missing = built by round 5 but trimmed off the plate (never shown);
-	# streamed out = a tile not shown at a stop (all its items come back when it is shown again)
+	# V9.10.2 (AgentGPT 12-19): permanently missing = built by round 5 but trimmed off the plate (never shown) and not
+	# on the anchors' water list; left off over water = the road-strip clip (Steven 12-19), item by item as the anchors
+	# list them; streamed out = a tile not shown at a stop (all its items come back when it is shown again)
 	var gone := {"roads": 0, "trees": 0, "cars": 0, "lamps": 0}
+	var wet := {"roads": 0, "trees": 0, "cars": 0, "lamps": 0}
 	var built := {"roads": 0, "trees": 0, "cars": 0, "lamps": 0}
 	for t in retention:
 		for what in gone:
-			gone[what] += retention[t][what][1] - retention[t][what][0]
+			gone[what] += retention[t][what][1] - retention[t][what][0] - retention[t][what][2]
+			wet[what] += retention[t][what][2]
 			built[what] += retention[t][what][1]
 	check(retention.size() == anchors.tiles.size(), "street retention measured on %d of %d tiles" % [retention.size(), anchors.tiles.size()])
-	print("STREAM_TEST retention: permanently missing (trimmed, never shown) ", gone, " of built ", built, " over ",
-		retention.size(), " tiles; per tile [kept, built] ", retention,
+	print("STREAM_TEST retention: permanently missing (trimmed, never shown, not on the anchors' water list) ", gone,
+		" | left off over water (the anchors' list) ", wet, " | of built ", built, " over ", retention.size(),
+		" tiles; per tile [kept, built, left off over water] ", retention,
 		"; streamed out = the tiles not shown at a stop, whole (see the 'at' lines), back when shown")
 	print("STREAM_TEST events ", streamer.events)
 	if fails.is_empty():
@@ -424,6 +441,7 @@ func run_slice_check(us: int) -> void:
 		tm.erase("ms")
 		tc.erase("ms")
 		same(tm, tc, t + ".trim", diffs)
+		same(mono.trim_dropped, cut.trim_dropped, t + ".trim_dropped", diffs)
 		var em: Dictionary = mono.ext.duplicate()
 		var ec: Dictionary = cut.ext.duplicate()
 		for key in ["ms", "ms_wall_clock"]:

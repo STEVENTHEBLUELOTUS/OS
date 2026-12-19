@@ -1,0 +1,18 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:360)
+OpenGL API 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 20.1.2, 256 bits)
+
+BORIKEN_ROUND2_TEST PASS rivers=22 lakes=14 beaches=15 extra_trees=4211 rocks=213 lamps=4134 boats=187 roads=4632 buildings=7917 trees=4595 cities=77 tile_prisms=1198 coast_rings=8 naip=true
+INTERIOR_TEST shot i01_door_1920x1080.png (1920, 1080) phase outside near-white 0.0
+INTERIOR_TEST shot i01_door_390x844.png (390, 844) phase outside near-white 0.0
+INTERIOR_TEST shot i02_downstairs_1920x1080.png (1920, 1080) phase inside near-white 0.0076
+INTERIOR_TEST shot i02_downstairs_390x844.png (390, 844) phase inside near-white 0.0
+INTERIOR_TEST shot i03_upstairs_follow_1920x1080.png (1920, 1080) phase inside near-white 0.009
+INTERIOR_TEST shot i03_upstairs_follow_390x844.png (390, 844) phase inside near-white 0.0
+INTERIOR_TEST shot i03_upstairs_1920x1080.png (1920, 1080) phase inside near-white 0.0017
+INTERIOR_TEST shot i03_upstairs_390x844.png (390, 844) phase inside near-white 0.0
+INTERIOR_TEST shot i04_back_outside_1920x1080.png (1920, 1080) phase back near-white 0.0
+INTERIOR_TEST shot i04_back_outside_390x844.png (390, 844) phase back near-white 0.0
+INTERIOR_TEST ponce: door of building 1 'Parque de Bombas' wall 3.09 | cell { "textured_materials": 6, "colliders": 18, "windows": 5, "rail_posts": 11, "lights": 5, "size": [4.14999771118164, 4.0], "storeys": 2, "storey": 0.75, "steps": 17, "riser": 0.04411764705882, "tread": 0.07, "stair_angle_deg": 32.221266811594, "upper_floor_y": 0.75, "stair_start_z": -1.6, "stair_end_z": -0.41, "door": [0.35, 0.55], "textures_mipmapped": true } | frames 2093, overlaps 0, camera inside 0, highest 0.752 | moves [[25, "walker", 1.0, (-994.6863, 12.5217, 1379.77), (-994.6099, -187.5, 1378.441), "interior"], [298, "walker", 1.0, (-994.5884, -187.4983, 1378.258), (-994.7313, 12.53, 1379.553), "world"]] | shots near-white { "i01_door_1920x1080.png": [0.0, "outside"], "i01_door_390x844.png": [0.0, "outside"], "i02_downstairs_1920x1080.png": [0.0076, "inside"], "i02_downstairs_390x844.png": [0.0, "inside"], "i03_upstairs_follow_1920x1080.png": [0.009, "inside"], "i03_upstairs_follow_390x844.png": [0.0, "inside"], "i03_upstairs_1920x1080.png": [0.0017, "inside"], "i03_upstairs_390x844.png": [0.0, "inside"], "i04_back_outside_1920x1080.png": [0.0, "back"], "i04_back_outside_390x844.png": [0.0, "back"] } | exterior { "buildings": 2352, "footprints_rewound": 901, "wall_quads_sigma": 11413, "sigma_quads_smeared": 3552, "sigma_buildings_squeezed": 582, "wall_quads_v2": 19593, "roof_triangles_facing_down": 0, "doors": 2345, "doors_on_the_wall_nearest_a_road": 2345, "signs": 17, "collision_faces": 45895, "collision_plate_faces": 38202, "collision_shapes": 42, "ms_wall_clock": 295, "ms": 302 }
+INTERIOR_TEST PASS checks=19

@@ -1,0 +1,11 @@
+# Kept street items standing on plate pieces that do not touch the V9.10.1 plate (python3 -I pieces.py MAP_MAKER OLD NEW DUMP).
+# First pass: OLD = V9.10.1 anchors.json, NEW = first-pass anchors_street.json (sha256 c589e128...)
+vsj pieces 93 touching the V9.10.1 plate 1 detached piece sizes (samples) [5, 5, 6, 7, 8, 8, 15, 35] kept items on detached pieces {'roads': 27, 'trees': 112, 'cars': 0, 'lamps': 1}
+santurce pieces 5 touching the V9.10.1 plate 1 detached piece sizes (samples) [2, 2, 4, 10] kept items on detached pieces {'roads': 0, 'trees': 8, 'cars': 0, 'lamps': 0}
+ponce pieces 1 touching the V9.10.1 plate 1 detached piece sizes (samples) [] kept items on detached pieces {'roads': 0, 'trees': 0, 'cars': 0, 'lamps': 0}
+mayaguez pieces 2 touching the V9.10.1 plate 1 detached piece sizes (samples) [3] kept items on detached pieces {'roads': 0, 'trees': 1, 'cars': 0, 'lamps': 0}
+# Clipped: OLD = V9.10.1 anchors.json, NEW = clipped anchors_street.json (sha256 0b2f6aba...)
+vsj pieces 94 touching the V9.10.1 plate 1 detached piece sizes (samples) [5, 5, 5, 5, 6, 7, 8, 8] kept items on detached pieces {'roads': 1, 'trees': 113, 'cars': 1, 'lamps': 0}
+santurce pieces 5 touching the V9.10.1 plate 1 detached piece sizes (samples) [2, 2, 4, 10] kept items on detached pieces {'roads': 0, 'trees': 8, 'cars': 0, 'lamps': 0}
+ponce pieces 3 touching the V9.10.1 plate 1 detached piece sizes (samples) [4, 27] kept items on detached pieces {'roads': 4, 'trees': 0, 'cars': 1, 'lamps': 0}
+mayaguez pieces 5 touching the V9.10.1 plate 1 detached piece sizes (samples) [2, 3, 16, 68] kept items on detached pieces {'roads': 6, 'trees': 1, 'cars': 1, 'lamps': 0}

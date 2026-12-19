@@ -252,10 +252,12 @@ def set_anchors(project: Path, anchors_json: Path) -> dict:
     (project / "data" / "anchors.json").write_bytes(new)
     prov.setdefault("anchors_replaced", []).append({"old_sha256": sha256(old), "new_sha256": sha256(new),
                                                      "from": str(anchors_json)})
-    street = any(isinstance(t, dict) and isinstance(t.get("plate"), dict) and "street" in t["plate"]
-                 for t in (a.get("tiles") or {}).values())                  # boriken_anchors: tiles[name]["plate"]["street"]
+    streets = [t["plate"]["street"] for t in (a.get("tiles") or {}).values()     # boriken_anchors: tiles[name]["plate"]["street"]
+               if isinstance(t, dict) and isinstance(t.get("plate"), dict) and isinstance(t["plate"].get("street"), dict)]
+    clips = sorted({st["water_clip"].get("mode") for st in streets if isinstance(st.get("water_clip"), dict)})
+    how = "boriken_anchors.py" + (" --street" if streets else "") + (f" --water-clip {'/'.join(map(str, clips))}" if clips else "")
     rows[0].update({"sha256": sha256(new), "bytes": len(new),          # a rollback to the first pass's anchors is no --street
-                    "from": "edon:anchors (boriken_anchors.py --street)" if street else "edon:anchors (boriken_anchors.py)"})
+                    "from": f"edon:anchors ({how})"})
     prov["inputs"]["anchors"] = str(anchors_json)
     prov_p.write_text(json.dumps(prov, indent=1), encoding="utf-8")
     return prov

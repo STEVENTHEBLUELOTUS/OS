@@ -40,6 +40,7 @@ var label_text := ""
 var build_ms := -1
 var plate: Dictionary = {}           # anchors.tiles[tile].plate; empty: round 5's ground quad and slab, as V9.10
 var trim: Dictionary = {}            # what trim_to_plate() did; trim.error when it refused (the tile is left as built)
+var trim_dropped: Dictionary = {}    # V9.10.2 water clip: kind -> the item indices (round 5's build order) the trim dropped
 var slicer = null                    # a Slicer from the streamer; null or budget 0: built in one call in _ready (V9.10)
 var sliced_copy := true              # false: Sigma's scan_tile() runs in one slice (the streamer found the copy stale)
 var held: Array = []                 # textures loaded off the main thread before a sliced build (kept while the node lives)
@@ -632,6 +633,7 @@ func trim_to_plate() -> void:
 		var arr: Array = mesh_arrays[k]
 		var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
 		var keep := PackedInt32Array()
+		var dropped := PackedInt32Array()
 		var step := maxi(1, TEST_STEP / per)          # V9.10.2: by vertices tested (a tree is 60), not by items
 		for item in v.size() / per:
 			if item % step == 0 and _over(): await slicer.next()
@@ -643,7 +645,10 @@ func trim_to_plate() -> void:
 					break
 			if on:
 				keep.append(item)
+			else:
+				dropped.append(item)
 		trim[what] = [keep.size(), v.size() / per]           # [kept, built]
+		trim_dropped[what] = dropped
 		if keep.size() == v.size() / per:
 			continue
 		var out := []

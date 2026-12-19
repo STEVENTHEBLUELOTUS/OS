@@ -1,0 +1,8 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+BORIKEN_ROUND2_TEST PASS rivers=22 lakes=14 beaches=15 extra_trees=4211 rocks=213 lamps=4134 boats=187 roads=4632 buildings=7917 trees=4595 cities=77 tile_prisms=1198 coast_rings=8 naip=true
+STREET_DUMP vsj: ["roads 2541", "trees 240", "cars 55", "lamps 40"]
+STREET_DUMP santurce: ["roads 2791", "trees 240", "cars 74", "lamps 55"]
+STREET_DUMP ponce: ["roads 805", "trees 240", "cars 99", "lamps 69"]
+STREET_DUMP mayaguez: ["roads 1795", "trees 240", "cars 93", "lamps 63"]
+STREET_DUMP PASS checks=26 dir=/tmp/claude-0/s/416001900130/scratchpad/world_v9102c/street

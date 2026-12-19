@@ -1,8 +1,10 @@
-# V9.10.2: street life kept on the plates, exterior v2, enterable interiors, a locomotion test (local commit, not pushed)
+# V9.10.2: street life kept on the plates, road strips clipped at water, exterior v2, enterable interiors, a locomotion test (local commits, not pushed)
 
 2026-12-19. Steven's 12-19 assignment to Ezra: perfect the Map Maker (characters, buildings, interiors, exteriors), test
 the rigged walk / run / jump / ride / swim clips, verify the upgrades with evidence. Base: V9.10.1 (6e85fce, a local
-commit, not pushed; the remote is at ac81796). This commit is local too: nothing is pushed without Steven's explicit OK.
+commit, not pushed; the remote is at ac81796). First pass: 0ef053a + 759382a. Steven's decision on the road strips
+(12-19): clip them at the island's coast and at water generally (section 2.1, its own commit on 759382a). Every commit
+here is local: nothing is pushed without Steven's explicit OK.
 
 Labels: **VERIFIED** = measured here, with the log or file in this folder; **REPORTED** = someone else's number, not
 checked here; **NOT RUN**; **MISSING** = the file is not in this container. Missing files are named, never invented.
@@ -13,9 +15,10 @@ committed files. They cannot be checked from inside the container: REPORTED.
 
 | Item | Result | Label |
 |---|---|---|
-| Full test suite | **495 passed** in 194 s (V9.10.1: 460; 35 new tests) | VERIFIED `logs/pytest_full.txt` |
-| Street life on the plates | **0 permanently missing** of 7,932 roads, 960 trees, 321 cars, 227 lamps. Viejo San Juan keeps 240 of 240 trees and 2,541 of 2,541 road segments; V9.10.1 kept 48 and 1,808. **New look defect:** the plates now reach out of every city along its roads as green strips, some of them over the sea (section 2) | VERIFIED, every stream run; the look is for Steven to grade |
-| Streamer work, worst frame (4 ms slices) | development run: exterior v2 **15.64 ms** (6 frames over 8 ms), Sigma's exterior **11.45 ms** (8), V9.10.1 re-run in the same session **15.77 ms** (8). End-to-end run: v2 13.48 ms (15), Sigma's exterior 16.71 ms (10). The run-to-run noise is larger than the differences | VERIFIED; streamer script time, not whole frames, not a tablet |
+| Full test suite | **504 passed** in 181 s on the clip commit's files (first pass: 495 in 194 s; V9.10.1: 460; 44 new tests) | VERIFIED `logs/pytest_full_clip.txt` (first pass: `logs/pytest_full.txt`) |
+| Street life on the plates | **0 permanently missing** of 7,932 roads, 960 trees, 321 cars, 227 lamps. Viejo San Juan keeps 240 of 240 trees (V9.10.1: 48) | VERIFIED, every stream run |
+| Road strips into the sea (first-pass defect, Steven 12-19: clip) | **clipped**: items whose plate growth past the city photo lies over the island's water are left off and listed by the anchors: 720 of 7,932 roads, 0 of 960 trees, 20 of 321 cars, 17 of 227 lamps. Green plate over water past the photo: 30,334 → 12,316 sq units (V9.10.1: 12,149), 99.1% of what the first pass added. Viejo San Juan keeps 2,310 of 2,541 roads (V9.10.1: 1,808) | VERIFIED: end-to-end run, stream tests 140/140; the look is for Steven to grade (`visual/tiles_v9102_vs_clip.jpg`) |
+| Streamer work, worst frame (4 ms slices) | development run: exterior v2 **15.64 ms** (6 frames over 8 ms), Sigma's exterior **11.45 ms** (8), V9.10.1 re-run in the same session **15.77 ms** (8). End-to-end run: v2 13.48 ms (15), Sigma's exterior 16.71 ms (10). With the clip, end to end: v2 15.33 ms (16), Sigma's exterior 11.59 ms (7). The run-to-run noise is larger than the differences | VERIFIED; streamer script time, not whole frames, not a tablet |
 | Sliced builds = one-call builds | 4 of 4 tiles identical, exterior included | VERIFIED `logs/slice_check_final.log` |
 | Exterior v2 | every wall faces out; no wall smeared across atlas cells; 0 roofs facing down; one door per building on the wall nearest a road; OSM signs; collision | VERIFIED counts + renders |
 | Interiors | Ponce's Parque de Bombas entered and left: 0 overlaps, 0 camera clipping, both moves at full black, upper floor reached, at most 0.9% near-white | VERIFIED `logs/interior_test_final.log` |
@@ -41,6 +44,13 @@ committed files. They cannot be checked from inside the container: REPORTED.
 | `edon_studio/acceptance/locomotion_test.py`, `locomotion_gates.json` (new) | The locomotion test, gates v2 (v1 kept in the file) (section 6). |
 | `edon_studio/acceptance/glb_normal_repair.py` (new) | Per-asset repair or quarantine of GLB copies (section 8). |
 | Tests (new) | `test_plate_street_v9102.py` (8), `test_locomotion_v9102.py` (12), `test_glb_normal_repair_v9102.py` (6), `test_map_godot_v9102.py` (9: script pins; the 6 that pin `scan_tile_node.gd`, `world.gd` and `tile_streamer.gd` fail on V9.10.1's copies). |
+| **Road-strip clip (Steven 12-19)** | |
+| `edon_studio/map_maker/island_water.py` (new) | The round-2 island's water, as Godot draws it: sea (the terrain's own triangles under the sea plane, and everything off the coast rings), the 14 lakes (28-sided discs), the 22 rivers (ribbons). `IslandRefused` for terrain that is not the 230 x 96 grid. |
+| `edon_studio/map_maker/boriken_anchors.py` | `--water-clip past-quad\|all\|off` with `--street` (CLI default past-quad; the Python `anchors(water_clip="off")` default = the first pass). The plate grows only for the items kept; the anchors list every item Godot will leave off, with its reasons. |
+| `edon_studio/map_maker/plate_trim.py` | `load_street()` also returns each item's vertices; `street_subset()` (the kept items, dump order). |
+| `edon_studio/map_maker/godot/scan_tile_node.gd`, `world.gd` | The trim records which items it dropped; the stream test checks them against the anchors' list (16 more checks: 140) and the slice check compares them; the retention line counts "left off over water" apart from "permanently missing". |
+| `edon_studio/map_maker/assemble_world.py`, `run_world.sh` | The provenance label names the clip mode; `run_world.sh` uses the clip (default). |
+| `tests/test_water_clip_v9102.py` (new, 9) | Drawn triangles, coast, lakes and rivers on a small island; refusal; the modes; an anchors run that clips a road into a lake; the CLI default; the GDScript pins. On 759382a's code (with only `island_water.py` added) 6 fail and 3 pass (the 3 test the new module itself). |
 
 Sigma's files are not edited. The playtest fixes in section 6 are proposals for Sigma.
 
@@ -71,22 +81,96 @@ The trim itself is unchanged, so retention is measured, not assumed. Per tile, k
   Ponce 333 (236), Viejo San Juan 19 (0), Santurce 167 (146). They are restored exactly when the tile hides
   (stream test checks).
 
-**New look defect (for Steven to grade).** Sigma's scan tiles carry roads that run out of town, past the city
+**Road strips (the first pass's look defect).** Sigma's scan tiles carry roads that run out of town, past the city
 blocks. At quarter scale on the round-2 island, several of those roads land on the island's sea: south of Ponce,
-south-west of Santurce, west of Mayagüez and east of Viejo San Juan. Keeping them means the plate follows them, so every
-city now has green strips of ground reaching out along its roads, some over the water.
-- Same cameras, V9.10.1 vs V9.10.2: `visual/tiles_v9101_vs_v9102.jpg`. Ponce up close: `visual/w06_ponce_tile_v9102.jpg`.
-- Plates from above: `visual/plates_street_preview.jpg` (light = V9.10.1 plate, dark = added for street life, yellow =
-  street vertices).
-- The street-level camera (`visual/w10_ponce_street_v9102.jpg`) has them out of view.
+south-west of Santurce, west of Mayagüez and east of Viejo San Juan. The first pass grew the plate under every one of
+them, so every city had green strips of ground reaching out along its roads, some over the water
+(`visual/tiles_v9101_vs_v9102.jpg`, `visual/plates_street_preview.jpg`). Steven's decision (12-19): clip them at the
+island's coast, and at water generally. Keeping every street item was the win; green strips running into the sea are a
+defect, not a tradeoff to keep.
 
-Three ways forward, for Steven to choose:
-1. Keep the strips. Every street item is kept, and the city edges look like this.
-2. Clip at the island's coast. Keep street items over the island's land; count the ones over its sea as dropped by
-   geography, reported separately from trimming. Not built yet.
-3. Roll back to V9.10.1's plates, which keep 48 of 240 trees in Viejo San Juan. In a world built by `run_world.sh`:
-   `python3 -I map_maker/assemble_world.py anchors OUT/project OUT/anchors.json` (the first pass's anchors; the
-   provenance records the swap and the old file's SHA-256).
+### 2.1 The road strips clipped at water
+
+**The island's water** (`map_maker/island_water.py`) is read from the round-2 island's own data, as Godot draws it:
+- sea: where the terrain's drawn triangles lie under the sea plane (y 3.5). The terrain is a 230 x 96 grid; each cell
+  is split along one diagonal. Everything off the 8 coast rings also counts as sea. The beach ribbons count as land;
+- lakes: the 14 lakes, each a 28-sided disc;
+- rivers: the 22 rivers, each a ribbon.
+
+The module refuses terrain that is not that grid.
+
+**The clip** (`boriken_anchors.py --street DUMP --water-clip past-quad`, the default whenever `--street` is given):
+- an item needs growth when any of its vertices lies off the V9.10.1 plate;
+- it is left off when a sample point that needs growth lies past the city photo and over the island's water. Sample
+  points are its vertices plus a point every 0.25 scan units along its outline. Inside the photo quad nothing is
+  clipped: there the plate shows the city's own photo, whose coastline is finer than the island's;
+- the plate grows for the kept items only;
+- the anchors list every item Godot will leave off, by kind and by index in the dump, with its reasons (sea, off the
+  coast, lake, river);
+- the stream test fails on any item left off that is not on that list, and on any listed item that is kept.
+
+`--water-clip all` (clip at water anywhere off the V9.10.1 plate) would put Viejo San Juan's trees back at 69 of 240,
+so it is not used. `--water-clip off` rebuilds the first pass.
+
+**Kept and left off** (the end-to-end run, `logs/run_world_end_to_end_clip/`; per-tile blocks with every index left
+off in `measurements/anchors_clip_summary.json`; the stream test measures the same counts item by item):
+
+| Tile | Roads kept of built | Trees | Cars | Lamps | Left off over water (reasons overlap) |
+|---|---|---|---|---|---|
+| Viejo San Juan | 2,310 of 2,541 | 240 of 240 | 48 of 55 | 34 of 40 | 231 roads, 7 cars, 6 lamps (sea) |
+| Santurce | 2,388 of 2,791 | 240 of 240 | 67 of 74 | 50 of 55 | 403 roads (sea 357, lake 51), 7 cars, 5 lamps |
+| Ponce | 791 of 805 | 240 of 240 | 98 of 99 | 69 of 69 | 14 roads (sea 6, river 8), 1 car |
+| Mayagüez | 1,723 of 1,795 | 240 of 240 | 88 of 93 | 57 of 63 | 72 roads (sea 68, river 3), 5 cars, 6 lamps |
+
+- In total: 960 of 960 trees, 7,212 of 7,932 roads, 301 of 321 cars, 210 of 227 lamps are kept.
+- Permanently missing (trimmed and not on the water list): 0 of every kind, in the development run and in all three
+  stream tests of the end-to-end run.
+- Viejo San Juan, against V9.10.1's tradeoff: trees 48 → 240 of 240, roads 1,808 → 2,310 of 2,541.
+- 8 clipped items sit on the plate anyway, inside other growth: Viejo San Juan 2 roads, Santurce 5 roads, Mayagüez 1
+  car. Godot keeps them, and the anchors' list leaves them out.
+
+**Green plate over the island's water, past the photo** (square world units; `measurements/clip_green_over_water.txt`):
+
+| Tile | V9.10.1 | First pass | Clip |
+|---|---|---|---|
+| Viejo San Juan | 1,474 | 5,956 | 1,488 |
+| Santurce | 7,760 | 16,729 | 7,806 |
+| Ponce | 219 | 607 | 226 |
+| Mayagüez | 2,696 | 7,042 | 2,796 |
+| **Total** | **12,149** | **30,334** | **12,316** |
+
+- The clip removes 18,018 of the 18,185 square units the first pass added over water (99.1%).
+- What is left is V9.10.1's own plate around buildings on the coast (3.0 scan units around each building), plus 167
+  square units along item outlines.
+- Green past the photo over land is unchanged (46,994 → 46,373): roads that leave town over the island's land keep
+  their strip.
+
+**Plates** (first pass → clip):
+
+| Tile | Triangles | Pieces | Area (sq world units) |
+|---|---|---|---|
+| Viejo San Juan | 25,406 → 22,928 | 76 → 78 | 70,944.5 → 66,257.4 |
+| Santurce | 35,758 → 31,970 | 4 → 4 | 106,082.5 → 96,732.8 |
+| Ponce | 38,492 → 38,202 | 1 → 3 | 111,932.0 → 111,363.2 |
+| Mayagüez | 39,834 → 37,736 | 2 → 5 | 113,880.6 → 109,400.3 |
+
+Some roads cross water and come back onto land. The clip cuts them at the water, and the part on land stays on a
+piece of plate of its own (`measurements/clip_detached_pieces.txt`: kept items on pieces that do not touch the
+V9.10.1 plate):
+- Ponce: 4 roads and 1 car on 2 pieces (first pass: none);
+- Mayagüez: 6 roads and 1 car (first pass: none; 1 tree on a detached piece in both);
+- Viejo San Juan: 1 road and 1 car (first pass: 27 roads and 1 lamp). Its detached tree pieces inside the photo were
+  already in the first pass (112 trees; 113 with the clip);
+- Santurce: 8 trees in both.
+
+**Visual.**
+- `visual/watermap_clip.jpg`, top-down per tile. Tan = land; blue = sea; cyan = lakes and rivers; light green = the
+  V9.10.1 plate; dark green = growth kept; red = growth clipped; red dots = items left off; white frame = the photo
+  quad.
+- `visual/tiles_v9102_vs_clip.jpg`: Godot renders from the same cameras, first pass on the left and clip on the right
+  (both end-to-end runs).
+- `visual/w10_w11_v9102_vs_clip.jpg`: the Ponce street view (byte-identical before and after) and Mayagüez from the
+  east. The green strips there run over the island's land, so they stay.
 
 **AgentGPT's flag, streamed-out vs permanently missing.** The stream test reports the two separately.
 - *Permanently missing* = trimmed and never shown. It is 0 of every kind on every tile, in all 12 V9.10.2 stream runs
@@ -147,6 +231,23 @@ measured the same code again:
   the next fix; it is not made here.
 - One-frame builds now include the exterior pass: 1,475.60 ms, against V9.10.1's 863.59 ms. That is the cost the
   slicing spreads over frames.
+
+**With the road-strip clip.** The development run (`logs/stream_test_v2_clip_dev.log`) and the end-to-end run
+(`logs/run_world_end_to_end_clip/`), same machine, same day:
+
+| Stream test | Worst frame | Frames over 8 ms | Frames | Checks |
+|---|---|---|---|---|
+| development, v2 | 17.45 ms | 9 | 1,377 | 140 PASS |
+| end to end, v2 | 15.33 ms | 16 | 1,344 | 140 PASS |
+| end to end, Sigma's exterior | 11.59 ms | 7 | 930 | 140 PASS |
+| end to end, one-frame builds (`--slice-ms 0`, v2) | 1,298.55 ms | | 257 | PASS |
+
+- Every worst frame in these runs is the start of Sigma's `scan_tile()` (its scan-file parse, 9.5 to 17.4 ms across
+  these builds), with one exception. Viejo San Juan's exterior slice, from its parse into its buildings loop, took
+  12.15 ms: the road-hash loop has no yield, as the first pass already showed (10.53 ms).
+- The clip itself adds no work in Godot. The trim does the same plate tests on a smaller plate, and the drop list is
+  read once per tile.
+- The checks went from 124 to 140: per tile and kind, the items the trim dropped are counted against built minus kept.
 
 ## 4. Exterior v2 (`exterior_v2.gd`)
 
@@ -360,7 +461,7 @@ committed because they are Sigma's assets. They are in the session scratchpad
 | Streamed-out vs permanently missing (48/240 trees, 71% roads) | Answered: 0 permanently missing on every tile; streamed-out tiles come back whole (section 2). VERIFIED |
 | 12.43 ms is not tablet frame time | Agreed: it is streamer script time. The same-session numbers are 15.64 (v2) / 11.45 (Sigma's exterior) / 15.77 (V9.10.1). The tablet is NOT RUN |
 | 138 animals: repair or quarantine per asset | 138 repaired copies, Khronos 0/0 each; not yet put into Sigma's project. VERIFIED |
-| Reproducible commit, full test logs, UAL65 mapping | Local commit + `logs/pytest_full.txt` (495) + `run_world.sh` run end to end (`logs/run_world_end_to_end/`) + `scripts/`. **UAL65 ↔ SmartRig mapping not done**: it needs AgentGPT's rig GLB (66 joints) |
+| Reproducible commit, full test logs, UAL65 mapping | Local commits + `logs/pytest_full.txt` (495) and `logs/pytest_full_clip.txt` (504) + `run_world.sh` run end to end, before and with the clip (`logs/run_world_end_to_end/`, `logs/run_world_end_to_end_clip/`) + `scripts/`. **UAL65 ↔ SmartRig mapping not done**: it needs AgentGPT's rig GLB (66 joints) |
 | Ride / swim loop and root-motion correction | In the test (`--fix`, bounded at 20°). AgentGPT's clips are MISSING here. Sigma's hero: ride and swim pass once placed (section 6.1) |
 
 The register has 26 gates with 0 of 26 reviewed (AgentGPT, REPORTED). Mark each gate against the sections above once
@@ -368,8 +469,10 @@ the register is shared.
 
 ## 10. Remaining defects, ranked
 
-1. **Road strips around the cities** (new in V9.10.2): the plates follow every scan road out of town, some over the
-   sea. Steven picks keep / clip at the coast / roll back (section 2).
+1. **Road strips**: clipped at water (section 2.1). Left for Steven's visual grade: the strips that stay are roads over
+   the island's land, outside the city photo (green grass); and V9.10.1's own plate around coastal buildings is still
+   over the island's water (12,149 sq units), as before the first pass. Ponce and Mayagüez each have a road piece cut
+   off by water (10 roads, 2 cars).
 2. **Hero arms, shoulders and back deform badly:** folds, pinches, a 179° crease. The weight-only repair is refused, so
    the rig must be rebuilt (V9.8 pipeline).
 3. **Walk and sprint foot slide**, on the hero and on all 32 builds. Walk skids at touchdown and lift-off; sprint also
@@ -397,7 +500,7 @@ the register is shared.
   - a worker-thread parse in `scan_tile()`, or OK to parse outside Sigma's text;
   - a seat socket on the mounts.
 - **From Steven:**
-  - a choice on the road strips (keep, clip at the coast, or roll back; `visual/tiles_v9101_vs_v9102.jpg`);
+  - a grade of the clipped road strips (`visual/tiles_v9102_vs_clip.jpg`, `visual/watermap_clip.jpg`);
   - a look at the interior sheet;
   - where the 138 repaired animals go;
   - the push OK when ready.
@@ -407,7 +510,7 @@ the register is shared.
 Run from `edon_studio/` with Godot 4.4.1 (headless, plus xvfb for the multimesh runs):
 
     bash map_maker/run_world.sh ROUND5_PROJECT ROUND2_PROJECT OUT_DIR GODOT_BIN   # both passes, stream tests, slice check, interior test, shots
-    python3 -m pytest -q tests             # 495 passed
+    python3 -m pytest -q tests             # 504 passed (the first pass: 495)
 
 **VERIFIED once, end to end:** `run_world.sh` from Sigma's round-5 and round-2 projects in a new output folder.
 It exited 0 after 30 min 34 s on this container (4 cores, llvmpipe); logs are in `logs/run_world_end_to_end/`.
@@ -417,6 +520,28 @@ It exited 0 after 30 min 34 s on this container (4 cores, llvmpipe); logs are in
 - The street anchors it made are byte-identical to the evidence copy (SHA-256 c589e1282a42c742…).
 - The interior's near-white numbers repeat exactly. The Ponce street render and the interior renders are
   byte-identical to the development run's. The two tile overviews differ in 1.4% of their pixels, by at most 10 of 255.
+
+**VERIFIED again with the clip** (the same command and code as the clip commit, a new output folder,
+`logs/run_world_end_to_end_clip/`). It exited 0 after 28 min 32 s.
+- Every step passed: street dump, `anchors --street` with the clip (the default), verify (83 textures, 0 problems),
+  both stream tests (140/140 each), the one-frame stream test, the slice check (10/10), the interior test (19/19) and
+  11 renders.
+- Its clipped anchors are byte-identical to the development run's (SHA-256 0b2f6aba5d3c78ea…). Its street dump and
+  V9.10.1 anchors are byte-identical to the first end-to-end run's (`street_dump.json` 4be537d706d2f315…, `anchors.json`
+  077c1119310da909…).
+- The Ponce street render and 9 of the 10 interior renders are byte-identical to the first end-to-end run's. The
+  phone-width door render moved by less than a pixel: this walk-in ran 2,093 frames against 2,084 and left the building
+  one frame earlier, because physics steps follow real frame time here. The tile views change where the clip removed
+  plate.
+
+The clip's measurement scripts (run with `python3 -I`; MAP_MAKER = `edon_studio/map_maker`):
+
+    scripts/clip_analyse.py MAP_MAKER boriken_real.json ROUND5_DATA STREET_DUMP      # growth over water per kind, anywhere vs past the photo
+    scripts/clip_green_over_water.py MAP_MAKER boriken_real.json ANCHORS...          # measurements/clip_green_over_water.txt
+    scripts/clip_pieces.py MAP_MAKER V9101_ANCHORS STREET_ANCHORS STREET_DUMP        # measurements/clip_detached_pieces.txt
+    scripts/clip_watermap.py MAP_MAKER boriken_real.json V9101_ANCHORS FIRST_PASS_ANCHORS OUT.jpg CLIPPED_ANCHORS STREET_DUMP
+    scripts/clip_anchors_summary.py ANCHORS LABEL OUT.json                           # measurements/anchors_clip_summary.json
+    scripts/tiles_clip_ab.py BEFORE_RENDERS AFTER_RENDERS OUT.jpg                    # visual/tiles_v9102_vs_clip.jpg
 
 The evidence run scripts are in `scripts/`. They use this session's scratch paths, and the game-builds folder is
 `$GAME_BUILDS_DIR`. Data: (c) OpenStreetMap contributors (ODbL); USGS 3DEP/NAIP public domain; no Google data.

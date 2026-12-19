@@ -1,0 +1,23 @@
+# Plate area over the round-2 island's water, in sq world units (1 unit = 4 m; 1 sq unit = 16 m2).
+# green = plate cells past the NAIP photo quad (drawn as grass); photo = cells inside the quad (drawn from the photo).
+# green_over_water / photo_over_water: cell centre over sea, off-coast water, a lake or a river (island_water.py).
+# Inputs (python3 -I green_over_water.py MAP_MAKER boriken_real.json A0 A1 A2):
+#   A0 V9.10.1 plate (anchors.json, run_world.sh step 1)        sha256 077c1119310da9099a847b84f4d5d80836bd6b4ae10f986586edf1d985249faa
+#   A1 V9.10.2 first pass (--street, no clip; 759382a e2e run)   sha256 c589e1282a42c7423d460db45aba135e97fc2c174e0667660c6cd3f3bcf25693
+#   A2 V9.10.2 clipped (--street --water-clip past-quad, 12-19)  sha256 0b2f6aba5d3c78ead9e377d901493046a2e8f63660d0f08dbb36f63aac0c027d
+#   island boriken_real.json                                     sha256 3a1b8d13df903aa5bd767cce64cea8cf7a242a689abdb4eb03e6814b964b53a6
+A0 V9.10.1 total {'plate': 336700, 'green': 31025, 'green_over_water': 12149, 'photo_over_water': 110485}
+    vsj {'plate': 56747, 'green_over_water': 1474, 'photo_over_water': 51078, 'green': 1930}
+    santurce {'plate': 90827, 'green_over_water': 7760, 'photo_over_water': 33504, 'green': 9828}
+    ponce {'plate': 97162, 'green_over_water': 219, 'photo_over_water': 3144, 'green': 9822}
+    mayaguez {'plate': 91964, 'green_over_water': 2696, 'photo_over_water': 22759, 'green': 9445}
+A1 first pass total {'plate': 402841, 'green': 77328, 'green_over_water': 30334, 'photo_over_water': 122759}
+    vsj {'plate': 70945, 'green_over_water': 5956, 'photo_over_water': 59247, 'green': 6756}
+    santurce {'plate': 106083, 'green_over_water': 16729, 'photo_over_water': 37583, 'green': 19591}
+    ponce {'plate': 111932, 'green_over_water': 607, 'photo_over_water': 3153, 'green': 24283}
+    mayaguez {'plate': 113881, 'green_over_water': 7042, 'photo_over_water': 22776, 'green': 26698}
+A2 clipped total {'plate': 383753, 'green': 58689, 'green_over_water': 12316, 'photo_over_water': 122320}
+    vsj {'plate': 66257, 'green_over_water': 1488, 'photo_over_water': 59108, 'green': 2208}
+    santurce {'plate': 96733, 'green_over_water': 7806, 'photo_over_water': 37284, 'green': 10548}
+    ponce {'plate': 111363, 'green_over_water': 226, 'photo_over_water': 3153, 'green': 23714}
+    mayaguez {'plate': 109400, 'green_over_water': 2796, 'photo_over_water': 22775, 'green': 22219}

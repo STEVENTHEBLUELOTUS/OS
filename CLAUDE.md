@@ -1,8 +1,9 @@
 # Edon 3-D Labs & Studios — notes for Claude Code (and Ezra / Mifrenzi)
 
-Start with `docs/evidence/v9102_map_maker/README.md` (V9.10.2, newest, local commit, not pushed: Steven's 12-19
-Map Maker assignment. The plates also hold every street item (0 permanently missing; new look defect: road strips
-reaching out of the cities, some over the sea, for Steven to grade), exterior v2, an enterable interior with a
+Start with `docs/evidence/v9102_map_maker/README.md` (V9.10.2, newest, local commits, not pushed: Steven's 12-19
+Map Maker assignment. The plates also hold every street item (0 permanently missing), and the road strips that ran
+into the sea are clipped at the island's water (Steven's 12-19 decision; items left off are listed by the anchors and
+checked item by item in Godot), exterior v2, an enterable interior with a
 walk-in test, the locomotion test for walk/run/jump/ride/swim (AgentGPT's Meshy clips MISSING here), Sigma's 138
 animals repaired as copies, the streamer-work timings and what they are not). Then
 `docs/evidence/v9101_map_training/README.md` (V9.10.1, local commit: the base plates trimmed to
@@ -141,6 +142,10 @@ node tools/node/fbx_probe.mjs out.fbx # three.js FBXLoader: meshes/triangles/bon
   `locomotion_gates.json` v2 (loop, root motion, foot slide, jump, ride seat/feet rays, swim waterline, crossfades;
   `--fix` appends bounded loop/in-place corrections, refuses over 20 degrees). `acceptance/glb_normal_repair.py`
   (REPAIRED only with Khronos 0 errors; otherwise QUARANTINED / UNVALIDATED; copies only).
+  Road strips (Steven 12-19): `map_maker/island_water.py` (the round-2 island's sea, coast, lakes and rivers as Godot
+  draws them) + `boriken_anchors.py --water-clip past-quad|all|off` (CLI default past-quad with `--street`; the Python
+  `anchors(water_clip="off")` = the first pass): street items whose plate growth past the city photo lies over water
+  are left off, listed in the anchors by index; `world.gd --stream-test` fails on any other dropped item.
 - `edon_studio/edon_region_alloc.py` + `acceptance/blender_region_decimate.py` — Fix #11 (Sigma's design): regions
   (face core / hair / body), weld, density normalization, planner (face priority, 35% body floor, waterfill,
   honest INFEASIBLE), per-region collapse with locked seams and small islands, floor re-plan, then the gates:
@@ -163,9 +168,9 @@ Focus (Sigma, 12-16): the map maker, then training all the neural networks on th
 re-bake work is parked. Training waits on zips 01 and 05, the Kaggle V9 output and a GPU (V9.10.1 evidence, section
 9). The next Kaggle run is eval-only (V9.10.1 `AUDIT.md`, section 5): checkpoints, parameter counts, group holdouts,
 trivial baselines, safetensors parts.
-Map maker next (V9.10.2 README, sections 10-11): Steven's call on the road strips (keep / clip at the coast / roll
-back); portals on every door; foot locking for walk and sprint; seat sockets and a per-character waterline for ride
-and swim; the playtest hero's rig rebuilt (V9.8 pipeline); AgentGPT's Meshy clips through `locomotion_test.py`.
+Map maker next (V9.10.2 README, sections 10-11): Steven's grade of the clipped road strips; portals on every door;
+foot locking for walk and sprint; seat sockets and a per-character waterline for ride and swim; the playtest hero's
+rig rebuilt (V9.8 pipeline); AgentGPT's Meshy clips through `locomotion_test.py`.
 0. Steven's 38 original characters and 38 new ones (12-12) are rigged with `edon_fit_rig.py` + `rig_batch.py`.
    Tier 2 (human visual sign-off) is open for all of them. Steven re-generated the pocket teals in an A-pose and
    the poncho man without the cape: all three 43/43 with free arms (V9.5 evidence). Next: retarget the Mixamo clips
