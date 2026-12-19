@@ -1,0 +1,43 @@
+ANCHORS projection reproduces 77 island cities (worst 0.05 units)
+ANCHORS vsj: anchor [2126.58, -1632.46] ground 9.34, 1232 buildings, footprint [417.33, 323.61] at 0.25, island instances over it {'buildings': 0, 'trees': 0, 'rocks': 0, 'lamps': 0}, above its floor (hidden) {'buildings': 0, 'trees': 0, 'rocks': 0, 'lamps': 0} and the round-11 inset, terrain under it -14.0..12.0, show within 354.7
+ANCHORS vsj plate: within 3.0 scan units of a building, 56747.1 sq units (22.7% of round 5's slab, 44.6% of the NAIP quad), 4 piece(s), 42 hole samples filled, building vertices outside 0, road points inside 2279 of 3000, skirt to 3.0 (local -6.84)
+ANCHORS santurce: anchor [2412.24, -1499.74] ground 12.0, 1805 buildings, footprint [354.73, 327.76] at 0.25, island instances over it {'buildings': 0, 'trees': 0, 'rocks': 0, 'lamps': 143}, above its floor (hidden) {'buildings': 0, 'trees': 0, 'rocks': 0, 'lamps': 143} and the round-11 inset, terrain under it -14.0..12.0, show within 316.6
+ANCHORS santurce plate: within 3.0 scan units of a building, 90826.7 sq units (45.6% of round 5's slab, 92.3% of the NAIP quad), 1 piece(s), 304 hole samples filled, building vertices outside 0, road points inside 2615 of 3271, skirt to 3.0 (local -9.5)
+ANCHORS ponce: anchor [-1053.77, 1380.29] ground 12.0, 2352 buildings, footprint [344.06, 300.94] at 0.25, island instances over it {'buildings': 87, 'trees': 3, 'rocks': 0, 'lamps': 139}, above its floor (hidden) {'buildings': 76, 'trees': 3, 'rocks': 0, 'lamps': 139}, terrain under it 12.0..12.4, show within 316.6
+ANCHORS ponce plate: within 3.0 scan units of a building, 97162.2 sq units (48.8% of round 5's slab, 99.5% of the NAIP quad), 1 piece(s), 110 hole samples filled, building vertices outside 0, road points inside 629 of 954, skirt to 11.0 (local -1.5)
+ANCHORS mayaguez: anchor [-4392.82, 119.45] ground 13.07, 2101 buildings, footprint [361.8, 327.39] at 0.25, island instances over it {'buildings': 108, 'trees': 10, 'rocks': 0, 'lamps': 29}, above its floor (hidden) {'buildings': 105, 'trees': 10, 'rocks': 0, 'lamps': 29}, terrain under it -14.0..45.0, show within 316.6
+ANCHORS mayaguez plate: within 3.0 scan units of a building, 91963.9 sq units (46.2% of round 5's slab, 94.0% of the NAIP quad), 3 piece(s), 200 hole samples filled, building vertices outside 0, road points inside 1518 of 2063, skirt to 3.0 (local -10.57)
+ANCHORS exclusive vsj/santurce: overlap 5141.0 at 0.25, anchors 315.0 apart, no overlap at scale <= None
+ASSEMBLED /tmp/claude-0/s/416001900130/scratchpad/maps/world_v9102/project: 182 files, 25 rewritten (island paths only), 59 round-5 and 24 island textures, every import with mipmaps
+VERIFY PASS: 83 textures, 0 problems
+MIPMAP AUDIT PASS: 83 of 83 texture imports generate mipmaps
+STREET_DUMP mayaguez: ["roads 1795", "trees 240", "cars 93", "lamps 63"]
+STREET_DUMP PASS checks=26 dir=/tmp/claude-0/s/416001900130/scratchpad/maps/world_v9102/street
+ANCHORS projection reproduces 77 island cities (worst 0.05 units)
+ANCHORS vsj: anchor [2126.58, -1632.46] ground 9.34, 1232 buildings, footprint [979.86, 352.42] at 0.25, island instances over it {'buildings': 0, 'trees': 0, 'rocks': 0, 'lamps': 19}, above its floor (hidden) {'buildings': 0, 'trees': 0, 'rocks': 0, 'lamps': 19} and the round-11 inset, terrain under it -14.0..12.0, show within 354.7
+ANCHORS vsj plate: within 3.0 scan units of a building, 70944.5 sq units (28.3% of round 5's slab, 52.3% of the NAIP quad), 76 piece(s), 389 hole samples filled, building vertices outside 0, road points inside 3000 of 3000, skirt to 3.0 (local -6.84)
+ANCHORS vsj street: {'roads': 2541, 'trees': 240, 'cars': 55, 'lamps': 40} held whole (31536 vertices; 2 missed by the 0.5-unit field, 2 corners raised, 0 off the plate)
+ANCHORS santurce: anchor [2412.24, -1499.74] ground 12.0, 1805 buildings, footprint [531.69, 396.14] at 0.25, island instances over it {'buildings': 0, 'trees': 0, 'rocks': 0, 'lamps': 167}, above its floor (hidden) {'buildings': 0, 'trees': 0, 'rocks': 0, 'lamps': 167} and the round-11 inset, terrain under it -14.0..12.0, show within 316.6
+ANCHORS santurce plate: within 3.0 scan units of a building, 106082.5 sq units (53.3% of round 5's slab, 98.5% of the NAIP quad), 4 piece(s), 529 hole samples filled, building vertices outside 0, road points inside 3271 of 3271, skirt to 3.0 (local -9.5)
+ANCHORS santurce street: {'roads': 2791, 'trees': 240, 'cars': 74, 'lamps': 55} held whole (33696 vertices; 0 missed by the 0.5-unit field, 0 corners raised, 0 off the plate)
+ANCHORS ponce: anchor [-1053.77, 1380.29] ground 12.0, 2352 buildings, footprint [719.58, 783.45] at 0.25, island instances over it {'buildings': 114, 'trees': 7, 'rocks': 0, 'lamps': 181}, above its floor (hidden) {'buildings': 102, 'trees': 7, 'rocks': 0, 'lamps': 181}, terrain under it -14.0..36.7, show within 316.6
+ANCHORS ponce plate: within 3.0 scan units of a building, 111932.0 sq units (56.2% of round 5's slab, 99.8% of the NAIP quad), 1 piece(s), 731 hole samples filled, building vertices outside 0, road points inside 954 of 954, skirt to 3.0 (local -9.5)
+ANCHORS ponce street: {'roads': 805, 'trees': 240, 'cars': 99, 'lamps': 69} held whole (22614 vertices; 0 missed by the 0.5-unit field, 0 corners raised, 0 off the plate)
+ANCHORS mayaguez: anchor [-4392.82, 119.45] ground 13.07, 2101 buildings, footprint [528.66, 700.13] at 0.25, island instances over it {'buildings': 151, 'trees': 15, 'rocks': 0, 'lamps': 36}, above its floor (hidden) {'buildings': 148, 'trees': 15, 'rocks': 0, 'lamps': 36}, terrain under it -14.0..45.0, show within 316.6
+ANCHORS mayaguez plate: within 3.0 scan units of a building, 113880.6 sq units (57.2% of round 5's slab, 99.3% of the NAIP quad), 2 piece(s), 811 hole samples filled, building vertices outside 0, road points inside 2063 of 2063, skirt to 3.0 (local -10.57)
+ANCHORS mayaguez street: {'roads': 1795, 'trees': 240, 'cars': 93, 'lamps': 63} held whole (28338 vertices; 0 missed by the 0.5-unit field, 0 corners raised, 0 off the plate)
+ANCHORS exclusive vsj/santurce: overlap 10061.0 at 0.25, anchors 315.0 apart, no overlap at scale <= None
+ANCHORS SET /tmp/claude-0/s/416001900130/scratchpad/maps/world_v9102/project/data/anchors.json from /tmp/claude-0/s/416001900130/scratchpad/maps/world_v9102/anchors_street.json
+VERIFY PASS: 83 textures, 0 problems
+STREAM_TEST PASS checks=124 frames=1433
+STREAM_TEST frame work: slice_ms 4.0, sliced copy ok true , frames 1433, streamer work max 13.48 ms (worst [[271, 13.48], [1121, 12.33], [564, 12.18], [586, 11.
+STREAM_TEST frame work: slice_ms 4.0, sliced copy ok true , frames 1056, streamer work max 16.71 ms (worst [[441, 16.71], [826, 16.42], [685, 12.9], [40, 10.97]
+STREAM_TEST frame work: slice_ms 0.0, sliced copy ok true , frames 257, streamer work max 1475.60 ms (worst [[15, 1475.6], [60, 1458.03], [112, 1368.11], [167, 
+SLICE_CHECK PASS checks=10 us=1
+INTERIOR_TEST PASS checks=19
+renders: 11 in /tmp/claude-0/s/416001900130/scratchpad/maps/world_v9102/project/renders
+
+real	30m33.832s
+user	94m25.117s
+sys	1m11.360s
+exit 0

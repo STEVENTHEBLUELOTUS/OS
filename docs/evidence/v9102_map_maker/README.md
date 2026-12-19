@@ -13,9 +13,9 @@ committed files. They cannot be checked from inside the container: REPORTED.
 
 | Item | Result | Label |
 |---|---|---|
-| Full test suite | **494 passed** in 185 s (V9.10.1: 460; 34 new tests) | VERIFIED `logs/pytest_full.txt` |
+| Full test suite | **495 passed** in 194 s (V9.10.1: 460; 35 new tests) | VERIFIED `logs/pytest_full.txt` |
 | Street life on the plates | **0 permanently missing** of 7,932 roads, 960 trees, 321 cars, 227 lamps. Viejo San Juan keeps 240 of 240 trees and 2,541 of 2,541 road segments; V9.10.1 kept 48 and 1,808. **New look defect:** the plates now reach out of every city along its roads as green strips, some of them over the sea (section 2) | VERIFIED, every stream run; the look is for Steven to grade |
-| Streamer work, worst frame (4 ms slices) | exterior v2 **15.64 ms** (6 frames over 8 ms); Sigma's exterior **11.45 ms** (8); V9.10.1 re-run in the same session **15.77 ms** (8) | VERIFIED; streamer script time, not whole frames, not a tablet |
+| Streamer work, worst frame (4 ms slices) | development run: exterior v2 **15.64 ms** (6 frames over 8 ms), Sigma's exterior **11.45 ms** (8), V9.10.1 re-run in the same session **15.77 ms** (8). End-to-end run: v2 13.48 ms (15), Sigma's exterior 16.71 ms (10). The run-to-run noise is larger than the differences | VERIFIED; streamer script time, not whole frames, not a tablet |
 | Sliced builds = one-call builds | 4 of 4 tiles identical, exterior included | VERIFIED `logs/slice_check_final.log` |
 | Exterior v2 | every wall faces out; no wall smeared across atlas cells; 0 roofs facing down; one door per building on the wall nearest a road; OSM signs; collision | VERIFIED counts + renders |
 | Interiors | Ponce's Parque de Bombas entered and left: 0 overlaps, 0 camera clipping, both moves at full black, upper floor reached, at most 0.9% near-white | VERIFIED `logs/interior_test_final.log` |
@@ -30,7 +30,7 @@ committed files. They cannot be checked from inside the container: REPORTED.
 |---|---|
 | `edon_studio/map_maker/plate_trim.py` | `load_street()`, `Plate(street=...)`: the plate also covers every street item (each item's hull grown by `STREET_MARGIN` 0.5 scan units); `StreetDumpRefused` for a dump that does not match the scan. `street=None` gives the V9.10.1 plate. |
 | `edon_studio/map_maker/boriken_anchors.py` | `--street DUMP_DIR` (the Python `anchors(street_dir=None)` default gives V9.10.1). |
-| `edon_studio/map_maker/assemble_world.py` | `anchors PROJECT ANCHORS`: puts new anchors into a built project. The new scripts are copied in. |
+| `edon_studio/map_maker/assemble_world.py` | `anchors PROJECT ANCHORS`: puts new anchors into a built project and records whether they carry street blocks (a rollback to the first pass's anchors is recorded as such). The new scripts are copied in. |
 | `edon_studio/map_maker/godot/world.gd` | `--street-dump DIR`, `--exterior sigma\|v2` (default v2), `--interior-test TILE`, the retention line, the three longest slices per build with their step names. |
 | `edon_studio/map_maker/godot/scan_tile_node.gd` | Step labels on every slice. One mesh read-back per slice, cached for the exterior. Plate tests in steps of 256 vertices. Plate mesh in surfaces of at most 24,576 vertices. Sigma's scan-file parse gets a slice of its own. Sigma's `scan_tile_sliced` text is untouched: the copy check passes (`sliced copy ok true`). |
 | `edon_studio/map_maker/godot/tile_streamer.gd` | `exterior` (`"sigma"` is the default and the rollback; `"v2"`). The exterior script is compiled at setup, not inside the first build. |
@@ -40,7 +40,7 @@ committed files. They cannot be checked from inside the container: REPORTED.
 | `edon_studio/map_maker/run_world.sh` | Two-pass plates, stream tests with v2 and with Sigma's exterior, the slice check, the interior test. |
 | `edon_studio/acceptance/locomotion_test.py`, `locomotion_gates.json` (new) | The locomotion test, gates v2 (v1 kept in the file) (section 6). |
 | `edon_studio/acceptance/glb_normal_repair.py` (new) | Per-asset repair or quarantine of GLB copies (section 8). |
-| Tests (new) | `test_plate_street_v9102.py` (7), `test_locomotion_v9102.py` (12), `test_glb_normal_repair_v9102.py` (6), `test_map_godot_v9102.py` (9: script pins; the 6 that pin `scan_tile_node.gd`, `world.gd` and `tile_streamer.gd` fail on V9.10.1's copies). |
+| Tests (new) | `test_plate_street_v9102.py` (8), `test_locomotion_v9102.py` (12), `test_glb_normal_repair_v9102.py` (6), `test_map_godot_v9102.py` (9: script pins; the 6 that pin `scan_tile_node.gd`, `world.gd` and `tile_streamer.gd` fail on V9.10.1's copies). |
 
 Sigma's files are not edited. The playtest fixes in section 6 are proposals for Sigma.
 
@@ -70,6 +70,7 @@ The trim itself is unchanged, so retention is measured, not assumed. Per tile, k
 - The island gives way under the larger plates. Instances hidden while a tile is shown: Mayagüez 247 (V9.10.1: 169),
   Ponce 333 (236), Viejo San Juan 19 (0), Santurce 167 (146). They are restored exactly when the tile hides
   (stream test checks).
+
 **New look defect (for Steven to grade).** Sigma's scan tiles carry roads that run out of town, past the city
 blocks. At quarter scale on the round-2 island, several of those roads land on the island's sea: south of Ponce,
 south-west of Santurce, west of Mayagüez and east of Viejo San Juan. Keeping them means the plate follows them, so every
@@ -77,7 +78,7 @@ city now has green strips of ground reaching out along its roads, some over the 
 - Same cameras, V9.10.1 vs V9.10.2: `visual/tiles_v9101_vs_v9102.jpg`. Ponce up close: `visual/w06_ponce_tile_v9102.jpg`.
 - Plates from above: `visual/plates_street_preview.jpg` (light = V9.10.1 plate, dark = added for street life, yellow =
   street vertices).
-- At street level the strips do not show: `visual/w10_ponce_street_v9102.jpg`.
+- The street-level camera (`visual/w10_ponce_street_v9102.jpg`) has them out of view.
 
 Three ways forward, for Steven to choose:
 1. Keep the strips. Every street item is kept, and the city edges look like this.
@@ -88,8 +89,8 @@ Three ways forward, for Steven to choose:
    provenance records the swap and the old file's SHA-256).
 
 **AgentGPT's flag, streamed-out vs permanently missing.** The stream test reports the two separately.
-- *Permanently missing* = trimmed and never shown. It is 0 of every kind on every tile, in every stream run here (v2, Sigma's
-  exterior, one-frame builds).
+- *Permanently missing* = trimmed and never shown. It is 0 of every kind on every tile, in all 12 V9.10.2 stream runs
+  here (v2, Sigma's exterior, one-frame builds, the end-to-end run).
 - *Streamed out* = tiles not shown at a stop. They are freed whole and come back whole when shown (the `at` lines in
   each log).
 
@@ -102,7 +103,7 @@ this container's software renderer (llvmpipe, under xvfb).
 - Nothing here measures a tablet: **NOT RUN**. AgentGPT's flag (12.43 ms is not tablet frame time) is right.
 
 **Noise.** Timing varies widely between runs on this machine. The same slice (the start of Sigma's `scan_tile()`,
-which parses the scan file in one call) measured 7.0 to 15.6 ms across runs.
+which parses the scan file in one call) measured 7.0 to 16.7 ms across runs.
 
 | Run (same machine, 12-19) | Exterior | Worst frame | Frames over 8 ms | Frames | Checks |
 |---|---|---|---|---|---|
@@ -128,6 +129,24 @@ How exterior v2 went from 40 ms to the V9.10.1 level (logs in `logs/`, in order)
 | `stream_test_v2_final.log` | **15.64 ms** | **6** | exterior script compiled at setup, 2,048-face shapes, signs added between checks, plate surfaces of at most 24,576 vertices, the scan-file parse in a slice of its own |
 
 The Sigma-exterior path went 16.66 → 12.57 → 11.45 ms over the same fixes (`stream_test_sigma_exterior_*.log`).
+
+**The end-to-end run** (`run_world.sh` from scratch in a freshly restarted container, `logs/run_world_end_to_end/`)
+measured the same code again:
+
+| Stream test | Worst frame | Frames over 8 ms | Frames | Checks |
+|---|---|---|---|---|
+| v2 | 13.48 ms | 15 | 1,433 | 124 PASS |
+| Sigma's exterior | 16.71 ms | 10 | 1,056 | 124 PASS |
+| one-frame builds (`--slice-ms 0`, v2) | 1,475.60 ms | | 257 | PASS |
+
+- Sigma's exterior path ran at 11.45 ms in one run and 16.71 ms in the other. Its two worst slices here (16.37 and
+  16.66 ms) are again the start of Sigma's `scan_tile()`. One run's worst frame says little about the code on this
+  machine.
+- One slice of V9.10.2's own reached 10.53 ms in this run: Santurce, from the exterior's parse into its buildings loop.
+  The road-point hash and the first 16 buildings run with no yield between them. A yield inside the road-hash loop is
+  the next fix; it is not made here.
+- One-frame builds now include the exterior pass: 1,475.60 ms, against V9.10.1's 863.59 ms. That is the cost the
+  slicing spreads over frames.
 
 ## 4. Exterior v2 (`exterior_v2.gd`)
 
@@ -208,7 +227,7 @@ outside, each at desktop (1920×1080) and phone width (390×844).
   every door: that is the next step.
 - The walker is a capsule, not the hero.
 - Seen in the renders: outside the door, the street is the NAIP aerial photo magnified, and it reads as blue water
-  (defect 6).
+  (defect 7).
 
 ## 6. Locomotion test (walk, run, jump, ride, swim)
 
@@ -341,7 +360,7 @@ committed because they are Sigma's assets. They are in the session scratchpad
 | Streamed-out vs permanently missing (48/240 trees, 71% roads) | Answered: 0 permanently missing on every tile; streamed-out tiles come back whole (section 2). VERIFIED |
 | 12.43 ms is not tablet frame time | Agreed: it is streamer script time. The same-session numbers are 15.64 (v2) / 11.45 (Sigma's exterior) / 15.77 (V9.10.1). The tablet is NOT RUN |
 | 138 animals: repair or quarantine per asset | 138 repaired copies, Khronos 0/0 each; not yet put into Sigma's project. VERIFIED |
-| Reproducible commit, full test logs, UAL65 mapping | Local commit + `logs/pytest_full.txt` (494) + `run_world.sh` / `scripts/`. **UAL65 ↔ SmartRig mapping not done**: it needs AgentGPT's rig GLB (66 joints) |
+| Reproducible commit, full test logs, UAL65 mapping | Local commit + `logs/pytest_full.txt` (495) + `run_world.sh` run end to end (`logs/run_world_end_to_end/`) + `scripts/`. **UAL65 ↔ SmartRig mapping not done**: it needs AgentGPT's rig GLB (66 joints) |
 | Ride / swim loop and root-motion correction | In the test (`--fix`, bounded at 20°). AgentGPT's clips are MISSING here. Sigma's hero: ride and swim pass once placed (section 6.1) |
 
 The register has 26 gates with 0 of 26 reviewed (AgentGPT, REPORTED). Mark each gate against the sections above once
@@ -357,8 +376,9 @@ the register is shared.
    skids mid-stance. This needs foot locking (IK) at runtime or re-keyed clips.
 4. **Ride and swim placement.** The playtest numbers are wrong for its own hero (fix: driver y 0.335, swimmer y 0.01).
    For the cast, mounts need seat sockets and the waterline must come from each character's hips.
-5. **Worst streamer frame** is Sigma's scan-file parse (7-15.6 ms), which the copy rule keeps in one call. Sigma's
-   exterior path is at 11.45 ms. A worker-thread parse in Sigma's code would remove it.
+5. **Worst streamer frame** is Sigma's scan-file parse (7-16.7 ms across runs), which the copy rule keeps in one call.
+   A worker-thread parse in Sigma's code would remove it. In the end-to-end run, one exterior slice of V9.10.2's own
+   reached 10.53 ms (Santurce; no yield in the road-hash loop).
 6. **Interiors are wired for one test building**, not for every door yet.
 7. **The street-level ground** (the NAIP photo magnified) reads as blue water next to the door.
 8. **Hero import** uses animation fps 30 (lossy); LOD levels and a fitted capsule are not measured.
@@ -386,8 +406,17 @@ the register is shared.
 
 Run from `edon_studio/` with Godot 4.4.1 (headless, plus xvfb for the multimesh runs):
 
-    bash map_maker/run_world.sh            # both passes, stream tests (v2 and --exterior sigma), slice check, interior test, shots
-    python3 -I -m pytest tests -q          # 494 passed
+    bash map_maker/run_world.sh ROUND5_PROJECT ROUND2_PROJECT OUT_DIR GODOT_BIN   # both passes, stream tests, slice check, interior test, shots
+    python3 -m pytest -q tests             # 495 passed
+
+**VERIFIED once, end to end:** `run_world.sh` from Sigma's round-5 and round-2 projects in a new output folder.
+It exited 0 after 30 min 34 s on this container (4 cores, llvmpipe); logs are in `logs/run_world_end_to_end/`.
+- Every step passed: street dump, `anchors --street`, verify (83 textures, 0 problems), both stream tests (124/124
+  each), the one-frame stream test, the slice check at a yield on every slice point (10/10), the interior test (19/19)
+  and 11 renders.
+- The street anchors it made are byte-identical to the evidence copy (SHA-256 c589e1282a42c742…).
+- The interior's near-white numbers repeat exactly. The Ponce street render and the interior renders are
+  byte-identical to the development run's. The two tile overviews differ in 1.4% of their pixels, by at most 10 of 255.
 
 The evidence run scripts are in `scripts/`. They use this session's scratch paths, and the game-builds folder is
 `$GAME_BUILDS_DIR`. Data: (c) OpenStreetMap contributors (ODbL); USGS 3DEP/NAIP public domain; no Google data.
