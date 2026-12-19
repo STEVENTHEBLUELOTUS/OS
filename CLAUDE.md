@@ -1,6 +1,11 @@
 # Edon 3-D Labs & Studios — notes for Claude Code (and Ezra / Mifrenzi)
 
-Start with `docs/evidence/v9101_map_training/README.md` (V9.10.1, newest, local commit: the base plates trimmed to
+Start with `docs/evidence/v9102_map_maker/README.md` (V9.10.2, newest, local commit, not pushed: Steven's 12-19
+Map Maker assignment. The plates also hold every street item (0 permanently missing; new look defect: road strips
+reaching out of the cities, some over the sea, for Steven to grade), exterior v2, an enterable interior with a
+walk-in test, the locomotion test for walk/run/jump/ride/swim (AgentGPT's Meshy clips MISSING here), Sigma's 138
+animals repaired as copies, the streamer-work timings and what they are not). Then
+`docs/evidence/v9101_map_training/README.md` (V9.10.1, local commit: the base plates trimmed to
 the buildings at quarter scale, tile builds spread over frames (worst frame 12.43 ms of streamer work vs 863.59 ms;
 `--slice-check` proves the meshes identical), zips 02-04 taken in (703,191 rows VERIFIED, 648,322 distinct; 262.5M
 still REPORTED), the PINO/chaos comparison against 0.173957 and its noise floor, CPU models vs the reported V9 nets)
@@ -123,6 +128,19 @@ node tools/node/fbx_probe.mjs out.fbx # three.js FBXLoader: meshes/triangles/bon
   streamer's own default 0) and `--slice-check` (one-call vs sliced builds compared exactly). `training_ledger.py`
   (rows, shapes, groups of the data v2 npz from bytes), `neural/tools/chaos_ab.py` (mean/ridge/HGB/PINO on
   random/config/batch splits with the PINO parity gate; constant columns zeroed), `pack_intake.py` format /3.
+- V9.10.2: `map_maker/plate_trim.Plate(street=...)` + `boriken_anchors.py --street DUMP` (the Python default
+  `street_dir=None` = V9.10.1 plates): plates grown to hold every road/tree/car/lamp vertex Godot dumped with
+  `world.gd --street-dump DIR`; `assemble_world.py anchors PROJECT ANCHORS` swaps anchors into a built project
+  (provenance keeps the old SHA-256; a rollback to the first pass's anchors is the undo). `godot/exterior_v2.gd`
+  (walls rewound to face out, cut per atlas cell, roofs flipped up, a door per building on its road side, OSM signs,
+  chunked collision; `world.gd --exterior sigma|v2`, default v2; the streamer's own default stays `sigma`).
+  `godot/interior_cell.gd` (two-storey cell 200 units under the door, `InteriorPortal`: fade, move, swap the camera
+  environment at black) + `interior_test.gd` (`world.gd --interior-test TILE --shots`: 19 checks, near-white gate).
+  `scan_tile_node.gd`: slices labelled by step, one mesh read-back per slice, plate tests in steps of 256, plate
+  surfaces <= 24,576 vertices; Sigma's `scan_tile_sliced` text unchanged. `acceptance/locomotion_test.py` +
+  `locomotion_gates.json` v2 (loop, root motion, foot slide, jump, ride seat/feet rays, swim waterline, crossfades;
+  `--fix` appends bounded loop/in-place corrections, refuses over 20 degrees). `acceptance/glb_normal_repair.py`
+  (REPAIRED only with Khronos 0 errors; otherwise QUARANTINED / UNVALIDATED; copies only).
 - `edon_studio/edon_region_alloc.py` + `acceptance/blender_region_decimate.py` — Fix #11 (Sigma's design): regions
   (face core / hair / body), weld, density normalization, planner (face priority, 35% body floor, waterfill,
   honest INFEASIBLE), per-region collapse with locked seams and small islands, floor re-plan, then the gates:
@@ -145,6 +163,9 @@ Focus (Sigma, 12-16): the map maker, then training all the neural networks on th
 re-bake work is parked. Training waits on zips 01 and 05, the Kaggle V9 output and a GPU (V9.10.1 evidence, section
 9). The next Kaggle run is eval-only (V9.10.1 `AUDIT.md`, section 5): checkpoints, parameter counts, group holdouts,
 trivial baselines, safetensors parts.
+Map maker next (V9.10.2 README, sections 10-11): Steven's call on the road strips (keep / clip at the coast / roll
+back); portals on every door; foot locking for walk and sprint; seat sockets and a per-character waterline for ride
+and swim; the playtest hero's rig rebuilt (V9.8 pipeline); AgentGPT's Meshy clips through `locomotion_test.py`.
 0. Steven's 38 original characters and 38 new ones (12-12) are rigged with `edon_fit_rig.py` + `rig_batch.py`.
    Tier 2 (human visual sign-off) is open for all of them. Steven re-generated the pocket teals in an A-pose and
    the poncho man without the cape: all three 43/43 with free arms (V9.5 evidence). Next: retarget the Mixamo clips

@@ -1,0 +1,2293 @@
+{
+ "tool": "locomotion_test (acceptance/locomotion_test.py), gates v2",
+ "note": "Steven's 4,300 game builds, named by SHA-256 prefix only (public repo rule)",
+ "builds": 32,
+ "per_clip": {
+  "Driving_Loop": {
+   "FAIL": 32
+  },
+  "Jog_Fwd_Loop": {
+   "PASS": 32
+  },
+  "Jump_Land": {
+   "PASS": 32
+  },
+  "Jump_Loop": {
+   "PASS": 32
+  },
+  "Jump_Start": {
+   "PASS": 32
+  },
+  "Sprint_Loop": {
+   "FAIL": 32
+  },
+  "Swim_Fwd_Loop": {
+   "FAIL": 32
+  },
+  "Swim_Idle_Loop": {
+   "PASS": 6,
+   "FAIL": 26
+  },
+  "Walk_Formal_Loop": {
+   "FAIL": 32
+  },
+  "Walk_Loop": {
+   "FAIL": 32
+  }
+ },
+ "failing_checks": {
+  "Driving_Loop": {
+   "mount": 32
+  },
+  "Sprint_Loop": {
+   "foot_slide": 32
+  },
+  "Swim_Fwd_Loop": {
+   "waterline": 32
+  },
+  "Swim_Idle_Loop": {
+   "waterline": 26
+  },
+  "Walk_Formal_Loop": {
+   "foot_slide": 32
+  },
+  "Walk_Loop": {
+   "foot_slide": 32
+  }
+ },
+ "transitions": {
+  "pass": 384,
+  "fail": 0,
+  "missing": 0
+ },
+ "rows": [
+  {
+   "sha256_prefix": "078c998386bb",
+   "joints": 65,
+   "clips_in_file": 43,
+   "height_m": 1.901,
+   "clips": {
+    "Walk_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Walk_Formal_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jog_Fwd_Loop": {
+     "state": "run",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Sprint_Loop": {
+     "state": "run",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jump_Start": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Loop": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Land": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Driving_Loop": {
+     "state": "ride",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "mount"
+     ]
+    },
+    "Swim_Fwd_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    },
+    "Swim_Idle_Loop": {
+     "state": "swim",
+     "verdict": "PASS",
+     "failing_checks": []
+    }
+   }
+  },
+  {
+   "sha256_prefix": "0e9e324d183f",
+   "joints": 65,
+   "clips_in_file": 43,
+   "height_m": 1.0033,
+   "clips": {
+    "Walk_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Walk_Formal_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jog_Fwd_Loop": {
+     "state": "run",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Sprint_Loop": {
+     "state": "run",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jump_Start": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Loop": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Land": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Driving_Loop": {
+     "state": "ride",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "mount"
+     ]
+    },
+    "Swim_Fwd_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    },
+    "Swim_Idle_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    }
+   }
+  },
+  {
+   "sha256_prefix": "1447a1c22554",
+   "joints": 65,
+   "clips_in_file": 43,
+   "height_m": 1.0001,
+   "clips": {
+    "Walk_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Walk_Formal_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jog_Fwd_Loop": {
+     "state": "run",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Sprint_Loop": {
+     "state": "run",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jump_Start": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Loop": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Land": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Driving_Loop": {
+     "state": "ride",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "mount"
+     ]
+    },
+    "Swim_Fwd_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    },
+    "Swim_Idle_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    }
+   }
+  },
+  {
+   "sha256_prefix": "1a794dd72c5e",
+   "joints": 65,
+   "clips_in_file": 43,
+   "height_m": 1.9,
+   "clips": {
+    "Walk_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Walk_Formal_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jog_Fwd_Loop": {
+     "state": "run",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Sprint_Loop": {
+     "state": "run",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jump_Start": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Loop": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Land": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Driving_Loop": {
+     "state": "ride",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "mount"
+     ]
+    },
+    "Swim_Fwd_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    },
+    "Swim_Idle_Loop": {
+     "state": "swim",
+     "verdict": "PASS",
+     "failing_checks": []
+    }
+   }
+  },
+  {
+   "sha256_prefix": "2443c2163c68",
+   "joints": 65,
+   "clips_in_file": 43,
+   "height_m": 1.0006,
+   "clips": {
+    "Walk_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Walk_Formal_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jog_Fwd_Loop": {
+     "state": "run",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Sprint_Loop": {
+     "state": "run",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jump_Start": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Loop": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Land": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Driving_Loop": {
+     "state": "ride",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "mount"
+     ]
+    },
+    "Swim_Fwd_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    },
+    "Swim_Idle_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    }
+   }
+  },
+  {
+   "sha256_prefix": "2a9b4f6a7e56",
+   "joints": 65,
+   "clips_in_file": 43,
+   "height_m": 1.8817,
+   "clips": {
+    "Walk_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Walk_Formal_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jog_Fwd_Loop": {
+     "state": "run",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Sprint_Loop": {
+     "state": "run",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jump_Start": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Loop": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Land": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Driving_Loop": {
+     "state": "ride",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "mount"
+     ]
+    },
+    "Swim_Fwd_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    },
+    "Swim_Idle_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    }
+   }
+  },
+  {
+   "sha256_prefix": "2e9c0a5c1c04",
+   "joints": 65,
+   "clips_in_file": 43,
+   "height_m": 1.9084,
+   "clips": {
+    "Walk_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Walk_Formal_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jog_Fwd_Loop": {
+     "state": "run",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Sprint_Loop": {
+     "state": "run",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jump_Start": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Loop": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Land": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Driving_Loop": {
+     "state": "ride",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "mount"
+     ]
+    },
+    "Swim_Fwd_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    },
+    "Swim_Idle_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    }
+   }
+  },
+  {
+   "sha256_prefix": "37738c6600ce",
+   "joints": 65,
+   "clips_in_file": 43,
+   "height_m": 1.9258,
+   "clips": {
+    "Walk_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Walk_Formal_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jog_Fwd_Loop": {
+     "state": "run",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Sprint_Loop": {
+     "state": "run",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jump_Start": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Loop": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Land": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Driving_Loop": {
+     "state": "ride",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "mount"
+     ]
+    },
+    "Swim_Fwd_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    },
+    "Swim_Idle_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    }
+   }
+  },
+  {
+   "sha256_prefix": "42c0d3c718f2",
+   "joints": 65,
+   "clips_in_file": 43,
+   "height_m": 1.8999,
+   "clips": {
+    "Walk_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Walk_Formal_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jog_Fwd_Loop": {
+     "state": "run",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Sprint_Loop": {
+     "state": "run",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jump_Start": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Loop": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Land": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Driving_Loop": {
+     "state": "ride",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "mount"
+     ]
+    },
+    "Swim_Fwd_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    },
+    "Swim_Idle_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    }
+   }
+  },
+  {
+   "sha256_prefix": "46d8f16531ec",
+   "joints": 65,
+   "clips_in_file": 43,
+   "height_m": 1.8123,
+   "clips": {
+    "Walk_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Walk_Formal_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jog_Fwd_Loop": {
+     "state": "run",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Sprint_Loop": {
+     "state": "run",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jump_Start": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Loop": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Land": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Driving_Loop": {
+     "state": "ride",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "mount"
+     ]
+    },
+    "Swim_Fwd_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    },
+    "Swim_Idle_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    }
+   }
+  },
+  {
+   "sha256_prefix": "4c70073b9bc9",
+   "joints": 65,
+   "clips_in_file": 43,
+   "height_m": 0.9948,
+   "clips": {
+    "Walk_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Walk_Formal_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jog_Fwd_Loop": {
+     "state": "run",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Sprint_Loop": {
+     "state": "run",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jump_Start": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Loop": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Land": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Driving_Loop": {
+     "state": "ride",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "mount"
+     ]
+    },
+    "Swim_Fwd_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    },
+    "Swim_Idle_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    }
+   }
+  },
+  {
+   "sha256_prefix": "58c520cadc0c",
+   "joints": 65,
+   "clips_in_file": 43,
+   "height_m": 1.7014,
+   "clips": {
+    "Walk_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Walk_Formal_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jog_Fwd_Loop": {
+     "state": "run",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Sprint_Loop": {
+     "state": "run",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jump_Start": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Loop": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Land": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Driving_Loop": {
+     "state": "ride",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "mount"
+     ]
+    },
+    "Swim_Fwd_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    },
+    "Swim_Idle_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    }
+   }
+  },
+  {
+   "sha256_prefix": "5cfd8bace3b1",
+   "joints": 65,
+   "clips_in_file": 43,
+   "height_m": 1.0002,
+   "clips": {
+    "Walk_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Walk_Formal_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jog_Fwd_Loop": {
+     "state": "run",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Sprint_Loop": {
+     "state": "run",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jump_Start": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Loop": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Land": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Driving_Loop": {
+     "state": "ride",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "mount"
+     ]
+    },
+    "Swim_Fwd_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    },
+    "Swim_Idle_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    }
+   }
+  },
+  {
+   "sha256_prefix": "5fe0446236ad",
+   "joints": 65,
+   "clips_in_file": 43,
+   "height_m": 1.9018,
+   "clips": {
+    "Walk_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Walk_Formal_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jog_Fwd_Loop": {
+     "state": "run",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Sprint_Loop": {
+     "state": "run",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jump_Start": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Loop": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Land": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Driving_Loop": {
+     "state": "ride",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "mount"
+     ]
+    },
+    "Swim_Fwd_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    },
+    "Swim_Idle_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    }
+   }
+  },
+  {
+   "sha256_prefix": "6682b994ce7d",
+   "joints": 65,
+   "clips_in_file": 43,
+   "height_m": 1.8999,
+   "clips": {
+    "Walk_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Walk_Formal_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jog_Fwd_Loop": {
+     "state": "run",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Sprint_Loop": {
+     "state": "run",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jump_Start": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Loop": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Land": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Driving_Loop": {
+     "state": "ride",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "mount"
+     ]
+    },
+    "Swim_Fwd_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    },
+    "Swim_Idle_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    }
+   }
+  },
+  {
+   "sha256_prefix": "6a25218a149b",
+   "joints": 65,
+   "clips_in_file": 43,
+   "height_m": 1.9109,
+   "clips": {
+    "Walk_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Walk_Formal_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jog_Fwd_Loop": {
+     "state": "run",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Sprint_Loop": {
+     "state": "run",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jump_Start": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Loop": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Land": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Driving_Loop": {
+     "state": "ride",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "mount"
+     ]
+    },
+    "Swim_Fwd_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    },
+    "Swim_Idle_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    }
+   }
+  },
+  {
+   "sha256_prefix": "6de83bff12c6",
+   "joints": 65,
+   "clips_in_file": 43,
+   "height_m": 1.9,
+   "clips": {
+    "Walk_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Walk_Formal_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jog_Fwd_Loop": {
+     "state": "run",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Sprint_Loop": {
+     "state": "run",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jump_Start": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Loop": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Land": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Driving_Loop": {
+     "state": "ride",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "mount"
+     ]
+    },
+    "Swim_Fwd_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    },
+    "Swim_Idle_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    }
+   }
+  },
+  {
+   "sha256_prefix": "77ced2ab63c4",
+   "joints": 65,
+   "clips_in_file": 43,
+   "height_m": 1.9082,
+   "clips": {
+    "Walk_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Walk_Formal_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jog_Fwd_Loop": {
+     "state": "run",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Sprint_Loop": {
+     "state": "run",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jump_Start": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Loop": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Land": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Driving_Loop": {
+     "state": "ride",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "mount"
+     ]
+    },
+    "Swim_Fwd_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    },
+    "Swim_Idle_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    }
+   }
+  },
+  {
+   "sha256_prefix": "87f412c2ca9c",
+   "joints": 65,
+   "clips_in_file": 43,
+   "height_m": 0.9899,
+   "clips": {
+    "Walk_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Walk_Formal_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jog_Fwd_Loop": {
+     "state": "run",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Sprint_Loop": {
+     "state": "run",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jump_Start": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Loop": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Land": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Driving_Loop": {
+     "state": "ride",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "mount"
+     ]
+    },
+    "Swim_Fwd_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    },
+    "Swim_Idle_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    }
+   }
+  },
+  {
+   "sha256_prefix": "8c0100ce1ad8",
+   "joints": 65,
+   "clips_in_file": 43,
+   "height_m": 1.9,
+   "clips": {
+    "Walk_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Walk_Formal_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jog_Fwd_Loop": {
+     "state": "run",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Sprint_Loop": {
+     "state": "run",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jump_Start": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Loop": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Land": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Driving_Loop": {
+     "state": "ride",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "mount"
+     ]
+    },
+    "Swim_Fwd_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    },
+    "Swim_Idle_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    }
+   }
+  },
+  {
+   "sha256_prefix": "902ec8e935c0",
+   "joints": 65,
+   "clips_in_file": 43,
+   "height_m": 1.902,
+   "clips": {
+    "Walk_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Walk_Formal_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jog_Fwd_Loop": {
+     "state": "run",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Sprint_Loop": {
+     "state": "run",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jump_Start": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Loop": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Land": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Driving_Loop": {
+     "state": "ride",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "mount"
+     ]
+    },
+    "Swim_Fwd_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    },
+    "Swim_Idle_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    }
+   }
+  },
+  {
+   "sha256_prefix": "93c624118c04",
+   "joints": 65,
+   "clips_in_file": 43,
+   "height_m": 1.8938,
+   "clips": {
+    "Walk_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Walk_Formal_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jog_Fwd_Loop": {
+     "state": "run",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Sprint_Loop": {
+     "state": "run",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jump_Start": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Loop": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Land": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Driving_Loop": {
+     "state": "ride",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "mount"
+     ]
+    },
+    "Swim_Fwd_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    },
+    "Swim_Idle_Loop": {
+     "state": "swim",
+     "verdict": "PASS",
+     "failing_checks": []
+    }
+   }
+  },
+  {
+   "sha256_prefix": "94e23d940a26",
+   "joints": 65,
+   "clips_in_file": 43,
+   "height_m": 1.9012,
+   "clips": {
+    "Walk_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Walk_Formal_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jog_Fwd_Loop": {
+     "state": "run",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Sprint_Loop": {
+     "state": "run",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jump_Start": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Loop": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Land": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Driving_Loop": {
+     "state": "ride",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "mount"
+     ]
+    },
+    "Swim_Fwd_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    },
+    "Swim_Idle_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    }
+   }
+  },
+  {
+   "sha256_prefix": "972edd41cf54",
+   "joints": 65,
+   "clips_in_file": 43,
+   "height_m": 1.9021,
+   "clips": {
+    "Walk_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Walk_Formal_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jog_Fwd_Loop": {
+     "state": "run",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Sprint_Loop": {
+     "state": "run",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jump_Start": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Loop": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Land": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Driving_Loop": {
+     "state": "ride",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "mount"
+     ]
+    },
+    "Swim_Fwd_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    },
+    "Swim_Idle_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    }
+   }
+  },
+  {
+   "sha256_prefix": "a83c93cb14d7",
+   "joints": 65,
+   "clips_in_file": 43,
+   "height_m": 1.6968,
+   "clips": {
+    "Walk_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Walk_Formal_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jog_Fwd_Loop": {
+     "state": "run",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Sprint_Loop": {
+     "state": "run",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jump_Start": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Loop": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Land": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Driving_Loop": {
+     "state": "ride",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "mount"
+     ]
+    },
+    "Swim_Fwd_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    },
+    "Swim_Idle_Loop": {
+     "state": "swim",
+     "verdict": "PASS",
+     "failing_checks": []
+    }
+   }
+  },
+  {
+   "sha256_prefix": "aa6c1f2b0358",
+   "joints": 65,
+   "clips_in_file": 43,
+   "height_m": 1.8989,
+   "clips": {
+    "Walk_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Walk_Formal_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jog_Fwd_Loop": {
+     "state": "run",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Sprint_Loop": {
+     "state": "run",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jump_Start": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Loop": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Land": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Driving_Loop": {
+     "state": "ride",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "mount"
+     ]
+    },
+    "Swim_Fwd_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    },
+    "Swim_Idle_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    }
+   }
+  },
+  {
+   "sha256_prefix": "b9eb6bf08269",
+   "joints": 65,
+   "clips_in_file": 43,
+   "height_m": 1.9012,
+   "clips": {
+    "Walk_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Walk_Formal_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jog_Fwd_Loop": {
+     "state": "run",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Sprint_Loop": {
+     "state": "run",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jump_Start": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Loop": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Land": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Driving_Loop": {
+     "state": "ride",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "mount"
+     ]
+    },
+    "Swim_Fwd_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    },
+    "Swim_Idle_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    }
+   }
+  },
+  {
+   "sha256_prefix": "bef4f2ef3365",
+   "joints": 65,
+   "clips_in_file": 43,
+   "height_m": 1.8993,
+   "clips": {
+    "Walk_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Walk_Formal_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jog_Fwd_Loop": {
+     "state": "run",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Sprint_Loop": {
+     "state": "run",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jump_Start": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Loop": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Land": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Driving_Loop": {
+     "state": "ride",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "mount"
+     ]
+    },
+    "Swim_Fwd_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    },
+    "Swim_Idle_Loop": {
+     "state": "swim",
+     "verdict": "PASS",
+     "failing_checks": []
+    }
+   }
+  },
+  {
+   "sha256_prefix": "d635d7bcfae1",
+   "joints": 65,
+   "clips_in_file": 43,
+   "height_m": 1.9065,
+   "clips": {
+    "Walk_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Walk_Formal_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jog_Fwd_Loop": {
+     "state": "run",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Sprint_Loop": {
+     "state": "run",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jump_Start": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Loop": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Land": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Driving_Loop": {
+     "state": "ride",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "mount"
+     ]
+    },
+    "Swim_Fwd_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    },
+    "Swim_Idle_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    }
+   }
+  },
+  {
+   "sha256_prefix": "d78abb0dfcea",
+   "joints": 65,
+   "clips_in_file": 43,
+   "height_m": 1.8746,
+   "clips": {
+    "Walk_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Walk_Formal_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jog_Fwd_Loop": {
+     "state": "run",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Sprint_Loop": {
+     "state": "run",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jump_Start": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Loop": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Land": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Driving_Loop": {
+     "state": "ride",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "mount"
+     ]
+    },
+    "Swim_Fwd_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    },
+    "Swim_Idle_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    }
+   }
+  },
+  {
+   "sha256_prefix": "dba4e129ef0c",
+   "joints": 65,
+   "clips_in_file": 43,
+   "height_m": 1.9,
+   "clips": {
+    "Walk_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Walk_Formal_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jog_Fwd_Loop": {
+     "state": "run",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Sprint_Loop": {
+     "state": "run",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jump_Start": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Loop": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Land": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Driving_Loop": {
+     "state": "ride",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "mount"
+     ]
+    },
+    "Swim_Fwd_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    },
+    "Swim_Idle_Loop": {
+     "state": "swim",
+     "verdict": "PASS",
+     "failing_checks": []
+    }
+   }
+  },
+  {
+   "sha256_prefix": "e639841bbecf",
+   "joints": 65,
+   "clips_in_file": 43,
+   "height_m": 1.9021,
+   "clips": {
+    "Walk_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Walk_Formal_Loop": {
+     "state": "walk",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jog_Fwd_Loop": {
+     "state": "run",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Sprint_Loop": {
+     "state": "run",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "foot_slide"
+     ]
+    },
+    "Jump_Start": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Loop": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Jump_Land": {
+     "state": "jump",
+     "verdict": "PASS",
+     "failing_checks": []
+    },
+    "Driving_Loop": {
+     "state": "ride",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "mount"
+     ]
+    },
+    "Swim_Fwd_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    },
+    "Swim_Idle_Loop": {
+     "state": "swim",
+     "verdict": "FAIL",
+     "failing_checks": [
+      "waterline"
+     ]
+    }
+   }
+  }
+ ]
+}

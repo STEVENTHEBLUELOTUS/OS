@@ -1,0 +1,43 @@
+{
+  "version": 2,
+  "registered": "2026-12-19, written before the tool ran on the hero or on any Meshy clip (Steven 12-19: walk / run / jump / ride / swim; AgentGPT relay 12-19: ride and swim loop + root-motion correction)",
+  "revised": [
+    "v2, 2026-12-19, after the first run on the hero (v1 results are kept in the V9.10.2 evidence, logs/locomotion_hero_v1_gates.json): (1) transition_hips_step_own_ratio 1.25: a crossfade's largest per-frame hips step may reach 1.25 x the largest step inside either clip (or 2% of height, whichever is larger); v1's fixed 2% (3.6 cm) sat below the jump clips' own 8.3-8.8 cm steps, so it flagged blends smoother than the clips. (2) seat_window_m 0.35: the ride check looks for the seat at most 0.35 m above the hips joint; v1 started its rays 0.30 m above the lowest hip vertices and missed a seat surface lying above them (the rider sunk into the mount); the ride check also fails when the rider's feet poke out below the mount's lowest surface (new in v2). (3) strict_contact_frac 0.01: for the INFO foot diagnosis only (skid per contact, where it happens, floor penetration). No other threshold changed."
+  ],
+  "fps": 60,
+  "loop_max_deg": 5.0,
+  "loop_seam_ratio": 2.5,
+  "in_place_max_frac": 0.03,
+  "yaw_drift_max_deg": 5.0,
+  "contact_height_frac": 0.025,
+  "contact_speed_frac": 0.5,
+  "slide_p95_frac_of_speed": 0.2,
+  "slide_min_ground_speed_mps": 0.2,
+  "transition_blend_s": 0.2,
+  "transition_phases": 8,
+  "transition_speed_ratio": 2.0,
+  "transition_hips_step_frac": 0.02,
+  "jump_min_excursion_frac": 0.05,
+  "ride_seat_gap_max_m": 0.04,
+  "ride_seat_sink_max_m": 0.03,
+  "ride_pelvis_sway_max_frac": 0.05,
+  "swim_head_above_frac_min": 0.8,
+  "swim_submerged_frac_min": 0.3,
+  "swim_submerged_frac_max": 0.95,
+  "fix_window_min_frac": 0.5,
+  "fix_max_correction_deg": 20.0,
+  "transition_hips_step_own_ratio": 1.25,
+  "seat_window_m": 0.35,
+  "strict_contact_frac": 0.01,
+  "notes": {
+    "loop_max_deg": "largest local-rotation difference of any animated skeleton joint between a loop's first and last frame",
+    "loop_seam_ratio": "pose step across the loop seam (t1 - dt to t0 + dt) over the median two-frame step inside the clip",
+    "in_place_max_frac": "hips horizontal travel over a loop, as a fraction of the character's height; more is root motion",
+    "contact_height_frac": "a foot joint is in contact within this fraction of height of its lowest point in the clip",
+    "slide_p95_frac_of_speed": "95th percentile of stance-foot slide speed over the clip's ground speed (walk and run)",
+    "transition_speed_ratio": "peak joint angular speed inside a crossfade over the peak inside either clip",
+    "ride": "needs a mount model and both placements (--mount, --mount-xf, --rider-xf); without them the mount check is MISSING",
+    "swim": "needs the water height and the swimmer's placement (--water-y, --swim-xf); without them the waterline check is MISSING",
+    "fix_max_correction_deg": "a loop fix that has to bend any joint by more than this is reported as too large: regenerate the clip"
+  }
+}

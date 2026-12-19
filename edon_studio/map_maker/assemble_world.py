@@ -32,7 +32,8 @@ import sys
 from pathlib import Path
 
 TILES = ("vsj", "santurce", "ponce", "mayaguez")
-OWN_SCRIPTS = ("scan_tile_node.gd", "tile_streamer.gd", "world.gd")
+OWN_SCRIPTS = ("scan_tile_node.gd", "tile_streamer.gd", "world.gd", "exterior_v2.gd", "interior_cell.gd",
+               "interior_test.gd")   # the last three: V9.10.2
 ISLAND_PATHS = ("data/", "textures/", "renders/")
 GODOT_DIR = Path(__file__).resolve().parent / "godot"
 
@@ -231,6 +232,35 @@ def verify(project: Path) -> dict:
     return {"textures": rows, "problems": bad}
 
 
+def set_anchors(project: Path, anchors_json: Path) -> dict:
+    """V9.10.2: put new anchors (boriken_anchors.py --street, made after a street dump from this project) in an
+    assembled project. Refused unless they were made from the same island and scan files the project holds; the
+    provenance keeps the replaced file's SHA-256."""
+    project, anchors_json = Path(project), Path(anchors_json)
+    prov_p = _need(project / "PROVENANCE.json")
+    prov = json.loads(prov_p.read_text(encoding="utf-8"))
+    new = _need(anchors_json).read_bytes()
+    a = json.loads(new)
+    if a.get("inputs_sha256", {}) != prov.get("anchors_inputs_sha256"):
+        raise AssemblyRefused("the new anchors were made from other island or scan files than this project's")
+    rows = [f for f in prov["files"] if f["path"] == "data/anchors.json"]
+    if len(rows) != 1:
+        raise AssemblyRefused("the project's provenance has no single data/anchors.json entry")
+    old = (project / "data" / "anchors.json").read_bytes()
+    if sha256(old) != rows[0]["sha256"]:
+        raise AssemblyRefused("data/anchors.json is not the file the provenance records")
+    (project / "data" / "anchors.json").write_bytes(new)
+    prov.setdefault("anchors_replaced", []).append({"old_sha256": sha256(old), "new_sha256": sha256(new),
+                                                     "from": str(anchors_json)})
+    street = any(isinstance(t, dict) and isinstance(t.get("plate"), dict) and "street" in t["plate"]
+                 for t in (a.get("tiles") or {}).values())                  # boriken_anchors: tiles[name]["plate"]["street"]
+    rows[0].update({"sha256": sha256(new), "bytes": len(new),          # a rollback to the first pass's anchors is no --street
+                    "from": "edon:anchors (boriken_anchors.py --street)" if street else "edon:anchors (boriken_anchors.py)"})
+    prov["inputs"]["anchors"] = str(anchors_json)
+    prov_p.write_text(json.dumps(prov, indent=1), encoding="utf-8")
+    return prov
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0], formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -239,6 +269,9 @@ def main(argv=None) -> int:
         b.add_argument(name)
     v = sub.add_parser("verify")
     v.add_argument("project")
+    n = sub.add_parser("anchors", help="replace an assembled project's anchors (same island and scan files)")
+    n.add_argument("project")
+    n.add_argument("anchors")
     try:
         a = ap.parse_args(argv)
     except SystemExit as e:
@@ -252,6 +285,14 @@ def main(argv=None) -> int:
         c = prov["counts"]
         print(f"ASSEMBLED {a.out}: {c['files']} files, {c['rewritten']} rewritten (island paths only), "
               f"{c['round5_textures']} round-5 and {c['island_textures']} island textures, every import with mipmaps")
+        return 0
+    if a.cmd == "anchors":
+        try:
+            set_anchors(Path(a.project), Path(a.anchors))
+        except AssemblyRefused as e:
+            print(f"ANCHORS REFUSED: {e}")
+            return 3
+        print(f"ANCHORS SET {a.project}/data/anchors.json from {a.anchors}")
         return 0
     rep = verify(Path(a.project))
     for p in rep["problems"]:

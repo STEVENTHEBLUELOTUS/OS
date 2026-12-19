@@ -1,0 +1,4 @@
+FLUIDITY FIX hero_sagging.glb radius 0.04 (2 hops): FAIL; 1058 vertices; jump median 0.0507 -> 0.053; disagreement p99 2.9468 -> 2.1963; crease share 0.1434 -> 0.1399; worse: Driving_Loop: inverted_triangles 50 -> 52; Walk_Loop: inverted_triangles 58 -> 65; Walk_Loop: collapsed_triangles 7 -> 11
+FLUIDITY FIX hero_sagging.glb radius 0.06 (3 hops): FAIL; 1118 vertices; jump median 0.0507 -> 0.0527; disagreement p99 2.9468 -> 2.1631; crease share 0.1434 -> 0.141; worse: Driving_Loop: inverted_triangles 50 -> 51; Jog_Fwd_Loop: crease_max_deg 174.32 -> 178.9; Walk_Loop: inverted_triangles 58 -> 67
+FLUIDITY FIX hero_sagging.glb radius 0.09 (5 hops): FAIL; 1203 vertices; jump median 0.0507 -> 0.0524; disagreement p99 2.9468 -> 2.2227; crease share 0.1434 -> 0.1428; worse: Sprint_Loop: collapsed_triangles 16 -> 19; Swim_Fwd_Loop: collapsed_triangles 13 -> 16; Walk_Loop: inverted_triangles 58 -> 65
+FLUIDITY FIX hero_sagging.glb: FAIL (nothing written)

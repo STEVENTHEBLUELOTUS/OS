@@ -1,0 +1,47 @@
+FLUIDITY hero_sagging.glb: 9 clips, 1793 vertices; top-4 continuous-like; weight steps >= 0.05 on 63.8% of edges; flips 12; crease share 0.1433; folded triangles (worst clip) 185
+  - curves: 12 quaternion sign flips between keys in 4 clips (a spec player takes the short way; players that blend componentwise pop there)
+  - curves: 2 clips change speed sharply at their keys (95th-percentile kink at least half the clip's own key speed: noisy or under-sampled keys): Jog_Fwd_Loop, Sprint_Loop
+  - curves: 3 clips end more than 2 degrees from their first pose (a pop if they loop): Jog_Fwd_Loop, Jump_Land, Jump_Start
+  - curves: bones change length by up to 87.1% in a clip
+  - skin: 28.8% of edges carry a weight step of 0.15 or more
+  - deform: up to 185 triangles fold over in 9 clips
+  - deform: up to 1462 edges stretch over 25% in a clip
+  - region shoulder_l: 8 triangles fold over (Swim_Fwd_Loop)
+  - region shoulder_l: 2 triangles collapse below 10% of their area (Jump_Land)
+  - region shoulder_l: pinches to 0.32 of its rest thickness (5th percentile) (Swim_Fwd_Loop)
+  - region shoulder_l: loses volume, mean thickness 0.76 of rest (Swim_Fwd_Loop)
+  - region shoulder_l: a crease opens 179 degrees (Swim_Idle_Loop)
+  - region shoulder_l: left and right weights differ by 0.23 (95th percentile over mirror twins)
+  - region upperarm_l: 12 triangles fold over (Swim_Fwd_Loop)
+  - region upperarm_l: 2 triangles collapse below 10% of their area (Jog_Fwd_Loop)
+  - region upperarm_l: pinches to 0.36 of its rest thickness (5th percentile) (Swim_Fwd_Loop)
+  - region upperarm_l: loses volume, mean thickness 0.75 of rest (Driving_Loop)
+  - region upperarm_l: a crease opens 162 degrees (Swim_Fwd_Loop)
+  - region upperarm_l: 32 top-4 drops of 0.05 or more (hard weight edges)
+  - region upperarm_l: left and right weights differ by 0.14 (95th percentile over mirror twins)
+  - region elbow_l: pinches to 0.39 of its rest thickness (5th percentile) (Sprint_Loop)
+  - region forearm_l: 3 triangles fold over (Jog_Fwd_Loop)
+  - region forearm_l: 2 triangles collapse below 10% of their area (Jog_Fwd_Loop)
+  - region forearm_l: pinches to 0.37 of its rest thickness (5th percentile) (Swim_Fwd_Loop)
+  - region shoulder_r: 1 triangles collapse below 10% of their area (Swim_Fwd_Loop)
+  - region shoulder_r: pinches to 0.29 of its rest thickness (5th percentile) (Swim_Fwd_Loop)
+  - region shoulder_r: loses volume, mean thickness 0.67 of rest (Swim_Fwd_Loop)
+  - region upperarm_r: 3 triangles fold over (Driving_Loop)
+  - region upperarm_r: 1 triangles collapse below 10% of their area (Swim_Fwd_Loop)
+  - region upperarm_r: a crease opens 136 degrees (Driving_Loop)
+  - region upperarm_r: 30 top-4 drops of 0.05 or more (hard weight edges)
+  - region elbow_r: pinches to 0.28 of its rest thickness (5th percentile) (Jump_Start)
+  - region forearm_r: pinches to 0.27 of its rest thickness (5th percentile) (Jump_Start)
+  - region back: 40 top-4 drops of 0.05 or more (hard weight edges)
+  - left/right shoulder: folds 8 on the left (Swim_Fwd_Loop) against 0 on the right (Driving_Loop); a one-sided clip folds one side by design
+  - left/right upperarm: folds 12 on the left (Swim_Fwd_Loop) against 3 on the right (Driving_Loop); a one-sided clip folds one side by design
+  region       fold coll th_p5 th_mn ar_p5 crease dis99 seam stepmx drops mirr95
+  shoulder_l      8    2  0.32  0.76  0.12  178.7  2.36 0.0000  0.442     0  0.232
+  upperarm_l     12    2  0.36  0.75  0.10  162.2  6.65 0.0000  0.522    32  0.142
+  elbow_l         0    0  0.39  0.87  0.51   14.4  0.26 0.0000  0.359     0  0.037
+  forearm_l       3    2  0.37  0.91  0.15   84.7  0.97 0.0000  0.390    12  0.095
+  shoulder_r      0    1  0.29  0.67  0.13   57.7  2.00 0.0000  0.427     0  0.232
+  upperarm_r      3    1  0.53  0.90  0.27  136.0  6.81 0.0000  0.523    30  0.159
+  elbow_r         0    0  0.28  0.90  0.45   37.9  0.27 0.0000  0.335     0  0.037
+  forearm_r       0    0  0.27  0.91  0.55   79.0  0.98 0.0000  0.387     6  0.095
+  back            0    0  0.85  0.95  0.80   37.7  1.53 0.0000  0.446    40  0.071

@@ -1,0 +1,31 @@
+{
+ "white_threshold": 0.9,
+ "share": 0.5,
+ "primitives": [
+  {
+   "mesh": 0,
+   "primitive": 0,
+   "triangles": 4075,
+   "texture": [
+    1024,
+    1024
+   ],
+   "mime": "image/png",
+   "extensions": [],
+   "white_triangles": 0,
+   "white_on_seams": 0,
+   "seam_triangles": 0,
+   "gutter_share": 0.0638,
+   "gutter_mean_rgb": [
+    0.198,
+    0.176,
+    0.133
+   ]
+  }
+ ],
+ "triangles": 4075,
+ "white_triangles": 0,
+ "white_on_seams": 0,
+ "unmeasured_primitives": 0,
+ "file": "hero_sagging.glb"
+}

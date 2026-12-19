@@ -27,9 +27,12 @@ a trimmed plate (plate_trim.py: the ground within --dilate scan units of a build
 over the plate's give-way grid (the cells within half a cell's diagonal of the plate), exclusive pairs are the tiles
 whose plates overlap, and the skirt depth under the plate's edge is worked out from the island terrain and sea.
 --plate rect writes V9.10's anchors byte for byte (format /1); the Python anchors() default is rect too.
+V9.10.2 (Steven 12-19, VSJ kept 48 of 240 trees): --street DIR (a world.gd --street-dump folder) makes each plate
+hold every road segment, tree, car and lamp round 5 builds as well (plate_trim.load_street); run_world.sh passes it.
+Without --street the anchors are V9.10.1's.
 
     python3 -I edon_studio/map_maker/boriken_anchors.py ISLAND_JSON SCAN_DIR OUT.json [--tile-scale 0.25]
-                [--plate trim|rect] [--dilate 3.0]
+                [--plate trim|rect] [--dilate 3.0] [--street DUMP_DIR]
 
 ISLAND_JSON: round 2's godot_project/data/boriken_real.json. SCAN_DIR: round 5's godot_project/data (the four
 *_scan.json). Exit 0 written, 2 usage, 3 refused (the projection does not reproduce the island's cities, a scan file
@@ -180,10 +183,11 @@ def _f32(x):
     return float(np.float32(x))          # Godot keeps positions as 32-bit floats: test what Godot will test
 
 
-def trimmed_plate(island, name, scan, t, a, k, dilate):
-    """The plate fields for tile `name` (a: its anchors entry so far, k: scan units -> world units)."""
+def trimmed_plate(island, name, scan, t, a, k, dilate, street=None):
+    """The plate fields for tile `name` (a: its anchors entry so far, k: scan units -> world units; street: the tile's
+    street life from plate_trim.load_street, V9.10.2, or None for V9.10.1's plate)."""
     ax, az = a["anchor"]
-    pl = pt.Plate(scan, t["ground"], dilate)
+    pl = pt.Plate(scan, t["ground"], dilate, street=street)
 
     def to_world(x, z):
         return ax + np.asarray(x) * k, az + np.asarray(z) * k
@@ -218,6 +222,9 @@ def trimmed_plate(island, name, scan, t, a, k, dilate):
              "building_vertices_outside": int((~pl.inside(bx, bz)).sum()) if len(bx) else 0,
              "road_points": len(rp), "road_points_inside": int(pl.inside(rp[:, 0], rp[:, 1]).sum()) if len(rp) else 0,
              "give_way": give}
+    if street is not None:
+        plate["street"] = {**pl.street, "dump_sha256": street["sha256"], "scan_tile_sha256": street["scan_tile_sha256"],
+                           "godot": street["godot"]}
     bbox = [round(float(wx.min()), 2), round(float(wz.min()), 2), round(float(wx.max()), 2), round(float(wz.max()), 2)]
     return pl, plate, bbox, to_scan
 
@@ -230,9 +237,11 @@ def _zero_cells(grid, xs, zs) -> np.ndarray:
     return pt.grid_lookup(grid, x, z) == 0.0 if len(x) else np.zeros(0, bool)
 
 
-def anchors(island_path, scan_dir, tile_scale=0.25, plate="rect", dilate=pt.DILATE):
+def anchors(island_path, scan_dir, tile_scale=0.25, plate="rect", dilate=pt.DILATE, street_dir=None):
     if plate not in ("rect", "trim"):
         raise AnchorRefused(f"plate must be rect or trim, not {plate}")
+    if street_dir is not None and plate != "trim":
+        raise AnchorRefused("--street needs --plate trim")
     island_path, scan_dir = Path(island_path), Path(scan_dir)
     island = json.loads(island_path.read_text(encoding="utf-8"))
     worst, ncities = check_projection(island)
@@ -281,7 +290,13 @@ def anchors(island_path, scan_dir, tile_scale=0.25, plate="rect", dilate=pt.DILA
             "r_unload": round(r_show + LOAD_MARGIN + UNLOAD_MARGIN, 1),
         }
         if plate == "trim":
-            pl, pd, bbox, to_scan = trimmed_plate(island, name, scan, t, tiles[name], k, dilate)
+            street = None
+            if street_dir is not None:
+                try:
+                    street = pt.load_street(street_dir, name, ROUND5_TILE_SCALE)
+                except pt.StreetDumpRefused as e:
+                    raise AnchorRefused(str(e))
+            pl, pd, bbox, to_scan = trimmed_plate(island, name, scan, t, tiles[name], k, dilate, street)
             plates[name] = (pl, to_scan)
             grid = pd["give_way"]
             tiles[name]["round5_slab_rect"] = foot
@@ -361,7 +376,7 @@ def plate_overlap(pa, pb, fa, fb) -> float:
     return float(both.sum()) * PAIR_SAMPLE * PAIR_SAMPLE
 
 
-OPTS = ("--tile-scale", "--plate", "--dilate")
+OPTS = ("--tile-scale", "--plate", "--dilate", "--street")
 
 
 def main(argv=None) -> int:
@@ -374,6 +389,7 @@ def main(argv=None) -> int:
         ts = float(a[a.index("--tile-scale") + 1]) if "--tile-scale" in a else 0.25
         mode = a[a.index("--plate") + 1] if "--plate" in a else "trim"
         dil = float(a[a.index("--dilate") + 1]) if "--dilate" in a else pt.DILATE
+        street_dir = a[a.index("--street") + 1] if "--street" in a else None
     except (IndexError, ValueError):
         print(__doc__)
         return 2
@@ -384,7 +400,7 @@ def main(argv=None) -> int:
         print("--plate takes trim or rect; --dilate takes scan units in (0, 20]")
         return 2
     try:
-        rep = anchors(pos[0], pos[1], ts, mode, dil)
+        rep = anchors(pos[0], pos[1], ts, mode, dil, street_dir)
     except AnchorRefused as e:
         print(f"ANCHORS REFUSED: {e}")
         return 3
@@ -404,6 +420,11 @@ def main(argv=None) -> int:
                   f"NAIP quad), {q['pieces']} piece(s), {q['holes_filled_samples']} hole samples filled, building "
                   f"vertices outside {q['building_vertices_outside']}, road points inside {q['road_points_inside']} of "
                   f"{q['road_points']}, skirt to {q['skirt_bottom_world']} (local {q['skirt_bottom_local']})")
+            if "street" in q:
+                st = q["street"]
+                print(f"ANCHORS {n} street: {st['items']} held whole ({st['points']} vertices; {st['points_missed_by_the_field']}"
+                      f" missed by the {st['margin']}-unit field, {st['corners_raised']} corners raised, "
+                      f"{st['points_off_plate']} off the plate)")
     for q in rep["exclusive_pairs"]:
         print(f"ANCHORS exclusive {q['tiles'][0]}/{q['tiles'][1]}: overlap {q['overlap_area']} at {ts}, anchors "
               f"{q['anchor_distance']} apart, no overlap at scale <= {q['largest_scale_without_overlap']}")

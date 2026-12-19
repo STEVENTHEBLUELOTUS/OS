@@ -18,12 +18,22 @@ area and boundary length with the numbers written here.
 
 dist_grid() gives, for the island's give-way, the distance from each world cell to the plate less half the cell's
 diagonal: a lower bound for every point of the cell, so the island is lowered at least as far as the exact rule needs.
+V9.10.2 (Steven 12-19: Viejo San Juan kept 48 of 240 trees and 71% of its road segments): with `street` (the street
+life round 5's scan_tile() builds, dumped from Godot by world.gd --street-dump) the plate also holds every road
+segment, tree, car and lamp: f is the larger of the building field and STREET_MARGIN less the distance to each
+item's x-z hull, then every street vertex the plate polygons still miss gets the four corners of its cell raised to
+the smallest kept value (a cell whose corners are all inside is a whole square, so the vertex is on the plate), and
+the holes are filled again. Every vertex Godot tests in trim_to_plate() is tested here the same way first. Without
+`street` the plate is V9.10.1's, value for value.
 Data: (c) OpenStreetMap contributors (ODbL); USGS NAIP (public domain).
 """
 from __future__ import annotations
 
+import hashlib
+import json
 import math
 from collections import deque
+from pathlib import Path
 
 import numpy as np
 
@@ -32,6 +42,67 @@ DILATE = 3.0         # scan units: the plate reaches 30 m past every building
 DIST_CELL = 10.0     # world units per cell of the give-way distance grid
 DIST_MARGIN = 500.0  # world units of distance grid around the plate (give-way band + feather must fit inside)
 F_DIGITS = 4
+STREET_MARGIN = 0.5  # scan units (5 m) of plate around each street item's hull (V9.10.2)
+STREET_KINDS = ("roads", "trees", "cars", "lamps")
+
+
+class StreetDumpRefused(ValueError):
+    pass
+
+
+def hull(pts: np.ndarray) -> list:
+    """Convex hull (monotone chain) of x-z points, counter-clockwise; fewer than 3 distinct points come back as-is."""
+    q = sorted(set(map(tuple, np.asarray(pts, np.float64).tolist())))
+    if len(q) < 3:
+        return [list(v) for v in q]
+
+    def turn(o, a, b):
+        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+    lo, hi = [], []
+    for v in q:
+        while len(lo) >= 2 and turn(lo[-2], lo[-1], v) <= 0:
+            lo.pop()
+        lo.append(v)
+    for v in reversed(q):
+        while len(hi) >= 2 and turn(hi[-2], hi[-1], v) <= 0:
+            hi.pop()
+        hi.append(v)
+    return [list(v) for v in lo[:-1] + hi[:-1]]
+
+
+def load_street(dump_dir, tile: str, tile_scale: float) -> dict:
+    """One tile's street life from world.gd --street-dump: {"polys": item hulls, "points": every vertex (k, 2),
+    "items": {kind: n}, "sha256": {file: digest}}, in scan units (the dump holds Godot's 32-bit local positions;
+    divided by the tile scale in 64 bits, as trim_to_plate() does)."""
+    d = Path(dump_dir)
+    try:
+        meta = json.loads((d / "street_dump.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        raise StreetDumpRefused(f"no readable street_dump.json in {d}: {e}")
+    if meta.get("format") != "edon-street-dump/1" or tile not in meta.get("tiles", {}):
+        raise StreetDumpRefused(f"street dump has no tile {tile} (format {meta.get('format')})")
+    t = meta["tiles"][tile]
+    if float(t.get("tile_scale", -1)) != float(tile_scale):
+        raise StreetDumpRefused(f"street dump tile scale {t.get('tile_scale')} is not {tile_scale}")
+    polys, points, items, digests = [], [], {}, {}
+    for kind in STREET_KINDS:
+        r = t["street"].get(kind)
+        if r is None:
+            raise StreetDumpRefused(f"street dump of {tile} has no {kind}")
+        b = (d / r["file"]).read_bytes()
+        if hashlib.sha256(b).hexdigest() != r["sha256"]:
+            raise StreetDumpRefused(f"{r['file']} does not match the dump's SHA-256")
+        xz = np.frombuffer(b, "<f4").astype(np.float64).reshape(-1, 2) / float(tile_scale)
+        per = int(r["per_item"])
+        if len(xz) != int(r["vertices"]) or per <= 0 or len(xz) % per or len(xz) // per != int(r["items"]):
+            raise StreetDumpRefused(f"{r['file']}: {len(xz)} vertices are not {r['items']} items of {per}")
+        for i in range(len(xz) // per):
+            polys.append(hull(xz[i * per:(i + 1) * per]))
+        points.append(xz)
+        items[kind] = int(r["items"])
+        digests[r["file"]] = r["sha256"]
+    return {"polys": polys, "points": np.concatenate(points) if points else np.zeros((0, 2)), "items": items,
+            "sha256": digests, "scan_tile_sha256": meta.get("scan_tile_sha256"), "godot": meta.get("godot")}
 
 
 def grid_axes(ground: float, extent_lo: float, extent_hi: float, cell: float, dilate: float) -> tuple:
@@ -168,21 +239,60 @@ def components(f: np.ndarray) -> int:
 class Plate:
     """One tile's trimmed plate in scan units around the tile centre (the frame of the scan JSON)."""
 
-    def __init__(self, scan: dict, ground: tuple, dilate: float = DILATE, cell: float = CELL):
+    def __init__(self, scan: dict, ground: tuple, dilate: float = DILATE, cell: float = CELL, street: dict | None = None,
+                 street_margin: float = STREET_MARGIN):
         self.ground = (float(ground[0]), float(ground[1]))
         self.dilate, polys = float(dilate), [b["poly"] for b in scan["buildings"]]
         bx = [q[0] for p in polys for q in p] or [0.0]
         bz = [q[1] for p in polys for q in p] or [0.0]
+        if street is not None and len(street["points"]):
+            sp = np.asarray(street["points"], np.float64)
+            bx, bz = bx + [float(sp[:, 0].min()), float(sp[:, 0].max())], bz + [float(sp[:, 1].min()), float(sp[:, 1].max())]
         self.xs, self.mx, self.nx_naip = grid_axes(self.ground[0], min(bx), max(bx), cell, self.dilate)
         self.zs, self.mz, self.nz_naip = grid_axes(self.ground[1], min(bz), max(bz), cell, self.dilate)
         self.cx, self.cz = float(self.xs[1] - self.xs[0]), float(self.zs[1] - self.zs[0])
         clamp = self.dilate + 2 * max(self.cx, self.cz)
         f = self.dilate - building_distance(polys, self.xs, self.zs, clamp)
+        self.street = None
+        if street is not None:
+            if not 0 < float(street_margin) <= self.dilate:
+                raise ValueError(f"street margin {street_margin} must be in (0, dilate {self.dilate}]")
+            fs = float(street_margin) - building_distance(street["polys"], self.xs, self.zs, clamp)
+            np.maximum(f, fs, out=f)
         f[f == 0] = 1e-6                                    # no crossing exactly on a corner
         self.holes_filled = fill_holes(f, max(self.cx, self.cz))
         self.f = np.round(f, F_DIGITS)
         self.f[self.f == 0] = 10.0 ** -F_DIGITS
         self._cells = None
+        if street is not None:
+            self._cover(street, float(street_margin))
+
+    def _cover(self, street: dict, margin: float) -> None:
+        """Raise the corners of every cell holding a street vertex the plate misses (exact test, as Godot's)."""
+        pts = np.asarray(street["points"], np.float64).reshape(-1, 2)
+        lo = 10.0 ** -F_DIGITS
+        miss = np.flatnonzero(~self.inside(pts[:, 0], pts[:, 1])) if len(pts) else np.zeros(0, np.int64)
+        raised = set()
+        for k in miss:
+            i = int(math.floor((pts[k, 0] - self.xs[0]) / self.cx))
+            j = int(math.floor((pts[k, 1] - self.zs[0]) / self.cz))
+            if not (0 <= i < len(self.xs) - 1 and 0 <= j < len(self.zs) - 1):
+                raise ValueError(f"street vertex {pts[k].tolist()} is off the plate grid")
+            for jj in (j, j + 1):
+                for ii in (i, i + 1):
+                    if self.f[jj, ii] < 0:
+                        self.f[jj, ii] = lo
+                        raised.add((jj, ii))
+        refill = fill_holes(self.f, max(self.cx, self.cz)) if raised else 0
+        self.f = np.round(self.f, F_DIGITS)
+        self.f[self.f == 0] = lo
+        self._cells = None
+        left = int((~self.inside(pts[:, 0], pts[:, 1])).sum()) if len(pts) else 0
+        self.street = {"margin": margin, "items": dict(street["items"]), "points": int(len(pts)),
+                       "points_missed_by_the_field": int(len(miss)), "corners_raised": len(raised),
+                       "holes_filled_after_raise": int(refill), "points_off_plate": left}
+        if left:
+            raise ValueError(f"{left} street vertices are still off the plate after the raise")
 
     def naip_cell(self, i: int, j: int) -> bool:
         return self.mx <= i < self.mx + self.nx_naip and self.mz <= j < self.mz + self.nz_naip

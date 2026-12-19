@@ -1,0 +1,8 @@
+walk  FAIL    Walk_Loop FAIL loop=PASS,root_motion=PASS,foot_slide=FAIL; Walk_Formal_Loop FAIL loop=PASS,root_motion=PASS,foot_slide=FAIL
+run   FAIL    Jog_Fwd_Loop PASS loop=PASS,root_motion=PASS,foot_slide=PASS; Sprint_Loop FAIL loop=PASS,root_motion=PASS,foot_slide=FAIL
+jump  PASS    Jump_Start PASS root_motion=INFO,foot_slide=INFO,jump=PASS; Jump_Loop PASS loop=PASS,root_motion=PASS,jump=INFO; Jump_Land PASS root_motion=INFO,foot_slide=INFO,jump=INFO
+ride  FAIL    Driving_Loop FAIL loop=PASS,root_motion=PASS,mount=FAIL
+swim  FAIL    Swim_Fwd_Loop FAIL loop=PASS,root_motion=PASS,waterline=FAIL; Swim_Idle_Loop PASS loop=PASS,root_motion=PASS,waterline=PASS
+transitions PASS 12 FAIL 0 MISSING 0
+fixes {}
+hero exit 3

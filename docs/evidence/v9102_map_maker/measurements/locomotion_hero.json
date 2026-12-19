@@ -1,0 +1,824 @@
+{
+ "tool": "locomotion_test",
+ "version": 1,
+ "gates_file": "locomotion_gates.json",
+ "gates_sha256": "a3bd419e297e50aa5f71aed63f3f5c58c2f0464ee0395cd967a57daba05a4dc8",
+ "fps": 60,
+ "files": [
+  {
+   "file": "hero_sagging.glb",
+   "sha256": "b16822f959c560be5a1fc3e07945a877b1dd209ac92a24311ea862b5b584f820",
+   "bytes": 4102228,
+   "joints": 65,
+   "clips": 43
+  }
+ ],
+ "height_m": 1.802,
+ "landmarks": {
+  "foot_l": "foot_l",
+  "foot_r": "foot_r",
+  "hand_l": "hand_l",
+  "hand_r": "hand_r",
+  "head": "Head",
+  "hips": "pelvis",
+  "thigh_l": "thigh_l",
+  "thigh_r": "thigh_r",
+  "toe_l": "ball_l",
+  "toe_r": "ball_r"
+ },
+ "states": {
+  "walk": {
+   "verdict": "FAIL",
+   "clips": [
+    {
+     "name": "Walk_Loop",
+     "file": "hero_sagging.glb",
+     "role": "loop",
+     "duration_s": 1.3333,
+     "keys_max": 33,
+     "channels": 195,
+     "animated_joints": 53,
+     "checks": {
+      "loop": {
+       "endpoint_max_deg": 0.0,
+       "endpoint_mean_deg": 0.0,
+       "worst_joint": "middle_03_l",
+       "seam_step_ratio": 0.561,
+       "hips_endpoint_dy_m": 0.0,
+       "verdict": "PASS"
+      },
+      "root_motion": {
+       "hips_travel_m": 0.0,
+       "hips_path_m": 0.141,
+       "travel_frac_of_height": 0.0,
+       "yaw_change_deg": -0.0,
+       "speed_mps": 0.0,
+       "hips_y_range_m": 0.0512,
+       "in_place": true,
+       "verdict": "PASS"
+      },
+      "foot_slide": {
+       "contact_frac": {
+        "l": 0.679,
+        "r": 0.679
+       },
+       "ground_speed_mps": 0.9853,
+       "slide_p50_mps": 0.027,
+       "slide_p95_mps": 1.0634,
+       "contact_samples": 167,
+       "slide_p95_frac_of_speed": 1.0793,
+       "diagnosis": {
+        "strict_contact_m": 0.018,
+        "contacts": 4,
+        "skid_cm_per_contact": 6.66,
+        "skid_share": {
+         "touchdown": 0.539,
+         "mid": 0.024,
+         "liftoff": 0.436
+        },
+        "floor_penetration_m": {
+         "foot_l": 0.016,
+         "toe_l": 0.0141,
+         "foot_r": 0.0248,
+         "toe_r": 0.0228
+        }
+       },
+       "verdict": "FAIL"
+      }
+     },
+     "verdict": "FAIL"
+    },
+    {
+     "name": "Walk_Formal_Loop",
+     "file": "hero_sagging.glb",
+     "role": "loop",
+     "duration_s": 1.3333,
+     "keys_max": 33,
+     "channels": 195,
+     "animated_joints": 53,
+     "checks": {
+      "loop": {
+       "endpoint_max_deg": 1.1997,
+       "endpoint_mean_deg": 0.0226,
+       "worst_joint": "lowerarm_l",
+       "seam_step_ratio": 0.968,
+       "hips_endpoint_dy_m": 0.0,
+       "verdict": "PASS"
+      },
+      "root_motion": {
+       "hips_travel_m": 0.0,
+       "hips_path_m": 0.0815,
+       "travel_frac_of_height": 0.0,
+       "yaw_change_deg": -0.0,
+       "speed_mps": 0.0,
+       "hips_y_range_m": 0.0344,
+       "in_place": true,
+       "verdict": "PASS"
+      },
+      "foot_slide": {
+       "contact_frac": {
+        "l": 0.679,
+        "r": 0.679
+       },
+       "ground_speed_mps": 0.9858,
+       "slide_p50_mps": 0.0278,
+       "slide_p95_mps": 1.0279,
+       "contact_samples": 169,
+       "slide_p95_frac_of_speed": 1.0427,
+       "diagnosis": {
+        "strict_contact_m": 0.018,
+        "contacts": 4,
+        "skid_cm_per_contact": 6.68,
+        "skid_share": {
+         "touchdown": 0.54,
+         "mid": 0.023,
+         "liftoff": 0.437
+        },
+        "floor_penetration_m": {
+         "foot_l": 0.0157,
+         "toe_l": 0.0143,
+         "foot_r": 0.0245,
+         "toe_r": 0.023
+        }
+       },
+       "verdict": "FAIL"
+      }
+     },
+     "verdict": "FAIL"
+    }
+   ]
+  },
+  "run": {
+   "verdict": "FAIL",
+   "clips": [
+    {
+     "name": "Jog_Fwd_Loop",
+     "file": "hero_sagging.glb",
+     "role": "loop",
+     "duration_s": 0.9167,
+     "keys_max": 23,
+     "channels": 195,
+     "animated_joints": 53,
+     "checks": {
+      "loop": {
+       "endpoint_max_deg": 3.1453,
+       "endpoint_mean_deg": 0.2427,
+       "worst_joint": "calf_r",
+       "seam_step_ratio": 0.531,
+       "hips_endpoint_dy_m": 0.023,
+       "verdict": "PASS"
+      },
+      "root_motion": {
+       "hips_travel_m": 0.0001,
+       "hips_path_m": 0.0716,
+       "travel_frac_of_height": 0.0001,
+       "yaw_change_deg": 0.003,
+       "speed_mps": 0.0001,
+       "hips_y_range_m": 0.2305,
+       "in_place": true,
+       "verdict": "PASS"
+      },
+      "foot_slide": {
+       "contact_frac": {
+        "l": 0.1429,
+        "r": 0.1429
+       },
+       "ground_speed_mps": 5.7788,
+       "slide_p50_mps": 0.2949,
+       "slide_p95_mps": 0.7721,
+       "contact_samples": 28,
+       "slide_p95_frac_of_speed": 0.1336,
+       "diagnosis": {
+        "strict_contact_m": 0.018,
+        "contacts": 4,
+        "skid_cm_per_contact": 2.19,
+        "skid_share": {
+         "touchdown": 0.56,
+         "mid": 0.085,
+         "liftoff": 0.355
+        },
+        "floor_penetration_m": {
+         "foot_l": 0.0,
+         "toe_l": 0.0283,
+         "foot_r": 0.0058,
+         "toe_r": 0.0391
+        }
+       },
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "name": "Sprint_Loop",
+     "file": "hero_sagging.glb",
+     "role": "loop",
+     "duration_s": 0.6667,
+     "keys_max": 17,
+     "channels": 195,
+     "animated_joints": 53,
+     "checks": {
+      "loop": {
+       "endpoint_max_deg": 0.6505,
+       "endpoint_mean_deg": 0.0218,
+       "worst_joint": "lowerarm_l",
+       "seam_step_ratio": 0.433,
+       "hips_endpoint_dy_m": 0.0,
+       "verdict": "PASS"
+      },
+      "root_motion": {
+       "hips_travel_m": 0.0,
+       "hips_path_m": 0.0718,
+       "travel_frac_of_height": 0.0,
+       "yaw_change_deg": -0.0,
+       "speed_mps": 0.0,
+       "hips_y_range_m": 0.1312,
+       "in_place": true,
+       "verdict": "PASS"
+      },
+      "foot_slide": {
+       "contact_frac": {
+        "l": 0.1463,
+        "r": 0.1951
+       },
+       "ground_speed_mps": 8.1678,
+       "slide_p50_mps": 0.8018,
+       "slide_p95_mps": 6.7902,
+       "contact_samples": 18,
+       "slide_p95_frac_of_speed": 0.8313,
+       "diagnosis": {
+        "strict_contact_m": 0.018,
+        "contacts": 4,
+        "skid_cm_per_contact": 19.96,
+        "skid_share": {
+         "touchdown": 0.613,
+         "mid": 0.308,
+         "liftoff": 0.079
+        },
+        "floor_penetration_m": {
+         "foot_l": 0.0265,
+         "toe_l": 0.0699,
+         "foot_r": 0.0109,
+         "toe_r": 0.0684
+        }
+       },
+       "verdict": "FAIL"
+      }
+     },
+     "verdict": "FAIL"
+    }
+   ]
+  },
+  "jump": {
+   "verdict": "PASS",
+   "clips": [
+    {
+     "name": "Jump_Start",
+     "file": "hero_sagging.glb",
+     "role": "start",
+     "duration_s": 1.3333,
+     "keys_max": 33,
+     "channels": 195,
+     "animated_joints": 53,
+     "checks": {
+      "root_motion": {
+       "hips_travel_m": 0.083,
+       "hips_path_m": 0.1843,
+       "travel_frac_of_height": 0.0461,
+       "yaw_change_deg": 1.495,
+       "speed_mps": 0.0623,
+       "hips_y_range_m": 0.3542,
+       "in_place": false,
+       "verdict": "INFO"
+      },
+      "foot_slide": {
+       "contact_frac": {
+        "l": 0.0617,
+        "r": 0.321
+       },
+       "ground_speed_mps": 0.0623,
+       "slide_p50_mps": 0.1516,
+       "slide_p95_mps": 1.8811,
+       "contact_samples": 38,
+       "slide_p95_frac_of_speed": 30.1942,
+       "diagnosis": {
+        "strict_contact_m": 0.018,
+        "contacts": 5,
+        "skid_cm_per_contact": 4.72,
+        "skid_share": {
+         "touchdown": 0.413,
+         "mid": 0.267,
+         "liftoff": 0.32
+        },
+        "floor_penetration_m": {
+         "foot_l": 0.0407,
+         "toe_l": 0.0433,
+         "foot_r": 0.0646,
+         "toe_r": 0.0988
+        }
+       },
+       "verdict": "INFO"
+      },
+      "jump": {
+       "hips_excursion_m": 0.3542,
+       "hips_rise_above_start_m": 0.3542,
+       "hips_rise_above_rest_m": -0.0399,
+       "airborne_s": 0.6167,
+       "airborne_frac": 0.4568,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "name": "Jump_Loop",
+     "file": "hero_sagging.glb",
+     "role": "loop",
+     "duration_s": 2.5,
+     "keys_max": 61,
+     "channels": 195,
+     "animated_joints": 53,
+     "checks": {
+      "loop": {
+       "endpoint_max_deg": 0.0,
+       "endpoint_mean_deg": 0.0,
+       "worst_joint": "root",
+       "seam_step_ratio": 0.869,
+       "hips_endpoint_dy_m": 0.0,
+       "verdict": "PASS"
+      },
+      "root_motion": {
+       "hips_travel_m": 0.0,
+       "hips_path_m": 0.0448,
+       "travel_frac_of_height": 0.0,
+       "yaw_change_deg": -0.0,
+       "speed_mps": 0.0,
+       "hips_y_range_m": 0.0008,
+       "in_place": true,
+       "verdict": "PASS"
+      },
+      "jump": {
+       "hips_excursion_m": 0.0008,
+       "hips_rise_above_start_m": 0.0001,
+       "hips_rise_above_rest_m": -0.0482,
+       "airborne_s": 0.0,
+       "airborne_frac": 0.0,
+       "verdict": "INFO"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "name": "Jump_Land",
+     "file": "hero_sagging.glb",
+     "role": "land",
+     "duration_s": 1.25,
+     "keys_max": 31,
+     "channels": 195,
+     "animated_joints": 53,
+     "checks": {
+      "root_motion": {
+       "hips_travel_m": 0.03,
+       "hips_path_m": 0.1813,
+       "travel_frac_of_height": 0.0166,
+       "yaw_change_deg": 0.465,
+       "speed_mps": 0.024,
+       "hips_y_range_m": 0.4931,
+       "in_place": true,
+       "verdict": "INFO"
+      },
+      "foot_slide": {
+       "contact_frac": {
+        "l": 1.0,
+        "r": 1.0
+       },
+       "ground_speed_mps": 0.0026,
+       "slide_p50_mps": 0.0102,
+       "slide_p95_mps": 0.207,
+       "contact_samples": 301,
+       "slide_p95_frac_of_speed": 79.9541,
+       "diagnosis": {
+        "strict_contact_m": 0.018,
+        "contacts": 4,
+        "skid_cm_per_contact": 3.76,
+        "skid_share": {
+         "touchdown": 0.618,
+         "mid": 0.146,
+         "liftoff": 0.235
+        },
+        "floor_penetration_m": {
+         "foot_l": 0.0134,
+         "toe_l": 0.028,
+         "foot_r": 0.0261,
+         "toe_r": 0.0301
+        }
+       },
+       "verdict": "INFO"
+      },
+      "jump": {
+       "hips_excursion_m": 0.4931,
+       "hips_rise_above_start_m": 0.0,
+       "hips_rise_above_rest_m": 0.0099,
+       "airborne_s": 0.0,
+       "airborne_frac": 0.0,
+       "verdict": "INFO"
+      }
+     },
+     "verdict": "PASS"
+    }
+   ]
+  },
+  "ride": {
+   "verdict": "FAIL",
+   "clips": [
+    {
+     "name": "Driving_Loop",
+     "file": "hero_sagging.glb",
+     "role": "loop",
+     "duration_s": 1.6667,
+     "keys_max": 41,
+     "channels": 195,
+     "animated_joints": 53,
+     "checks": {
+      "loop": {
+       "endpoint_max_deg": 0.0,
+       "endpoint_mean_deg": 0.0,
+       "worst_joint": "root",
+       "seam_step_ratio": 0.076,
+       "hips_endpoint_dy_m": 0.0,
+       "verdict": "PASS"
+      },
+      "root_motion": {
+       "hips_travel_m": 0.0,
+       "hips_path_m": 0.0,
+       "travel_frac_of_height": 0.0,
+       "yaw_change_deg": -0.0,
+       "speed_mps": 0.0,
+       "hips_y_range_m": 0.0,
+       "in_place": true,
+       "verdict": "PASS"
+      },
+      "mount": {
+       "frames": 51,
+       "seat_hits": 51,
+       "seat_window_m": 0.35,
+       "seat_surface_y_median": 0.7415,
+       "hips_joint_y_median": 0.5195,
+       "seat_gap_median_m": -0.3296,
+       "seat_gap_range_m": [
+        -0.3296,
+        -0.3296
+       ],
+       "deepest_sink_m": -0.3548,
+       "feet_below_mount_bottom_frac": 1.0,
+       "pelvis_sway_m": 0.0,
+       "verdict": "FAIL",
+       "rider_dy_to_seat_m": 0.3548,
+       "reason": "rider sunk 0.355 m into the mount under the hips; feet poke out below the mount's lowest surface"
+      }
+     },
+     "verdict": "FAIL"
+    }
+   ]
+  },
+  "swim": {
+   "verdict": "FAIL",
+   "clips": [
+    {
+     "name": "Swim_Fwd_Loop",
+     "file": "hero_sagging.glb",
+     "role": "fwd",
+     "duration_s": 1.3333,
+     "keys_max": 33,
+     "channels": 195,
+     "animated_joints": 53,
+     "checks": {
+      "loop": {
+       "endpoint_max_deg": 0.0,
+       "endpoint_mean_deg": 0.0,
+       "worst_joint": "pinky_02_r",
+       "seam_step_ratio": 0.854,
+       "hips_endpoint_dy_m": 0.0,
+       "verdict": "PASS"
+      },
+      "root_motion": {
+       "hips_travel_m": 0.0,
+       "hips_path_m": 0.0044,
+       "travel_frac_of_height": 0.0,
+       "yaw_change_deg": 0.0,
+       "speed_mps": 0.0,
+       "hips_y_range_m": 0.0142,
+       "in_place": true,
+       "verdict": "PASS"
+      },
+      "waterline": {
+       "frames": 41,
+       "water_y": -0.05,
+       "submerged_frac_mean": 0.0494,
+       "submerged_frac_range": [
+        0.0,
+        0.1372
+       ],
+       "head_above_frac": 1.0,
+       "hips_minus_water_m": 0.2789,
+       "lowest_vertex_minus_water_m": -0.2612,
+       "verdict": "FAIL",
+       "root_dy_to_pass_m": -0.29,
+       "root_y_to_pass": 0.01,
+       "at_that_height": {
+        "submerged_frac_mean": 0.6084,
+        "head_above_frac": 1.0
+       }
+      }
+     },
+     "verdict": "FAIL"
+    },
+    {
+     "name": "Swim_Idle_Loop",
+     "file": "hero_sagging.glb",
+     "role": "idle",
+     "duration_s": 3.3333,
+     "keys_max": 81,
+     "channels": 195,
+     "animated_joints": 53,
+     "checks": {
+      "loop": {
+       "endpoint_max_deg": 0.0,
+       "endpoint_mean_deg": 0.0,
+       "worst_joint": "root",
+       "seam_step_ratio": 0.731,
+       "hips_endpoint_dy_m": 0.0,
+       "verdict": "PASS"
+      },
+      "root_motion": {
+       "hips_travel_m": 0.0,
+       "hips_path_m": 0.0209,
+       "travel_frac_of_height": 0.0,
+       "yaw_change_deg": -0.0,
+       "speed_mps": 0.0,
+       "hips_y_range_m": 0.1006,
+       "in_place": true,
+       "verdict": "PASS"
+      },
+      "waterline": {
+       "frames": 101,
+       "water_y": -0.05,
+       "submerged_frac_mean": 0.3022,
+       "submerged_frac_range": [
+        0.2839,
+        0.3168
+       ],
+       "head_above_frac": 1.0,
+       "hips_minus_water_m": -0.0289,
+       "lowest_vertex_minus_water_m": -1.0352,
+       "verdict": "PASS",
+       "root_dy_to_pass_m": -0.46,
+       "root_y_to_pass": -0.16,
+       "at_that_height": {
+        "submerged_frac_mean": 0.5971,
+        "head_above_frac": 1.0
+       }
+      }
+     },
+     "verdict": "PASS"
+    }
+   ]
+  }
+ },
+ "transitions": [
+  {
+   "from": "Idle_Loop",
+   "to": "Walk_Loop",
+   "blend_s": 0.2,
+   "phases": 8,
+   "peak_inside_clips_deg_s": 372.93,
+   "hips_step_inside_clips_m": 0.0047,
+   "hips_step_limit_m": 0.036,
+   "worst": {
+    "phase": 0.0,
+    "peak_deg_s": 495.74,
+    "speed_ratio": 1.329,
+    "hips_step_m": 0.0058
+   },
+   "verdict_v1_gate": "PASS",
+   "verdict": "PASS",
+   "pair": "idle>walk"
+  },
+  {
+   "from": "Walk_Loop",
+   "to": "Idle_Loop",
+   "blend_s": 0.2,
+   "phases": 8,
+   "peak_inside_clips_deg_s": 372.93,
+   "hips_step_inside_clips_m": 0.0047,
+   "hips_step_limit_m": 0.036,
+   "worst": {
+    "phase": 0.375,
+    "peak_deg_s": 592.42,
+    "speed_ratio": 1.589,
+    "hips_step_m": 0.0073
+   },
+   "verdict_v1_gate": "PASS",
+   "verdict": "PASS",
+   "pair": "walk>idle"
+  },
+  {
+   "from": "Walk_Loop",
+   "to": "Jog_Fwd_Loop",
+   "blend_s": 0.2,
+   "phases": 8,
+   "peak_inside_clips_deg_s": 1610.19,
+   "hips_step_inside_clips_m": 0.0298,
+   "hips_step_limit_m": 0.0372,
+   "worst": {
+    "phase": 0.875,
+    "peak_deg_s": 1047.5,
+    "speed_ratio": 0.651,
+    "hips_step_m": 0.0246
+   },
+   "verdict_v1_gate": "PASS",
+   "verdict": "PASS",
+   "pair": "walk>run"
+  },
+  {
+   "from": "Jog_Fwd_Loop",
+   "to": "Walk_Loop",
+   "blend_s": 0.2,
+   "phases": 8,
+   "peak_inside_clips_deg_s": 1610.19,
+   "hips_step_inside_clips_m": 0.0298,
+   "hips_step_limit_m": 0.0372,
+   "worst": {
+    "phase": 0.0,
+    "peak_deg_s": 1569.54,
+    "speed_ratio": 0.975,
+    "hips_step_m": 0.0223
+   },
+   "verdict_v1_gate": "PASS",
+   "verdict": "PASS",
+   "pair": "run>walk"
+  },
+  {
+   "from": "Walk_Loop",
+   "to": "Jump_Start",
+   "blend_s": 0.2,
+   "phases": 8,
+   "peak_inside_clips_deg_s": 2083.66,
+   "hips_step_inside_clips_m": 0.0883,
+   "hips_step_limit_m": 0.1104,
+   "worst": {
+    "phase": 0.875,
+    "peak_deg_s": 1080.33,
+    "speed_ratio": 0.518,
+    "hips_step_m": 0.0295
+   },
+   "verdict_v1_gate": "PASS",
+   "verdict": "PASS",
+   "pair": "walk>jump"
+  },
+  {
+   "from": "Jump_Land",
+   "to": "Walk_Loop",
+   "blend_s": 0.2,
+   "phases": 1,
+   "peak_inside_clips_deg_s": 957.17,
+   "hips_step_inside_clips_m": 0.0826,
+   "hips_step_limit_m": 0.1032,
+   "worst": {
+    "phase": 1.0,
+    "peak_deg_s": 503.06,
+    "speed_ratio": 0.526,
+    "hips_step_m": 0.0058
+   },
+   "verdict_v1_gate": "PASS",
+   "verdict": "PASS",
+   "pair": "jump>walk"
+  },
+  {
+   "from": "Jog_Fwd_Loop",
+   "to": "Jump_Start",
+   "blend_s": 0.2,
+   "phases": 8,
+   "peak_inside_clips_deg_s": 2083.66,
+   "hips_step_inside_clips_m": 0.0883,
+   "hips_step_limit_m": 0.1104,
+   "worst": {
+    "phase": 0.0,
+    "peak_deg_s": 1915.33,
+    "speed_ratio": 0.919,
+    "hips_step_m": 0.0444
+   },
+   "verdict_v1_gate": "FAIL",
+   "verdict": "PASS",
+   "pair": "run>jump"
+  },
+  {
+   "from": "Jump_Land",
+   "to": "Jog_Fwd_Loop",
+   "blend_s": 0.2,
+   "phases": 1,
+   "peak_inside_clips_deg_s": 1610.19,
+   "hips_step_inside_clips_m": 0.0826,
+   "hips_step_limit_m": 0.1032,
+   "worst": {
+    "phase": 1.0,
+    "peak_deg_s": 1060.57,
+    "speed_ratio": 0.659,
+    "hips_step_m": 0.0241
+   },
+   "verdict_v1_gate": "PASS",
+   "verdict": "PASS",
+   "pair": "jump>run"
+  },
+  {
+   "from": "Jump_Start",
+   "to": "Jump_Loop",
+   "blend_s": 0.2,
+   "phases": 1,
+   "peak_inside_clips_deg_s": 2083.66,
+   "hips_step_inside_clips_m": 0.0883,
+   "hips_step_limit_m": 0.1104,
+   "worst": {
+    "phase": 1.0,
+    "peak_deg_s": 35.6,
+    "speed_ratio": 0.017,
+    "hips_step_m": 0.0007
+   },
+   "verdict_v1_gate": "PASS",
+   "verdict": "PASS",
+   "pair": "jump:start>jump:loop"
+  },
+  {
+   "from": "Jump_Loop",
+   "to": "Jump_Land",
+   "blend_s": 0.2,
+   "phases": 8,
+   "peak_inside_clips_deg_s": 957.17,
+   "hips_step_inside_clips_m": 0.0826,
+   "hips_step_limit_m": 0.1032,
+   "worst": {
+    "phase": 0.875,
+    "peak_deg_s": 864.54,
+    "speed_ratio": 0.903,
+    "hips_step_m": 0.0563
+   },
+   "verdict_v1_gate": "FAIL",
+   "verdict": "PASS",
+   "pair": "jump:loop>jump:land"
+  },
+  {
+   "from": "Swim_Idle_Loop",
+   "to": "Swim_Fwd_Loop",
+   "blend_s": 0.2,
+   "phases": 8,
+   "peak_inside_clips_deg_s": 544.99,
+   "hips_step_inside_clips_m": 0.0015,
+   "hips_step_limit_m": 0.036,
+   "worst": {
+    "phase": 0.375,
+    "peak_deg_s": 720.67,
+    "speed_ratio": 1.322,
+    "hips_step_m": 0.0294
+   },
+   "verdict_v1_gate": "PASS",
+   "verdict": "PASS",
+   "pair": "swim:idle>swim"
+  },
+  {
+   "from": "Swim_Fwd_Loop",
+   "to": "Swim_Idle_Loop",
+   "blend_s": 0.2,
+   "phases": 8,
+   "peak_inside_clips_deg_s": 544.99,
+   "hips_step_inside_clips_m": 0.0015,
+   "hips_step_limit_m": 0.036,
+   "worst": {
+    "phase": 0.875,
+    "peak_deg_s": 736.03,
+    "speed_ratio": 1.351,
+    "hips_step_m": 0.0228
+   },
+   "verdict_v1_gate": "PASS",
+   "verdict": "PASS",
+   "pair": "swim>swim:idle"
+  }
+ ],
+ "fix": {
+  "out": "hero_fixed.glb",
+  "sha256": "b16822f959c560be5a1fc3e07945a877b1dd209ac92a24311ea862b5b584f820",
+  "fixes": []
+ },
+ "summary": {
+  "states": {
+   "walk": "FAIL",
+   "run": "FAIL",
+   "jump": "PASS",
+   "ride": "FAIL",
+   "swim": "FAIL"
+  },
+  "transitions_pass": 12,
+  "transitions_fail": 0,
+  "transitions_missing": 0,
+  "fixes": {}
+ }
+}

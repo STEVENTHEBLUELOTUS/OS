@@ -6,12 +6,18 @@ extends Node3D
 #   godot --path PROJECT -- --shots          renders the island, each tile in place and the island without it
 #   godot --path PROJECT -- --slice-check    V9.10.1: each tile built sliced (yielding at every slice point) and in one
 #                                            call compared exactly (meshes, materials, nodes, counts, trim, swap lists)
+#   godot --path PROJECT -- --street-dump DIR   V9.10.2: round 5's street life as built (no trim): every road segment,
+#                                            tree, car and lamp vertex (x, z, 32-bit) per tile, for boriken_anchors.py --street
+#   godot --path PROJECT -- --interior-test TILE [--shots]   V9.10.2: a character walks into a named building's
+#                                            interior, up its stairs and out again (interior_test.gd); exit 0 = PASS
+#   --exterior sigma|v2 (with any mode, V9.10.2): v2 (default) runs exterior_v2.gd after each tile's build and trim
 #   --slice-ms N (with any mode): tile builds spread over frames, N ms of work per frame (default 4); 0: one-frame
 #                                 builds, as V9.10
 # Data: (c) OpenStreetMap contributors (ODbL); USGS 3DEP/NAIP (public domain). No Google data.
 
 const FLY_STEP := 90.0             # units per frame along the flight: the streamer sees every point on the way
 const SLICE_MS := 4.0              # default work per frame for a tile build (V9.10.1); --slice-ms 0 = V9.10
+const EXTERIOR := "v2"             # V9.10.2 default exterior pass; --exterior sigma = round 5's exterior as built
 const SETTLE_FRAMES := 4000
 
 var island: Node3D
@@ -24,6 +30,8 @@ var frame_ms := {}                 # process frame -> its wall time in ms, clock
 var last_us := 0
 var test_frames := {}              # frames in which the test itself ran checks (left out of the frame-time figures)
 var tag := "STREAM_TEST"           # the prefix of check lines (SLICE_CHECK in --slice-check)
+var retention := {}                # V9.10.2: tile -> {kind: [kept, built]} street life after the trim
+var frame_parts := {}              # V9.10.2: frame -> [process ms, render CPU ms, render GPU ms] (Godot's own timers)
 
 
 func _ready() -> void:
@@ -39,18 +47,37 @@ func _ready() -> void:
 	streamer.name = "streamer"
 	add_child(streamer)
 	streamer.setup(anchors, island, cam)
+	RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), true)
 	var args := OS.get_cmdline_user_args()
 	streamer.slice_ms = SLICE_MS
 	var k := args.find("--slice-ms")
 	if k >= 0 and k + 1 < args.size():
 		streamer.slice_ms = float(args[k + 1])
-	if "--stream-test" in args:
+	streamer.exterior = EXTERIOR
+	var e := args.find("--exterior")
+	if e >= 0 and e + 1 < args.size():
+		streamer.exterior = args[e + 1]
+	if "--interior-test" in args:
+		var it := args.find("--interior-test")
+		tag = "INTERIOR_TEST"
+		var tester = load("res://scripts/interior_test.gd").new()
+		add_child(tester)
+		await tester.run(self, args[it + 1] if it + 1 < args.size() else "ponce", "--shots" in args)
+		if fails.is_empty():
+			print("INTERIOR_TEST PASS checks=%d" % checks)
+		else:
+			print("INTERIOR_TEST FAIL %d of %d checks" % [fails.size(), checks])
+		get_tree().quit(0 if fails.is_empty() else 1)
+	elif "--stream-test" in args:
 		await run_test()
 	elif "--shots" in args:
 		await run_shots()
 	elif "--slice-check" in args:
 		var c := args.find("--check-us")
 		await run_slice_check(int(args[c + 1]) if c >= 0 and c + 1 < args.size() else 1)
+	elif "--street-dump" in args:
+		var d := args.find("--street-dump")
+		await run_street_dump(args[d + 1] if d + 1 < args.size() else "")
 
 
 func _process(_delta: float) -> void:
@@ -60,6 +87,10 @@ func _process(_delta: float) -> void:
 	var now := Time.get_ticks_usec()
 	if last_us > 0:
 		frame_ms[Engine.get_process_frames() - 1] = (now - last_us) / 1000.0
+		var vp := get_viewport().get_viewport_rid()
+		frame_parts[Engine.get_process_frames() - 1] = [Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0,
+			RenderingServer.viewport_get_measured_render_time_cpu(vp) + RenderingServer.get_frame_setup_time_cpu(),
+			RenderingServer.viewport_get_measured_render_time_gpu(vp)]
 	last_us = now
 
 
@@ -163,6 +194,16 @@ func expect_plate(where: String, t: String) -> void:
 			left += 1
 	check(left == 0, "%s: %s still has %d of round 5's ground quad / slab" % [where, t, left])
 	check(streamer.swap[t].get("warnings", []).is_empty(), "%s: %s give-way: %s" % [where, t, str(streamer.swap[t].get("warnings", []))])
+	# V9.10.2: street life kept whole after the trim; a street-aware plate (anchors --street) may drop none of it
+	var rt := {}
+	for what in ["roads", "trees", "cars", "lamps"]:
+		var kb: Array = tr.get(what, [0, 0])
+		rt[what] = [int(kb[0]), int(kb[1])]
+		if p.has("street"):
+			check(int(kb[0]) == int(kb[1]) and int(kb[1]) == int(p.street.items[what]),
+				"%s: %s keeps %d of %d %s (street dump %d): %d permanently missing" % [where, t, int(kb[0]), int(kb[1]), what,
+				int(p.street.items[what]), int(kb[1]) - int(kb[0])])
+	retention[t] = rt
 	var drops := 0
 	for e in streamer.swap[t].get("drop", []):
 		drops += e[1].size()
@@ -232,8 +273,20 @@ func run_test() -> void:
 	for t in streamer.builds:
 		for b in streamer.builds[t]:
 			check(not sliced or int(b[2]) > 1, "%s: a sliced build ran in one frame %s" % [t, str(b)])
-		print("STREAM_TEST build [tile ms, swap lists ms, frames, slices, longest slice ms] ", t, " ", streamer.builds[t])
+		print("STREAM_TEST build [tile ms, swap lists ms, frames, slices, longest slice ms, longest slices [ms, from step, to step]] ", t, " ", streamer.builds[t])
 	report_frames()
+	# V9.10.2 (AgentGPT 12-19): permanently missing = built by round 5 but trimmed off the plate (never shown);
+	# streamed out = a tile not shown at a stop (all its items come back when it is shown again)
+	var gone := {"roads": 0, "trees": 0, "cars": 0, "lamps": 0}
+	var built := {"roads": 0, "trees": 0, "cars": 0, "lamps": 0}
+	for t in retention:
+		for what in gone:
+			gone[what] += retention[t][what][1] - retention[t][what][0]
+			built[what] += retention[t][what][1]
+	check(retention.size() == anchors.tiles.size(), "street retention measured on %d of %d tiles" % [retention.size(), anchors.tiles.size()])
+	print("STREAM_TEST retention: permanently missing (trimmed, never shown) ", gone, " of built ", built, " over ",
+		retention.size(), " tiles; per tile [kept, built] ", retention,
+		"; streamed out = the tiles not shown at a stop, whole (see the 'at' lines), back when shown")
 	print("STREAM_TEST events ", streamer.events)
 	if fails.is_empty():
 		print("STREAM_TEST PASS checks=%d frames=%d" % [checks, streamer.frame])
@@ -270,6 +323,19 @@ func report_frames() -> void:
 	if n > 0:
 		print("STREAM_TEST frame time (whole frames, %d without test checks): median %.1f ms, 99th percentile %.1f ms, max %.1f ms, slowest %s" % [
 			n, ft[n / 2], ft[mini(n - 1, int(n * 0.99))], ft[n - 1], str(slow.slice(0, 5))])
+	# V9.10.2 (AgentGPT 12-19: streamer work is not the whole frame): Godot's own timers per frame, same frames
+	var parts := [[], [], []]
+	for f in frame_parts:
+		if f > 10 and not test_frames.has(f):
+			for i in 3:
+				parts[i].append(float(frame_parts[f][i]))
+	var names := ["process (scripts, streamer included)", "render CPU (culling, draw calls)", "render GPU (llvmpipe here: software)"]
+	for i in 3:
+		var a: Array = parts[i]
+		a.sort()
+		if a.size() > 0:
+			print("STREAM_TEST frame part %s: median %.2f ms, 99th percentile %.2f ms, max %.2f ms over %d frames" % [
+				names[i], a[a.size() / 2], a[mini(a.size() - 1, int(a.size() * 0.99))], a[a.size() - 1], a.size()])
 
 
 func same(a, b, path: String, diffs: Array) -> void:
@@ -358,6 +424,12 @@ func run_slice_check(us: int) -> void:
 		tm.erase("ms")
 		tc.erase("ms")
 		same(tm, tc, t + ".trim", diffs)
+		var em: Dictionary = mono.ext.duplicate()
+		var ec: Dictionary = cut.ext.duplicate()
+		for key in ["ms", "ms_wall_clock"]:
+			em.erase(key)
+			ec.erase(key)
+		same(em, ec, t + ".ext", diffs)
 		var s0: Dictionary = await streamer._swap_lists(t, Slicer.new(0))
 		var b0: Dictionary = streamer.bands.get(t, {}).duplicate(true)
 		var sl2 = Slicer.new(us)
@@ -374,7 +446,7 @@ func run_slice_check(us: int) -> void:
 			kids += 1
 		print("SLICE_CHECK ", t, ": ", "identical" if diffs.is_empty() else "DIFFERENT", " (", kids, " children, meshes, materials, counts ", cut.tile_counts.get(t),
 			", trim, ", s1.get("inst", []).size(), " instance lists, ", s1.get("low", []).size(), " lowered meshes) | build slices ",
-			build_slices, ", swap list slices ", swap_slices, " | ", Time.get_ticks_msec() - t0, " ms")
+			build_slices, ", swap list slices ", swap_slices, " | ", Time.get_ticks_msec() - t0, " ms | exterior ", cut.ext)
 		mono.queue_free()
 		cut.queue_free()
 		await get_tree().process_frame
@@ -382,6 +454,65 @@ func run_slice_check(us: int) -> void:
 		print("SLICE_CHECK PASS checks=%d us=%d" % [checks, us])
 	else:
 		print("SLICE_CHECK FAIL %d of %d checks" % [fails.size(), checks])
+	get_tree().quit(0 if fails.is_empty() else 1)
+
+
+func run_street_dump(dir: String) -> void:
+	# V9.10.2: the street life Sigma's scan_tile() builds, untrimmed (plate_trim.load_street reads it)
+	tag = "STREET_DUMP"
+	check(dir != "", "--street-dump needs a folder")
+	check(streamer.slice_copy_ok, "scan_tile_sliced() is Sigma's scan_tile() plus yield lines: " + streamer.slice_note)
+	if not fails.is_empty():
+		get_tree().quit(1)
+		return
+	island.visible = false
+	cam.position = Vector3(0, 30000, 0)
+	DirAccess.make_dir_recursive_absolute(dir)
+	var script: Script = load("res://scripts/scan_tile_node.gd")
+	var consts: Dictionary = script.get_script_constant_map()
+	var street: Array = consts["STREET"]
+	var out := {"format": "edon-street-dump/1", "scan_tile_sha256": consts["SCAN_TILE_SHA256"],
+		"godot": Engine.get_version_info().string, "tiles": {}}
+	for t in anchors.tiles:
+		var n: Node3D = streamer.make_tile(t, null)
+		n.plate = {}                                     # Sigma's tile as built: nothing trimmed
+		n.exterior = "sigma"
+		add_child(n)
+		var kids := n.get_children()
+		check(kids.size() == 9, "%s: %d children, round 5 builds 9" % [t, kids.size()])
+		var rec := {}
+		for k in range(2, street.size()):
+			var mi: MeshInstance3D = kids[3 + k]
+			var what: String = street[k][0]
+			var per := int(street[k][1])
+			var xz := PackedFloat32Array()
+			if mi.mesh.get_surface_count() == 1:
+				var v: PackedVector3Array = mi.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+				xz.resize(v.size() * 2)
+				for i in v.size():
+					xz[2 * i] = v[i].x
+					xz[2 * i + 1] = v[i].z
+			var file := "%s_%s.f32" % [t, what]
+			var fa := FileAccess.open(dir.path_join(file), FileAccess.WRITE)
+			fa.store_buffer(xz.to_byte_array())
+			fa.close()
+			check(xz.size() / 2 % per == 0, "%s %s: %d vertices are not whole items of %d" % [t, what, xz.size() / 2, per])
+			rec[what] = {"per_item": per, "vertices": xz.size() / 2, "items": xz.size() / 2 / per, "file": file,
+				"sha256": FileAccess.get_sha256(dir.path_join(file))}
+		var ts = n.get("TILE_SCALE")                    # round 5's constant, from Sigma's main.gd (inherited)
+		check(ts != null, "%s: no TILE_SCALE on the tile node" % t)
+		out.tiles[t] = {"street": rec, "tile_scale": float(ts) if ts != null else -1.0, "built_counts": n.built_counts(),
+			"ground_scan_units": anchors.tiles[t].ground_scan_units}
+		print("STREET_DUMP ", t, ": ", rec.keys().map(func(w): return "%s %d" % [w, rec[w].items]))
+		n.queue_free()
+		await get_tree().process_frame
+	var f := FileAccess.open(dir.path_join("street_dump.json"), FileAccess.WRITE)
+	f.store_string(JSON.stringify(out, " ", true, true))
+	f.close()
+	if fails.is_empty():
+		print("STREET_DUMP PASS checks=%d dir=%s" % [checks, dir])
+	else:
+		print("STREET_DUMP FAIL %d of %d checks" % [fails.size(), checks])
 	get_tree().quit(0 if fails.is_empty() else 1)
 
 

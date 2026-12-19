@@ -24,6 +24,8 @@ extends "res://scripts/main.gd"
 
 const GRASS_REPEAT := 25.0          # local units per grass texture repeat on the plate past the NAIP quad
 const PLATE_Y := 0.02               # round 5's ground quad height
+const PLATE_SURFACE_VERTS := 24576  # V9.10.2: the plate mesh in surfaces of at most this many vertices, one per slice
+const TEST_STEP := 256               # V9.10.2: plate tests between slice checks (a test on the plate's edge walks the cell)
 # the merged street-life meshes scan_tile() adds, after its ground quad, slab and label: [name, vertices per item]
 const STREET := [["walls", 0], ["roofs", 0], ["roads", 6], ["trees", 60], ["cars", 30], ["lamps", 6]]
 # the round-5 scan_tile() that scan_tile_sliced() copies: SHA-256 of its text in Sigma's main.gd, from "func scan_tile("
@@ -42,6 +44,12 @@ var slicer = null                    # a Slicer from the streamer; null or budge
 var sliced_copy := true              # false: Sigma's scan_tile() runs in one slice (the streamer found the copy stale)
 var held: Array = []                 # textures loaded off the main thread before a sliced build (kept while the node lives)
 var preload_ms := -1                 # work for that, on the main thread
+var exterior := "sigma"              # V9.10.2: "v2" runs exterior_v2.gd after the trim (outward walls, unwrapped facades,
+                                     # doors, signs, collision); "sigma": round 5's exterior as built (rollback)
+var ext: Dictionary = {}             # what the exterior pass did (ext.error when it refused: the tile is left as built)
+var doors: Array = []                # exterior v2's doors: {building, name, at (local, door foot), out, along, h}
+var mesh_arrays := {}                # V9.10.2: round 5's six merged meshes (STREET order) read back once, one per slice
+var plate_flat: Array = []           # V9.10.2: the plate's walkable triangles (NAIP and past-the-quad), for collision
 
 var _xs := PackedFloat64Array()      # the plate grid in scan units, computed as plate_trim.grid_axes() does
 var _zs := PackedFloat64Array()
@@ -58,7 +66,9 @@ class Slicer extends RefCounted:
 	var budget_us := 0
 	var t0 := 0                      # usec: when the current slice started
 	var resumed := false             # the current slice runs from the frame signal, not inside the caller's _process
-	var slices: Array = []           # [process frame, usec of work, resumed] for each finished slice
+	var slices: Array = []           # [process frame, usec of work, resumed, phase at its start, phase at its end]
+	var phase := ""                  # V9.10.2: what the build is doing (set by the build's own steps, not Sigma's)
+	var phase0 := ""
 
 	func _init(us: int = 0) -> void:
 		budget_us = us
@@ -68,13 +78,15 @@ class Slicer extends RefCounted:
 		return budget_us > 0 and Time.get_ticks_usec() - t0 >= budget_us
 
 	func next() -> void:
-		slices.append([Engine.get_process_frames(), Time.get_ticks_usec() - t0, resumed])
+		slices.append([Engine.get_process_frames(), Time.get_ticks_usec() - t0, resumed, phase0, phase])
+		phase0 = phase
 		await (Engine.get_main_loop() as SceneTree).process_frame
 		resumed = true
 		t0 = Time.get_ticks_usec()
 
 	func finish() -> void:
-		slices.append([Engine.get_process_frames(), Time.get_ticks_usec() - t0, resumed])
+		slices.append([Engine.get_process_frames(), Time.get_ticks_usec() - t0, resumed, phase0, phase])
+		phase0 = phase
 		t0 = Time.get_ticks_usec()
 
 	func work_us() -> int:
@@ -94,6 +106,10 @@ func _ready() -> void:
 		var t1 := Time.get_ticks_msec()
 		trim_to_plate()                # no slicer: runs to the end in this call
 		trim["ms"] = Time.get_ticks_msec() - t1
+	if exterior == "v2":
+		var t2 := Time.get_ticks_msec()
+		exterior_pass()                # no slicer: runs to the end in this call
+		ext["ms"] = Time.get_ticks_msec() - t2
 
 
 func tile_textures() -> PackedStringArray:
@@ -132,9 +148,11 @@ func preload_textures() -> void:
 
 func build() -> void:
 	# the sliced build (a coroutine: the streamer awaits it); build_ms and trim.ms are work, not wall time
+	slicer.phase = "preload"
 	await preload_textures()
-	if _over(): await slicer.next()
+	await slicer.next()                # V9.10.2: Sigma's scan_tile() parses the scan file in one call: a slice of its own
 	var w0: int = slicer.work_us()
+	slicer.phase = "scan_tile"
 	if sliced_copy:
 		await scan_tile_sliced(tile_name, 0.0, 0.0, gw0, gh0, label_text)
 	else:
@@ -144,8 +162,22 @@ func build() -> void:
 	if not plate.is_empty():
 		if _over(): await slicer.next()
 		var w2: int = slicer.work_us()
+		slicer.phase = "trim"
 		await trim_to_plate()
 		trim["ms"] = int(round((slicer.work_us() - w2) / 1000.0))
+	if exterior == "v2":
+		if _over(): await slicer.next()
+		var w3: int = slicer.work_us()
+		slicer.phase = "exterior"
+		await exterior_pass()
+		ext["ms"] = int(round((slicer.work_us() - w3) / 1000.0))
+
+
+func exterior_pass() -> void:
+	# V9.10.2: exterior_v2.gd over the built (and trimmed) tile
+	var e = load("res://scripts/exterior_v2.gd").new()
+	await e.run(self)
+	ext = e.report
 
 
 func built_counts() -> Array:
@@ -358,7 +390,13 @@ func load_plate_grid() -> void:
 		_zs[j] = -float(g[1]) / 2.0 + float(j - int(m[1])) * czs
 	_cx = _xs[1] - _xs[0]
 	_cz = _zs[1] - _zs[0]
-	_f = PackedFloat64Array(plate.f)
+	# V9.10.2: a street-aware plate's grid can hold 175k samples; copied in parts so a sliced build can yield
+	var src: Array = plate.f
+	_f.resize(src.size())
+	for k0 in range(0, src.size(), 16384):
+		if _over(): await slicer.next()
+		for k in range(k0, mini(k0 + 16384, src.size())):
+			_f[k] = src[k]
 
 
 func naip_cell(i: int, j: int) -> bool:
@@ -457,7 +495,12 @@ func trim_to_plate() -> void:
 			_refuse("child %d is not one merged mesh (%s)" % [3 + k, STREET[k][0]])
 			return
 		if mi.mesh.get_surface_count() == 1:
+			# V9.10.2: a read-back from the renderer per slice, kept for the steps below and the exterior pass
+			if slicer != null:
+				slicer.phase = "trim_read"
+			if _over(): await slicer.next()
 			var arr: Array = mi.mesh.surface_get_arrays(0)
+			mesh_arrays[k] = arr
 			var indexed: bool = arr[Mesh.ARRAY_INDEX] != null and arr[Mesh.ARRAY_INDEX].size() > 0
 			if indexed or (int(STREET[k][1]) > 0 and arr[Mesh.ARRAY_VERTEX].size() % int(STREET[k][1]) != 0):
 				_refuse("%s mesh is indexed or not whole items" % STREET[k][0])
@@ -465,7 +508,9 @@ func trim_to_plate() -> void:
 	if float(plate.ground[0]) != gw0 or float(plate.ground[1]) != gh0:
 		_refuse("plate ground %s is not this tile's %s" % [str(plate.ground), str([gw0, gh0])])
 		return
-	load_plate_grid()
+	if slicer != null:
+		slicer.phase = "trim_plate"
+	await load_plate_grid()
 	var naip_mat: Material = q.material
 	var out_mat := tex_mat("res://textures/grass.png", Vector3.ONE, 0.96, "res://textures/grass_normal.png")
 	var skirt_mat := col_mat(Color(0.30, 0.26, 0.21), 0.95)
@@ -481,6 +526,7 @@ func trim_to_plate() -> void:
 	for j in _nz - 1:
 		if _over(): await slicer.next()
 		for i in _nx - 1:
+			if (i & 127) == 127 and _over(): await slicer.next()
 			if _f[j * _nx + i] < 0.0 and _f[j * _nx + i + 1] < 0.0 and _f[(j + 1) * _nx + i + 1] < 0.0 and _f[(j + 1) * _nx + i] < 0.0:
 				continue
 			var px: Array = []
@@ -530,16 +576,18 @@ func trim_to_plate() -> void:
 	var mats := [naip_mat, out_mat, skirt_mat]
 	var surf := 0
 	for s in 3:
-		if pv[s].is_empty():
-			continue
-		var arr := []
-		arr.resize(Mesh.ARRAY_MAX)
-		arr[Mesh.ARRAY_VERTEX] = pv[s]
-		arr[Mesh.ARRAY_NORMAL] = pn[s]
-		arr[Mesh.ARRAY_TEX_UV] = pu[s]
-		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
-		mesh.surface_set_material(surf, mats[s])
-		surf += 1
+		for s0 in range(0, pv[s].size(), PLATE_SURFACE_VERTS):
+			if _over(): await slicer.next()       # V9.10.2: surfaces of at most PLATE_SURFACE_VERTS, one per slice
+			var s1 := mini(s0 + PLATE_SURFACE_VERTS, pv[s].size())
+			var arr := []
+			arr.resize(Mesh.ARRAY_MAX)
+			arr[Mesh.ARRAY_VERTEX] = pv[s].slice(s0, s1)
+			arr[Mesh.ARRAY_NORMAL] = pn[s].slice(s0, s1)
+			arr[Mesh.ARRAY_TEX_UV] = pu[s].slice(s0, s1)
+			mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+			mesh.surface_set_material(surf, mats[s])
+			surf += 1
+	plate_flat = [pv[0], pv[1]]
 	var pm := MeshInstance3D.new()
 	pm.name = "plate"
 	pm.mesh = mesh
@@ -557,19 +605,22 @@ func trim_to_plate() -> void:
 	trim["naip_triangles"] = pv[0].size() / 3
 	trim["past_quad_triangles"] = pv[1].size() / 3
 	# Sigma's buildings must stand wholly on the plate
+	if slicer != null:
+		slicer.phase = "trim_buildings"
 	var outside := 0
 	for k in 2:
-		var mi: MeshInstance3D = kids[3 + k]
-		if mi.mesh.get_surface_count() == 1:
+		if mesh_arrays.has(k):
 			if _over(): await slicer.next()
-			var bv: PackedVector3Array = mi.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
-			for i0 in range(0, bv.size(), 512):
+			var bv: PackedVector3Array = mesh_arrays[k][Mesh.ARRAY_VERTEX]
+			for i0 in range(0, bv.size(), TEST_STEP):
 				if _over(): await slicer.next()
 				for i in range(i0, mini(i0 + 512, bv.size())):
 					if not plate_inside(bv[i].x / S, bv[i].z / S):
 						outside += 1
 	trim["building_vertices_outside"] = outside
 	# street life: keep whole items that lie on the plate
+	if slicer != null:
+		slicer.phase = "trim_street"
 	for k in range(2, STREET.size()):
 		var mi: MeshInstance3D = kids[3 + k]
 		var what: String = STREET[k][0]
@@ -578,11 +629,12 @@ func trim_to_plate() -> void:
 			trim[what] = [0, 0]
 			continue
 		if _over(): await slicer.next()
-		var arr: Array = mi.mesh.surface_get_arrays(0)
+		var arr: Array = mesh_arrays[k]
 		var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
 		var keep := PackedInt32Array()
+		var step := maxi(1, TEST_STEP / per)          # V9.10.2: by vertices tested (a tree is 60), not by items
 		for item in v.size() / per:
-			if (item & 63) == 0 and _over(): await slicer.next()
+			if item % step == 0 and _over(): await slicer.next()
 			var on := true
 			for o in per:
 				var p := v[item * per + o]
@@ -616,4 +668,7 @@ func trim_to_plate() -> void:
 			if nm.get_surface_count() != 1:
 				_refuse("%s: the clipped mesh was refused by Godot" % what)
 				return
+			mesh_arrays[k] = out
+		else:
+			mesh_arrays.erase(k)
 		mi.mesh = nm

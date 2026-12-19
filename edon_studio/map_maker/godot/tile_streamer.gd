@@ -48,6 +48,8 @@ const SHOWN := 2
 const BUILDING := 3
 const HIDE_SCALE := 0.0001
 const TILE_SCRIPT := "res://scripts/scan_tile_node.gd"
+const EXTERIOR_SCRIPT := "res://scripts/exterior_v2.gd"
+var _scripts: Array = []
 
 var anchors: Dictionary = {}
 var island: Node3D
@@ -77,6 +79,7 @@ var give := {}             # tile -> its give-way grid {x0, z0, cell, nx, nz, v:
 var terrain_l := -1        # index in lowerables of the island terrain (plate mode: the instances follow its band)
 var bands := {}            # tile -> {lowerable index: band} as _swap_lists() measured them
 var slice_ms := 0.0        # 0: a tile is built in one frame (V9.10); > 0: spread over frames, this much work per frame
+var exterior := "sigma"    # V9.10.2: "v2" adds exterior_v2.gd's pass to every tile build; "sigma" = round 5's (rollback)
 var slice_copy_ok := false # scan_tile_node.gd's scan_tile_sliced() is Sigma's scan_tile() plus yield lines (setup checks)
 var slice_note := ""       # why it is not
 var building := ""         # the tile being built (one at a time)
@@ -85,6 +88,7 @@ var frame_work := {}       # process frame -> usec of the streamer's own work in
 
 func setup(anchor_data: Dictionary, island_node: Node3D, follow: Node3D) -> void:
 	anchors = anchor_data
+	_scripts = [load(TILE_SCRIPT), load(EXTERIOR_SCRIPT)]   # V9.10.2: compiled here, not inside the first tile build
 	island = island_node
 	target = follow
 	for t in anchors.tiles:
@@ -519,6 +523,7 @@ func make_tile(t: String, sl) -> Node3D:
 	n.scale = Vector3.ONE * float(a.node_scale)
 	n.visible = false
 	n.slicer = sl
+	n.exterior = exterior
 	n.sliced_copy = slice_copy_ok
 	return n
 
@@ -533,6 +538,7 @@ func _build(t: String) -> void:
 	if sl.budget_us > 0:
 		await n.build()
 	var w1: int = sl.work_us()
+	sl.phase = "swap_lists"
 	swap[t] = await _swap_lists(t, sl)
 	sl.finish()
 	var w2: int = sl.work_us()
@@ -543,9 +549,14 @@ func _build(t: String) -> void:
 			frame_work[s[0]] = frame_work.get(s[0], 0) + int(s[1])
 	var first: int = sl.slices[0][0]
 	var last: int = sl.slices[sl.slices.size() - 1][0]
-	# [tile build ms, swap list ms, frames it spanned, slices, longest slice ms]
+	var top: Array = sl.slices.duplicate()
+	top.sort_custom(func(a, b): return int(a[1]) > int(b[1]))
+	var named: Array = []                # V9.10.2: the three longest slices, [ms, step at its start, step at its end]
+	for s in top.slice(0, 3):
+		named.append([snappedf(int(s[1]) / 1000.0, 0.01), str(s[3]) if s.size() > 3 else "", str(s[4]) if s.size() > 4 else ""])
+	# [tile build ms, swap list ms, frames it spanned, slices, longest slice ms, the three longest slices]
 	builds[t].append([int(round(w1 / 1000.0)), int(round((w2 - w1) / 1000.0)), last - first + 1, sl.slices.size(),
-		snappedf(longest / 1000.0, 0.01)])
+		snappedf(longest / 1000.0, 0.01), named])
 	nodes[t] = n
 	state[t] = LOADED
 	building = ""

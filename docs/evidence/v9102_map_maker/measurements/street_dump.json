@@ -1,0 +1,171 @@
+{
+ "format": "edon-street-dump/1",
+ "godot": "4.4.1-stable (official)",
+ "scan_tile_sha256": "a098c7c9ae68b0c139cbfb33067aa0475557cd17da35621e5ba34229bd8fe0f9",
+ "tiles": {
+  "mayaguez": {
+   "built_counts": [
+    2101,
+    268
+   ],
+   "ground_scan_units": [
+    127.0,
+    110.6
+   ],
+   "street": {
+    "cars": {
+     "file": "mayaguez_cars.f32",
+     "items": 93,
+     "per_item": 30,
+     "sha256": "14852ac2f01cba71486e775df558449d843ded114e20b7ff3417031e482b41d3",
+     "vertices": 2790
+    },
+    "lamps": {
+     "file": "mayaguez_lamps.f32",
+     "items": 63,
+     "per_item": 6,
+     "sha256": "dd8f719cac57760768e64a15154772a5db4c6712d4ffd600abd45b8f03460c9d",
+     "vertices": 378
+    },
+    "roads": {
+     "file": "mayaguez_roads.f32",
+     "items": 1795,
+     "per_item": 6,
+     "sha256": "61ecb34a146b15607b2e2545f5d715ba743e23d2a3601ff483186348ff5cfa83",
+     "vertices": 10770
+    },
+    "trees": {
+     "file": "mayaguez_trees.f32",
+     "items": 240,
+     "per_item": 60,
+     "sha256": "a7ab846c9144bcbbf5ee0554091456366ab5579cdb340cc39d67bac0d07b3f34",
+     "vertices": 14400
+    }
+   },
+   "tile_scale": 2.5
+  },
+  "ponce": {
+   "built_counts": [
+    2352,
+    149
+   ],
+   "ground_scan_units": [
+    127.0,
+    110.6
+   ],
+   "street": {
+    "cars": {
+     "file": "ponce_cars.f32",
+     "items": 99,
+     "per_item": 30,
+     "sha256": "324bc2b50e32d66e1dd65ec10249b1e9b1a0c00923bdb97d8469591a1ad8f4ad",
+     "vertices": 2970
+    },
+    "lamps": {
+     "file": "ponce_lamps.f32",
+     "items": 69,
+     "per_item": 6,
+     "sha256": "662df24dee0ab75b72b4cedc8850d1c183288e77c79795d76d4226c9463b7bb4",
+     "vertices": 414
+    },
+    "roads": {
+     "file": "ponce_roads.f32",
+     "items": 805,
+     "per_item": 6,
+     "sha256": "35648165e6e1210afd652050867df8ee59a7655e43f41fcdf05cf43949493f29",
+     "vertices": 4830
+    },
+    "trees": {
+     "file": "ponce_trees.f32",
+     "items": 240,
+     "per_item": 60,
+     "sha256": "7b3d13a974e41c3c7d7599da39eaeb43f73d815555f569ea4572ace23f62c6f4",
+     "vertices": 14400
+    }
+   },
+   "tile_scale": 2.5
+  },
+  "santurce": {
+   "built_counts": [
+    1805,
+    480
+   ],
+   "ground_scan_units": [
+    127.0,
+    110.6
+   ],
+   "street": {
+    "cars": {
+     "file": "santurce_cars.f32",
+     "items": 74,
+     "per_item": 30,
+     "sha256": "c037044514e8f92a548c28a1d625b9294b2db676e5f4179e29bb8925fc9937a1",
+     "vertices": 2220
+    },
+    "lamps": {
+     "file": "santurce_lamps.f32",
+     "items": 55,
+     "per_item": 6,
+     "sha256": "6cf5076f4ba5cea7232a1c4f457b6b05a10887aa1d03a5a1830a343951be5f07",
+     "vertices": 330
+    },
+    "roads": {
+     "file": "santurce_roads.f32",
+     "items": 2791,
+     "per_item": 6,
+     "sha256": "13603b845531d9d31ce2844ed831d5b383d892f28bbe0ead8169a8e787c95273",
+     "vertices": 16746
+    },
+    "trees": {
+     "file": "santurce_trees.f32",
+     "items": 240,
+     "per_item": 60,
+     "sha256": "c63627f2d29915a9d4579cbf236423860211739e516e42cc14e0df973a008ad0",
+     "vertices": 14400
+    }
+   },
+   "tile_scale": 2.5
+  },
+  "vsj": {
+   "built_counts": [
+    1232,
+    459
+   ],
+   "ground_scan_units": [
+    148.1,
+    132.7
+   ],
+   "street": {
+    "cars": {
+     "file": "vsj_cars.f32",
+     "items": 55,
+     "per_item": 30,
+     "sha256": "2496aab006250164dbfe1f672c6d78e4edfc6061850467d0bee5e060c7be1eff",
+     "vertices": 1650
+    },
+    "lamps": {
+     "file": "vsj_lamps.f32",
+     "items": 40,
+     "per_item": 6,
+     "sha256": "7ebf6013a64411e26d408dd16f06e3ba7103121dfd884502edb74e6239585f19",
+     "vertices": 240
+    },
+    "roads": {
+     "file": "vsj_roads.f32",
+     "items": 2541,
+     "per_item": 6,
+     "sha256": "bb238359e760c26230089572c54a94e2cf5d41b541a29c43e9cc7dbccd429e9c",
+     "vertices": 15246
+    },
+    "trees": {
+     "file": "vsj_trees.f32",
+     "items": 240,
+     "per_item": 60,
+     "sha256": "0db0e4987443327a1b405ed4690052ac81d5eeb544b87634c33eaaf02b13c98a",
+     "vertices": 14400
+    }
+   },
+   "tile_scale": 2.5
+  }
+ }
+}

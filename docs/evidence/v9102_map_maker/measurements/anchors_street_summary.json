@@ -1,0 +1,264 @@
+{
+ "file": "anchors_street.json (boriken_anchors.py --street, not committed: 6.0 MB)",
+ "sha256": "c589e1282a42c7423d460db45aba135e97fc2c174e0667660c6cd3f3bcf25693",
+ "bytes": 6029882,
+ "tiles": {
+  "vsj": {
+   "dilate": 3.0,
+   "ground": [
+    148.1,
+    132.7
+   ],
+   "n": [
+    148,
+    133
+   ],
+   "m": [
+    217,
+    15
+   ],
+   "nx": 583,
+   "nz": 164,
+   "cell": [
+    1.0006756756756658,
+    0.9977443609022458
+   ],
+   "outside_naip_material": "grass",
+   "skirt_bottom_world": 3.0,
+   "skirt_bottom_local": -6.84,
+   "triangles_fan": 25406,
+   "cells_with_plate": 12855,
+   "full_cells": 10234,
+   "pieces": 76,
+   "holes_filled_samples": 389,
+   "area_scan": 11351.1235,
+   "area_in_naip_scan": 10270.2009,
+   "boundary_length_scan": 2127.1211,
+   "area_world": 70944.5,
+   "share_of_round5_slab": 0.2833,
+   "share_of_naip_quad": 0.5226,
+   "building_vertices_outside": 0,
+   "road_points": 3000,
+   "road_points_inside": 3000,
+   "street": {
+    "margin": 0.5,
+    "items": {
+     "roads": 2541,
+     "trees": 240,
+     "cars": 55,
+     "lamps": 40
+    },
+    "points": 31536,
+    "points_missed_by_the_field": 2,
+    "corners_raised": 2,
+    "holes_filled_after_raise": 0,
+    "points_off_plate": 0,
+    "dump_sha256": {
+     "vsj_roads.f32": "bb238359e760c26230089572c54a94e2cf5d41b541a29c43e9cc7dbccd429e9c",
+     "vsj_trees.f32": "0db0e4987443327a1b405ed4690052ac81d5eeb544b87634c33eaaf02b13c98a",
+     "vsj_cars.f32": "2496aab006250164dbfe1f672c6d78e4edfc6061850467d0bee5e060c7be1eff",
+     "vsj_lamps.f32": "7ebf6013a64411e26d408dd16f06e3ba7103121dfd884502edb74e6239585f19"
+    },
+    "scan_tile_sha256": "a098c7c9ae68b0c139cbfb33067aa0475557cd17da35621e5ba34229bd8fe0f9",
+    "godot": "4.4.1-stable (official)"
+   }
+  },
+  "santurce": {
+   "dilate": 3.0,
+   "ground": [
+    127.0,
+    110.6
+   ],
+   "n": [
+    127,
+    111
+   ],
+   "m": [
+    60,
+    33
+   ],
+   "nx": 248,
+   "nz": 178,
+   "cell": [
+    1.0,
+    0.996396396396392
+   ],
+   "outside_naip_material": "grass",
+   "skirt_bottom_world": 3.0,
+   "skirt_bottom_local": -9.5,
+   "triangles_fan": 35758,
+   "cells_with_plate": 17887,
+   "full_cells": 16236,
+   "pieces": 4,
+   "holes_filled_samples": 529,
+   "area_scan": 16973.2008,
+   "area_in_naip_scan": 13838.5904,
+   "boundary_length_scan": 1303.7888,
+   "area_world": 106082.5,
+   "share_of_round5_slab": 0.5327,
+   "share_of_naip_quad": 0.9852,
+   "building_vertices_outside": 0,
+   "road_points": 3271,
+   "road_points_inside": 3271,
+   "street": {
+    "margin": 0.5,
+    "items": {
+     "roads": 2791,
+     "trees": 240,
+     "cars": 74,
+     "lamps": 55
+    },
+    "points": 33696,
+    "points_missed_by_the_field": 0,
+    "corners_raised": 0,
+    "holes_filled_after_raise": 0,
+    "points_off_plate": 0,
+    "dump_sha256": {
+     "santurce_roads.f32": "13603b845531d9d31ce2844ed831d5b383d892f28bbe0ead8169a8e787c95273",
+     "santurce_trees.f32": "c63627f2d29915a9d4579cbf236423860211739e516e42cc14e0df973a008ad0",
+     "santurce_cars.f32": "c037044514e8f92a548c28a1d625b9294b2db676e5f4179e29bb8925fc9937a1",
+     "santurce_lamps.f32": "6cf5076f4ba5cea7232a1c4f457b6b05a10887aa1d03a5a1830a343951be5f07"
+    },
+    "scan_tile_sha256": "a098c7c9ae68b0c139cbfb33067aa0475557cd17da35621e5ba34229bd8fe0f9",
+    "godot": "4.4.1-stable (official)"
+   }
+  },
+  "ponce": {
+   "dilate": 3.0,
+   "ground": [
+    127.0,
+    110.6
+   ],
+   "n": [
+    127,
+    111
+   ],
+   "m": [
+    132,
+    168
+   ],
+   "nx": 392,
+   "nz": 448,
+   "cell": [
+    1.0,
+    0.9963963963964488
+   ],
+   "outside_naip_material": "grass",
+   "skirt_bottom_world": 3.0,
+   "skirt_bottom_local": -9.5,
+   "triangles_fan": 38492,
+   "cells_with_plate": 19248,
+   "full_cells": 16778,
+   "pieces": 1,
+   "holes_filled_samples": 731,
+   "area_scan": 17909.1235,
+   "area_in_naip_scan": 14023.9216,
+   "boundary_length_scan": 2079.6097,
+   "area_world": 111932.0,
+   "share_of_round5_slab": 0.562,
+   "share_of_naip_quad": 0.9984,
+   "building_vertices_outside": 0,
+   "road_points": 954,
+   "road_points_inside": 954,
+   "street": {
+    "margin": 0.5,
+    "items": {
+     "roads": 805,
+     "trees": 240,
+     "cars": 99,
+     "lamps": 69
+    },
+    "points": 22614,
+    "points_missed_by_the_field": 0,
+    "corners_raised": 0,
+    "holes_filled_after_raise": 0,
+    "points_off_plate": 0,
+    "dump_sha256": {
+     "ponce_roads.f32": "35648165e6e1210afd652050867df8ee59a7655e43f41fcdf05cf43949493f29",
+     "ponce_trees.f32": "7b3d13a974e41c3c7d7599da39eaeb43f73d815555f569ea4572ace23f62c6f4",
+     "ponce_cars.f32": "324bc2b50e32d66e1dd65ec10249b1e9b1a0c00923bdb97d8469591a1ad8f4ad",
+     "ponce_lamps.f32": "662df24dee0ab75b72b4cedc8850d1c183288e77c79795d76d4226c9463b7bb4"
+    },
+    "scan_tile_sha256": "a098c7c9ae68b0c139cbfb33067aa0475557cd17da35621e5ba34229bd8fe0f9",
+    "godot": "4.4.1-stable (official)"
+   }
+  },
+  "mayaguez": {
+   "dilate": 3.0,
+   "ground": [
+    127.0,
+    110.6
+   ],
+   "n": [
+    127,
+    111
+   ],
+   "m": [
+    55,
+    91
+   ],
+   "nx": 238,
+   "nz": 294,
+   "cell": [
+    1.0,
+    0.9963963963964204
+   ],
+   "outside_naip_material": "grass",
+   "skirt_bottom_world": 3.0,
+   "skirt_bottom_local": -10.57,
+   "triangles_fan": 39834,
+   "cells_with_plate": 19921,
+   "full_cells": 16767,
+   "pieces": 2,
+   "holes_filled_samples": 811,
+   "area_scan": 18220.8994,
+   "area_in_naip_scan": 13949.1424,
+   "boundary_length_scan": 2497.1288,
+   "area_world": 113880.6,
+   "share_of_round5_slab": 0.5718,
+   "share_of_naip_quad": 0.9931,
+   "building_vertices_outside": 0,
+   "road_points": 2063,
+   "road_points_inside": 2063,
+   "street": {
+    "margin": 0.5,
+    "items": {
+     "roads": 1795,
+     "trees": 240,
+     "cars": 93,
+     "lamps": 63
+    },
+    "points": 28338,
+    "points_missed_by_the_field": 0,
+    "corners_raised": 0,
+    "holes_filled_after_raise": 0,
+    "points_off_plate": 0,
+    "dump_sha256": {
+     "mayaguez_roads.f32": "61ecb34a146b15607b2e2545f5d715ba743e23d2a3601ff483186348ff5cfa83",
+     "mayaguez_trees.f32": "a7ab846c9144bcbbf5ee0554091456366ab5579cdb340cc39d67bac0d07b3f34",
+     "mayaguez_cars.f32": "14852ac2f01cba71486e775df558449d843ded114e20b7ff3417031e482b41d3",
+     "mayaguez_lamps.f32": "dd8f719cac57760768e64a15154772a5db4c6712d4ffd600abd45b8f03460c9d"
+    },
+    "scan_tile_sha256": "a098c7c9ae68b0c139cbfb33067aa0475557cd17da35621e5ba34229bd8fe0f9",
+    "godot": "4.4.1-stable (official)"
+   }
+  }
+ },
+ "format": "edon-boriken-anchors/2",
+ "island_terrain_vertices": 22080,
+ "tile_scale": 0.25,
+ "island_scale": 0.06,
+ "attribution": "(c) OpenStreetMap contributors (ODbL); USGS 3DEP/NAIP public domain; no Google data",
+ "exclusive_pairs": [
+  {
+   "tiles": [
+    "vsj",
+    "santurce"
+   ],
+   "overlap_area": 10061.0,
+   "anchor_distance": 315.0,
+   "largest_scale_without_overlap": null,
+   "measured": "plates, 1-unit samples"
+  }
+ ]
+}
