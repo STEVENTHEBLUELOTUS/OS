@@ -1,10 +1,12 @@
-# V9.10.2: street life kept on the plates, road strips clipped at water, exterior v2, enterable interiors, a locomotion test (local commits, not pushed)
+# V9.10.2: street life kept on the plates, road strips clipped at water, exterior v2 with parapets and human-size doors, enterable interiors, a locomotion test, the hero's capsule and LOD, the UAL65 ↔ SmartRig map (local commits, not pushed)
 
 2026-12-19. Steven's 12-19 assignment to Ezra: perfect the Map Maker (characters, buildings, interiors, exteriors), test
 the rigged walk / run / jump / ride / swim clips, verify the upgrades with evidence. Base: V9.10.1 (6e85fce, a local
 commit, not pushed; the remote is at ac81796). First pass: 0ef053a + 759382a. Steven's decision on the road strips
-(12-19): clip them at the island's coast and at water generally (section 2.1, its own commit on 759382a). Every commit
-here is local: nothing is pushed without Steven's explicit OK.
+(12-19): clip them at the island's coast and at water generally (section 2.1, its own commit on 759382a). Then, in
+Steven's order: the hero's LOD and collision capsule (section 7), the exterior close-out (section 4) and the UAL65 ↔
+SmartRig joint map (section 6.4), in a commit of their own. Every commit here is local: nothing is pushed without
+Steven's explicit OK.
 
 Labels: **VERIFIED** = measured here, with the log or file in this folder; **REPORTED** = someone else's number, not
 checked here; **NOT RUN**; **MISSING** = the file is not in this container. Missing files are named, never invented.
@@ -15,13 +17,17 @@ committed files. They cannot be checked from inside the container: REPORTED.
 
 | Item | Result | Label |
 |---|---|---|
-| Full test suite | **504 passed** in 181 s on the clip commit's files (first pass: 495 in 194 s; V9.10.1: 460; 44 new tests) | VERIFIED `logs/pytest_full_clip.txt` (first pass: `logs/pytest_full.txt`) |
+| Full test suite | **525 passed** in 149 s in a clean worktree holding exactly the close-out commit's files; 504 on the clip commit's; first pass 495; V9.10.1 460 (65 new tests) | VERIFIED `logs/pytest_full_closeout.txt`, `pytest_full_clip.txt`, `pytest_full.txt` |
 | Street life on the plates | **0 permanently missing** of 7,932 roads, 960 trees, 321 cars, 227 lamps. Viejo San Juan keeps 240 of 240 trees (V9.10.1: 48) | VERIFIED, every stream run |
-| Road strips into the sea (first-pass defect, Steven 12-19: clip) | **clipped**: items whose plate growth past the city photo lies over the island's water are left off and listed by the anchors: 720 of 7,932 roads, 0 of 960 trees, 20 of 321 cars, 17 of 227 lamps. Green plate over water past the photo: 30,334 → 12,316 sq units (V9.10.1: 12,149), 99.1% of what the first pass added. Viejo San Juan keeps 2,310 of 2,541 roads (V9.10.1: 1,808) | VERIFIED: end-to-end run, stream tests 140/140; the look is for Steven to grade (`visual/tiles_v9102_vs_clip.jpg`) |
-| Streamer work, worst frame (4 ms slices) | development run: exterior v2 **15.64 ms** (6 frames over 8 ms), Sigma's exterior **11.45 ms** (8), V9.10.1 re-run in the same session **15.77 ms** (8). End-to-end run: v2 13.48 ms (15), Sigma's exterior 16.71 ms (10). With the clip, end to end: v2 15.33 ms (16), Sigma's exterior 11.59 ms (7). The run-to-run noise is larger than the differences | VERIFIED; streamer script time, not whole frames, not a tablet |
+| Road strips into the sea (first-pass defect, Steven 12-19: clip) | **clipped**: items whose plate growth past the city photo lies over the island's water are left off and listed by the anchors: 720 of 7,932 roads, 0 of 960 trees, 20 of 321 cars, 17 of 227 lamps. Green plate over water past the photo: 30,334 → 12,316 sq units (V9.10.1: 12,149), 99.1% of what the first pass added. Viejo San Juan keeps 2,310 of 2,541 roads (V9.10.1: 1,808) | VERIFIED: end-to-end run, stream tests 140/140 (the close-out's final run 141/141, the same items left off); the look is for Steven to grade (`visual/tiles_v9102_vs_clip.jpg`) |
+| Streamer work, worst frame (4 ms slices) | development run: exterior v2 **15.64 ms** (6 frames over 8 ms), Sigma's exterior **11.45 ms** (8), V9.10.1 re-run in the same session **15.77 ms** (8). End-to-end run: v2 13.48 ms (15), Sigma's exterior 16.71 ms (10). With the clip, end to end: v2 15.33 ms (16), Sigma's exterior 11.59 ms (7). The close-out's runs (parapets, the photo re-registered), development: v2 10.07 ms (8) and, the final run, **9.48 ms** (4). The run-to-run noise is larger than the differences | VERIFIED; streamer script time, not whole frames, not a tablet |
 | Sliced builds = one-call builds | 4 of 4 tiles identical, exterior included | VERIFIED `logs/slice_check_final.log` |
 | Exterior v2 | every wall faces out; no wall smeared across atlas cells; 0 roofs facing down; one door per building on the wall nearest a road; OSM signs; collision | VERIFIED counts + renders |
-| Interiors | Ponce's Parque de Bombas entered and left: 0 overlaps, 0 camera clipping, both moves at full black, upper floor reached, at most 0.9% near-white | VERIFIED `logs/interior_test_final.log` |
+| Exterior close-out | doors 1.4 × 2.2 m (were 2.0 × 3.6 m; the hero is 1.80 m); a parapet on every roof edge (172,676 triangles over the 4 tiles, 1.2 times the walls'); the parapets in the walls' own material, on the plain top strip of each wall's atlas cell (a band in the tint alone read as a pale rim on every roof, in two runs); stream test 141/141 (streamer work at most 9.48 ms, 4 frames over 8 ms), slice check 10/10, interior test 19/19; the exterior's own slices at most 5.80 ms among each build's longest three. Wall LOD **not done**: spec in section 4 | VERIFIED `logs/closeout_final/` (earlier runs: `logs/closeout_first_run/`, `logs/closeout_second_run/`); the look is for Steven to grade (`visual/parapets_w10.jpg`) |
+| The island's photo (found in the close-out) | Sigma's builder maps the USGS photo onto the box it asked for (lat 17.86-18.54), but the export kept square pixels and covers lat 17.75-18.65, so the coasts' land was drawn as sea. `world.gd` now draws it where the export put it (default; `--island-texture as-built` = round 2): dry ground drawn in the water colour 267,785 → 2,144 of 1,232,433 samples (21.73% → 0.17%); street items drawn over painted water: lamps 1,741 → 11, buildings 583 → 3, road points 5,580 → 24. The relief is squeezed the same way and is **not** fixed (Sigma's builder) | VERIFIED `measurements/photo_registration.txt` (GeoTIFF tags, section 2.2); the look is for Steven to grade (`visual/photo_tiles_as_built_vs_export.jpg`) |
+| The hero in the map: LOD and collision | LOD 4,075 → 2,066 → 1,039 → 521 triangles, first switch at 60-70 m (desktop) and 50-60 m (phone); the playtest camera (5.8-11.5 m) always draws all 4,075, above the role budget. Fitted capsule radius 0.430 m, height 1.802 m; the interior walker's 0.36 m holds the trunk in idle, walk and jog only | VERIFIED `measurements/hero_lod_probe.json`, `hero_capsule.json` |
+| UAL65 ↔ SmartRig joint map | 64 MATCH, 1 UNMATCHED (`root`), 2 EXTRA (`HeadTop_End`, `headfront`), 0 AMBIGUOUS; the contacts the test picks are AgentGPT's refs | names REPORTED (relay); GLB checks NOT RUN (section 6.4) |
+| Interiors | Ponce's Parque de Bombas entered and left: 0 overlaps, 0 camera clipping, both moves at full black, upper floor reached, at most 0.9% near-white; the same in the close-out's final run | VERIFIED `logs/interior_test_final.log`, `logs/closeout_final/interior_test.log` |
 | Locomotion, Sigma's playtest hero | jump PASS; Jog PASS; walk and sprint FAIL on foot slide; ride and swim FAIL where the playtest places the hero and **PASS** once it is placed as the test says; 12/12 transitions | VERIFIED |
 | Locomotion, 32 of Steven's 76 game builds | Jog and Jump PASS 32/32; walk and sprint foot slide FAIL 32/32; 384/384 transitions | VERIFIED |
 | AgentGPT's Meshy clips (walk / run / jump / ride / swim) | not in this container | MISSING; their numbers REPORTED |
@@ -51,6 +57,17 @@ committed files. They cannot be checked from inside the container: REPORTED.
 | `edon_studio/map_maker/godot/scan_tile_node.gd`, `world.gd` | The trim records which items it dropped; the stream test checks them against the anchors' list (16 more checks: 140) and the slice check compares them; the retention line counts "left off over water" apart from "permanently missing". |
 | `edon_studio/map_maker/assemble_world.py`, `run_world.sh` | The provenance label names the clip mode; `run_world.sh` uses the clip (default). |
 | `tests/test_water_clip_v9102.py` (new, 9) | Drawn triangles, coast, lakes and rivers on a small island; refusal; the modes; an anchors run that clips a road into a lake; the CLI default; the GDScript pins. On 759382a's code (with only `island_water.py` added) 6 fail and 3 pass (the 3 test the new module itself). |
+| **Characters, exterior close-out, joint map (Steven 12-19)** | |
+| `edon_studio/acceptance/capsule_fit.py` (new) | A collision capsule fitted to a skinned character over its locomotion clips. Parts by dominant joint (arms, legs, trunk); the axis is the centre of the smallest circle holding the trunk seen from above, at rest and in every frame; the height is the rest extent. `--compare NAME=R,H` checks given capsules, `--scale` gives world units (section 7). |
+| `edon_studio/acceptance/godot/lod_probe.gd` (new) | Lists the LOD levels Godot built per mesh surface, renders the scene at set distances and viewport sizes, and checks every drawn triangle count against Godot's own LOD rule (section 7). |
+| `edon_studio/acceptance/rig_map.py` (new) + `ual65_template_joints.json` | UAL65 ↔ SmartRig joint map by explicit rules, never by skin index or fuzzy matching. With both rigs as GLBs it checks parents, sides, segment lengths and vertex influences; with a names list those checks are NOT RUN. Names the locomotion landmarks and gives the `--joint` options (section 6.4). |
+| `edon_studio/map_maker/godot/exterior_v2.gd` | Doors 1.4 × 2.2 m (the interior cell's door); a parapet on every roof edge, in the walls' own material (the plain top strip of each wall's atlas cell); yields in the road-hash loop and every 8 buildings (section 4). |
+| `edon_studio/map_maker/godot/interior_test.gd` | The door portal takes the door's own size. |
+| Tests (new) | `test_capsule_fit_v9102.py` (6), `test_rig_map_v9102.py` (6), `test_exterior_closeout_v9102.py` (4; all 4 fail on the first pass's scripts). |
+| **The island's photo (found checking the clip)** | |
+| `edon_studio/map_maker/island_texture.py` (new) | `export_extent()` (the extent a square-pixel export of a box covers), `uv_transform()` (uv1 scale and offset from the asked box to that extent), `geotiff_extent()` (a GeoTIFF's extent from its tags) (section 2.2). |
+| `edon_studio/map_maker/godot/world.gd` | `--island-texture export\|as-built` (default export): the island's photo drawn over the USGS export's extent; the `ISLAND_PHOTO` line; the stream test fails if the photo's material is not found. |
+| `tests/test_island_photo_v9102.py` (new, 5) | The widening for the NAIP and 3DEP sizes, the uv transform, the GeoTIFF reader, the world's default. All 5 fail on the clip commit's code. |
 
 Sigma's files are not edited. The playtest fixes in section 6 are proposals for Sigma.
 
@@ -178,6 +195,83 @@ V9.10.1 plate):
 - *Streamed out* = tiles not shown at a stop. They are freed whole and come back whole when shown (the `at` lines in
   each log).
 
+### 2.2 The island's photo, drawn where the export put it
+
+**What the clip left looking wrong.** After the clip, the Ponce render still showed green strips running into blue
+south of the city, and so did the island without the tile, with the island's own lamps standing in the blue. The
+island's data has dry land there: terrain height 12.0, inside the OSM coast, so `island_water.py` kept those strips.
+The blue is the island's photo: its NAIP texture paints that land as sea.
+
+**Cause, in Sigma's real-island builder** (`build_boriken_real.py`, read here, not edited). It asks the USGS National
+Map ImageServers for the box lon -67.32..-65.52, lat 17.86..18.54 at 2048 x 1024 (NAIP Plus, the photo) and
+512 x 256 (3DEP, the heights), and maps each image onto that box: terrain uvs `(i / 229, j / 95)`, heights sampled
+with `bbox [-67.32, 17.86, -65.52, 18.54]`. The box's aspect is 2.65 and the images are 2:1, so the export kept square
+pixels and widened the latitude about the centre, to 17.75..18.65:
+- the 3DEP GeoTIFF's own tags say so: tiepoint (-67.32, 18.65), 0.003515625 degrees per pixel, 512 x 256
+  (`measurements/photo_registration.txt`; raw file SHA-256 f4f7f97de0d522c6…);
+- the NAIP PNG carries no tags. Drawn over the same extent, its coast lands on the OSM coast at all four tiles: Old
+  San Juan's islet, the Condado lagoon, Ponce's shore and Mayagüez (`visual/photo_coast_as_built_vs_export.jpg`; the
+  yellow line is the OSM coast, the green frame the plate).
+
+So the photo was drawn squeezed north-south by 0.68 / 0.90 about lat 18.20. Its coast lies up to about 6 km inland of
+the OSM coast on the north and south shores; the west and east ends barely move. The island's land mask, roads,
+rivers, cities and the tile anchors all use OSM positions, so the geometry's coast is right; the photo is what is off
+(and the relief, below).
+
+**Measured** (`scripts/photo_registration.py`: every texel centre of the as-built mapping, 2,097,152 samples, of which
+1,232,433 are on dry land, i.e. `island_water` mask 0; "a water colour" = the photo's no-data fill or blue over red
+by 60 and over green by 30):
+
+| | As built | Re-registered |
+|---|---|---|
+| Dry land drawn with a water colour | 267,785 texels (21.7%) | 2,144 (0.17%) |
+| ... of which the photo's no-data fill | 209,603 (17.0%) | 21 |
+| Sigma's lamps on dry land drawn as water (of 3,942) | 1,741 | 11 |
+| Sigma's buildings (of 7,737) | 583 | 3 |
+| Sigma's trees (of 4,466) | 244 | 4 |
+| OSM road points (of 12,991) | 5,580 | 24 |
+| City labels (of 72) | 25 | 0 |
+| Clip plates: green past the photo over drawn water (sq world units) | 28,008 | 12,323 |
+
+- Per tile, green past the photo over drawn water with the clip: Viejo San Juan 2,208 → 1,495, Santurce
+  10,548 → 7,807, Ponce 12,457 → 226, Mayagüez 2,796 → 2,796.
+- Re-registered, drawn water and the island's water agree: 12,323 against the 12,316 of section 2.1. V9.10.1's
+  plates: 22,033 → 12,150; the first pass: 46,400 → 30,341.
+
+**The fix, in our world only** (`world.gd --island-texture export`, the default; `--island-texture as-built` draws
+round 2's photo as before and is the rollback). Once the island is built, the terrain's material gets uv1 scale
+(1, 0.755556) and offset (0, 0.122222), which is `island_texture.uv_transform()` from the asked box to the export's
+extent. Sigma's files and the island data are unchanged. Every world run prints an `ISLAND_PHOTO` line, and the
+stream test fails if the photo's material is not found.
+
+**The rollback, checked in Godot.** The close-out's final run rendered the 11 shots twice, re-registered and
+`--island-texture as-built` (`logs/closeout_final/shots_export.log`, `shots_asbuilt.log`). Its as-built views of the
+island without a tile (w01, w03, w05, w07, w09) against the first close-out run's, which drew round 2's photo before
+`island_photo()` existed: every pixel on land is identical. The pixels that differ are on the open sea (30,578 to
+1,011,797 a view, at most 22 of 255), whose shader in Sigma's `boriken_island.gd` moves with `TIME`, plus a cloud and
+a beach umbrella over it (559 and 44 pixels 2 px or more from the sea, at most 1 of 255). Re-registered against as
+built, the same views differ in 33-75% of their pixels, by up to 255.
+
+**Why not clip at the painted sea instead.** Under the blue the strips lie on the island's land, like Sigma's own
+roads and lamps. Clipping there would leave off most of the growth at Viejo San Juan, Santurce and Ponce (as built,
+the photo paints all of Viejo San Juan's and Santurce's surroundings as sea), the opposite of keeping every street item.
+
+**Not fixed: the relief.** The heights come from the 3DEP image read over the asked box too, so the relief is squeezed
+the same way, towards lat 18.20: a summit at lat 18.30 is drawn at 18.276 and one at 18.40 at 18.352, about 160 and
+320 units from where the photo now shows them (the island's 0.06 scale). The coast is unaffected because the land
+mask is OSM's. Fixing the heights moves the ground under Sigma's buildings, trees and
+lamps, which were placed on them, so it belongs in Sigma's builder: take each export's extent from its tags (or ask for
+a 2:1 box) for the photo, the heights and `naip_land()`, the check that kept building clusters on the photo's land.
+That is a proposal for Sigma.
+
+**Visual.**
+- `visual/photo_coast_as_built_vs_export.jpg`: the photo at each tile, as built (top) and over the export's extent
+  (bottom), with the OSM coast.
+- `visual/photo_vs_coast.png`: the whole island; red = dry land drawn with a water colour, as built (left) and
+  re-registered (right).
+- `visual/photo_tiles_as_built_vs_export.jpg`: Godot, same cameras, each tile in place, as built (left) and
+  re-registered (right).
+
 ## 3. Frame budget
 
 **What the number is.** "Streamer work" is the time the streamer's own code spends in one frame. It is measured on
@@ -277,11 +371,62 @@ V9.10.2 runs a post-pass over the tile that Sigma's code built. Sigma's text and
   whole window rows, shutters and a door.
 - `visual/ponce_mid_crop.jpg`.
 
-**Not done.**
-- Parapets.
-- Building LOD: doors and signs have visibility ranges (160 / 120 units); walls have none yet.
-- Materials are Sigma's atlas cells: there are no new textures.
-- The door is 0.9 × 0.5 units (3.6 × 2.0 m), about twice the hero's height.
+**Close-out (Steven 12-19)**, run on a copy of the clip's development project with `exterior_v2.gd`,
+`interior_test.gd` and `world.gd` replaced by this commit's (`logs/closeout_final/`, `scripts/run_closeout_final.sh`;
+the first close-out run, with lighter parapets and round 2's photo: `logs/closeout_first_run/`,
+`scripts/run_closeout_first_run.sh`; the second, with darkened parapets: `logs/closeout_second_run/`,
+`scripts/run_closeout_second_run.sh`):
+- **Doors** are 0.35 × 0.55 units (1.4 × 2.2 m), the interior cell's own door. The first pass had 0.5 × 0.9
+  (2.0 × 3.6 m). The hero is 1.80 m, so the door is 1.22 times its height. On a low building the door is at most 0.8
+  of the wall's height, as before. The portal in front of the door now takes the door's size.
+- **Parapets** on every roof edge: Sigma's scan tiles roof every footprint flat, so each roof gets a 1.0 m band
+  continuing the wall and a 0.2 m cap, mitred at the corners, both drawn on both sides. They have no collision: nobody
+  walks the roofs.
+- **The parapets' colour is the wall's.** The band uses the walls' own material (Sigma's atlas times the building's
+  tint) and samples the plain top strip of the wall's own atlas cell. That strip is rows 10-24 of each 512-pixel cell:
+  plain wall in all 10 cells (standard deviation at most 9.2 of 255, its stucco), and the windows start at row 29 or
+  lower. The cap is the same colour darkened 30%, a coping line. Two earlier colourings used the tint alone, which is
+  not the wall's colour (the wall's colour comes from the atlas), and both read as a pale rim on every roof from a
+  distance: the first close-out run drew the band lighter than the tint, the second darkened it 15%.
+  `visual/parapets_w10.jpg` shows the clip's run (no parapets) and all three.
+
+| Tile | Wall edges | Parapet triangles | v2 wall triangles | Doors |
+|---|---|---|---|---|
+| Viejo San Juan | 8,112 | 32,448 | 26,668 | 1,230 |
+| Santurce | 13,322 | 53,144 | 41,776 | 1,803 |
+| Ponce | 11,413 | 45,652 | 39,186 | 2,345 |
+| Mayagüez | 10,358 | 41,432 | 35,798 | 2,096 |
+
+- That is 4 triangles per wall edge; Santurce's 36 zero-length edges get none. The parapets add 1.16-1.27 times the
+  walls' own triangles: 172,676 over the four tiles, 32-53 thousand per shown tile. That cost is measured on
+  llvmpipe only; a tablet is NOT RUN.
+- **Yields** in the road-hash loop (every 256 roads) and every 8 buildings (was 16).
+- **Checks:** stream test 141/141 PASS (1,055 frames, streamer work at most 9.48 ms, 4 frames over 8 ms; the second
+  close-out run 1,048 frames, 10.07 ms, 8; the first 140/140, 1,380 frames, 17.29 ms, 8); slice check 10/10, all four
+  tiles identical with one more child each (the parapet mesh); interior test 19/19 (2,050 frames, 0 overlaps, 0 camera
+  inside, both moves at full black; its renders byte-identical to the second run's except the two back-outside views,
+  which show the parapets).
+- **Frame work.** Among each build's three longest slices, the exterior's own reach at most 5.80 ms (Santurce, from
+  the exterior's parse into its buildings loop; Mayagüez's collision chunks 5.72 ms). They reached 5.19 ms in the
+  second close-out run and 6.05 ms in the first; in the clip's runs 8.86 ms (development, Mayagüez's buildings loop) and
+  12.15 ms (end to end, Viejo San Juan's parse into its buildings, through the loop without a yield). In the final run
+  every longer slice is inside Sigma's `scan_tile()` (5.87-9.40 ms), runs from the texture preload into it
+  (6.18-8.51 ms) or from it into the plate trim's read (6.03 ms, Viejo San Juan). In the first close-out run they were
+  Sigma's parse (10.2-17.2 ms), its other slices (up to 10.17 ms) or one island swap list (7.71 ms).
+
+**Wall LOD: not done in this pass.** The walls are built at run time as a triangle soup (6 vertices a quad, none
+shared) and have no visibility range. Godot builds LODs only at import (`meshes/generate_lods`), never for a mesh made
+at run time, and a soup has no shared edges to collapse. The spec for the next pass:
+1. cut the walls and parapets into chunks of 32 × 32 units (128 m) per tile, one mesh each, so each chunk switches on
+   its own;
+2. give each chunk a far version: every building as one prism (each footprint edge a single quad from base to roof,
+   no atlas cuts, no parapet, coloured with its atlas cell's mean), about k quads per k-edge footprint;
+3. hand over with visibility ranges: near chunk `visibility_range_end` 120 units, far chunk `visibility_range_begin`
+   120, both with a 10-unit margin and fade;
+4. gates: the stream test's worst frame and frames over 8 ms no higher than this run's; triangles drawn at the
+   overview cameras lower (`get_render_info`, as `lod_probe.gd` reads them); the slice check still identical.
+
+Materials are still Sigma's atlas cells: there are no new textures.
 
 ## 5. Interiors (`interior_cell.gd`, `interior_test.gd`)
 
@@ -415,7 +560,40 @@ To run them, put the GLBs in one folder and run:
       --clip walk=walk.glb --clip run=run.glb --clip jump=jump.glb --clip ride=ride.glb --clip swim=swim.glb \
       --mount MOUNT.glb --mount-xf=... --rider-xf=... --water-y=... --swim-xf=... --fix meshy_fixed.glb
 
-Add `--joint hips=Hips` and the other `--joint` options if the SmartRig names differ.
+SmartRig's Mixamo names are found without `--joint` options (section 6.4).
+
+### 6.4 UAL65 ↔ SmartRig joint map (`acceptance/rig_map.py`): names REPORTED, checks NOT RUN
+
+AgentGPT relayed the SmartRig skin order, 00-65, through Steven (`measurements/smartrig_relay_66.txt`). It reported
+the list as identical across its six GLBs: 66 joints, rig `SmartRigArmature`, rig GLB `meshy-cda9f2ed.glb`. The GLB is
+not in this container, so the names are REPORTED. The UAL65 side is `acceptance/ual65_template_joints.json`: 65 names,
+their order and nearest-joint parents, read from two UAL65 rigs that agree on all of them (Sigma's playtest hero and
+one game build, by SHA-256). The production template GLB itself is not in this container.
+
+Result (`measurements/ual65_smartrig_map.md`, `.json`): **64 MATCH, 1 UNMATCHED, 2 EXTRA, 0 AMBIGUOUS.**
+- **Not one extra joint but two**, and one missing: 66 − 65 = 1 is the net.
+  - `root` (UAL65) has no SmartRig joint. The retarget makes it from Hips projected on the floor.
+  - `mixamorig:HeadTop_End` (06) is a leaf marker; UAL65 has no head leaf.
+  - `headfront` (07) has no UAL65 counterpart, as AgentGPT expected. It stays in the source skin (no delete, no
+    renumbering, inverse bind matrices and weights untouched) and is left out of the deformation map.
+- Fingers map by name, never by skin index. SmartRig lists the left hand's fingers Thumb, Pinky, Index, Middle, Ring
+  and the right hand's Thumb, Pinky, Index, Ring, Middle; UAL65 orders them index, middle, pinky, ring, thumb.
+- The ten finger-4 endpoints and both Toe_End joints map to UAL65's leaf joints. They are markers on both sides: bone
+  aim and length only, no weights expected.
+- Contacts. The landmarks the locomotion test picks by itself on these names are exactly AgentGPT's contact refs:
+  hips = 00 Hips (seat, saddle, swim body), head = 05 Head (waterline), hands = 11 / 35 (handlebars), feet = 58 / 63
+  (pedals). The test also uses the toes (59 / 64 ToeBase) and the thighs (56 / 61 UpLeg).
+- NOT RUN until the rig GLB is here: parents, sides, segment lengths against UAL65's, and the vertex influences
+  (AgentGPT's "finger deform joints 30/30, the ten finger-4 endpoints unweighted" is REPORTED).
+
+**Markers against true defects, on the hero** (`measurements/rig_map_hero_self.json`, the hero mapped onto itself
+from its GLB: 65 MATCH, 0 parent or side failures):
+- 12 joints carry no vertex. 9 are finger leaf markers, as expected, and `root` is the floor root.
+- `pinky_03_l` and `pinky_03_r` are true deform joints with no weight. They are the hero's 28/30, a real defect, not
+  markers.
+- Three leaf joints do carry weight: `thumb_04_leaf_r` (4 vertices) and `ball_leaf_l` / `ball_leaf_r` (44 each).
+  Their 387 channels in the 43 clips are all constant, so they move only with their parents and nothing visible
+  follows from it. A weight on a marker is still a rigging slip.
 
 ## 7. Characters in the map (Sigma's playtest hero)
 
@@ -427,8 +605,8 @@ Add `--joint hips=Hips` and the other `--joint` options if the SmartRig names di
 | Back, shoulders and arms over 9 locomotion clips | see below | VERIFIED `logs/hero_fluidity.log` |
 | Gated weight repair | **refused** at radius 0.04, 0.06 and 0.09: each made a clip worse (Walk_Loop inverted triangles 58 → 65; Sprint collapsed 16 → 19); nothing written | VERIFIED `logs/hero_fluidity_fix.log` |
 | Godot import | `animation/fps=30`, default optimizer. CLAUDE.md requires 60 with the optimizer off: the defaults are lossy, up to 3.4 cm | VERIFIED (the playtest's `.import`) |
-| LOD | `meshes/generate_lods=true` (Godot builds LODs at import); levels and distances not measured | NOT RUN |
-| Collision | the test capsule is 1.76 m against the hero's 1.802 m; a capsule fitted to the hero is not measured | NOT RUN |
+| LOD | Godot builds 3 levels at import: 4,075 → 2,066 → 1,039 → 521 triangles. Desktop (1920×1080) switches at 60-70 m and 80-90 m; phone width (390×844) at 50-60, 60-70 and 250-300 m. The playtest camera (5.8-11.5 m) always draws the full 4,075, above the 1,200-2,400 role budget | VERIFIED `measurements/hero_lod_probe.json` (every drawn count equals Godot's rule) |
+| Collision | fitted capsule radius **0.430 m**, height **1.802 m**, centred at (−0.027, 0.901, 0.105) m; in the map (× 0.25) 0.1075 × 0.4505 units. The interior walker (0.36 × 1.76 m) holds the trunk in idle, walk and jog only. The playtest gives the hero no collision shape | VERIFIED `measurements/hero_capsule.json` |
 
 **Fluidity findings.**
 - Left shoulder: folds 8 triangles; pinches to 0.32 of its rest thickness; a crease opens 178.7°. Its left and right
@@ -439,6 +617,52 @@ Add `--joint hips=Hips` and the other `--joint` options if the SmartRig names di
 - Clip curves: bones change length by up to 87.1% within a clip, and 12 quaternion sign flips occur in 4 clips.
 
 A weight-only repair does not fix this hero. It needs the rig rebuilt with the V9.8 pipeline (heat re-aim, smooth top-4).
+
+**LOD** (`acceptance/godot/lod_probe.gd`, Godot 4.4.1 Compatibility on llvmpipe). The hero GLB is imported with the
+playtest's own `.import` (`meshes/generate_lods=true`) in a bare project. A camera at the hero's mid-height (0.9 m,
+vertical field of view 55°) renders it at 36 distances from 0.5 to 300 m, in two viewports.
+
+| Level | Triangles | Edge length | Desktop 1920×1080: drawn from | Phone 390×844: drawn from |
+|---|---|---|---|---|
+| 0 | 4,075 | | | |
+| 1 | 2,066 | 0.0622 | 60-70 m (rule 64.5 m) | 50-60 m (rule 50.4 m) |
+| 2 | 1,039 | 0.0800 | 80-90 m (rule 83.0 m) | 60-70 m (rule 64.9 m) |
+| 3 | 521 | 0.3481 | not by 300 m (rule 361 m) | 250-300 m (rule 282 m) |
+
+- Every rendered count (72 of 72) equals Godot's rule: a level is drawn when its edge length, seen from the camera,
+  is at most one pixel (`mesh_lod_threshold` 1.0). The "rule" distances are that formula's arithmetic for these
+  viewports.
+- The playtest's follow camera is 5.8-11.5 m from the hero, so the hero always draws all 4,075 triangles. That is
+  above the role budget (1,200-2,400); LOD 1 (2,066) is within it. The budget needs a decimated build (Fix #11), not
+  Godot's distance LOD.
+- The import prints `ERROR: Parameter "t" is null` (a texture on the dummy renderer, `logs/hero_lod_import.log`); it
+  exits 0 and the LODs are built.
+
+**Collision capsule** (`acceptance/capsule_fit.py`, over the rest pose and 7 clips: idle, walk, jog, sprint, jump
+start, loop and land; 323 frames at 30 fps). Each vertex belongs to the part of its strongest joint: trunk 939,
+legs 494, arms 360. The capsule must hold the trunk; swinging arms and legs may leave it.
+
+| Pose or clip | Frames | Trunk radius about the fixed axis (max / p95) | Whole body (max / p95) | Height (min-max) |
+|---|---|---|---|---|
+| rest | 1 | 0.288 / 0.253 | 0.372 / 0.312 | 1.802 |
+| Idle_Loop | 76 | 0.317 / 0.266 | 0.532 / 0.450 | 1.758-1.771 |
+| Walk_Loop | 41 | 0.317 / 0.232 | 0.625 / 0.514 | 1.745-1.797 |
+| Jog_Fwd_Loop | 29 | 0.342 / 0.287 | 0.962 / 0.849 | 1.488-1.608 |
+| Sprint_Loop | 21 | **0.430** / 0.386 | 0.871 / 0.784 | 1.433-1.632 |
+| Jump_Start | 41 | **0.430** / 0.341 | 0.565 / 0.463 | 1.256-1.894 |
+| Jump_Loop | 76 | 0.361 / 0.270 | 0.476 / 0.374 | 1.773-1.828 |
+| Jump_Land | 39 | 0.406 / 0.332 | 0.556 / 0.456 | 1.124-1.773 |
+
+- Fitted: `CapsuleShape3D` radius 0.4301 m, height 1.8020 m (caps included), at (−0.0274, 0.9010, 0.1046) m. In the
+  map: radius 0.1075, height 0.4505 units. The axis sits 10.5 cm forward of the origin because sprint and the jump
+  start lean the trunk forward.
+- Jump_Start carries 8.3 cm of hips travel (more than 3% of the height), so its linear travel is removed before the
+  fit.
+- The interior walker (radius 0.36 m, height 1.76 m): its height is within 5% (−2.3%), but its radius is 0.84 of the
+  fitted one. It holds the trunk in idle, walk and jog (≤ 0.342 m), not in sprint, jump start, loop or land. For a
+  walker that only walks, 0.36 is enough; a hero that sprints and jumps needs 0.43 (or 0.39, the p95 over all frames,
+  if a few frames may clip).
+- Sigma's playtest has no collision shape on the hero, so nothing there can be compared.
 
 ## 8. Sigma's 138 animals (`glb_normal_repair.py`)
 
@@ -453,6 +677,18 @@ AgentGPT flagged the animals as a release blocker: repair or quarantine each ass
 Results are in `measurements/animal_repair_report.json`, which has the in/out SHA-256 per asset. The copies are not
 committed because they are Sigma's assets. They are in the session scratchpad
 (`/tmp/claude-0/s/416001900130/scratchpad/animals_fix/out`, 138 GLBs, 121 MB) until Steven says where they go.
+The originals are Sigma's `godot_project/animals/<name>.glb` (each copy is named `godot_project__animals__<name>.glb`).
+The scratchpad can be cleared, but the copies can be rebuilt: `glb_normal_repair.py` on the originals, checked against
+the out SHA-256 values in the report (re-run on 3 of the 138: byte-identical).
+
+Destination options, for Steven to choose:
+1. **A versioned folder beside Sigma's** (fits Sigma's rule, "duplicate/versioned candidates with rollback"):
+   `godot_project/animals_v9102/<name>.glb`. Sigma's scenes point at it only when Sigma switches; the rollback is the
+   old path. Needs Sigma's OK.
+2. **In place in Sigma's project:** the copies replace `godot_project/animals/<name>.glb` (same names, Godot
+   re-imports them), and the originals move to `godot_project/animals_original/`. Needs Sigma's OK.
+3. **Outside git:** one zip (about 121 MB) with `report.json`, as a release asset or in Drive.
+4. **In this repository:** only on Steven's call. It would put 121 MB of Sigma's assets into a public repository.
 
 ## 9. Against AgentGPT's flags (the 26-gate register itself is not in this container)
 
@@ -461,47 +697,64 @@ committed because they are Sigma's assets. They are in the session scratchpad
 | Streamed-out vs permanently missing (48/240 trees, 71% roads) | Answered: 0 permanently missing on every tile; streamed-out tiles come back whole (section 2). VERIFIED |
 | 12.43 ms is not tablet frame time | Agreed: it is streamer script time. The same-session numbers are 15.64 (v2) / 11.45 (Sigma's exterior) / 15.77 (V9.10.1). The tablet is NOT RUN |
 | 138 animals: repair or quarantine per asset | 138 repaired copies, Khronos 0/0 each; not yet put into Sigma's project. VERIFIED |
-| Reproducible commit, full test logs, UAL65 mapping | Local commits + `logs/pytest_full.txt` (495) and `logs/pytest_full_clip.txt` (504) + `run_world.sh` run end to end, before and with the clip (`logs/run_world_end_to_end/`, `logs/run_world_end_to_end_clip/`) + `scripts/`. **UAL65 ↔ SmartRig mapping not done**: it needs AgentGPT's rig GLB (66 joints) |
+| Reproducible commit, full test logs, UAL65 mapping | Local commits + `logs/pytest_full.txt` (495) and `logs/pytest_full_clip.txt` (504) and `logs/pytest_full_closeout.txt` (525) + `run_world.sh` run end to end, before and with the clip (`logs/run_world_end_to_end/`, `logs/run_world_end_to_end_clip/`) + `scripts/`. UAL65 ↔ SmartRig map done from the relayed names: 64 MATCH, 1 UNMATCHED (root), 2 EXTRA (HeadTop_End, headfront), 0 AMBIGUOUS (section 6.4); its GLB checks wait for `meshy-cda9f2ed.glb` |
 | Ride / swim loop and root-motion correction | In the test (`--fix`, bounded at 20°). AgentGPT's clips are MISSING here. Sigma's hero: ride and swim pass once placed (section 6.1) |
 
-The register has 26 gates with 0 of 26 reviewed (AgentGPT, REPORTED). Mark each gate against the sections above once
-the register is shared.
+Register revision 7 (AgentGPT, relayed by Steven, REPORTED): of 26 gates, 6 scoped passes, 12 partial, 3 failed or
+flagged, 5 pending. The register itself is not in this container; mark each gate against the sections above once it
+is shared.
 
 ## 10. Remaining defects, ranked
 
-1. **Road strips**: clipped at water (section 2.1). Left for Steven's visual grade: the strips that stay are roads over
-   the island's land, outside the city photo (green grass); and V9.10.1's own plate around coastal buildings is still
-   over the island's water (12,149 sq units), as before the first pass. Ponce and Mayagüez each have a road piece cut
-   off by water (10 roads, 2 cars).
-2. **Hero arms, shoulders and back deform badly:** folds, pinches, a 179° crease. The weight-only repair is refused, so
+1. **Road strips**: clipped at water (section 2.1), and the island's photo now drawn where the export put it (section
+   2.2), so the strips that stay run over land that looks like land. Left for Steven's visual grade: those strips are
+   roads over the island's land, outside the city photo (green grass); V9.10.1's own plate around coastal buildings is
+   still over the island's water (12,149 sq units), as before the first pass. Ponce and Mayagüez each have a road piece
+   cut off by water (10 roads, 2 cars).
+2. **The island's relief is squeezed north-south** (Sigma's real-island builder reads its 3DEP heights over the asked
+   box, not the export's): relief sits about 160 units off its photo at lat 18.30 and 320 at 18.40, more towards the
+   coasts, now that the photo is placed right. The fix moves the ground under Sigma's placed buildings, trees and
+   lamps, so it is Sigma's (section 2.2).
+3. **Hero arms, shoulders and back deform badly:** folds, pinches, a 179° crease. The weight-only repair is refused, so
    the rig must be rebuilt (V9.8 pipeline).
-3. **Walk and sprint foot slide**, on the hero and on all 32 builds. Walk skids at touchdown and lift-off; sprint also
+4. **Walk and sprint foot slide**, on the hero and on all 32 builds. Walk skids at touchdown and lift-off; sprint also
    skids mid-stance. This needs foot locking (IK) at runtime or re-keyed clips.
-4. **Ride and swim placement.** The playtest numbers are wrong for its own hero (fix: driver y 0.335, swimmer y 0.01).
+5. **Ride and swim placement.** The playtest numbers are wrong for its own hero (fix: driver y 0.335, swimmer y 0.01).
    For the cast, mounts need seat sockets and the waterline must come from each character's hips.
-5. **Worst streamer frame** is Sigma's scan-file parse (7-16.7 ms across runs), which the copy rule keeps in one call.
-   A worker-thread parse in Sigma's code would remove it. In the end-to-end run, one exterior slice of V9.10.2's own
-   reached 10.53 ms (Santurce; no yield in the road-hash loop).
-6. **Interiors are wired for one test building**, not for every door yet.
-7. **The street-level ground** (the NAIP photo magnified) reads as blue water next to the door.
-8. **Hero import** uses animation fps 30 (lossy); LOD levels and a fitted capsule are not measured.
-9. **Exterior:** no parapets, no wall LOD; the door is about twice the hero's height. The hero's pinky tips are
-   unweighted.
-10. **AgentGPT's Meshy clips are missing**, and so are the UAL65 ↔ SmartRig mapping and the 26-gate register.
+6. **Worst streamer frame** is Sigma's scan-file parse (7-17.4 ms across runs), which the copy rule keeps in one call.
+   A worker-thread parse in Sigma's code would remove it. The exterior's own slices reached 10.53 and 12.15 ms in the
+   end-to-end runs (no yield in the road-hash loop); with the close-out's yields they are at most 5.80 ms among each
+   build's longest three in the final run, 6.05 ms in the first (section 4).
+7. **Interiors are wired for one test building**, not for every door yet.
+8. **The street-level ground** (the NAIP photo magnified) reads as blue water next to the door.
+9. **The hero in the map** (section 7): the import uses animation fps 30 (lossy); the playtest camera always draws
+   LOD 0, 4,075 triangles, above the role budget; the playtest gives the hero no collision shape (fitted: radius
+   0.43 m, height 1.80 m), and the interior walker's 0.36 m radius holds the trunk only through idle, walk and jog.
+10. **Exterior:** parapets (in the walls' own material) and 1.4 x 2.2 m doors are in (section 4); the parapets' look is
+    for Steven to grade (`visual/parapets_w10.jpg`). The walls have no LOD yet (spec in section 4), and
+    until they do the parapets add 1.2 times the walls' triangles. The hero's `pinky_03` joints carry no weight (a
+    true deform defect), and three of its leaf markers carry weight (section 6.4).
+11. **AgentGPT's Meshy rig and clips are missing.** The joint map is done from the relayed names (section 6.4); its
+    parent, side, segment and weight checks wait for the rig GLB. The ride mount is neither named nor here (the
+    contact refs point to a bicycle). The register is not readable here.
 
 ## 11. Needs
 
 - **From AgentGPT:**
-  - the zips: `edon-meshy-qa-evidence-2026-12-19.zip`, rig-walk, run-jump, ride-swim, or the rigged character GLB plus the five clip GLBs;
-  - the mount it used for ride;
-  - the 26-gate register, readable here.
+  - the rig GLB `meshy-cda9f2ed.glb`, for the joint map's checks;
+  - the zips: `edon-meshy-qa-evidence-2026-12-19.zip`, rig-walk, run-jump, ride-swim, or the five clip GLBs;
+  - the mount it used for ride (the bicycle model), with the rider's placement on it;
+  - the 26-gate register (revision 7), readable here.
 - **From Sigma:**
   - OK to change the two placement numbers in the playtest `main.gd`;
   - a worker-thread parse in `scan_tile()`, or OK to parse outside Sigma's text;
-  - a seat socket on the mounts.
+  - a seat socket on the mounts;
+  - the real-island builder fixed for the export's extent (photo, heights, `naip_land()`), or OK for Ezra to rebuild
+    the island data with it (section 2.2); until then the world re-registers the photo only.
 - **From Steven:**
-  - a grade of the clipped road strips (`visual/tiles_v9102_vs_clip.jpg`, `visual/watermap_clip.jpg`);
-  - a look at the interior sheet;
+  - a grade of the clipped road strips with the island photo re-registered (`visual/photo_tiles_as_built_vs_export.jpg`,
+    `visual/tiles_v9102_vs_clip.jpg`, `visual/watermap_clip.jpg`);
+  - a grade of the parapets (`visual/parapets_w10.jpg`) and a look at the interior sheet;
   - where the 138 repaired animals go;
   - the push OK when ready.
 
@@ -510,7 +763,7 @@ the register is shared.
 Run from `edon_studio/` with Godot 4.4.1 (headless, plus xvfb for the multimesh runs):
 
     bash map_maker/run_world.sh ROUND5_PROJECT ROUND2_PROJECT OUT_DIR GODOT_BIN   # both passes, stream tests, slice check, interior test, shots
-    python3 -m pytest -q tests             # 504 passed (the first pass: 495)
+    python3 -m pytest -q tests             # 525 passed (the clip commit: 504; the first pass: 495)
 
 **VERIFIED once, end to end:** `run_world.sh` from Sigma's round-5 and round-2 projects in a new output folder.
 It exited 0 after 30 min 34 s on this container (4 cores, llvmpipe); logs are in `logs/run_world_end_to_end/`.
@@ -534,6 +787,17 @@ It exited 0 after 30 min 34 s on this container (4 cores, llvmpipe); logs are in
   one frame earlier, because physics steps follow real frame time here. The tile views change where the clip removed
   plate.
 
+**The close-out was run on the clip's development project, not end to end** (`scripts/run_closeout_final.sh`,
+`logs/closeout_final/`). Its six map scripts (`exterior_v2.gd`, `interior_cell.gd`, `interior_test.gd`,
+`scan_tile_node.gd`, `tile_streamer.gd`, `world.gd`) are byte-identical to this commit's; `run_world.sh` copies the same
+files, so the steps that differ end to end (street dump, anchors, verify) are the clip commit's, unchanged.
+- The shots with `--island-texture as-built` first (to see the parapets' colour early), then stream test 141/141,
+  slice check 10/10, interior test 19/19 and the shots re-registered (the default).
+- Interior renders: byte-identical to the second close-out run's except the two back-outside views, whose top rows
+  show the parapets. Against the first run, the 1920 × 1080 door render and both downstairs renders are byte-identical
+  too; the phone-width door render and the upstairs renders differ where the walker stood when the shot was taken,
+  and the follow views by the camera that follows it (physics steps follow real frame time, as above).
+
 The clip's measurement scripts (run with `python3 -I`; MAP_MAKER = `edon_studio/map_maker`):
 
     scripts/clip_analyse.py MAP_MAKER boriken_real.json ROUND5_DATA STREET_DUMP      # growth over water per kind, anywhere vs past the photo
@@ -542,6 +806,21 @@ The clip's measurement scripts (run with `python3 -I`; MAP_MAKER = `edon_studio/
     scripts/clip_watermap.py MAP_MAKER boriken_real.json V9101_ANCHORS FIRST_PASS_ANCHORS OUT.jpg CLIPPED_ANCHORS STREET_DUMP
     scripts/clip_anchors_summary.py ANCHORS LABEL OUT.json                           # measurements/anchors_clip_summary.json
     scripts/tiles_clip_ab.py BEFORE_RENDERS AFTER_RENDERS OUT.jpg                    # visual/tiles_v9102_vs_clip.jpg
+
+The island photo (section 2.2; DEM_TIF = Sigma's `raw/usgs_elev_3DEPElevation.tif` from the real-island package):
+
+    scripts/photo_registration.py MAP_MAKER boriken_real.json naip_island.png DEM_TIF ANCHORS...   # measurements/photo_registration.txt
+    scripts/photo_vs_coast.py MAP_MAKER boriken_real.json naip_island.png OUT.png                # visual/photo_vs_coast.png
+    scripts/photo_crops.py MAP_MAKER boriken_real.json naip_island.png ANCHORS OUT.jpg            # visual/photo_coast_as_built_vs_export.jpg
+
+The character tools (run from `edon_studio/`; `scripts/run_hero_capsule_lod_map.sh` has the exact runs):
+
+    python3 -I acceptance/capsule_fit.py HERO.glb --out capsule.json --compare interior_walker=0.36,1.76 --scale 0.25
+    GODOT --path LOD_PROJECT --script res://lod_probe.gd -- --scene res://HERO.glb --out res://lod_probe.json   # under xvfb
+    python3 -I acceptance/rig_map.py acceptance/ual65_template_joints.json SMARTRIG.glb --out map.json --md map.md
+
+With AgentGPT's rig GLB as the second argument of the last command, the parent, side, segment and weight checks run
+too (exit 3 on an AMBIGUOUS row or a failed parent or side check).
 
 The evidence run scripts are in `scripts/`. They use this session's scratch paths, and the game-builds folder is
 `$GAME_BUILDS_DIR`. Data: (c) OpenStreetMap contributors (ODbL); USGS 3DEP/NAIP public domain; no Google data.

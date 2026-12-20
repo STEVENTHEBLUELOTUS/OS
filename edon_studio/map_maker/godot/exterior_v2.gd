@@ -10,15 +10,26 @@ extends RefCounted
 #  - each wall cut where its u or v crosses a whole cell, so every piece samples one cell, unwrapped and unsqueezed
 #    (the facade repeats along the wall and up it, one cell = 2.4 x TILE_SCALE units each way, as Sigma's scale);
 #  - roofs whose triangles face down are flipped (counted first);
-#  - one door per building on the wall nearest a road (a wall long enough to hold it), signs with the OSM name over
-#    the door of named buildings, both with a visibility range;
+#  - one door per building on the wall nearest a road (a wall long enough to hold it), 1.4 x 2.2 m as the interior
+#    cell's door (the first V9.10.2 pass had 2.0 x 3.6 m), signs with the OSM name over the door of named buildings,
+#    both with a visibility range;
+#  - a parapet on every roof's edge (Sigma's scan tiles roof every footprint flat): a 1.0 m band drawn on both sides
+#    and a 0.2 m cap, in the walls' material and the plain top strip of the wall's own atlas cell, no collision (nobody
+#    walks the roofs);
 #  - collision: walls, roofs and the plate as static concave shapes, in chunks so a sliced build can yield between them.
 # The streamer default is Sigma's exterior (rollback); world.gd's default is v2 (--exterior sigma|v2).
 # Data: (c) OpenStreetMap contributors (ODbL).
 
 const CELL := 2.4                  # scan units (x TILE_SCALE) per atlas cell, along and up a wall (Sigma's 2.4 * S)
-const DOOR_W := 0.5                # local units (round 5's 0.25 hybrid scale: one unit is 4 m)
-const DOOR_H := 0.9
+const DOOR_W := 0.35               # local units (round 5's 0.25 hybrid scale: one unit is 4 m): 1.4 m
+const DOOR_H := 0.55               # 2.2 m, as the interior cell's door; the playtest hero is 0.45 (1.8 m). V9.10.2's first
+                                   # pass had 0.5 x 0.9 (2.0 x 3.6 m), twice the hero's height
+const PARAPET_H := 0.25            # 1.0 m band on every flat roof's edge (Sigma's scan tiles roof every footprint flat)
+const PARAPET_T := 0.05            # 0.2 m: the cap's inner edge, mitred
+const PLAIN_V := [0.02, 0.045]     # the parapet's v in its atlas cell, as a fraction of the cell from its top: plain wall
+                                   # in all 10 cells of Sigma's facade_atlas.png (rows 10-24 of 512: standard deviation at
+                                   # most 9.2 of 255, its stucco; the windows start at row 29 or lower); the walls map the
+                                   # cell's top to 0.016
 const DOOR_MIN_EDGE := 0.8
 const SIGN_RANGE := 120.0          # visibility range end, local units
 const DOOR_RANGE := 160.0
@@ -102,6 +113,7 @@ func run(n) -> void:
 	elif roads.mesh.get_surface_count() == 1:
 		rv = roads.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
 	for i in range(0, rv.size(), 6):
+		if (i % 1536) == 0 and n._over(): await n.slicer.next()      # every 256 roads (end-to-end run: a 10.53 ms slice)
 		var mid := (rv[i] + rv[i + 2]) * 0.5
 		var key := Vector2i(floori(mid.x / ROAD_CELL), floori(mid.z / ROAD_CELL))
 		if not rhash.has(key):
@@ -117,6 +129,10 @@ func run(n) -> void:
 	var dn := PackedVector3Array()
 	var dc := PackedColorArray()
 	var faces := PackedVector3Array()
+	var par_v := PackedVector3Array()     # parapets (not pv: the plate-collision loop below uses that name)
+	var par_n := PackedVector3Array()
+	var par_c := PackedColorArray()
+	var par_u := PackedVector2Array()
 	var flipped := 0
 	var smeared := 0
 	var squeezed := 0
@@ -128,7 +144,7 @@ func run(n) -> void:
 	var sign_nodes: Array = []
 	for b in blds:
 		bidx += 1
-		if (bidx & 15) == 0 and n._over(): await n.slicer.next()
+		if (bidx & 7) == 0 and n._over(): await n.slicer.next()
 		var poly: Array = b["poly"]
 		var k: int = poly.size()
 		var base: float = wv[off * 6].y
@@ -228,6 +244,7 @@ func run(n) -> void:
 							if dd < best_d:
 								best_d = dd
 								best = i
+		_parapet(par_v, par_n, par_c, par_u, pts, top, tint, col, row)
 		var door_i := best if best >= 0 else (longest if longest_l >= DOOR_MIN_EDGE else -1)
 		if door_i >= 0:
 			var A: Vector3 = pts[door_i]
@@ -247,7 +264,7 @@ func run(n) -> void:
 				mn = Vector2(minf(mn.x, q.x), minf(mn.y, q.z))
 				mx = Vector2(maxf(mx.x, q.x), maxf(mx.y, q.z))
 			n.doors.append({"building": bidx, "name": str(b.get("name", "")), "at": c0, "out": nrm, "along": tang,
-				"h": h, "footprint": mx - mn, "wall": seg})
+				"h": h, "w": DOOR_W, "footprint": mx - mn, "wall": seg})
 			if best >= 0:
 				doors_road += 1
 			var nm: String = str(b.get("name", ""))
@@ -322,6 +339,28 @@ func run(n) -> void:
 		arr[Mesh.ARRAY_TEX_UV] = ou.slice(s0, s1)
 		wm.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
 	walls.mesh = wm
+	# parapets: one mesh, both sides drawn (the band is seen from the roof too), surfaces of SURFACE_VERTS per slice
+	_phase(n, "ext_parapets")
+	if par_v.size() > 0:
+		var pm := ArrayMesh.new()
+		for s0 in range(0, par_v.size(), SURFACE_VERTS):
+			if n._over(): await n.slicer.next()
+			var s1 := mini(s0 + SURFACE_VERTS, par_v.size())
+			var arr := []
+			arr.resize(Mesh.ARRAY_MAX)
+			arr[Mesh.ARRAY_VERTEX] = par_v.slice(s0, s1)
+			arr[Mesh.ARRAY_NORMAL] = par_n.slice(s0, s1)
+			arr[Mesh.ARRAY_COLOR] = par_c.slice(s0, s1)
+			arr[Mesh.ARRAY_TEX_UV] = par_u.slice(s0, s1)
+			pm.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+		var pmi := MeshInstance3D.new()
+		pmi.name = "parapets_v2"
+		pmi.mesh = pm
+		# the walls' own material (Sigma's atlas x the tint), drawn on both sides
+		var pmat: StandardMaterial3D = walls.material_override.duplicate()
+		pmat.cull_mode = BaseMaterial3D.CULL_DISABLED
+		pmi.material_override = pmat
+		n.add_child(pmi)
 	if n._over(): await n.slicer.next()
 	_phase(n, "ext_doors_signs")
 	if dv.size() > 0:
@@ -378,7 +417,7 @@ func run(n) -> void:
 		plate_tris += pv.size() / 3
 	report = {"buildings": blds.size(), "footprints_rewound": flipped, "wall_quads_sigma": edges,
 		"sigma_quads_smeared": smeared, "sigma_buildings_squeezed": squeezed, "wall_quads_v2": ov.size() / 6,
-		"roof_triangles_facing_down": down, "doors": doors, "doors_on_the_wall_nearest_a_road": doors_road, "signs": signs,
+		"roof_triangles_facing_down": down, "parapet_triangles": par_v.size() / 3, "door_w_h": [DOOR_W, DOOR_H], "doors": doors, "doors_on_the_wall_nearest_a_road": doors_road, "signs": signs,
 		"collision_faces": nf, "collision_plate_faces": plate_tris, "collision_shapes": body.get_child_count(),
 		"ms_wall_clock": int((Time.get_ticks_usec() - t0) / 1000)}
 
@@ -390,6 +429,78 @@ func _shape(body: StaticBody3D, f: PackedVector3Array) -> void:
 	var cs := CollisionShape3D.new()
 	cs.shape = sh
 	body.add_child(cs)
+
+
+func _parapet(pv: PackedVector3Array, pn: PackedVector3Array, pc: PackedColorArray, pu: PackedVector2Array, pts: Array,
+		top: float, tint: Color, col: float, row: float) -> void:
+	# an outer band continuing the wall up PARAPET_H (front faces out, as the walls; drawn on both sides) and a cap
+	# from the band's top to an inner edge PARAPET_T inside, mitred at the corners (at most 3 x PARAPET_T)
+	var k := pts.size()
+	if k < 3:
+		return
+	var y1 := top + PARAPET_H
+	var nrms: Array = []
+	for i in k:
+		var A: Vector3 = pts[i]
+		var B: Vector3 = pts[(i + 1) % k]
+		var d2 := Vector2(B.x - A.x, B.z - A.z)
+		var seg := d2.length()
+		nrms.append(Vector3(d2.y, 0.0, -d2.x) / seg if seg > 0.0 else Vector3.ZERO)
+	var inner: Array = []
+	for i in k:
+		var n0: Vector3 = nrms[(i - 1 + k) % k]
+		var n1: Vector3 = nrms[i]
+		var m := -(n0 + n1)
+		if m.length() < 1e-6:
+			m = -n1
+		m = m.normalized()
+		var c := maxf(m.dot(-n1), 1.0 / 3.0)
+		var P: Vector3 = pts[i]
+		inner.append(Vector3(P.x, y1, P.z) + m * (PARAPET_T / c))
+	# the wall continued: the walls show the tint x their atlas cell, so the band takes the cell's plain top strip and the
+	# tint (a band in the tint alone read as a pale rim on every roof, lighter or darkened: close-out renders, w10); the
+	# cap is the same wall colour darkened, a coping line
+	var band := tint
+	var cap := tint.darkened(0.3)
+	var u0 := (col + 0.1) / 5.0
+	var u1 := (col + 0.9) / 5.0
+	var v_top := (row + float(PLAIN_V[0])) / 2.0
+	var v_foot := (row + float(PLAIN_V[1])) / 2.0
+	var uv_cap := Vector2((u0 + u1) * 0.5, (v_top + v_foot) * 0.5)
+	for i in k:
+		var nrm: Vector3 = nrms[i]
+		if nrm == Vector3.ZERO:
+			continue
+		var A: Vector3 = pts[i]
+		var B: Vector3 = pts[(i + 1) % k]
+		var a0 := Vector3(A.x, top, A.z)
+		var b0 := Vector3(B.x, top, B.z)
+		var a1 := Vector3(A.x, y1, A.z)
+		var b1 := Vector3(B.x, y1, B.z)
+		for v in [a0, b0, b1, a0, b1, a1]:
+			pv.append(v)
+			pn.append(nrm)
+			pc.append(band)
+		for uv in [Vector2(u0, v_foot), Vector2(u1, v_foot), Vector2(u1, v_top), Vector2(u0, v_foot), Vector2(u1, v_top),
+				Vector2(u0, v_top)]:
+			pu.append(uv)
+		var qa: Vector3 = inner[i]
+		var qb: Vector3 = inner[(i + 1) % k]
+		for tri in [[a1, b1, qb], [a1, qb, qa]]:
+			var t0: Vector3 = tri[0]
+			var t1: Vector3 = tri[1]
+			var t2: Vector3 = tri[2]
+			if (t2 - t0).cross(t1 - t0).y < 0.0:            # Godot's front: clockwise seen from above
+				var tt := t1
+				t1 = t2
+				t2 = tt
+			pv.append(t0)
+			pv.append(t1)
+			pv.append(t2)
+			for j in 3:
+				pn.append(Vector3.UP)
+				pc.append(cap)
+				pu.append(uv_cap)
 
 
 func _door(dv: PackedVector3Array, dn: PackedVector3Array, dc: PackedColorArray, c0: Vector3, tang: Vector3,

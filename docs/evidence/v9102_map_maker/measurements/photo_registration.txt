@@ -1,0 +1,32 @@
+A. 3DEP export usgs_elev_3DEPElevation.tif sha256 f4f7f97de0d522c6f5340a391020fc449b15d137a3f9cb51ff093c70253453c2
+   extent from its GeoTIFF tags (lon_w, lat_s, lon_e, lat_n): (-67.32, 17.75, -65.52, 18.65)
+   asked (build_boriken_real.py): (-67.32, 17.86, -65.52, 18.54); export_extent at its size (512, 256): (-67.32, 17.75, -65.52, 18.65)
+B. NAIP (2048, 1024): export extent (-67.32, 17.75, -65.52, 18.65); uv1 scale (1.000000, 0.755556) offset (0.000000, 0.122222)
+C. samples 2097152 (one per texel, 24.59 sq units each); dry land 1232433
+   as built      dry land drawn with the no-data fill  209603 (17.01%), with a water colour  267785 (21.73%; 6583896 sq units)
+   re-registered dry land drawn with the no-data fill      21 (0.00%), with a water colour    2144 (0.17%; 52713 sq units)
+D. Sigma's island content on dry land drawn with a water colour (no-data fill in brackets)
+   lamps          4134,   3942 on dry land: as built 1741 (1440), re-registered 11 (0)
+   buildings      7917,   7737 on dry land: as built 583 (17), re-registered 3 (0)
+   trees          4595,   4466 on dry land: as built 244 (6), re-registered 4 (0)
+   extra_trees    4211,   4106 on dry land: as built 1 (0), re-registered 1 (1)
+   rocks           213,    211 on dry land: as built 0 (0), re-registered 0 (0)
+   road_points   13851,  12991 on dry land: as built 5580 (4474), re-registered 24 (0)
+   cities           77,     72 on dry land: as built 25 (21), re-registered 0 (0)
+   landmarks        10,      6 on dry land: as built 3 (3), re-registered 0 (0)
+E. plate past the photo quad (green) over drawn water, sq world units: the island's water | + dry land painted as water, as built | re-registered
+   v9101/anchors.json       vsj        green      1930:     1474 |     1930 |     1474
+   v9101/anchors.json       santurce   green      9828:     7760 |     9828 |     7760
+   v9101/anchors.json       ponce      green      9822:      219 |     7579 |      219
+   v9101/anchors.json       mayaguez   green      9445:     2696 |     2696 |     2696
+   v9101/anchors.json       TOTAL      green     31025:    12150 |    22033 |    12150
+   first_pass/anchors.json  vsj        green      6756:     5956 |     6756 |     5962
+   first_pass/anchors.json  santurce   green     19591:    16729 |    19591 |    16730
+   first_pass/anchors.json  ponce      green     24283:      607 |    13011 |      607
+   first_pass/anchors.json  mayaguez   green     26698:     7042 |     7042 |     7042
+   first_pass/anchors.json  TOTAL      green     77328:    30334 |    46400 |    30341
+   clip/anchors.json        vsj        green      2208:     1488 |     2208 |     1495
+   clip/anchors.json        santurce   green     10548:     7806 |    10548 |     7807
+   clip/anchors.json        ponce      green     23714:      226 |    12457 |      226
+   clip/anchors.json        mayaguez   green     22219:     2796 |     2796 |     2796
+   clip/anchors.json        TOTAL      green     58689:    12316 |    28008 |    12323

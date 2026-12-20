@@ -125,11 +125,11 @@ func run(w, tname: String, do_shots: bool) -> void:
 	# portals: the door outside, the gap inside
 	var C = cell.get_script()
 	var Portal = C.InteriorPortal
-	var pin = Portal.new(Vector3(0.5, 0.9, 0.3))
+	var pin = Portal.new(Vector3(float(door.w), float(door.h), 0.3))      # the door's own size (V9.10.2 first pass: 0.5 x 0.9)
 	pin.add_to_group("interior_portals")
 	pin.fade = fade
 	add_child(pin)
-	pin.global_transform = Transform3D(Basis.looking_at(-out), at + out * 0.15 + Vector3(0, 0.45, 0))
+	pin.global_transform = Transform3D(Basis.looking_at(-out), at + out * 0.15 + Vector3(0, float(door.h) / 2.0, 0))
 	pin.target = cell.global_transform * cell.spawn_in
 	pin.camera = cam
 	pin.environment = cell.environment

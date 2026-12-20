@@ -1,0 +1,72 @@
+# AgentGPT relay via Steven, 2026-12-19 (REPORTED: the GLBs are not in this container)
+# exact skin order 00-65, identical across all six GLBs; rig SmartRigArmature; rigging task 01a24c5a-fe3e-7567-816a-2a3ecda9f2ed; rig GLB meshy-cda9f2ed.glb
+# 66 joints, 66 inverse bind matrices, 96,340 verts, 102,902 tris, height 1.9030539989471436 m
+# headfront: skin 7, node 1, parent mixamorig:Head, 0 children, 0 positive vertex influences, 0 animation channels in all five clips
+# finger deform joints 30/30 weighted; the ten finger-4 endpoints are unweighted markers
+# contact refs: saddle/pelvis Hips 0, handlebars LeftHand 11 / RightHand 35, pedals LeftFoot 58 / RightFoot 63, head/waterline Head 5
+00 mixamorig:Hips
+01 mixamorig:Spine
+02 mixamorig:Spine1
+03 mixamorig:Spine2
+04 mixamorig:Neck
+05 mixamorig:Head
+06 mixamorig:HeadTop_End
+07 headfront
+08 mixamorig:LeftShoulder
+09 mixamorig:LeftArm
+10 mixamorig:LeftForeArm
+11 mixamorig:LeftHand
+12 mixamorig:LeftHandThumb1
+13 mixamorig:LeftHandThumb2
+14 mixamorig:LeftHandThumb3
+15 mixamorig:LeftHandThumb4
+16 mixamorig:LeftHandPinky1
+17 mixamorig:LeftHandPinky2
+18 mixamorig:LeftHandPinky3
+19 mixamorig:LeftHandPinky4
+20 mixamorig:LeftHandIndex1
+21 mixamorig:LeftHandIndex2
+22 mixamorig:LeftHandIndex3
+23 mixamorig:LeftHandIndex4
+24 mixamorig:LeftHandMiddle1
+25 mixamorig:LeftHandMiddle2
+26 mixamorig:LeftHandMiddle3
+27 mixamorig:LeftHandMiddle4
+28 mixamorig:LeftHandRing1
+29 mixamorig:LeftHandRing2
+30 mixamorig:LeftHandRing3
+31 mixamorig:LeftHandRing4
+32 mixamorig:RightShoulder
+33 mixamorig:RightArm
+34 mixamorig:RightForeArm
+35 mixamorig:RightHand
+36 mixamorig:RightHandThumb1
+37 mixamorig:RightHandThumb2
+38 mixamorig:RightHandThumb3
+39 mixamorig:RightHandThumb4
+40 mixamorig:RightHandPinky1
+41 mixamorig:RightHandPinky2
+42 mixamorig:RightHandPinky3
+43 mixamorig:RightHandPinky4
+44 mixamorig:RightHandIndex1
+45 mixamorig:RightHandIndex2
+46 mixamorig:RightHandIndex3
+47 mixamorig:RightHandIndex4
+48 mixamorig:RightHandRing1
+49 mixamorig:RightHandRing2
+50 mixamorig:RightHandRing3
+51 mixamorig:RightHandRing4
+52 mixamorig:RightHandMiddle1
+53 mixamorig:RightHandMiddle2
+54 mixamorig:RightHandMiddle3
+55 mixamorig:RightHandMiddle4
+56 mixamorig:LeftUpLeg
+57 mixamorig:LeftLeg
+58 mixamorig:LeftFoot
+59 mixamorig:LeftToeBase
+60 mixamorig:LeftToe_End
+61 mixamorig:RightUpLeg
+62 mixamorig:RightLeg
+63 mixamorig:RightFoot
+64 mixamorig:RightToeBase
+65 mixamorig:RightToe_End

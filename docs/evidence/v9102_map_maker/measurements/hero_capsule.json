@@ -1,0 +1,217 @@
+{
+ "tool": "capsule_fit",
+ "version": 1,
+ "units": "glTF metres",
+ "sha256": "b16822f959c560be5a1fc3e07945a877b1dd209ac92a24311ea862b5b584f820",
+ "joints": 65,
+ "vertices": 1793,
+ "parts": {
+  "trunk": 939,
+  "legs": 494,
+  "arms": 360
+ },
+ "chain_roots": {
+  "arms": [
+   "upperarm_l",
+   "upperarm_r"
+  ],
+  "legs": [
+   "thigh_l",
+   "thigh_r"
+  ]
+ },
+ "fps": 30.0,
+ "in_place_frac": 0.03,
+ "clips_measured": [
+  "Idle_Loop",
+  "Walk_Loop",
+  "Jog_Fwd_Loop",
+  "Sprint_Loop",
+  "Jump_Start",
+  "Jump_Loop",
+  "Jump_Land"
+ ],
+ "axis": {
+  "x": -0.027414,
+  "z": 0.104624,
+  "from": "smallest circle holding the trunk seen from above, rest pose and every frame"
+ },
+ "rest": {
+  "bottom": -0.0,
+  "top": 1.802,
+  "height": 1.802
+ },
+ "radii": {
+  "trunk_max": 0.43008,
+  "trunk_p95": 0.386385,
+  "body_rest": 0.371718,
+  "body_max": 0.961851,
+  "body_p95": 0.84862,
+  "full_rest": 0.515592
+ },
+ "fitted": {
+  "radius": 0.43008,
+  "height": 1.802,
+  "centre": [
+   -0.027414,
+   0.901,
+   0.104624
+  ],
+  "godot": "CapsuleShape3D radius 0.4301 height 1.8020 (caps included), shape at (-0.0274, 0.9010, 0.1046)"
+ },
+ "per_clip": [
+  {
+   "state": "rest",
+   "clip": null,
+   "frames": 1,
+   "trunk_max": 0.288474,
+   "trunk_p95": 0.253155,
+   "body_max": 0.371718,
+   "body_p95": 0.312226,
+   "extent_min": 1.802,
+   "extent_max": 1.802,
+   "top_max": 1.802,
+   "bottom_min": -0.0,
+   "hips_travel_m": 0.0,
+   "root_motion_removed": false
+  },
+  {
+   "state": "idle",
+   "clip": "Idle_Loop",
+   "frames": 76,
+   "trunk_max": 0.316512,
+   "trunk_p95": 0.265545,
+   "body_max": 0.531753,
+   "body_p95": 0.450046,
+   "extent_min": 1.758304,
+   "extent_max": 1.770935,
+   "top_max": 1.752367,
+   "bottom_min": -0.019349,
+   "hips_travel_m": 0.000105,
+   "root_motion_removed": false
+  },
+  {
+   "state": "walk",
+   "clip": "Walk_Loop",
+   "frames": 41,
+   "trunk_max": 0.317097,
+   "trunk_p95": 0.232353,
+   "body_max": 0.624554,
+   "body_p95": 0.513904,
+   "extent_min": 1.745111,
+   "extent_max": 1.79668,
+   "top_max": 1.771339,
+   "bottom_min": -0.044108,
+   "hips_travel_m": 0.0,
+   "root_motion_removed": false
+  },
+  {
+   "state": "run",
+   "clip": "Jog_Fwd_Loop",
+   "frames": 29,
+   "trunk_max": 0.342047,
+   "trunk_p95": 0.287369,
+   "body_max": 0.961851,
+   "body_p95": 0.84862,
+   "extent_min": 1.488362,
+   "extent_max": 1.607819,
+   "top_max": 1.722949,
+   "bottom_min": -0.043785,
+   "hips_travel_m": 0.00011,
+   "root_motion_removed": false
+  },
+  {
+   "state": "run",
+   "clip": "Sprint_Loop",
+   "frames": 21,
+   "trunk_max": 0.43008,
+   "trunk_p95": 0.386385,
+   "body_max": 0.871417,
+   "body_p95": 0.783772,
+   "extent_min": 1.433478,
+   "extent_max": 1.631876,
+   "top_max": 1.630799,
+   "bottom_min": -0.081431,
+   "hips_travel_m": 0.0,
+   "root_motion_removed": false
+  },
+  {
+   "state": "jump",
+   "clip": "Jump_Start",
+   "frames": 41,
+   "trunk_max": 0.43008,
+   "trunk_p95": 0.340874,
+   "body_max": 0.565442,
+   "body_p95": 0.462976,
+   "extent_min": 1.256207,
+   "extent_max": 1.893696,
+   "top_max": 1.759366,
+   "bottom_min": -0.14236,
+   "hips_travel_m": 0.083001,
+   "root_motion_removed": true
+  },
+  {
+   "state": "jump",
+   "clip": "Jump_Loop",
+   "frames": 76,
+   "trunk_max": 0.360979,
+   "trunk_p95": 0.269516,
+   "body_max": 0.475611,
+   "body_p95": 0.373629,
+   "extent_min": 1.773288,
+   "extent_max": 1.827558,
+   "top_max": 1.67958,
+   "bottom_min": -0.147977,
+   "hips_travel_m": 0.0,
+   "root_motion_removed": false
+  },
+  {
+   "state": "jump",
+   "clip": "Jump_Land",
+   "frames": 39,
+   "trunk_max": 0.406308,
+   "trunk_p95": 0.331527,
+   "body_max": 0.555684,
+   "body_p95": 0.455607,
+   "extent_min": 1.12406,
+   "extent_max": 1.773172,
+   "top_max": 1.754544,
+   "bottom_min": -0.036095,
+   "hips_travel_m": 0.029969,
+   "root_motion_removed": false
+  }
+ ],
+ "file": "hero_sagging.glb",
+ "compare": [
+  {
+   "name": "interior_walker",
+   "radius": 0.36,
+   "height": 1.76,
+   "radius_over_fitted": 0.837054,
+   "height_off": -0.023307,
+   "holds_trunk": false,
+   "height_within_tol": true,
+   "body_p95_held": false,
+   "verdict": "FAIL"
+  }
+ ],
+ "height_tol": 0.05,
+ "world": {
+  "scale": 0.25,
+  "radius": 0.10752,
+  "height": 0.4505,
+  "centre": [
+   -0.006854,
+   0.22525,
+   0.026156
+  ],
+  "radii": {
+   "trunk_max": 0.10752,
+   "trunk_p95": 0.096596,
+   "body_rest": 0.092929,
+   "body_max": 0.240463,
+   "body_p95": 0.212155,
+   "full_rest": 0.128898
+  }
+ }
+}

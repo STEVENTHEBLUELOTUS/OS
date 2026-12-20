@@ -13,12 +13,17 @@ extends Node3D
 #   --exterior sigma|v2 (with any mode, V9.10.2): v2 (default) runs exterior_v2.gd after each tile's build and trim
 #   --slice-ms N (with any mode): tile builds spread over frames, N ms of work per frame (default 4); 0: one-frame
 #                                 builds, as V9.10
+#   --island-texture export|as-built (with any mode, V9.10.2): export (default) draws the island's photo over the
+#                                 latitude the USGS export covers (map_maker/island_texture.py); as-built = round 2's uvs
 # Data: (c) OpenStreetMap contributors (ODbL); USGS 3DEP/NAIP (public domain). No Google data.
 
 const FLY_STEP := 90.0             # units per frame along the flight: the streamer sees every point on the way
 const SLICE_MS := 4.0              # default work per frame for a tile build (V9.10.1); --slice-ms 0 = V9.10
 const EXTERIOR := "v2"             # V9.10.2 default exterior pass; --exterior sigma = round 5's exterior as built
 const SETTLE_FRAMES := 4000
+const ISLAND_TEXTURE := "export"   # V9.10.2: the island's photo where the export put it; --island-texture as-built = round 2
+const PHOTO_LAT_ASKED := [18.54, 17.86]           # build_boriken_real.py's box, north and south: round 2's uvs span it
+const PHOTO_LAT_EXPORT := [18.65, 17.75]          # the export's square pixels at 2048 x 1024 widen it (island_texture.py)
 
 var island: Node3D
 var streamer
@@ -32,12 +37,17 @@ var test_frames := {}              # frames in which the test itself ran checks 
 var tag := "STREAM_TEST"           # the prefix of check lines (SLICE_CHECK in --slice-check)
 var retention := {}                # V9.10.2: tile -> {kind: [kept, built, left off over water]} street life after the trim
 var frame_parts := {}              # V9.10.2: frame -> [process ms, render CPU ms, render GPU ms] (Godot's own timers)
+var photo := ""                    # V9.10.2: how the island's photo is drawn (the ISLAND_PHOTO line)
 
 
 func _ready() -> void:
 	island = load("res://island/boriken_island.gd").new()
 	island.name = "island"
 	add_child(island)
+	var args := OS.get_cmdline_user_args()
+	var ph := args.find("--island-texture")
+	photo = island_photo(args[ph + 1] if ph >= 0 and ph + 1 < args.size() else ISLAND_TEXTURE)
+	print("ISLAND_PHOTO ", photo)
 	cam = Camera3D.new()
 	cam.far = 30000.0
 	add_child(cam)
@@ -48,7 +58,6 @@ func _ready() -> void:
 	add_child(streamer)
 	streamer.setup(anchors, island, cam)
 	RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), true)
-	var args := OS.get_cmdline_user_args()
 	streamer.slice_ms = SLICE_MS
 	var k := args.find("--slice-ms")
 	if k >= 0 and k + 1 < args.size():
@@ -78,6 +87,28 @@ func _ready() -> void:
 	elif "--street-dump" in args:
 		var d := args.find("--street-dump")
 		await run_street_dump(args[d + 1] if d + 1 < args.size() else "")
+
+
+func island_photo(mode: String) -> String:
+	# Round 2's terrain uvs span the box Sigma's builder asked the USGS export for; the photo covers the export's wider
+	# latitude (square pixels). uv1 draws it there: v_photo = v * asked span / export span + (export north - asked north)
+	# / export span; u is unchanged (the export kept the asked longitude).
+	if mode == "as-built":
+		return "as-built"
+	var found := []
+	for c in island.get_children():
+		if c is MeshInstance3D and c.material_override is StandardMaterial3D:
+			var t = c.material_override.albedo_texture
+			if t != null and t.resource_path.get_file() == "naip_island.png":
+				found.append(c)
+	if mode != "export" or found.size() != 1:
+		return "error: --island-texture %s, %d terrain materials carry naip_island.png" % [mode, found.size()]
+	var m: StandardMaterial3D = found[0].material_override
+	var span: float = PHOTO_LAT_EXPORT[0] - PHOTO_LAT_EXPORT[1]          # 64-bit floats, not Vector2
+	m.uv1_scale = Vector3(1.0, (PHOTO_LAT_ASKED[0] - PHOTO_LAT_ASKED[1]) / span, 1.0)
+	m.uv1_offset = Vector3(0.0, (PHOTO_LAT_EXPORT[0] - PHOTO_LAT_ASKED[0]) / span, 0.0)
+	return "export uv1_scale (%.6f, %.6f) uv1_offset (%.6f, %.6f)" % [m.uv1_scale.x, m.uv1_scale.y, m.uv1_offset.x,
+		m.uv1_offset.y]
 
 
 func _process(_delta: float) -> void:
@@ -227,6 +258,7 @@ func expect_plate(where: String, t: String) -> void:
 func run_test() -> void:
 	var T = anchors.tiles
 	check(streamer.layout_error == "", "island layout: " + streamer.layout_error)
+	check(not photo.begins_with("error"), "island photo: " + photo)
 	var nverts := 0
 	for it in streamer.lowerables:
 		nverts += it.verts.size()

@@ -1,0 +1,270 @@
+{
+ "format": "edon-ual65-template-joints/1",
+ "joints": [
+  {
+   "name": "root",
+   "parent": null
+  },
+  {
+   "name": "pelvis",
+   "parent": "root"
+  },
+  {
+   "name": "spine_01",
+   "parent": "pelvis"
+  },
+  {
+   "name": "spine_02",
+   "parent": "spine_01"
+  },
+  {
+   "name": "spine_03",
+   "parent": "spine_02"
+  },
+  {
+   "name": "neck_01",
+   "parent": "spine_03"
+  },
+  {
+   "name": "Head",
+   "parent": "neck_01"
+  },
+  {
+   "name": "clavicle_l",
+   "parent": "spine_03"
+  },
+  {
+   "name": "upperarm_l",
+   "parent": "clavicle_l"
+  },
+  {
+   "name": "lowerarm_l",
+   "parent": "upperarm_l"
+  },
+  {
+   "name": "hand_l",
+   "parent": "lowerarm_l"
+  },
+  {
+   "name": "index_01_l",
+   "parent": "hand_l"
+  },
+  {
+   "name": "index_02_l",
+   "parent": "index_01_l"
+  },
+  {
+   "name": "index_03_l",
+   "parent": "index_02_l"
+  },
+  {
+   "name": "index_04_leaf_l",
+   "parent": "index_03_l"
+  },
+  {
+   "name": "middle_01_l",
+   "parent": "hand_l"
+  },
+  {
+   "name": "middle_02_l",
+   "parent": "middle_01_l"
+  },
+  {
+   "name": "middle_03_l",
+   "parent": "middle_02_l"
+  },
+  {
+   "name": "middle_04_leaf_l",
+   "parent": "middle_03_l"
+  },
+  {
+   "name": "pinky_01_l",
+   "parent": "hand_l"
+  },
+  {
+   "name": "pinky_02_l",
+   "parent": "pinky_01_l"
+  },
+  {
+   "name": "pinky_03_l",
+   "parent": "pinky_02_l"
+  },
+  {
+   "name": "pinky_04_leaf_l",
+   "parent": "pinky_03_l"
+  },
+  {
+   "name": "ring_01_l",
+   "parent": "hand_l"
+  },
+  {
+   "name": "ring_02_l",
+   "parent": "ring_01_l"
+  },
+  {
+   "name": "ring_03_l",
+   "parent": "ring_02_l"
+  },
+  {
+   "name": "ring_04_leaf_l",
+   "parent": "ring_03_l"
+  },
+  {
+   "name": "thumb_01_l",
+   "parent": "hand_l"
+  },
+  {
+   "name": "thumb_02_l",
+   "parent": "thumb_01_l"
+  },
+  {
+   "name": "thumb_03_l",
+   "parent": "thumb_02_l"
+  },
+  {
+   "name": "thumb_04_leaf_l",
+   "parent": "thumb_03_l"
+  },
+  {
+   "name": "clavicle_r",
+   "parent": "spine_03"
+  },
+  {
+   "name": "upperarm_r",
+   "parent": "clavicle_r"
+  },
+  {
+   "name": "lowerarm_r",
+   "parent": "upperarm_r"
+  },
+  {
+   "name": "hand_r",
+   "parent": "lowerarm_r"
+  },
+  {
+   "name": "index_01_r",
+   "parent": "hand_r"
+  },
+  {
+   "name": "index_02_r",
+   "parent": "index_01_r"
+  },
+  {
+   "name": "index_03_r",
+   "parent": "index_02_r"
+  },
+  {
+   "name": "index_04_leaf_r",
+   "parent": "index_03_r"
+  },
+  {
+   "name": "middle_01_r",
+   "parent": "hand_r"
+  },
+  {
+   "name": "middle_02_r",
+   "parent": "middle_01_r"
+  },
+  {
+   "name": "middle_03_r",
+   "parent": "middle_02_r"
+  },
+  {
+   "name": "middle_04_leaf_r",
+   "parent": "middle_03_r"
+  },
+  {
+   "name": "pinky_01_r",
+   "parent": "hand_r"
+  },
+  {
+   "name": "pinky_02_r",
+   "parent": "pinky_01_r"
+  },
+  {
+   "name": "pinky_03_r",
+   "parent": "pinky_02_r"
+  },
+  {
+   "name": "pinky_04_leaf_r",
+   "parent": "pinky_03_r"
+  },
+  {
+   "name": "ring_01_r",
+   "parent": "hand_r"
+  },
+  {
+   "name": "ring_02_r",
+   "parent": "ring_01_r"
+  },
+  {
+   "name": "ring_03_r",
+   "parent": "ring_02_r"
+  },
+  {
+   "name": "ring_04_leaf_r",
+   "parent": "ring_03_r"
+  },
+  {
+   "name": "thumb_01_r",
+   "parent": "hand_r"
+  },
+  {
+   "name": "thumb_02_r",
+   "parent": "thumb_01_r"
+  },
+  {
+   "name": "thumb_03_r",
+   "parent": "thumb_02_r"
+  },
+  {
+   "name": "thumb_04_leaf_r",
+   "parent": "thumb_03_r"
+  },
+  {
+   "name": "thigh_l",
+   "parent": "pelvis"
+  },
+  {
+   "name": "calf_l",
+   "parent": "thigh_l"
+  },
+  {
+   "name": "foot_l",
+   "parent": "calf_l"
+  },
+  {
+   "name": "ball_l",
+   "parent": "foot_l"
+  },
+  {
+   "name": "ball_leaf_l",
+   "parent": "ball_l"
+  },
+  {
+   "name": "thigh_r",
+   "parent": "pelvis"
+  },
+  {
+   "name": "calf_r",
+   "parent": "thigh_r"
+  },
+  {
+   "name": "foot_r",
+   "parent": "calf_r"
+  },
+  {
+   "name": "ball_r",
+   "parent": "foot_r"
+  },
+  {
+   "name": "ball_leaf_r",
+   "parent": "ball_r"
+  }
+ ],
+ "read_from_sha256": [
+  "b16822f959c560be5a1fc3e07945a877b1dd209ac92a24311ea862b5b584f820",
+  "8c0100ce1ad88f01f56b675eb7f894936a1eb390976e84f2b18c748a3a282f53"
+ ],
+ "note": "joint names, order and nearest joint parents as the given rigs' skins hold them"
+}

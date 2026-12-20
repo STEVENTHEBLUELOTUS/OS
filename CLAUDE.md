@@ -3,9 +3,11 @@
 Start with `docs/evidence/v9102_map_maker/README.md` (V9.10.2, newest, local commits, not pushed: Steven's 12-19
 Map Maker assignment. The plates also hold every street item (0 permanently missing), and the road strips that ran
 into the sea are clipped at the island's water (Steven's 12-19 decision; items left off are listed by the anchors and
-checked item by item in Godot), exterior v2, an enterable interior with a
-walk-in test, the locomotion test for walk/run/jump/ride/swim (AgentGPT's Meshy clips MISSING here), Sigma's 138
-animals repaired as copies, the streamer-work timings and what they are not). Then
+checked item by item in Godot; the island's photo is drawn where the USGS export put it, which Sigma's builder had
+squeezed north-south, painting the coasts' land as sea), exterior v2 with parapets and 1.4 x 2.2 m doors (wall LOD
+not done), an enterable interior with a walk-in test, the locomotion test for walk/run/jump/ride/swim (AgentGPT's
+Meshy clips MISSING here), the hero's LOD and fitted capsule, the UAL65 <-> SmartRig joint map (names relayed, GLB
+checks NOT RUN), Sigma's 138 animals repaired as copies, the streamer-work timings and what they are not). Then
 `docs/evidence/v9101_map_training/README.md` (V9.10.1, local commit: the base plates trimmed to
 the buildings at quarter scale, tile builds spread over frames (worst frame 12.43 ms of streamer work vs 863.59 ms;
 `--slice-check` proves the meshes identical), zips 02-04 taken in (703,191 rows VERIFIED, 648,322 distinct; 262.5M
@@ -146,6 +148,21 @@ node tools/node/fbx_probe.mjs out.fbx # three.js FBXLoader: meshes/triangles/bon
   draws them) + `boriken_anchors.py --water-clip past-quad|all|off` (CLI default past-quad with `--street`; the Python
   `anchors(water_clip="off")` = the first pass): street items whose plate growth past the city photo lies over water
   are left off, listed in the anchors by index; `world.gd --stream-test` fails on any other dropped item.
+  Close-out (12-19): `exterior_v2.gd` doors 1.4 x 2.2 m (the interior cell's door; the portal takes the door's size),
+  a parapet on every roof edge (1.0 m band + 0.2 m cap, no collision) in the walls' material on the plain top strip of
+  each wall's atlas cell (`PLAIN_V`; a band in the tint alone read as a pale rim on every roof), yields in the road-hash
+  loop; wall LOD not done (spec in the README, section 4). `acceptance/capsule_fit.py` (collision capsule fitted to a
+  skinned character over its clips: the trunk held at rest and in every frame; `--compare NAME=R,H`, `--scale`),
+  `acceptance/godot/lod_probe.gd` (LOD levels per surface; drawn triangles at set distances and viewports checked
+  against Godot's LOD rule; Godot 4.4.1's `mesh_get_surface` "lods" is broken: read `ArrayMesh._surfaces`),
+  `acceptance/rig_map.py` + `ual65_template_joints.json` (UAL65 <-> SmartRig/Mixamo joint map by explicit rules,
+  never skin index; GLB checks of parents, sides, segments, weights; names-only input = checks NOT RUN; landmarks and
+  `--joint` options for `locomotion_test.py`).
+  Island photo: `map_maker/island_texture.py` (`export_extent()`: a square-pixel export of a 2.65:1 box at 2:1 covers
+  lat 17.75..18.65, not the 17.86..18.54 Sigma's `build_boriken_real.py` asked for and maps; `uv_transform()`;
+  `geotiff_extent()`) + `world.gd --island-texture export|as-built` (default export: uv1 on the terrain's material;
+  as-built = round 2's drawing). The relief is squeezed the same way and is not fixed (the ground under Sigma's placed
+  content would move): a proposal for Sigma's builder.
 - `edon_studio/edon_region_alloc.py` + `acceptance/blender_region_decimate.py` — Fix #11 (Sigma's design): regions
   (face core / hair / body), weld, density normalization, planner (face priority, 35% body floor, waterfill,
   honest INFEASIBLE), per-region collapse with locked seams and small islands, floor re-plan, then the gates:
@@ -168,9 +185,11 @@ Focus (Sigma, 12-16): the map maker, then training all the neural networks on th
 re-bake work is parked. Training waits on zips 01 and 05, the Kaggle V9 output and a GPU (V9.10.1 evidence, section
 9). The next Kaggle run is eval-only (V9.10.1 `AUDIT.md`, section 5): checkpoints, parameter counts, group holdouts,
 trivial baselines, safetensors parts.
-Map maker next (V9.10.2 README, sections 10-11): Steven's grade of the clipped road strips; portals on every door;
+Map maker next (V9.10.2 README, sections 10-11): Steven's grade of the clipped road strips (photo re-registered);
+Sigma's builder fixed for the export's extent (heights, photo, `naip_land()`); portals on every door;
 foot locking for walk and sprint; seat sockets and a per-character waterline for ride and swim; the playtest hero's
-rig rebuilt (V9.8 pipeline); AgentGPT's Meshy clips through `locomotion_test.py`.
+rig rebuilt (V9.8 pipeline), a fitted capsule (0.43 x 1.80 m) and a decimated build within the role budget; wall LOD
+(README section 4); AgentGPT's rig GLB through `rig_map.py` and its Meshy clips through `locomotion_test.py`.
 0. Steven's 38 original characters and 38 new ones (12-12) are rigged with `edon_fit_rig.py` + `rig_batch.py`.
    Tier 2 (human visual sign-off) is open for all of them. Steven re-generated the pocket teals in an A-pose and
    the poncho man without the cape: all three 43/43 with free arms (V9.5 evidence). Next: retarget the Mixamo clips

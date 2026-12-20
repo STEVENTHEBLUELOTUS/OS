@@ -1,0 +1,589 @@
+{
+ "format": "edon-rig-map/1",
+ "verdict": "MAPPED",
+ "counts": {
+  "MATCH": 64,
+  "UNMATCHED": 1,
+  "EXTRA": 2,
+  "AMBIGUOUS": 0
+ },
+ "checks": {
+  "parent": "NOT RUN",
+  "side": "NOT RUN",
+  "segment_flags": "NOT RUN",
+  "influences": "NOT RUN"
+ },
+ "source_markers_no_influence": "NOT RUN",
+ "contacts": [
+  {
+   "landmark": "hips",
+   "target": "pelvis",
+   "use": "seat / saddle; swim body; root motion",
+   "source_index": 0,
+   "source": "mixamorig:Hips"
+  },
+  {
+   "landmark": "head",
+   "target": "Head",
+   "use": "waterline (head above)",
+   "source_index": 5,
+   "source": "mixamorig:Head"
+  },
+  {
+   "landmark": "hand_l",
+   "target": "hand_l",
+   "use": "handlebar / reins",
+   "source_index": 11,
+   "source": "mixamorig:LeftHand"
+  },
+  {
+   "landmark": "hand_r",
+   "target": "hand_r",
+   "use": "handlebar / reins",
+   "source_index": 35,
+   "source": "mixamorig:RightHand"
+  },
+  {
+   "landmark": "foot_l",
+   "target": "foot_l",
+   "use": "pedal / stirrup; foot slide",
+   "source_index": 58,
+   "source": "mixamorig:LeftFoot"
+  },
+  {
+   "landmark": "foot_r",
+   "target": "foot_r",
+   "use": "pedal / stirrup; foot slide",
+   "source_index": 63,
+   "source": "mixamorig:RightFoot"
+  },
+  {
+   "landmark": "toe_l",
+   "target": "ball_l",
+   "use": "foot slide (toe contact)",
+   "source_index": 59,
+   "source": "mixamorig:LeftToeBase"
+  },
+  {
+   "landmark": "toe_r",
+   "target": "ball_r",
+   "use": "foot slide (toe contact)",
+   "source_index": 64,
+   "source": "mixamorig:RightToeBase"
+  },
+  {
+   "landmark": "thigh_l",
+   "target": "thigh_l",
+   "use": "seat rays",
+   "source_index": 56,
+   "source": "mixamorig:LeftUpLeg"
+  },
+  {
+   "landmark": "thigh_r",
+   "target": "thigh_r",
+   "use": "seat rays",
+   "source_index": 61,
+   "source": "mixamorig:RightUpLeg"
+  }
+ ],
+ "locomotion_joint_args": "--joint hips=mixamorig:Hips --joint head=mixamorig:Head --joint hand_l=mixamorig:LeftHand --joint hand_r=mixamorig:RightHand --joint foot_l=mixamorig:LeftFoot --joint foot_r=mixamorig:RightFoot --joint toe_l=mixamorig:LeftToeBase --joint toe_r=mixamorig:RightToeBase --joint thigh_l=mixamorig:LeftUpLeg --joint thigh_r=mixamorig:RightUpLeg",
+ "target": {
+  "file": "ual65_template_joints.json",
+  "sha256": "6160119ec0259ad6fade0956123d8bfc211c8221b1b190b35b534a272bcbd238",
+  "kind": "template_json",
+  "joints": 65
+ },
+ "source": {
+  "file": "smartrig_relay_66.txt",
+  "sha256": "d3a8bd425687e581daea567a260fc697c935b685b06cd44e45f05df483141976",
+  "kind": "names",
+  "joints": 66
+ },
+ "rows": [
+  {
+   "target": "root",
+   "target_index": 0,
+   "source": null,
+   "source_index": null,
+   "status": "UNMATCHED",
+   "note": "UAL65 floor root: no SmartRig joint; made from Hips (its floor projection) in the retarget"
+  },
+  {
+   "target": "pelvis",
+   "target_index": 1,
+   "source": "mixamorig:Hips",
+   "source_index": 0,
+   "status": "MATCH",
+   "note": "root motion: SmartRig carries it on Hips; the retarget splits it into root (Hips on the floor) and pelvis"
+  },
+  {
+   "target": "spine_01",
+   "target_index": 2,
+   "source": "mixamorig:Spine",
+   "source_index": 1,
+   "status": "MATCH"
+  },
+  {
+   "target": "spine_02",
+   "target_index": 3,
+   "source": "mixamorig:Spine1",
+   "source_index": 2,
+   "status": "MATCH"
+  },
+  {
+   "target": "spine_03",
+   "target_index": 4,
+   "source": "mixamorig:Spine2",
+   "source_index": 3,
+   "status": "MATCH"
+  },
+  {
+   "target": "neck_01",
+   "target_index": 5,
+   "source": "mixamorig:Neck",
+   "source_index": 4,
+   "status": "MATCH"
+  },
+  {
+   "target": "Head",
+   "target_index": 6,
+   "source": "mixamorig:Head",
+   "source_index": 5,
+   "status": "MATCH"
+  },
+  {
+   "target": "clavicle_l",
+   "target_index": 7,
+   "source": "mixamorig:LeftShoulder",
+   "source_index": 8,
+   "status": "MATCH"
+  },
+  {
+   "target": "upperarm_l",
+   "target_index": 8,
+   "source": "mixamorig:LeftArm",
+   "source_index": 9,
+   "status": "MATCH"
+  },
+  {
+   "target": "lowerarm_l",
+   "target_index": 9,
+   "source": "mixamorig:LeftForeArm",
+   "source_index": 10,
+   "status": "MATCH"
+  },
+  {
+   "target": "hand_l",
+   "target_index": 10,
+   "source": "mixamorig:LeftHand",
+   "source_index": 11,
+   "status": "MATCH"
+  },
+  {
+   "target": "index_01_l",
+   "target_index": 11,
+   "source": "mixamorig:LeftHandIndex1",
+   "source_index": 20,
+   "status": "MATCH"
+  },
+  {
+   "target": "index_02_l",
+   "target_index": 12,
+   "source": "mixamorig:LeftHandIndex2",
+   "source_index": 21,
+   "status": "MATCH"
+  },
+  {
+   "target": "index_03_l",
+   "target_index": 13,
+   "source": "mixamorig:LeftHandIndex3",
+   "source_index": 22,
+   "status": "MATCH"
+  },
+  {
+   "target": "index_04_leaf_l",
+   "target_index": 14,
+   "source": "mixamorig:LeftHandIndex4",
+   "source_index": 23,
+   "status": "MATCH",
+   "note": "leaf on both sides: bone aim and length only, no weights expected"
+  },
+  {
+   "target": "middle_01_l",
+   "target_index": 15,
+   "source": "mixamorig:LeftHandMiddle1",
+   "source_index": 24,
+   "status": "MATCH"
+  },
+  {
+   "target": "middle_02_l",
+   "target_index": 16,
+   "source": "mixamorig:LeftHandMiddle2",
+   "source_index": 25,
+   "status": "MATCH"
+  },
+  {
+   "target": "middle_03_l",
+   "target_index": 17,
+   "source": "mixamorig:LeftHandMiddle3",
+   "source_index": 26,
+   "status": "MATCH"
+  },
+  {
+   "target": "middle_04_leaf_l",
+   "target_index": 18,
+   "source": "mixamorig:LeftHandMiddle4",
+   "source_index": 27,
+   "status": "MATCH",
+   "note": "leaf on both sides: bone aim and length only, no weights expected"
+  },
+  {
+   "target": "pinky_01_l",
+   "target_index": 19,
+   "source": "mixamorig:LeftHandPinky1",
+   "source_index": 16,
+   "status": "MATCH"
+  },
+  {
+   "target": "pinky_02_l",
+   "target_index": 20,
+   "source": "mixamorig:LeftHandPinky2",
+   "source_index": 17,
+   "status": "MATCH"
+  },
+  {
+   "target": "pinky_03_l",
+   "target_index": 21,
+   "source": "mixamorig:LeftHandPinky3",
+   "source_index": 18,
+   "status": "MATCH"
+  },
+  {
+   "target": "pinky_04_leaf_l",
+   "target_index": 22,
+   "source": "mixamorig:LeftHandPinky4",
+   "source_index": 19,
+   "status": "MATCH",
+   "note": "leaf on both sides: bone aim and length only, no weights expected"
+  },
+  {
+   "target": "ring_01_l",
+   "target_index": 23,
+   "source": "mixamorig:LeftHandRing1",
+   "source_index": 28,
+   "status": "MATCH"
+  },
+  {
+   "target": "ring_02_l",
+   "target_index": 24,
+   "source": "mixamorig:LeftHandRing2",
+   "source_index": 29,
+   "status": "MATCH"
+  },
+  {
+   "target": "ring_03_l",
+   "target_index": 25,
+   "source": "mixamorig:LeftHandRing3",
+   "source_index": 30,
+   "status": "MATCH"
+  },
+  {
+   "target": "ring_04_leaf_l",
+   "target_index": 26,
+   "source": "mixamorig:LeftHandRing4",
+   "source_index": 31,
+   "status": "MATCH",
+   "note": "leaf on both sides: bone aim and length only, no weights expected"
+  },
+  {
+   "target": "thumb_01_l",
+   "target_index": 27,
+   "source": "mixamorig:LeftHandThumb1",
+   "source_index": 12,
+   "status": "MATCH"
+  },
+  {
+   "target": "thumb_02_l",
+   "target_index": 28,
+   "source": "mixamorig:LeftHandThumb2",
+   "source_index": 13,
+   "status": "MATCH"
+  },
+  {
+   "target": "thumb_03_l",
+   "target_index": 29,
+   "source": "mixamorig:LeftHandThumb3",
+   "source_index": 14,
+   "status": "MATCH"
+  },
+  {
+   "target": "thumb_04_leaf_l",
+   "target_index": 30,
+   "source": "mixamorig:LeftHandThumb4",
+   "source_index": 15,
+   "status": "MATCH",
+   "note": "leaf on both sides: bone aim and length only, no weights expected"
+  },
+  {
+   "target": "clavicle_r",
+   "target_index": 31,
+   "source": "mixamorig:RightShoulder",
+   "source_index": 32,
+   "status": "MATCH"
+  },
+  {
+   "target": "upperarm_r",
+   "target_index": 32,
+   "source": "mixamorig:RightArm",
+   "source_index": 33,
+   "status": "MATCH"
+  },
+  {
+   "target": "lowerarm_r",
+   "target_index": 33,
+   "source": "mixamorig:RightForeArm",
+   "source_index": 34,
+   "status": "MATCH"
+  },
+  {
+   "target": "hand_r",
+   "target_index": 34,
+   "source": "mixamorig:RightHand",
+   "source_index": 35,
+   "status": "MATCH"
+  },
+  {
+   "target": "index_01_r",
+   "target_index": 35,
+   "source": "mixamorig:RightHandIndex1",
+   "source_index": 44,
+   "status": "MATCH"
+  },
+  {
+   "target": "index_02_r",
+   "target_index": 36,
+   "source": "mixamorig:RightHandIndex2",
+   "source_index": 45,
+   "status": "MATCH"
+  },
+  {
+   "target": "index_03_r",
+   "target_index": 37,
+   "source": "mixamorig:RightHandIndex3",
+   "source_index": 46,
+   "status": "MATCH"
+  },
+  {
+   "target": "index_04_leaf_r",
+   "target_index": 38,
+   "source": "mixamorig:RightHandIndex4",
+   "source_index": 47,
+   "status": "MATCH",
+   "note": "leaf on both sides: bone aim and length only, no weights expected"
+  },
+  {
+   "target": "middle_01_r",
+   "target_index": 39,
+   "source": "mixamorig:RightHandMiddle1",
+   "source_index": 52,
+   "status": "MATCH"
+  },
+  {
+   "target": "middle_02_r",
+   "target_index": 40,
+   "source": "mixamorig:RightHandMiddle2",
+   "source_index": 53,
+   "status": "MATCH"
+  },
+  {
+   "target": "middle_03_r",
+   "target_index": 41,
+   "source": "mixamorig:RightHandMiddle3",
+   "source_index": 54,
+   "status": "MATCH"
+  },
+  {
+   "target": "middle_04_leaf_r",
+   "target_index": 42,
+   "source": "mixamorig:RightHandMiddle4",
+   "source_index": 55,
+   "status": "MATCH",
+   "note": "leaf on both sides: bone aim and length only, no weights expected"
+  },
+  {
+   "target": "pinky_01_r",
+   "target_index": 43,
+   "source": "mixamorig:RightHandPinky1",
+   "source_index": 40,
+   "status": "MATCH"
+  },
+  {
+   "target": "pinky_02_r",
+   "target_index": 44,
+   "source": "mixamorig:RightHandPinky2",
+   "source_index": 41,
+   "status": "MATCH"
+  },
+  {
+   "target": "pinky_03_r",
+   "target_index": 45,
+   "source": "mixamorig:RightHandPinky3",
+   "source_index": 42,
+   "status": "MATCH"
+  },
+  {
+   "target": "pinky_04_leaf_r",
+   "target_index": 46,
+   "source": "mixamorig:RightHandPinky4",
+   "source_index": 43,
+   "status": "MATCH",
+   "note": "leaf on both sides: bone aim and length only, no weights expected"
+  },
+  {
+   "target": "ring_01_r",
+   "target_index": 47,
+   "source": "mixamorig:RightHandRing1",
+   "source_index": 48,
+   "status": "MATCH"
+  },
+  {
+   "target": "ring_02_r",
+   "target_index": 48,
+   "source": "mixamorig:RightHandRing2",
+   "source_index": 49,
+   "status": "MATCH"
+  },
+  {
+   "target": "ring_03_r",
+   "target_index": 49,
+   "source": "mixamorig:RightHandRing3",
+   "source_index": 50,
+   "status": "MATCH"
+  },
+  {
+   "target": "ring_04_leaf_r",
+   "target_index": 50,
+   "source": "mixamorig:RightHandRing4",
+   "source_index": 51,
+   "status": "MATCH",
+   "note": "leaf on both sides: bone aim and length only, no weights expected"
+  },
+  {
+   "target": "thumb_01_r",
+   "target_index": 51,
+   "source": "mixamorig:RightHandThumb1",
+   "source_index": 36,
+   "status": "MATCH"
+  },
+  {
+   "target": "thumb_02_r",
+   "target_index": 52,
+   "source": "mixamorig:RightHandThumb2",
+   "source_index": 37,
+   "status": "MATCH"
+  },
+  {
+   "target": "thumb_03_r",
+   "target_index": 53,
+   "source": "mixamorig:RightHandThumb3",
+   "source_index": 38,
+   "status": "MATCH"
+  },
+  {
+   "target": "thumb_04_leaf_r",
+   "target_index": 54,
+   "source": "mixamorig:RightHandThumb4",
+   "source_index": 39,
+   "status": "MATCH",
+   "note": "leaf on both sides: bone aim and length only, no weights expected"
+  },
+  {
+   "target": "thigh_l",
+   "target_index": 55,
+   "source": "mixamorig:LeftUpLeg",
+   "source_index": 56,
+   "status": "MATCH"
+  },
+  {
+   "target": "calf_l",
+   "target_index": 56,
+   "source": "mixamorig:LeftLeg",
+   "source_index": 57,
+   "status": "MATCH"
+  },
+  {
+   "target": "foot_l",
+   "target_index": 57,
+   "source": "mixamorig:LeftFoot",
+   "source_index": 58,
+   "status": "MATCH"
+  },
+  {
+   "target": "ball_l",
+   "target_index": 58,
+   "source": "mixamorig:LeftToeBase",
+   "source_index": 59,
+   "status": "MATCH"
+  },
+  {
+   "target": "ball_leaf_l",
+   "target_index": 59,
+   "source": "mixamorig:LeftToe_End",
+   "source_index": 60,
+   "status": "MATCH",
+   "note": "leaf on both sides: bone aim and length only, no weights expected"
+  },
+  {
+   "target": "thigh_r",
+   "target_index": 60,
+   "source": "mixamorig:RightUpLeg",
+   "source_index": 61,
+   "status": "MATCH"
+  },
+  {
+   "target": "calf_r",
+   "target_index": 61,
+   "source": "mixamorig:RightLeg",
+   "source_index": 62,
+   "status": "MATCH"
+  },
+  {
+   "target": "foot_r",
+   "target_index": 62,
+   "source": "mixamorig:RightFoot",
+   "source_index": 63,
+   "status": "MATCH"
+  },
+  {
+   "target": "ball_r",
+   "target_index": 63,
+   "source": "mixamorig:RightToeBase",
+   "source_index": 64,
+   "status": "MATCH"
+  },
+  {
+   "target": "ball_leaf_r",
+   "target_index": 64,
+   "source": "mixamorig:RightToe_End",
+   "source_index": 65,
+   "status": "MATCH",
+   "note": "leaf on both sides: bone aim and length only, no weights expected"
+  },
+  {
+   "target": null,
+   "target_index": null,
+   "source": "mixamorig:HeadTop_End",
+   "source_index": 6,
+   "status": "EXTRA",
+   "note": "leaf marker: UAL65 has no head leaf; not a deform joint"
+  },
+  {
+   "target": null,
+   "target_index": null,
+   "source": "headfront",
+   "source_index": 7,
+   "status": "EXTRA",
+   "note": "no UAL65 counterpart: keep it in the source skin (no delete, no renumbering), leave it out of the deformation map"
+  }
+ ]
+}

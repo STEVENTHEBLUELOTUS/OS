@@ -1,0 +1,762 @@
+{
+ "fov_v_deg": 55.0,
+ "meshes": [
+  {
+   "lod_bias": 1.0,
+   "mesh_class": "ArrayMesh",
+   "node": "/root/hero_sagging/Edon_UAL65_Armature/Skeleton3D/Dreadlock_Jeans",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "surfaces": [
+    {
+     "index_bytes": 2,
+     "keys": [
+      "format",
+      "primitive",
+      "vertex_data",
+      "vertex_count",
+      "skin_data",
+      "attribute_data",
+      "aabb",
+      "uv_scale",
+      "index_data",
+      "index_count",
+      "lods",
+      "bone_aabbs",
+      "material",
+      "name"
+     ],
+     "lods": [
+      {
+       "edge_length": 0.0621798299252987,
+       "triangles": 2066
+      },
+      {
+       "edge_length": 0.0800278633832932,
+       "triangles": 1039
+      },
+      {
+       "edge_length": 0.348145961761475,
+       "triangles": 521
+      }
+     ],
+     "surface": 0,
+     "triangles": 4075,
+     "vertices": 1792
+    }
+   ]
+  }
+ ],
+ "renderer": "gl_compatibility",
+ "scene": "res://assets/hero_sagging.glb",
+ "target_y": 0.9,
+ "views": [
+  {
+   "mesh_lod_threshold": 1.0,
+   "rows": [
+    {
+     "camera_distance": 0.5,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 1.0,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 1.5,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 2.0,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 2.5,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 3.0,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 4.0,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 5.0,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 6.0,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 7.0,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 8.0,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 10.0,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 12.0,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 14.0,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 16.0,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 18.0,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 20.0,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 23.0,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 26.0,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 30.0,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 35.0,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 40.0,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 45.0,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 50.0,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 60.0,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 70.0,
+     "drawn_triangles": 2066,
+     "match": true,
+     "predicted_levels": [
+      1
+     ],
+     "predicted_triangles": 2066
+    },
+    {
+     "camera_distance": 80.0,
+     "drawn_triangles": 2066,
+     "match": true,
+     "predicted_levels": [
+      1
+     ],
+     "predicted_triangles": 2066
+    },
+    {
+     "camera_distance": 90.0,
+     "drawn_triangles": 1039,
+     "match": true,
+     "predicted_levels": [
+      2
+     ],
+     "predicted_triangles": 1039
+    },
+    {
+     "camera_distance": 100.0,
+     "drawn_triangles": 1039,
+     "match": true,
+     "predicted_levels": [
+      2
+     ],
+     "predicted_triangles": 1039
+    },
+    {
+     "camera_distance": 120.0,
+     "drawn_triangles": 1039,
+     "match": true,
+     "predicted_levels": [
+      2
+     ],
+     "predicted_triangles": 1039
+    },
+    {
+     "camera_distance": 140.0,
+     "drawn_triangles": 1039,
+     "match": true,
+     "predicted_levels": [
+      2
+     ],
+     "predicted_triangles": 1039
+    },
+    {
+     "camera_distance": 160.0,
+     "drawn_triangles": 1039,
+     "match": true,
+     "predicted_levels": [
+      2
+     ],
+     "predicted_triangles": 1039
+    },
+    {
+     "camera_distance": 180.0,
+     "drawn_triangles": 1039,
+     "match": true,
+     "predicted_levels": [
+      2
+     ],
+     "predicted_triangles": 1039
+    },
+    {
+     "camera_distance": 200.0,
+     "drawn_triangles": 1039,
+     "match": true,
+     "predicted_levels": [
+      2
+     ],
+     "predicted_triangles": 1039
+    },
+    {
+     "camera_distance": 250.0,
+     "drawn_triangles": 1039,
+     "match": true,
+     "predicted_levels": [
+      2
+     ],
+     "predicted_triangles": 1039
+    },
+    {
+     "camera_distance": 300.0,
+     "drawn_triangles": 1039,
+     "match": true,
+     "predicted_levels": [
+      2
+     ],
+     "predicted_triangles": 1039
+    }
+   ],
+   "size": "1920x1080",
+   "switches": [
+    {
+     "between_m": [
+      60.0,
+      70.0
+     ],
+     "from_triangles": 4075,
+     "to_triangles": 2066
+    },
+    {
+     "between_m": [
+      80.0,
+      90.0
+     ],
+     "from_triangles": 2066,
+     "to_triangles": 1039
+    }
+   ]
+  },
+  {
+   "mesh_lod_threshold": 1.0,
+   "rows": [
+    {
+     "camera_distance": 0.5,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 1.0,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 1.5,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 2.0,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 2.5,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 3.0,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 4.0,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 5.0,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 6.0,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 7.0,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 8.0,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 10.0,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 12.0,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 14.0,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 16.0,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 18.0,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 20.0,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 23.0,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 26.0,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 30.0,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 35.0,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 40.0,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 45.0,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 50.0,
+     "drawn_triangles": 4075,
+     "match": true,
+     "predicted_levels": [
+      0
+     ],
+     "predicted_triangles": 4075
+    },
+    {
+     "camera_distance": 60.0,
+     "drawn_triangles": 2066,
+     "match": true,
+     "predicted_levels": [
+      1
+     ],
+     "predicted_triangles": 2066
+    },
+    {
+     "camera_distance": 70.0,
+     "drawn_triangles": 1039,
+     "match": true,
+     "predicted_levels": [
+      2
+     ],
+     "predicted_triangles": 1039
+    },
+    {
+     "camera_distance": 80.0,
+     "drawn_triangles": 1039,
+     "match": true,
+     "predicted_levels": [
+      2
+     ],
+     "predicted_triangles": 1039
+    },
+    {
+     "camera_distance": 90.0,
+     "drawn_triangles": 1039,
+     "match": true,
+     "predicted_levels": [
+      2
+     ],
+     "predicted_triangles": 1039
+    },
+    {
+     "camera_distance": 100.0,
+     "drawn_triangles": 1039,
+     "match": true,
+     "predicted_levels": [
+      2
+     ],
+     "predicted_triangles": 1039
+    },
+    {
+     "camera_distance": 120.0,
+     "drawn_triangles": 1039,
+     "match": true,
+     "predicted_levels": [
+      2
+     ],
+     "predicted_triangles": 1039
+    },
+    {
+     "camera_distance": 140.0,
+     "drawn_triangles": 1039,
+     "match": true,
+     "predicted_levels": [
+      2
+     ],
+     "predicted_triangles": 1039
+    },
+    {
+     "camera_distance": 160.0,
+     "drawn_triangles": 1039,
+     "match": true,
+     "predicted_levels": [
+      2
+     ],
+     "predicted_triangles": 1039
+    },
+    {
+     "camera_distance": 180.0,
+     "drawn_triangles": 1039,
+     "match": true,
+     "predicted_levels": [
+      2
+     ],
+     "predicted_triangles": 1039
+    },
+    {
+     "camera_distance": 200.0,
+     "drawn_triangles": 1039,
+     "match": true,
+     "predicted_levels": [
+      2
+     ],
+     "predicted_triangles": 1039
+    },
+    {
+     "camera_distance": 250.0,
+     "drawn_triangles": 1039,
+     "match": true,
+     "predicted_levels": [
+      2
+     ],
+     "predicted_triangles": 1039
+    },
+    {
+     "camera_distance": 300.0,
+     "drawn_triangles": 521,
+     "match": true,
+     "predicted_levels": [
+      3
+     ],
+     "predicted_triangles": 521
+    }
+   ],
+   "size": "390x844",
+   "switches": [
+    {
+     "between_m": [
+      50.0,
+      60.0
+     ],
+     "from_triangles": 4075,
+     "to_triangles": 2066
+    },
+    {
+     "between_m": [
+      60.0,
+      70.0
+     ],
+     "from_triangles": 2066,
+     "to_triangles": 1039
+    },
+    {
+     "between_m": [
+      250.0,
+      300.0
+     ],
+     "from_triangles": 1039,
+     "to_triangles": 521
+    }
+   ]
+  }
+ ]
+}

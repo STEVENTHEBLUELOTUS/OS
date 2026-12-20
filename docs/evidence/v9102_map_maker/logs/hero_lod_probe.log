@@ -1,0 +1,9 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:360)
+OpenGL API 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 20.1.2, 256 bits)
+
+LOD_PROBE 1920x1080 switches [{"between_m":[60.0,70.0],"from_triangles":4075,"to_triangles":2066},{"between_m":[80.0,90.0],"from_triangles":2066,"to_triangles":1039}]
+LOD_PROBE 390x844 switches [{"between_m":[50.0,60.0],"from_triangles":4075,"to_triangles":2066},{"between_m":[60.0,70.0],"from_triangles":2066,"to_triangles":1039},{"between_m":[250.0,300.0],"from_triangles":1039,"to_triangles":521}]
+LOD_PROBE mesh /root/hero_sagging/Edon_UAL65_Armature/Skeleton3D/Dreadlock_Jeans surface 0: 4075 triangles, 3 LODs [edge length, triangles] [[0.06218,2066],[0.080028,1039],[0.348146,521]] keys ["format", "primitive", "vertex_data", "vertex_count", "skin_data", "attribute_data", "aabb", "uv_scale", "index_data", "index_count", "lods", "bone_aabbs", "material", "name"]
+LOD_PROBE PASS (every rendered count equals the rule)
