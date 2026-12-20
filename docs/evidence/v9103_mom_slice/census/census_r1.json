@@ -1,0 +1,2879 @@
+{
+ "format": "edon-anim-census/1",
+ "version": "9.10.3",
+ "files_with_clips": 116,
+ "duplicate_files": 147,
+ "instances": 2929,
+ "distinct_bytes": 1610,
+ "distinct_motion": 142,
+ "distinct_moving_motion": 129,
+ "pose_holds": 13,
+ "distinct_names": 53,
+ "moving_names": 48,
+ "edited_variants": 81,
+ "by_source": {
+  "UNLABELLED": {
+   "instances": 2494,
+   "distinct_motion": 129
+  },
+  "synthetic": {
+   "instances": 435,
+   "distinct_motion": 13
+  }
+ },
+ "library": [
+  {
+   "motion": "096cae783d9d68b6",
+   "name": "ArmsForward",
+   "other_names": [],
+   "source": "synthetic",
+   "static": false,
+   "duration_s": 2.0,
+   "keys": 122,
+   "instances": 43,
+   "files": 43
+  },
+  {
+   "motion": "98ee36b7fa82ac8e",
+   "name": "ArmsRaise",
+   "other_names": [],
+   "source": "synthetic",
+   "static": false,
+   "duration_s": 2.0,
+   "keys": 122,
+   "instances": 43,
+   "files": 43
+  },
+  {
+   "motion": "c63706db1c977421",
+   "name": "Crouch_Fwd_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 2.0,
+   "keys": 1236,
+   "instances": 56,
+   "files": 56
+  },
+  {
+   "motion": "9a139c64273e5a27",
+   "name": "Crouch_Fwd_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 2.0,
+   "keys": 3210,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "21bcc93af281e218",
+   "name": "Crouch_Fwd_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 2.0,
+   "keys": 3210,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "89a7077db7a59fb0",
+   "name": "Crouch_Idle_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 2.9167,
+   "keys": 3495,
+   "instances": 56,
+   "files": 56
+  },
+  {
+   "motion": "d0c59926d87c5ba7",
+   "name": "Crouch_Idle_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 2.9167,
+   "keys": 4599,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "01d55d5de50a4b50",
+   "name": "Crouch_Idle_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 2.9167,
+   "keys": 4599,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "1cfc35536a5bd337",
+   "name": "Dance_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.0,
+   "keys": 850,
+   "instances": 56,
+   "files": 56
+  },
+  {
+   "motion": "609523ee8be1c8dd",
+   "name": "Dance_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.0,
+   "keys": 1770,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "e392457396cb8257",
+   "name": "Dance_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.0,
+   "keys": 1770,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "fb4246a8458b767d",
+   "name": "Death01",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 2.375,
+   "keys": 3246,
+   "instances": 56,
+   "files": 56
+  },
+  {
+   "motion": "fca21e3fd0ba92ca",
+   "name": "Death01",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 2.375,
+   "keys": 3806,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "4b7ef5651a343cce",
+   "name": "Death01",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 2.375,
+   "keys": 3806,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "08e8d8d023e28c5e",
+   "name": "Driving_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.6667,
+   "keys": 819,
+   "instances": 56,
+   "files": 56
+  },
+  {
+   "motion": "b4097c36dc248d5d",
+   "name": "Driving_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.6667,
+   "keys": 2379,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "ee8bc6aae0acc3aa",
+   "name": "Driving_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.6667,
+   "keys": 2379,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "77c60d0c60790993",
+   "name": "ElbowBend",
+   "other_names": [],
+   "source": "synthetic",
+   "static": false,
+   "duration_s": 2.0,
+   "keys": 122,
+   "instances": 43,
+   "files": 43
+  },
+  {
+   "motion": "5a80e9eeb56cb55f",
+   "name": "Fixing_Kneeling",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 5.1667,
+   "keys": 6663,
+   "instances": 56,
+   "files": 56
+  },
+  {
+   "motion": "e2ee45501c23fa40",
+   "name": "Fixing_Kneeling",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 5.1667,
+   "keys": 7893,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "12a88d4ecda4e7ef",
+   "name": "Fixing_Kneeling",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 5.1667,
+   "keys": 7893,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "0521b1c09a14eba4",
+   "name": "ForearmTwist",
+   "other_names": [],
+   "source": "synthetic",
+   "static": false,
+   "duration_s": 2.0,
+   "keys": 122,
+   "instances": 11,
+   "files": 11
+  },
+  {
+   "motion": "28344b4253895164",
+   "name": "ForearmTwist",
+   "other_names": [],
+   "source": "synthetic",
+   "static": false,
+   "duration_s": 2.0,
+   "keys": 122,
+   "instances": 32,
+   "files": 32
+  },
+  {
+   "motion": "0d43d9b5f715e654",
+   "name": "HipTilt",
+   "other_names": [],
+   "source": "synthetic",
+   "static": false,
+   "duration_s": 2.0,
+   "keys": 61,
+   "instances": 21,
+   "files": 21
+  },
+  {
+   "motion": "603334ca7a22a1b4",
+   "name": "Hit_Chest",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 0.3333,
+   "keys": 712,
+   "instances": 56,
+   "files": 56
+  },
+  {
+   "motion": "6e4d6a802a7ed7b1",
+   "name": "Hit_Chest",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 0.3333,
+   "keys": 796,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "6e0cd00589a26c75",
+   "name": "Hit_Chest",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 0.3333,
+   "keys": 796,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "0ff4aa09c683969a",
+   "name": "Hit_Head",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 0.4167,
+   "keys": 795,
+   "instances": 56,
+   "files": 56
+  },
+  {
+   "motion": "a751f158446be68c",
+   "name": "Hit_Head",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 0.4167,
+   "keys": 903,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "20160e9a011ecdd7",
+   "name": "Hit_Head",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 0.4167,
+   "keys": 903,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "54e098e7536053cb",
+   "name": "Idle_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 2.5,
+   "keys": 1452,
+   "instances": 56,
+   "files": 56
+  },
+  {
+   "motion": "1aaa328ad47446c7",
+   "name": "Idle_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 2.5,
+   "keys": 3930,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "3704c8b2e9f0e802",
+   "name": "Idle_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 2.5,
+   "keys": 3930,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "2b3f80195a9ef5fb",
+   "name": "Idle_Talking_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 2.9167,
+   "keys": 3288,
+   "instances": 56,
+   "files": 56
+  },
+  {
+   "motion": "56b03fda0833afb8",
+   "name": "Idle_Talking_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 2.9167,
+   "keys": 4392,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "38b286242559d1e8",
+   "name": "Idle_Talking_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 2.9167,
+   "keys": 4392,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "8d2a3b35721b13ac",
+   "name": "Idle_Torch_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.25,
+   "keys": 941,
+   "instances": 56,
+   "files": 56
+  },
+  {
+   "motion": "279a6600ed59ca6c",
+   "name": "Idle_Torch_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.25,
+   "keys": 2130,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "dd13a38080089fc9",
+   "name": "Idle_Torch_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.25,
+   "keys": 2130,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "2b3da86e68cc9b1a",
+   "name": "Interact",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 2.0,
+   "keys": 1330,
+   "instances": 56,
+   "files": 56
+  },
+  {
+   "motion": "1e7652cbb8ce95dd",
+   "name": "Interact",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 2.0,
+   "keys": 3210,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "79c49176eed3f6b8",
+   "name": "Interact",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 2.0,
+   "keys": 3210,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "3ba4645037d4b813",
+   "name": "Jog_Fwd_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 0.9167,
+   "keys": 810,
+   "instances": 56,
+   "files": 56
+  },
+  {
+   "motion": "d2424b49d796928c",
+   "name": "Jog_Fwd_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 0.9167,
+   "keys": 1692,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "d8f1e68ddd239e9a",
+   "name": "Jog_Fwd_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 0.9167,
+   "keys": 1692,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "3b3dafeab073bd2f",
+   "name": "Jump_Land",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.25,
+   "keys": 1840,
+   "instances": 56,
+   "files": 56
+  },
+  {
+   "motion": "994ad66929a76706",
+   "name": "Jump_Land",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.25,
+   "keys": 2188,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "d10a988051a84d0b",
+   "name": "Jump_Land",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.25,
+   "keys": 2188,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "770c022344962d90",
+   "name": "Jump_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 2.5,
+   "keys": 1393,
+   "instances": 56,
+   "files": 56
+  },
+  {
+   "motion": "4a16470ebeb6e5ec",
+   "name": "Jump_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 2.5,
+   "keys": 3871,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "d4b3765d6d2ef067",
+   "name": "Jump_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 2.5,
+   "keys": 3871,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "1f36196eb95c4932",
+   "name": "Jump_Start",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.3333,
+   "keys": 1878,
+   "instances": 56,
+   "files": 56
+  },
+  {
+   "motion": "3e0fb781bea05155",
+   "name": "Jump_Start",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.3333,
+   "keys": 2250,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "4b563fccb3e20c46",
+   "name": "Jump_Start",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.3333,
+   "keys": 2250,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "eedbd72e6b4cac1b",
+   "name": "PickUp_Table",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 0.8333,
+   "keys": 960,
+   "instances": 56,
+   "files": 56
+  },
+  {
+   "motion": "56e77c1b885f1b96",
+   "name": "PickUp_Table",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 0.8333,
+   "keys": 1492,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "ce70f324ad05d292",
+   "name": "PickUp_Table",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 0.8333,
+   "keys": 1492,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "dd629a2e8d7eb07c",
+   "name": "Pistol_Idle_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.6667,
+   "keys": 780,
+   "instances": 56,
+   "files": 56
+  },
+  {
+   "motion": "421e91ad3013a7c1",
+   "name": "Pistol_Idle_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.6667,
+   "keys": 2340,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "c98f732af79db699",
+   "name": "Pistol_Idle_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.6667,
+   "keys": 2340,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "9da7b3370807c47b",
+   "name": "Pistol_Reload",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.6667,
+   "keys": 1755,
+   "instances": 56,
+   "files": 56
+  },
+  {
+   "motion": "b24d36b5ef48d7a5",
+   "name": "Pistol_Reload",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.6667,
+   "keys": 2730,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "d4936ba00157781d",
+   "name": "Pistol_Reload",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.6667,
+   "keys": 2730,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "1f2e38bc9bd03c9f",
+   "name": "Pistol_Shoot",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 0.625,
+   "keys": 502,
+   "instances": 56,
+   "files": 56
+  },
+  {
+   "motion": "624c9c347644488d",
+   "name": "Pistol_Shoot",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 0.625,
+   "keys": 1062,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "ce2f7acb4ef5bcb6",
+   "name": "Pistol_Shoot",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 0.625,
+   "keys": 1062,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "23351eba6fb95dbb",
+   "name": "Punch_Cross",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.0,
+   "keys": 827,
+   "instances": 56,
+   "files": 56
+  },
+  {
+   "motion": "c1628ba7e80a0e0e",
+   "name": "Punch_Cross",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.0,
+   "keys": 1747,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "f646f669105a7cd4",
+   "name": "Punch_Cross",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.0,
+   "keys": 1747,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "8a08a3366aaa964c",
+   "name": "Punch_Jab",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 0.8333,
+   "keys": 713,
+   "instances": 56,
+   "files": 56
+  },
+  {
+   "motion": "44660cd4e3df19df",
+   "name": "Punch_Jab",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 0.8333,
+   "keys": 1492,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "86b4911b5d3952a4",
+   "name": "Punch_Jab",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 0.8333,
+   "keys": 1492,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "032967ab0a212aa4",
+   "name": "Push_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 2.6667,
+   "keys": 1587,
+   "instances": 56,
+   "files": 56
+  },
+  {
+   "motion": "78db22146267f7c3",
+   "name": "Push_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 2.6667,
+   "keys": 4107,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "a29541f6ba6cf02f",
+   "name": "Push_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 2.6667,
+   "keys": 4107,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "930e135666ae13c7",
+   "name": "Roll",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.4583,
+   "keys": 2090,
+   "instances": 56,
+   "files": 56
+  },
+  {
+   "motion": "9274a84e7501f7ac",
+   "name": "Roll",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.4583,
+   "keys": 2430,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "a6a304b3e0e888b1",
+   "name": "Roll",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.4583,
+   "keys": 2430,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "6067d46a80c4ddeb",
+   "name": "Shrug",
+   "other_names": [],
+   "source": "synthetic",
+   "static": false,
+   "duration_s": 2.0,
+   "keys": 122,
+   "instances": 43,
+   "files": 43
+  },
+  {
+   "motion": "68f43df3b467f2db",
+   "name": "Sitting_Enter",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.2917,
+   "keys": 1860,
+   "instances": 56,
+   "files": 56
+  },
+  {
+   "motion": "c56c9d464093e68c",
+   "name": "Sitting_Enter",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.2917,
+   "keys": 2160,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "9ed76158e3df01c1",
+   "name": "Sitting_Enter",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.2917,
+   "keys": 2160,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "283493bf8cd05520",
+   "name": "Sitting_Exit",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.0,
+   "keys": 1517,
+   "instances": 56,
+   "files": 56
+  },
+  {
+   "motion": "1e0459fff4af6092",
+   "name": "Sitting_Exit",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.0,
+   "keys": 1747,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "15ebcfd364288281",
+   "name": "Sitting_Exit",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.0,
+   "keys": 1747,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "2d01375559ea2f6f",
+   "name": "Sitting_Idle_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.6667,
+   "keys": 1404,
+   "instances": 56,
+   "files": 56
+  },
+  {
+   "motion": "a6255bfa18bcec30",
+   "name": "Sitting_Idle_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.6667,
+   "keys": 2340,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "effa5f9ae98f2a7f",
+   "name": "Sitting_Idle_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.6667,
+   "keys": 2340,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "46ea5021a88b432c",
+   "name": "Sitting_Talking_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 2.9167,
+   "keys": 3081,
+   "instances": 56,
+   "files": 56
+  },
+  {
+   "motion": "7700b6bbca6fc28c",
+   "name": "Sitting_Talking_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 2.9167,
+   "keys": 4047,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "de588b960a719f1a",
+   "name": "Sitting_Talking_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 2.9167,
+   "keys": 4047,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "7f492a8dc7146f5a",
+   "name": "Spell_Simple_Enter",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 0.5,
+   "keys": 918,
+   "instances": 56,
+   "files": 56
+  },
+  {
+   "motion": "8d58c3131030c87c",
+   "name": "Spell_Simple_Enter",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 0.5,
+   "keys": 1050,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "95923943fac4ccf1",
+   "name": "Spell_Simple_Enter",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 0.5,
+   "keys": 1050,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "28f319dcf9a4db2f",
+   "name": "Spell_Simple_Exit",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 0.4167,
+   "keys": 822,
+   "instances": 56,
+   "files": 56
+  },
+  {
+   "motion": "7e94332a225b35bc",
+   "name": "Spell_Simple_Exit",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 0.4167,
+   "keys": 930,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "ee8fca20480049d9",
+   "name": "Spell_Simple_Exit",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 0.4167,
+   "keys": 930,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "f7ef0036c4a3000d",
+   "name": "Spell_Simple_Idle_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 2.0833,
+   "keys": 1272,
+   "instances": 56,
+   "files": 56
+  },
+  {
+   "motion": "aa73cb929553e657",
+   "name": "Spell_Simple_Idle_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 2.0833,
+   "keys": 3330,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "4569493d2040907b",
+   "name": "Spell_Simple_Idle_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 2.0833,
+   "keys": 3330,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "8d0502454b8daf55",
+   "name": "Spell_Simple_Shoot",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 0.5,
+   "keys": 819,
+   "instances": 56,
+   "files": 56
+  },
+  {
+   "motion": "939e977039c4b5b7",
+   "name": "Spell_Simple_Shoot",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 0.5,
+   "keys": 1028,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "8b01df83cb5aad25",
+   "name": "Spell_Simple_Shoot",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 0.5,
+   "keys": 1028,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "19262ff9b547459a",
+   "name": "SpineBend",
+   "other_names": [],
+   "source": "synthetic",
+   "static": false,
+   "duration_s": 2.0,
+   "keys": 183,
+   "instances": 43,
+   "files": 43
+  },
+  {
+   "motion": "90fb98a7c6761f5d",
+   "name": "SpineTwist",
+   "other_names": [],
+   "source": "synthetic",
+   "static": false,
+   "duration_s": 2.0,
+   "keys": 183,
+   "instances": 43,
+   "files": 43
+  },
+  {
+   "motion": "e60e80cb322ec2d0",
+   "name": "Sprint_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 0.6667,
+   "keys": 690,
+   "instances": 56,
+   "files": 56
+  },
+  {
+   "motion": "f2c6e5e2ef4da6f8",
+   "name": "Sprint_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 0.6667,
+   "keys": 1320,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "cbc0f4fa3f3e3438",
+   "name": "Sprint_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 0.6667,
+   "keys": 1320,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "1a90e6f959ebfab9",
+   "name": "Swim_Fwd_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.3333,
+   "keys": 1010,
+   "instances": 56,
+   "files": 56
+  },
+  {
+   "motion": "a139a3c6f577ac1c",
+   "name": "Swim_Fwd_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.3333,
+   "keys": 2250,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "f637833a193661da",
+   "name": "Swim_Fwd_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.3333,
+   "keys": 2250,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "0b2df1c94fa358f8",
+   "name": "Swim_Idle_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 3.3333,
+   "keys": 3866,
+   "instances": 56,
+   "files": 56
+  },
+  {
+   "motion": "19b5e3617b611f74",
+   "name": "Swim_Idle_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 3.3333,
+   "keys": 4972,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "dd9db40e958abdb3",
+   "name": "Swim_Idle_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 3.3333,
+   "keys": 4972,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "d76b159f131c82f3",
+   "name": "Sword_Attack",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.5,
+   "keys": 1160,
+   "instances": 56,
+   "files": 56
+  },
+  {
+   "motion": "aded495d95e35ecd",
+   "name": "Sword_Attack",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.5,
+   "keys": 2560,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "26f462e8ecad9bd7",
+   "name": "Sword_Attack",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.5,
+   "keys": 2560,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "088ff36955b08e56",
+   "name": "Sword_Idle",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.6667,
+   "keys": 1560,
+   "instances": 56,
+   "files": 56
+  },
+  {
+   "motion": "d2cf795210be104e",
+   "name": "Sword_Idle",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.6667,
+   "keys": 2613,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "84f898efec087b4c",
+   "name": "Sword_Idle",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.6667,
+   "keys": 2613,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "39322667690c252a",
+   "name": "Walk_Formal_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.3333,
+   "keys": 1010,
+   "instances": 56,
+   "files": 56
+  },
+  {
+   "motion": "df44a7532261f378",
+   "name": "Walk_Formal_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.3333,
+   "keys": 2312,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "1c97eb50366fecd3",
+   "name": "Walk_Formal_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.3333,
+   "keys": 2312,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "d2a5b6a75561fb8e",
+   "name": "Walk_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.3333,
+   "keys": 1072,
+   "instances": 56,
+   "files": 56
+  },
+  {
+   "motion": "6682fb9f52de57a7",
+   "name": "Walk_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.3333,
+   "keys": 2312,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "9df48819db2fdf2d",
+   "name": "Walk_Loop",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": false,
+   "duration_s": 1.3333,
+   "keys": 2312,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "fe0f5923c87140cc",
+   "name": "Wave",
+   "other_names": [],
+   "source": "synthetic",
+   "static": false,
+   "duration_s": 1.0,
+   "keys": 198,
+   "instances": 55,
+   "files": 55
+  },
+  {
+   "motion": "c2ef2456170b9351",
+   "name": "Wave",
+   "other_names": [],
+   "source": "synthetic",
+   "static": false,
+   "duration_s": 2.0,
+   "keys": 122,
+   "instances": 2,
+   "files": 2
+  },
+  {
+   "motion": "ab73b0bf757db771",
+   "name": "Wave",
+   "other_names": [],
+   "source": "synthetic",
+   "static": false,
+   "duration_s": 2.0,
+   "keys": 305,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "ae4640538aab0c56",
+   "name": "A_TPose",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": true,
+   "duration_s": 2.5,
+   "keys": 390,
+   "instances": 56,
+   "files": 56
+  },
+  {
+   "motion": "e5c30afe57eff0af",
+   "name": "A_TPose",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": true,
+   "duration_s": 2.5,
+   "keys": 390,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "984f58a5008fd0c4",
+   "name": "A_TPose",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": true,
+   "duration_s": 2.5,
+   "keys": 390,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "e4c7b76239e27f90",
+   "name": "Pistol_Aim_Down",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": true,
+   "duration_s": 0.1667,
+   "keys": 390,
+   "instances": 56,
+   "files": 56
+  },
+  {
+   "motion": "dc13e6409bc0a95b",
+   "name": "Pistol_Aim_Down",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": true,
+   "duration_s": 0.1667,
+   "keys": 390,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "433e270be5fab089",
+   "name": "Pistol_Aim_Down",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": true,
+   "duration_s": 0.1667,
+   "keys": 390,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "a2688ec501d9d7a6",
+   "name": "Pistol_Aim_Neutral",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": true,
+   "duration_s": 0.1667,
+   "keys": 390,
+   "instances": 56,
+   "files": 56
+  },
+  {
+   "motion": "f1b552767a02862e",
+   "name": "Pistol_Aim_Neutral",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": true,
+   "duration_s": 0.1667,
+   "keys": 390,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "5d7563c5617b8c6f",
+   "name": "Pistol_Aim_Neutral",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": true,
+   "duration_s": 0.1667,
+   "keys": 390,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "0845f6149400db0d",
+   "name": "Pistol_Aim_Up",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": true,
+   "duration_s": 0.1667,
+   "keys": 390,
+   "instances": 56,
+   "files": 56
+  },
+  {
+   "motion": "6aa56bcb83cf8d49",
+   "name": "Pistol_Aim_Up",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": true,
+   "duration_s": 0.1667,
+   "keys": 390,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "6e762ad3aa542e63",
+   "name": "Pistol_Aim_Up",
+   "other_names": [],
+   "source": "UNLABELLED",
+   "static": true,
+   "duration_s": 0.1667,
+   "keys": 390,
+   "instances": 1,
+   "files": 1
+  },
+  {
+   "motion": "b15489171a145774",
+   "name": "TPose",
+   "other_names": [],
+   "source": "synthetic",
+   "static": true,
+   "duration_s": 1.0,
+   "keys": 198,
+   "instances": 55,
+   "files": 55
+  }
+ ],
+ "files": [
+  {
+   "sha12": "8c0100ce1ad8",
+   "bytes": 2797948,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "9850161b771a",
+   "bytes": 2795276,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "abd0b06fff83",
+   "bytes": 3034492,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "e22bbb565b02",
+   "bytes": 2940920,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "d15b06eb89f8",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "a33a1f26f030",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "da6d14e262a6",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "d15b06eb89f8",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "a33a1f26f030",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "da6d14e262a6",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "b16822f959c5",
+   "bytes": 4102228,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "b16822f959c5",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "bf6b8fe4dd81",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "daec9467252e",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "c3025a2d9988",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "502612825868",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "06e64de94efc",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "7bf2703be6f2",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "a199701643c2",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "a199701643c2",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "a199701643c2",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "0325a2b35ff7",
+   "bytes": 277060,
+   "clips": 2,
+   "joints": 33
+  },
+  {
+   "sha12": "17ca9009f23e",
+   "bytes": 100480,
+   "clips": 1,
+   "joints": 3
+  },
+  {
+   "sha12": "012b7b52f28a",
+   "bytes": 53900,
+   "clips": 1,
+   "joints": 6
+  },
+  {
+   "sha12": "88390fe14fcf",
+   "bytes": 100780,
+   "clips": 1,
+   "joints": 3
+  },
+  {
+   "sha12": "37165f6b496e",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "e1b25130b00a",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "e7b0858d1927",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "7b336dd48188",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "7bd4f44d9257",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "ddbbbd64ce1a",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "f7d03b9e5d2b",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "a3040fd19c95",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "e25903e97817",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "8f419bc989b0",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "8cdc83ae750c",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "f9bab9b91339",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "7277ddb34b34",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "0f92dfcca154",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "cba2c801e183",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "f6748912256f",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "f9d9d1dacf2d",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "fe2c21cae466",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "d8d824112807",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "b16822f959c5",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "db5de3acf80d",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "6890df87e319",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "d4e253e9229c",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "9a2cbc486a18",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "852472f68bfa",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "604a39066935",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "5caab4509b9a",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "69f0490f8877",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "406c27c19ac3",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "0eb054371e94",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "62ac539c254e",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "ee932fb15459",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "6c0fcc0138e4",
+   "bytes": 232312,
+   "clips": 2,
+   "joints": 33
+  },
+  {
+   "sha12": "d7e1c3614899",
+   "bytes": 232312,
+   "clips": 2,
+   "joints": 33
+  },
+  {
+   "sha12": "0b9fb04e8821",
+   "bytes": 232312,
+   "clips": 2,
+   "joints": 33
+  },
+  {
+   "sha12": "d15b06eb89f8",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "a33a1f26f030",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "da6d14e262a6",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "b16822f959c5",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "37165f6b496e",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "e1b25130b00a",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "e7b0858d1927",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "7b336dd48188",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "7bd4f44d9257",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "ddbbbd64ce1a",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "f7d03b9e5d2b",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "a3040fd19c95",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "e25903e97817",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "8f419bc989b0",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "8cdc83ae750c",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "f9bab9b91339",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "7277ddb34b34",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "0f92dfcca154",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "cba2c801e183",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "f6748912256f",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "f9d9d1dacf2d",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "fe2c21cae466",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "d8d824112807",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "db5de3acf80d",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "6890df87e319",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "d4e253e9229c",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "9a2cbc486a18",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "852472f68bfa",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "604a39066935",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "5caab4509b9a",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "69f0490f8877",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "406c27c19ac3",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "0eb054371e94",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "62ac539c254e",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "ee932fb15459",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "37165f6b496e",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "e1b25130b00a",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "e7b0858d1927",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "7b336dd48188",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "7bd4f44d9257",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "ddbbbd64ce1a",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "f7d03b9e5d2b",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "a3040fd19c95",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "e25903e97817",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "8f419bc989b0",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "8cdc83ae750c",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "f9bab9b91339",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "7277ddb34b34",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "0f92dfcca154",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "cba2c801e183",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "f6748912256f",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "f9d9d1dacf2d",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "fe2c21cae466",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "d8d824112807",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "db5de3acf80d",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "6890df87e319",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "d4e253e9229c",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "9a2cbc486a18",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "852472f68bfa",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "604a39066935",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "5caab4509b9a",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "69f0490f8877",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "406c27c19ac3",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "0eb054371e94",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "62ac539c254e",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "ee932fb15459",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "b16822f959c5",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "e22bbb565b02",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "abd0b06fff83",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "d265fe814dc2",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "a199701643c2",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "a199701643c2",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "e22bbb565b02",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "40890e8c7b91",
+   "bytes": 2823172,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "e22bbb565b02",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "aa380b70b6d0",
+   "bytes": 2922132,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "c2ed2cf13bda",
+   "bytes": 2855136,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "abd0b06fff83",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "a00730e5320f",
+   "bytes": 3027704,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "abd0b06fff83",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "734686774dbd",
+   "bytes": 2954372,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "e07124074094",
+   "bytes": 2827820,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "b0550d6308b8",
+   "bytes": 2849736,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "8610ce08a1d7",
+   "bytes": 2928780,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "c877d9da0a14",
+   "bytes": 2969740,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "b9eb6bf08269",
+   "bytes": 4009124,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "b9eb6bf08269",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "6aa2b6b9a917",
+   "bytes": 3870248,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "6aa2b6b9a917",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "d460394987e6",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "771270aead51",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "7a0482f9630a",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "4fc4b782b930",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "dd7bb37c810a",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "079f5e3eb911",
+   "bytes": 3123380,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "41baed30403a",
+   "bytes": 3837780,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "9850161b771a",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "ca149e59abba",
+   "bytes": 3239724,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "f3523a6ebfa4",
+   "bytes": 3810284,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "21d011ee8e36",
+   "bytes": 3352288,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "6a25218a149b",
+   "bytes": 3829312,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "e639841bbecf",
+   "bytes": 3993636,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "8c0100ce1ad8",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "1a794dd72c5e",
+   "bytes": 2795276,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "37738c6600ce",
+   "bytes": 3867120,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "dba4e129ef0c",
+   "bytes": 3819852,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "d635d7bcfae1",
+   "bytes": 3939476,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "5cfd8bace3b1",
+   "bytes": 3384852,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "94e23d940a26",
+   "bytes": 3384684,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "1447a1c22554",
+   "bytes": 3239724,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "46d8f16531ec",
+   "bytes": 4002460,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "2443c2163c68",
+   "bytes": 3184880,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "972edd41cf54",
+   "bytes": 3194528,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "6de83bff12c6",
+   "bytes": 4013492,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "4c70073b9bc9",
+   "bytes": 3869756,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "bef4f2ef3365",
+   "bytes": 3798964,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "0e9e324d183f",
+   "bytes": 3812168,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "902ec8e935c0",
+   "bytes": 3697692,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "87f412c2ca9c",
+   "bytes": 3182800,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "2a9b4f6a7e56",
+   "bytes": 3182736,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "5fe0446236ad",
+   "bytes": 4133716,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "42c0d3c718f2",
+   "bytes": 3810284,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "58c520cadc0c",
+   "bytes": 3668544,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "b9eb6bf08269",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "6682b994ce7d",
+   "bytes": 3966968,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "a83c93cb14d7",
+   "bytes": 4014788,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "93c624118c04",
+   "bytes": 4099604,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "2e9c0a5c1c04",
+   "bytes": 3914180,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "078c998386bb",
+   "bytes": 3855616,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "aa6c1f2b0358",
+   "bytes": 3556932,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "d78abb0dfcea",
+   "bytes": 3819000,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "77ced2ab63c4",
+   "bytes": 3352288,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "f987dde44b94",
+   "bytes": 4104236,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "9cfbbc42d62a",
+   "bytes": 4018634,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "105c9fe216a3",
+   "bytes": 4092495,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "69ae3bd0de0f",
+   "bytes": 4090176,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "da4a91595bb0",
+   "bytes": 4074206,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "5bd91d9ddda9",
+   "bytes": 4013541,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "a628e955b8b5",
+   "bytes": 4031292,
+   "clips": 43,
+   "joints": 65
+  },
+  {
+   "sha12": "b9eb6bf08269",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "f8b918445ebd",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "53607baa6cec",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "a199701643c2",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "1b35b0d044a6",
+   "bytes": 574104,
+   "clips": 2,
+   "joints": 33
+  },
+  {
+   "sha12": "d2353c914977",
+   "bytes": 574108,
+   "clips": 2,
+   "joints": 33
+  },
+  {
+   "sha12": "498c6adf70fc",
+   "bytes": 574108,
+   "clips": 2,
+   "joints": 33
+  },
+  {
+   "sha12": "a774935e6956",
+   "bytes": 574108,
+   "clips": 2,
+   "joints": 33
+  },
+  {
+   "sha12": "dd8b6ec244b1",
+   "bytes": 574108,
+   "clips": 2,
+   "joints": 33
+  },
+  {
+   "sha12": "8408c2d6c9eb",
+   "bytes": 574108,
+   "clips": 2,
+   "joints": 33
+  },
+  {
+   "sha12": "d05874d21ee8",
+   "bytes": 574108,
+   "clips": 2,
+   "joints": 33
+  },
+  {
+   "sha12": "0ae0ec5c148c",
+   "bytes": 227816,
+   "clips": 2,
+   "joints": 33
+  },
+  {
+   "sha12": "a7ca85f984f8",
+   "bytes": 596264,
+   "clips": 9,
+   "joints": 33
+  },
+  {
+   "sha12": "eae582defdca",
+   "bytes": 596264,
+   "clips": 9,
+   "joints": 33
+  },
+  {
+   "sha12": "eae582defdca",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "a21fe1b56633",
+   "bytes": 596264,
+   "clips": 9,
+   "joints": 33
+  },
+  {
+   "sha12": "b9114c7d54d4",
+   "bytes": 596264,
+   "clips": 9,
+   "joints": 33
+  },
+  {
+   "sha12": "61ba2b8e9b46",
+   "bytes": 596264,
+   "clips": 9,
+   "joints": 33
+  },
+  {
+   "sha12": "8bb91880ae64",
+   "bytes": 596264,
+   "clips": 9,
+   "joints": 33
+  },
+  {
+   "sha12": "dcdadade256b",
+   "bytes": 596264,
+   "clips": 9,
+   "joints": 33
+  },
+  {
+   "sha12": "b143cee72a17",
+   "bytes": 596264,
+   "clips": 9,
+   "joints": 33
+  },
+  {
+   "sha12": "bd8149638d61",
+   "bytes": 596264,
+   "clips": 9,
+   "joints": 33
+  },
+  {
+   "sha12": "dc11dd91897e",
+   "bytes": 596264,
+   "clips": 9,
+   "joints": 33
+  },
+  {
+   "sha12": "0f03a536045d",
+   "bytes": 596264,
+   "clips": 9,
+   "joints": 33
+  },
+  {
+   "sha12": "67e31edf1508",
+   "bytes": 596264,
+   "clips": 9,
+   "joints": 33
+  },
+  {
+   "sha12": "9755571239e1",
+   "bytes": 596264,
+   "clips": 9,
+   "joints": 33
+  },
+  {
+   "sha12": "c80e5da420e8",
+   "bytes": 596264,
+   "clips": 9,
+   "joints": 33
+  },
+  {
+   "sha12": "c80e5da420e8",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "771b2fc648a1",
+   "bytes": 597892,
+   "clips": 10,
+   "joints": 33
+  },
+  {
+   "sha12": "771b2fc648a1",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "a9e33f240774",
+   "bytes": 597892,
+   "clips": 10,
+   "joints": 33
+  },
+  {
+   "sha12": "c00d47110cd2",
+   "bytes": 597892,
+   "clips": 10,
+   "joints": 33
+  },
+  {
+   "sha12": "079dd87e14b4",
+   "bytes": 597892,
+   "clips": 10,
+   "joints": 33
+  },
+  {
+   "sha12": "e07e9e000ff8",
+   "bytes": 597892,
+   "clips": 10,
+   "joints": 33
+  },
+  {
+   "sha12": "e304bb6a858d",
+   "bytes": 597892,
+   "clips": 10,
+   "joints": 33
+  },
+  {
+   "sha12": "baf68f942ab1",
+   "bytes": 597892,
+   "clips": 10,
+   "joints": 33
+  },
+  {
+   "sha12": "94218fa90d74",
+   "bytes": 597892,
+   "clips": 10,
+   "joints": 33
+  },
+  {
+   "sha12": "b0019095c3f8",
+   "bytes": 597892,
+   "clips": 10,
+   "joints": 33
+  },
+  {
+   "sha12": "e89b30467af3",
+   "bytes": 597892,
+   "clips": 10,
+   "joints": 33
+  },
+  {
+   "sha12": "2312892e0db3",
+   "bytes": 597892,
+   "clips": 10,
+   "joints": 33
+  },
+  {
+   "sha12": "25b2952b0681",
+   "bytes": 597892,
+   "clips": 10,
+   "joints": 33
+  },
+  {
+   "sha12": "d9a88273cd46",
+   "bytes": 597892,
+   "clips": 10,
+   "joints": 33
+  },
+  {
+   "sha12": "443426c74a20",
+   "bytes": 597892,
+   "clips": 10,
+   "joints": 33
+  },
+  {
+   "sha12": "bc7a1cdba7de",
+   "bytes": 597892,
+   "clips": 10,
+   "joints": 33
+  },
+  {
+   "sha12": "7d31e9ca9370",
+   "bytes": 597892,
+   "clips": 10,
+   "joints": 33
+  },
+  {
+   "sha12": "2dbc8fdb29d2",
+   "bytes": 597892,
+   "clips": 10,
+   "joints": 33
+  },
+  {
+   "sha12": "223c2dc4ede2",
+   "bytes": 597892,
+   "clips": 10,
+   "joints": 33
+  },
+  {
+   "sha12": "faabc845ad24",
+   "bytes": 597892,
+   "clips": 10,
+   "joints": 33
+  },
+  {
+   "sha12": "3efdc1252670",
+   "bytes": 597892,
+   "clips": 10,
+   "joints": 33
+  },
+  {
+   "sha12": "f459a525e79c",
+   "bytes": 597892,
+   "clips": 10,
+   "joints": 33
+  },
+  {
+   "sha12": "18b4a5f7a462",
+   "bytes": 596264,
+   "clips": 9,
+   "joints": 33
+  },
+  {
+   "sha12": "3b90cf7c7296",
+   "bytes": 596264,
+   "clips": 9,
+   "joints": 33
+  },
+  {
+   "sha12": "510a4021033e",
+   "bytes": 596264,
+   "clips": 9,
+   "joints": 33
+  },
+  {
+   "sha12": "cf52f34da9d9",
+   "bytes": 596264,
+   "clips": 9,
+   "joints": 33
+  },
+  {
+   "sha12": "3d9c641bd1ca",
+   "bytes": 596264,
+   "clips": 9,
+   "joints": 33
+  },
+  {
+   "sha12": "d8ff4ac82023",
+   "bytes": 596264,
+   "clips": 9,
+   "joints": 33
+  },
+  {
+   "sha12": "e884f4b9fd21",
+   "bytes": 596264,
+   "clips": 9,
+   "joints": 33
+  },
+  {
+   "sha12": "2f359de37038",
+   "bytes": 596264,
+   "clips": 9,
+   "joints": 33
+  },
+  {
+   "sha12": "180ecd7e5fd8",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "d265fe814dc2",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "3d50a02f3658",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "d8787ba50b0a",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "180ecd7e5fd8",
+   "duplicate_file": true
+  },
+  {
+   "sha12": "d265fe814dc2",
+   "duplicate_file": true
+  }
+ ],
+ "errors": [],
+ "rules": "instances = every clip in every distinct file; distinct_motion = rotation curves quantised (1 ms, 1e-3), joints by name; library size = moving motions by name",
+ "target": 4000,
+ "gap": 3952,
+ "gap_rule": "counted against moving motions by name (an edited copy of a motion under the same name is a variant, not a new animation); distinct curve sets are reported beside it"
+}

@@ -1,0 +1,50 @@
+{
+ "QAG-09.w1.240586": {
+  "state": "DISPELLED",
+  "task": "w1-lidar-remeasure",
+  "role": "QAG-09",
+  "wave": 1
+ },
+ "OUT-02.w1.aac16d": {
+  "state": "DISPELLED",
+  "task": "w1-outfits-recount",
+  "role": "OUT-02",
+  "wave": 1
+ },
+ "CHR-09.w1.fd2f06": {
+  "state": "DISPELLED",
+  "task": "w1-dressed-rig-checks",
+  "role": "CHR-09",
+  "wave": 1
+ },
+ "TRN-21.w1.36384f": {
+  "state": "DISPELLED",
+  "task": "w1-training-inventory",
+  "role": "TRN-21",
+  "wave": 1
+ },
+ "BLD-19.w1.042839": {
+  "state": "DISPELLED",
+  "task": "w1-door-ground",
+  "role": "BLD-19",
+  "wave": 1
+ },
+ "TRN-02.w2.61fec4": {
+  "state": "DISPELLED",
+  "task": "w2-dataset-ingestion-grade",
+  "role": "TRN-02",
+  "wave": 2
+ },
+ "QAG-09.w2.dc5332": {
+  "state": "DISPELLED",
+  "task": "w2-youngpharaoh-grade",
+  "role": "QAG-09",
+  "wave": 2
+ },
+ "QAG-09.w2.7bcec9": {
+  "state": "DISPELLED",
+  "task": "w1-lidar-remeasure",
+  "role": "QAG-09",
+  "wave": 2
+ }
+}

@@ -240,6 +240,133 @@ def correspond(body_P, gP, gF, H):
     return {"tri": tri, "bary": bary, "s": s, "covered": covered, "flipped": flipped}
 
 
+def _components(P, F):
+    """Connected components of a mesh over welded vertices: (per-face label, count)."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    inv, n = ea.weld(P)
+    Fw = inv[F]
+    r = np.r_[Fw[:, 0], Fw[:, 1], Fw[:, 2]]
+    c = np.r_[Fw[:, 1], Fw[:, 2], Fw[:, 0]]
+    k, lab = connected_components(coo_matrix((np.ones(len(r)), (r, c)), shape=(n, n)), directed=False)
+    return lab[Fw[:, 0]], int(k)
+
+
+def _closed_signed_volume(P, F):
+    """Signed volume of a closed component (None when any welded edge is not shared by exactly two faces)."""
+    inv, _ = ea.weld(P)
+    Fw = inv[F]
+    e = np.sort(np.r_[Fw[:, [0, 1]], Fw[:, [1, 2]], Fw[:, [2, 0]]], axis=1)
+    _, cnt = np.unique(e, axis=0, return_counts=True)
+    if (cnt != 2).any():
+        return None
+    a, b, c = P[F[:, 0]], P[F[:, 1]], P[F[:, 2]]
+    return float(np.einsum("ij,ij->i", a, np.cross(b, c)).sum() / 6.0)
+
+
+def orient_outward(gP, gF, body_P, H):
+    """V9.10.3: per connected component, the garment's winding turned to face away from the body.
+
+    A component that covers body vertices (as correspond() pairs them) is flipped when the median signed offset of
+    those body vertices along its own face normals is positive, i.e. its faces point into the body; a component
+    covering fewer than 3 body vertices is flipped only when it is closed with a negative signed volume. Returns the
+    new faces, a per-vertex flip mask (for the normals) and a report. correspond() keeps measuring either way."""
+    tri, bary, dist = closest_points(body_P, gP, gF)
+    q = np.einsum("vc,vcd->vd", bary, gP[gF[tri]])
+    n = tri_normals(gP, gF)[tri]
+    d = body_P - q
+    s = (d * n).sum(1)
+    align = np.abs(s) / np.maximum(np.linalg.norm(d, axis=1), 1e-12)
+    covered = (dist <= COVER_FRAC * H) & ((align >= 0.8) | (dist <= 1e-4 * H))
+    lab, k = _components(gP, gF)
+    F = gF.copy()
+    vflip = np.zeros(len(gP), bool)
+    comps = []
+    for c in range(k):
+        fm = lab == c
+        m = covered & (lab[tri] == c)
+        if m.sum() >= 3:
+            flip, basis = bool(np.median(s[m]) > 0), "covered body vertices"
+        else:
+            vol = _closed_signed_volume(gP, gF[fm])
+            flip, basis = (vol is not None and vol < 0), ("closed volume" if vol is not None else "open, no body: kept")
+        if flip:
+            F[fm] = F[fm][:, ::-1]
+            vflip[np.unique(gF[fm])] = True
+        comps.append({"faces": int(fm.sum()), "covered_body_vertices": int(m.sum()), "flipped": flip, "basis": basis})
+    return F, vflip, {"components": k, "flipped_components": int(sum(c["flipped"] for c in comps)),
+                      "flipped_faces": int(sum(c["faces"] for c in comps if c["flipped"])), "per_component": comps}
+
+
+PUSH_MARGIN_FRAC = 0.003     # V9.10.3: cloth pushed this far (0.3% of the height, 5.7 mm at 1.9 m) past the body
+PUSH_RADIUS_FRAC = 0.03      # neighbours within 3% of the height follow with a smooth falloff
+PUSH_MAX_FRAC = 0.03         # no garment vertex moves more than 3% of the height in all; deeper pokes stay as failures
+PUSH_ITERS = 8
+
+
+def push_out(gP, gF, body_P, H, keep_v=None, margin_frac=PUSH_MARGIN_FRAC, radius_frac=PUSH_RADIUS_FRAC,
+             max_frac=PUSH_MAX_FRAC, iters=PUSH_ITERS):
+    """V9.10.3: where body vertices poke through the garment at rest, move the cloth out along its vertex normals and
+    repeat until no covered body vertex is outside it or the iterations run out.
+
+    Each poke moves the three corners of its nearest cloth triangle by its need (its offset outside + margin), so the
+    nearest cloth point clears it however coarse the garment; neighbours within radius_frac x height follow with the
+    falloff (1 - (d/R)^2)^2; the largest need wins; welded copies move together. Only open components (cloth with a
+    hem) move: closed shells (shoes, watch cases) are rigid accessories and keep their shape (cull the body under
+    them instead). No vertex moves more than max_frac x height in all: deeper pokes are reported, not hidden. Faces
+    must point outward first (orient_outward). Returns the new positions and a report."""
+    from scipy.spatial import cKDTree
+    P = gP.astype(float).copy()
+    eps = POKE_EPS_FRAC * H
+    R, cap = radius_frac * H, max_frac * H
+    lab, k = _components(gP, gF)
+    inv, _ = ea.weld(gP)
+    movable = np.zeros(len(P), bool)
+    open_comps = []
+    for c in range(k):
+        Fc = gF[lab == c]
+        if _closed_signed_volume(gP, Fc) is None:          # has open edges: cloth
+            movable[np.unique(Fc)] = True
+            open_comps.append(c)
+    hist, total = [], np.zeros(len(P))
+    best = (None, None, None)                                 # (pokes, positions, total move) of the best pass
+    for _ in range(iters + 1):
+        corr = correspond(body_P, P, gF, H)
+        poke = corr["covered"] & (corr["s"] > eps) & movable[gF[corr["tri"]]].any(1)
+        if keep_v is not None:
+            poke &= keep_v
+        hist.append(int(poke.sum()))
+        if best[0] is None or hist[-1] < best[0]:
+            best = (hist[-1], P.copy(), total.copy())
+        if not poke.any() or len(hist) > iters:
+            break
+        tri = corr["tri"][poke]
+        q = np.einsum("vc,vcd->vd", corr["bary"][poke], P[gF[tri]])
+        need = corr["s"][poke] + margin_frac * H
+        Nv = vertex_normals(P, gF) * (-1.0 if corr["flipped"] else 1.0)
+        disp = np.zeros(len(P))
+        for v, nb in enumerate(cKDTree(q).query_ball_point(P, R)):
+            if nb:
+                dd = np.linalg.norm(q[nb] - P[v], axis=1) / R
+                disp[v] = float((need[nb] * (1 - np.minimum(dd, 1) ** 2) ** 2).max())
+        corner = np.zeros(len(P))
+        np.maximum.at(corner, gF[tri].ravel(), np.repeat(need, 3))
+        disp = np.maximum(disp, corner)
+        wd = np.zeros(inv.max() + 1)
+        np.maximum.at(wd, inv, disp)                          # welded copies move together
+        disp = np.where(movable, np.minimum(wd[inv], np.maximum(cap - total, 0.0)), 0.0)
+        if not (disp > 0).any():
+            break
+        P += disp[:, None] * Nv
+        total += disp
+    P, total = best[1], best[2]                               # a later pass can uncover new pokes: keep the best
+    return P, {"open_components_moved": len(open_comps), "closed_components_kept": k - len(open_comps),
+               "pokes_per_pass": hist, "kept_pass": int(hist.index(best[0])), "vertices_moved": int((total > 0).sum()),
+               "max_move_m": round(float(total.max(initial=0.0)), 5), "cap_m": round(cap, 5),
+               "vertices_at_cap": int((total >= cap - 1e-9).sum()), "margin_m": round(margin_frac * H, 5),
+               "radius_m": round(R, 5)}
+
+
 def pose_pokes(rig, gF, gJ, gW, gP, corr, keep_v, clips, fps, eps, max_frames=24):
     """Per clip: body vertices (kept, under the garment) outside the cloth in any sampled pose, and the garment's
     own edge stretch."""
@@ -451,12 +578,40 @@ def merge(body_raw, garment, J, W, name="Garment", cull_faces=None, rig=None):
 
 
 # ---------------------------------------------------------------- the whole fit
+def _apply_geometry(gar, P, F, vflip, moved):
+    """Write new garment positions/faces back into its primitives (faces stay in primitive order); normals are
+    negated where the winding was flipped, recomputed (None) where the cloth moved."""
+    nf = np.cumsum([0] + [len(p["F"]) for p in gar["prims"]])
+    for i, p in enumerate(gar["prims"]):
+        s, c = p["start"], len(p["P"])
+        p["P"] = P[s:s + c]
+        p["F"] = F[nf[i]:nf[i + 1]] - s
+        if p["N"] is not None:
+            p["N"] = np.where(vflip[s:s + c, None], -p["N"], p["N"])
+            if moved[s:s + c].any():
+                p["N"] = None
+    gar["P"], gar["F"] = P, F
+
+
 def fit(body_raw, garment_raw, name="Garment", smooth=3, cull=False, clips=None, pose_fps=5.0, source_raw=None,
-        out_name=None):
+        out_name=None, orient=False, push=False):
+    """orient (V9.10.3): turn each garment component's winding to face away from the body (orient_outward) and write
+    it so; push (V9.10.3): move the cloth out where the body pokes through at rest (push_out). Both off = V9.7."""
     rig = ea.Rig(body_raw)
     H = rig.height
     gar = load_garment(garment_raw)
     gP, gF = gar["P"], gar["F"]
+    fixes = {}
+    if orient or push:
+        vflip = np.zeros(len(gP), bool)
+        newF = gF
+        if orient:
+            newF, vflip, fixes["orient"] = orient_outward(gP, gF, rig.P, H)
+        newP = gP
+        if push:
+            newP, fixes["push_out"] = push_out(gP, newF, rig.P, H)
+        _apply_geometry(gar, newP, newF, vflip, np.linalg.norm(newP - gP, axis=1) > 0)
+        gP, gF = gar["P"], gar["F"]
     J, W, tdist = transfer_weights(gP, gF, rig, smooth)
     corr = correspond(rig.P, gP, gF, H)
     zone = hem_zone(gP, gF)
@@ -489,7 +644,7 @@ def fit(body_raw, garment_raw, name="Garment", smooth=3, cull=False, clips=None,
                             "rest_max_outside_m": round(float(max(corr["s"][corr["covered"] & keep_v].max(initial=0.0),
                                                                   0.0)), 5),
                             "pose_vertices": int(poked.sum()), "clips_audited": len(sel), "per_clip": per_clip},
-           "hems": hems, "knees": knees}
+           "hems": hems, "knees": knees, "fixes": fixes}
     gates = {"poke_rest": rep["poke_through"]["rest_vertices"] == 0,
              "poke_poses": rep["poke_through"]["pose_vertices"] == 0,
              "hems_closed": all(h["closed"] and h["vertices"] >= HEM_MIN_VERTICES for h in hems),

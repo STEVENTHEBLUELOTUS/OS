@@ -1,0 +1,33 @@
+{
+ "format": "edon-mom-slice-build/1",
+ "version": "9.10.3",
+ "mom_project": {
+  "path_name": "godot_project",
+  "files": 115,
+  "sha256": "77667d68f2babb5bcc00426aba0e37ddfd7f7b18f8f590bfa718adc6401abcf6",
+  "mipmap_audit": {
+   "texture_imports": 54,
+   "pass": true
+  }
+ },
+ "hero_glb": {
+  "sha256": "b16822f959c560be5a1fc3e07945a877b1dd209ac92a24311ea862b5b584f820",
+  "bytes": 4102228
+ },
+ "npcs": {
+  "mami": {
+   "sha256": "e22bbb565b02406ea482bcef4b1332071fc045ccf10fe52a2090a81ef9c5cf38",
+   "bytes": 2940920
+  },
+  "tio": {
+   "sha256": "abd0b06fff83b19c513e56e977dfabc8ce95e17d7041eb8ad57d7ba442f4390a",
+   "bytes": 3034492
+  }
+ },
+ "scripts": {
+  "mom_player.gd": "513913349060565f0e9b786ccafbe49e96b52329d6ea32d98d39f9223540d86c",
+  "mom_slice.gd": "5772364b7d136826798c0c690fd110e096ec99a78d289fef468c542afc6e5449"
+ },
+ "main_scene": "res://slice/mom_slice.tscn",
+ "note": "Sigma's Mom project is copied, never edited; only the copy's main scene line changes"
+}

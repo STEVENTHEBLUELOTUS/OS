@@ -1,0 +1,8 @@
+{
+ "files": {},
+ "clips": {
+  "ArmsForward": "synthetic", "ArmsRaise": "synthetic", "ElbowBend": "synthetic", "ForearmTwist": "synthetic",
+  "HipTilt": "synthetic", "Shrug": "synthetic", "SpineBend": "synthetic", "SpineTwist": "synthetic",
+  "TPose": "synthetic", "Wave": "synthetic"
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "wave": 2,
+ "tasks": {
+  "QUEUED": 12,
+  "ACTIVE": 0,
+  "DONE": 3,
+  "PARTIAL": 0,
+  "QUARANTINED": 0
+ },
+ "blocked": [],
+ "alive": [],
+ "instances_ever": 8,
+ "dispelled": 8,
+ "ledger_results": 136,
+ "open_conflicts": 0,
+ "open_questions": 11,
+ "paused_until": null,
+ "window": {
+  "start": "2026-12-20T01:21:07+00:00",
+  "end": "2026-12-20T06:21:07+00:00",
+  "instances": 8,
+  "minutes_budgeted": 305.0,
+  "minutes_used": 36.1,
+  "cost_capped_usd": 0.0,
+  "cost_used_usd": 0.0
+ }
+}

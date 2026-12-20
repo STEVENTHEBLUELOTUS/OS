@@ -2,6 +2,7 @@
 
   python3 -I acceptance/garment_studio.py fit BODY_RIG.glb GARMENT.glb OUT.glb [--json REPORT.json] [--name Garment]
           [--cull] [--smooth 3] [--clips A,B] [--pose-fps 5] [--source SOURCE_GARMENT.glb] [--write-failed]
+          [--no-orient] [--no-push-out]
   python3 -I acceptance/garment_studio.py variant RIG_WITH_GARMENT.glb OUT.glb --mesh Garment --texture SWATCH.png
   python3 -I acceptance/garment_studio.py swatch OUT.png R,G,B
 
@@ -10,6 +11,9 @@ relaxed, continuous top-4), is checked for poke-through at rest and in every pos
 vertices (and, with --source, within 0.5% of the height of the source hems), for 108+ triangles and 3+ rings across
 each knee it covers, and for "GTA_SA" in any name; --cull removes the body faces under the garment interior. Output:
 the body with the garment as a second mesh node on the same skin. See edon_garment.py.
+V9.10.3 (CLI defaults on; the Python fit() keeps both off): each garment component's winding is turned to face away
+from the body and written so (--no-orient keeps it), and the cloth is pushed out where the body pokes through at rest
+(--no-push-out keeps the geometry). AgentGPT's 12-19 outfits were wound inward and the body broke through at the back.
 variant: the same file with the garment's base colour from another PNG (topology and weights byte for byte kept).
 Exit codes: 0 PASS / written, 2 usage, 3 a gate failed (nothing written unless --write-failed) or unreadable input.
 """
@@ -50,7 +54,8 @@ def main(argv=None):
             rep, data = eg.fit(body.read_bytes(), garment.read_bytes(), name=_opt(a, "--name", "Garment"),
                                smooth=int(_opt(a, "--smooth", 3)), cull="--cull" in a,
                                clips=clips.split(",") if clips else None, pose_fps=float(_opt(a, "--pose-fps", 5)),
-                               source_raw=Path(src).read_bytes() if src else None, out_name=out.name)
+                               source_raw=Path(src).read_bytes() if src else None, out_name=out.name,
+                               orient="--no-orient" not in a, push="--no-push-out" not in a)
             rep["files"] = {"body": body.name, "garment": garment.name, "output": out.name}
             write = rep["result"] == "PASS" or "--write-failed" in a
             if write:
@@ -65,6 +70,15 @@ def main(argv=None):
                   f"{[(h['vertices'], 'closed' if h['closed'] else 'OPEN') for h in rep['hems']]}; knees "
                   f"{ {s: (k.get('triangles'), k.get('rings')) for s, k in rep['knees'].items() if k.get('covered')} }"
                   f"; {'written' if write else 'nothing written'}")
+            fx = rep.get("fixes") or {}
+            if fx:
+                o, pu = fx.get("orient"), fx.get("push_out")
+                print("  fixes: " + "; ".join(x for x in (
+                    f"winding flipped on {o['flipped_components']} of {o['components']} components "
+                    f"({o['flipped_faces']} faces)" if o else "",
+                    f"cloth pushed out: pokes per pass {pu['pokes_per_pass']} (kept pass {pu['kept_pass']}), {pu['vertices_moved']} vertices "
+                    f"moved, at most {pu['max_move_m']} m (cap {pu['cap_m']}, {pu['vertices_at_cap']} at the cap; "
+                    f"{pu['closed_components_kept']} closed parts kept)" if pu else "") if x))
             for k, v in rep["gates"].items():
                 if not v:
                     print(f"  - gate failed: {k}")

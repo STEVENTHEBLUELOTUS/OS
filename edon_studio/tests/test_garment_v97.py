@@ -156,7 +156,8 @@ def test_cli(tmp_path, leg):
     p = run("fit", tmp_path / "leg.glb", tmp_path / "pants.glb", tmp_path / "out.glb", "--cull", "--json",
             tmp_path / "r.json")
     assert p.returncode == 0 and (tmp_path / "out.glb").exists(), p.stdout + p.stderr
-    p = run("fit", tmp_path / "leg.glb", tmp_path / "poke.glb", tmp_path / "bad.glb")
+    # V9.10.3: the CLI pushes the cloth out by default (tests/test_outfit_fixes_v9103.py); --no-push-out is V9.7
+    p = run("fit", tmp_path / "leg.glb", tmp_path / "poke.glb", tmp_path / "bad.glb", "--no-push-out")
     assert p.returncode == 3 and not (tmp_path / "bad.glb").exists() and "poke_rest" in p.stdout
     assert run("swatch", tmp_path / "red.png", "200,30,30").returncode == 0
     p = run("variant", tmp_path / "out.glb", tmp_path / "red.glb", "--mesh", "Garment", "--texture", tmp_path / "red.png")

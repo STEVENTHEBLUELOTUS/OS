@@ -1,6 +1,10 @@
 # Edon 3-D Labs & Studios — notes for Claude Code (and Ezra / Mifrenzi)
 
-Start with `docs/evidence/v9102_map_maker/README.md` (V9.10.2, newest, local commits, not pushed: Steven's 12-19
+Start with `docs/evidence/v9103_mom_slice/README.md` (V9.10.3, newest, local commit, not pushed: Round 1 of the
+council loop toward the Mom prototype (deadline 12-21 11:59 PM ET): the playable Mom slice and its play-test checks,
+the animation census toward 4,000, Steven's 12-19 training rule in code, the 300-role swarm and its waves, the
+YoungPharaoh / dataset / lidar / outfit grades; `docs/rounds/ROUNDS.md` holds the scoreboard and the next round's
+prompt). Then `docs/evidence/v9102_map_maker/README.md` (V9.10.2, local commits, not pushed: Steven's 12-19
 Map Maker assignment. The plates also hold every street item (0 permanently missing), and the road strips that ran
 into the sea are clipped at the island's water (Steven's 12-19 decision; items left off are listed by the anchors and
 checked item by item in Godot; the island's photo is drawn where the USGS export put it, which Sigma's builder had
@@ -163,6 +167,24 @@ node tools/node/fbx_probe.mjs out.fbx # three.js FBXLoader: meshes/triangles/bon
   `geotiff_extent()`) + `world.gd --island-texture export|as-built` (default export: uv1 on the terrain's material;
   as-built = round 2's drawing). The relief is squeezed the same way and is not fixed (the ground under Sigma's placed
   content would move): a proposal for Sigma's builder.
+- V9.10.3 (12-20, Round 1): `map_maker/mom_slice.py build|run|verify` + `map_maker/godot/mom/` (`mom_slice.gd`,
+  `mom_player.gd`): the Mom prototype slice. Sigma's Mom project is copied, never edited (refused without mipmaps);
+  the copy's main scene is the slice: the hero with its fitted capsule, Mami and tio (quarantined dressed rigs; a
+  primitive with no material in the GLB gets Godot's white default, so the slice paints it skin), the trolley with a
+  ride socket, errands trolley -> colmado -> lifeguard -> buoy, jump, step-ups, swimming at the waterline. `run` plays
+  it with the bot (`--mom-play-test`) under xvfb and writes REPORT.json + shots; `verify` exits 0 only if every check
+  passed. Clip speeds come from the planted point: each foot's ankle or ball, whichever is nearest its own lowest
+  height in the clip (the ankle alone read the walk's toe-off as 30% slide); the same rule picks the planted point
+  in game (`pick_contact`); `clip_floor` is a clip's own slide at its matched speed (the sprint's needs foot-lock
+  IK). The AnimationPlayer runs in physics mode, in step with the body. `acceptance/anim_census.py` (animations
+  counted from GLB bytes: instances, distinct bytes, distinct motion, moving names = the library size toward 4,000;
+  `--labels` by source type). `training_policy.py` (Steven 12-19: real, synthetic, simulated and integrated rows
+  allowed, each labelled by source type through the registry; validation frozen real-only by whole groups;
+  promotion only on a measured improvement; a regression never replaces the best checkpoint). `agentic/` +
+  `docs/agentic/EDON_AGENTIC_300.md` (300 roles, waves of temporary instances, briefs, packets, merge, dispel; designed
+  vs run). Garment Studio: `edon_garment.orient_outward` / `push_out` (CLI default on; the Python `fit` keeps
+  V9.10.2 with `orient=False, push=False`) and `acceptance/outfit_prep.py` (a dressed static GLB split into garments
+  in the rig's bind frame; vertex colours to materials; shoes centred on the feet; cylinder UVs).
 - `edon_studio/edon_region_alloc.py` + `acceptance/blender_region_decimate.py` — Fix #11 (Sigma's design): regions
   (face core / hair / body), weld, density normalization, planner (face priority, 35% body floor, waterfill,
   honest INFEASIBLE), per-region collapse with locked seams and small islands, floor re-plan, then the gates:
