@@ -1,0 +1,660 @@
+{
+ "format": "edon-training-lane-summary/1",
+ "lane": "lidar_v4 (CPU, sklearn)",
+ "run_by": "swarm instance TRN-02.w4.bf6fe4 in this container",
+ "policy": "training_policy.py (Steven 12-19)",
+ "results": [
+  {
+   "key": "lidar_v4.npz.sha256",
+   "value": "6904b6f78fefde80fd4093629bc359427106930be935c43c6ed790468d9ea672",
+   "label": "VERIFIED",
+   "evidence": [
+    "artifacts/inputs_sha256.txt",
+    "artifacts/lidar_v4/checks.json"
+   ],
+   "note": "sha256 of 4 copies on this machine (grade1219 + 3 wave folders) identical and equal to the brief's value; a 5th copy (waves/2/TRN-02.w2.61fec4/data_lidar/...) was not hashed (my glob missed it); 339320 bytes"
+  },
+  {
+   "key": "lidar_v4.process_py.line68",
+   "value": "rows.append([t.location.x,t.location.y,t.location.z,6.0,5.2,8.4,14,CLASS_ID['TREES']])",
+   "label": "VERIFIED",
+   "evidence": [
+    "artifacts/lidar_v4/checks.json",
+    "artifacts/inputs_sha256.txt"
+   ],
+   "note": "process.py sha256 7c9298d4440b3b40218ab87444f91d2125897e0c538c864521ceb626ec6ffe41 read as text, never run; no other line writes TREES rows; the main loop skips objects named TREE*"
+  },
+  {
+   "key": "lidar_v4.rows",
+   "value": {
+    "n": 19519,
+    "groups": 916,
+    "tiles": [
+     0,
+     1,
+     2
+    ],
+    "trees_rows": 9788,
+    "trees_rows_with_literals": 9788,
+    "non_trees_rows_with_literals": 0,
+    "npz_split_counts": {
+     "train": 16294,
+     "val": 3225
+    }
+   },
+   "label": "VERIFIED",
+   "evidence": [
+    "artifacts/lidar_v4/checks.json"
+   ],
+   "note": "np.load(allow_pickle=False); literal test: x[:,3:7] == float32 [6.0, 5.2, 8.4, 14] exactly; agrees with TRN-21's cpu_ready_measure (rows, groups, trees all match)"
+  },
+  {
+   "key": "lidar_v4.source_registry",
+   "value": {
+    "lidar_tile0_vsj": {
+     "type": "real",
+     "rows": 1733,
+     "status": "PROPOSED"
+    },
+    "lidar_tile1_santurce": {
+     "type": "real",
+     "rows": 2831,
+     "status": "PROPOSED"
+    },
+    "lidar_tile2_hatorey": {
+     "type": "real",
+     "rows": 5167,
+     "status": "PROPOSED"
+    },
+    "lidar_trees_literal": {
+     "type": "synthetic",
+     "rows": 9788,
+     "status": "PROPOSED"
+    }
+   },
+   "label": "VERIFIED",
+   "evidence": [
+    "artifacts/lidar_v4/source_registry_lidar_v4.json"
+   ],
+   "note": "PROPOSED; TREES rows of all tiles -> lidar_trees_literal (synthetic, ruling pending Steven); other rows -> their tile's source (real, licence unproven per the pack REPORT.md); accepted by training_policy.label() with 0 refusals"
+  },
+  {
+   "key": "lidar_v4.counts_by_source",
+   "value": {
+    "real": 9731,
+    "synthetic": 9788,
+    "simulated": 0,
+    "integrated": 0
+   },
+   "label": "VERIFIED",
+   "evidence": [
+    "artifacts/lidar_v4/checks.json"
+   ],
+   "note": "training_policy.counts_by_source(label(rows, registry))"
+  },
+  {
+   "key": "lidar_v4.val_manifest.sha256",
+   "value": {
+    "policy_sha256 (FrozenVal.sha256, the registry's val_manifest_sha256)": "002384afca8aa5f8b05d9818f324cfb020c308337d7d84f7e22108b70c917755",
+    "file_sha256": "e20f06512340cf127c8dd7fdb9044ca8a6c744ed08c01715541d7393e390b3db",
+    "groups_sha256": "52034a4a3ac237033433d0c12c8d9e4fe62e2a55cbbd66d9805261d59c853a34",
+    "rows_sha256": "c5467cb1680acbde87b721423965fd56358edfe05453219ffa49c4cb4eeed60e",
+    "created": "2026-12-20T14:23:30+00:00"
+   },
+   "label": "VERIFIED",
+   "evidence": [
+    "artifacts/lidar_v4/val_manifest_lidar_v4.json",
+    "artifacts/lidar_v4/checks.json"
+   ],
+   "note": "written by FrozenVal.freeze(fraction 0.15, seed 'edon'); groups and rows hashes equal wave 3's dry run, so the policy hash 002384af... is reproduced; the file hash differs from the dry-run file only by its created time"
+  },
+  {
+   "key": "lidar_v4.val.split",
+   "value": {
+    "val_groups": 117,
+    "val_rows": 1472,
+    "val_by_type": {
+     "real": 1472,
+     "synthetic": 0,
+     "simulated": 0,
+     "integrated": 0
+    },
+    "synthetic_rows_in_val": 0,
+    "groups_in_train_and_val": 0,
+    "dropped_rows": 1329,
+    "dropped_by_type": {
+     "real": 0,
+     "synthetic": 1329,
+     "simulated": 0,
+     "integrated": 0
+    },
+    "train_rows_realsyn": 16718,
+    "train_by_type": {
+     "real": 8259,
+     "synthetic": 8459,
+     "simulated": 0,
+     "integrated": 0
+    },
+    "train_rows_realonly": 8259,
+    "val_class_counts": {
+     "BRIDGES": 51,
+     "BUILDINGS_COMMERCIAL": 29,
+     "BUILDINGS_INDUSTRIAL": 6,
+     "BUILDINGS_OTHER": 805,
+     "BUILDINGS_PUBLIC": 8,
+     "BUILDINGS_RESIDENTIAL": 235,
+     "BUILDINGS_UTILITY": 4,
+     "CANOPIES": 254,
+     "PATHS_AREA": 72,
+     "ROADS_AREA": 5,
+     "WATER": 3
+    }
+   },
+   "label": "VERIFIED",
+   "evidence": [
+    "artifacts/lidar_v4/checks.json",
+    "artifacts/lidar_v4_paired_bootstrap.json"
+   ],
+   "note": "FrozenVal.split + explicit counts; every val group keeps all its real rows; the dropped rows are the TREES rows of val groups (never train)"
+  },
+  {
+   "key": "lidar_v4.val.overlap_with_npz_split",
+   "value": {
+    "frozen_val_groups_in_npz_val_split": 14,
+    "npz_val_groups": 146
+   },
+   "label": "VERIFIED",
+   "evidence": [
+    "artifacts/lidar_v4/checks.json"
+   ],
+   "note": "the npz split column is ignored; scores on the npz split and on this manifest are not comparable"
+  },
+  {
+   "key": "lidar_v4.registry",
+   "value": {
+    "metric": "balanced_accuracy",
+    "higher_is_better": true,
+    "margin": 0.0,
+    "val_manifest_sha256": "002384afca8aa5f8b05d9818f324cfb020c308337d7d84f7e22108b70c917755",
+    "prereg_sha256": "9c3152d44baf826525765d41dd8f05ea160d2da4c369862a9c6b1ac789e888b1"
+   },
+   "label": "VERIFIED",
+   "evidence": [
+    "artifacts/lidar_v4/checkpoint_registry/registry.json",
+    "artifacts/lidar_v4/prereg.json"
+   ],
+   "note": "Registry.init; metric, margin, models, train sets and proposal order written to prereg.json before any fit"
+  },
+  {
+   "key": "lidar_v4.run.lidarv4-majority-realsyn-20261220-trn02w4-5539dce4",
+   "value": {
+    "model": "majority",
+    "train_set": "realsyn",
+    "train_rows": 16718,
+    "balanced_accuracy": 0.0,
+    "accuracy": 0.0,
+    "macro_f1_val_classes": 0.0,
+    "n_val": 1472,
+    "verdict": "PROMOTED_BASELINE",
+    "gain_vs_best": null,
+    "checkpoint_sha256": "ba995750492fdcf24da8faefa12b9f5d5ee53870cd5bd13b10d23154fcdef481",
+    "paired_group_bootstrap_vs_best": null,
+    "val_pred_histogram": {
+     "TREES": 1472
+    },
+    "fit_seconds": 0.0
+   },
+   "label": "VERIFIED",
+   "evidence": [
+    "artifacts/lidar_v4/runs/lidarv4-majority-realsyn-20261220-trn02w4-5539dce4/metrics.json",
+    "artifacts/lidar_v4/checkpoint_registry/history.jsonl"
+   ],
+   "note": "measured on the frozen real-only val (1,472 rows) from the reloaded checkpoint file (no pickle); sklearn vs reload mismatches 0"
+  },
+  {
+   "key": "lidar_v4.run.lidarv4-majority-realonly-20261220-trn02w4-d46a9fb0",
+   "value": {
+    "model": "majority",
+    "train_set": "realonly",
+    "train_rows": 8259,
+    "balanced_accuracy": 0.09090909090909091,
+    "accuracy": 0.546875,
+    "macro_f1_val_classes": 0.0642791551882461,
+    "n_val": 1472,
+    "verdict": "PROMOTED",
+    "gain_vs_best": 0.09090909090909091,
+    "checkpoint_sha256": "38a04d664b77fa84c4b09a70f5bbb60169e52b1bab198954f5f9ce55857f0426",
+    "paired_group_bootstrap_vs_best": {
+     "vs_run_id": "lidarv4-majority-realsyn-20261220-trn02w4-5539dce4",
+     "gain_point": 0.09090909090909091,
+     "gain_ci95": [
+      0.09090909090909091,
+      0.1
+     ],
+     "p_gain_le_0": 0.0,
+     "B": 2000,
+     "unit": "frozen val groups (117)"
+    },
+    "val_pred_histogram": {
+     "BUILDINGS_OTHER": 1472
+    },
+    "fit_seconds": 0.0
+   },
+   "label": "VERIFIED",
+   "evidence": [
+    "artifacts/lidar_v4/runs/lidarv4-majority-realonly-20261220-trn02w4-d46a9fb0/metrics.json",
+    "artifacts/lidar_v4/checkpoint_registry/history.jsonl"
+   ],
+   "note": "measured on the frozen real-only val (1,472 rows) from the reloaded checkpoint file (no pickle); sklearn vs reload mismatches 0"
+  },
+  {
+   "key": "lidar_v4.run.lidarv4-logreg-realsyn-20261220-trn02w4-0d5297ec",
+   "value": {
+    "model": "logreg",
+    "train_set": "realsyn",
+    "train_rows": 16718,
+    "balanced_accuracy": 0.41486199740478863,
+    "accuracy": 0.405570652173913,
+    "macro_f1_val_classes": 0.2794580516372167,
+    "n_val": 1472,
+    "verdict": "PROMOTED",
+    "gain_vs_best": 0.32395290649569775,
+    "checkpoint_sha256": "ea80fd5b28c0e20e6e4945e8d76779350875bf1dbff78c8634850710158ffc3b",
+    "paired_group_bootstrap_vs_best": {
+     "vs_run_id": "lidarv4-majority-realonly-20261220-trn02w4-d46a9fb0",
+     "gain_point": 0.32395290649569775,
+     "gain_ci95": [
+      0.23578588561376201,
+      0.40877861478493166
+     ],
+     "p_gain_le_0": 0.0,
+     "B": 2000,
+     "unit": "frozen val groups (117)"
+    },
+    "val_pred_histogram": {
+     "BRIDGES": 163,
+     "BUILDINGS_COMMERCIAL": 83,
+     "BUILDINGS_INDUSTRIAL": 66,
+     "BUILDINGS_OTHER": 249,
+     "BUILDINGS_PUBLIC": 82,
+     "BUILDINGS_RESIDENTIAL": 214,
+     "BUILDINGS_UTILITY": 146,
+     "CANOPIES": 327,
+     "PATHS_AREA": 57,
+     "ROADS_AREA": 14,
+     "TREES": 48,
+     "WATER": 23
+    },
+    "fit_seconds": 4.329
+   },
+   "label": "VERIFIED",
+   "evidence": [
+    "artifacts/lidar_v4/runs/lidarv4-logreg-realsyn-20261220-trn02w4-0d5297ec/metrics.json",
+    "artifacts/lidar_v4/checkpoint_registry/history.jsonl"
+   ],
+   "note": "measured on the frozen real-only val (1,472 rows) from the reloaded checkpoint file (no pickle); sklearn vs reload mismatches 0"
+  },
+  {
+   "key": "lidar_v4.run.lidarv4-logreg-realonly-20261220-trn02w4-a7f0e2d2",
+   "value": {
+    "model": "logreg",
+    "train_set": "realonly",
+    "train_rows": 8259,
+    "balanced_accuracy": 0.450692715680862,
+    "accuracy": 0.42934782608695654,
+    "macro_f1_val_classes": 0.2906333521242725,
+    "n_val": 1472,
+    "verdict": "PROMOTED",
+    "gain_vs_best": 0.03583071827607337,
+    "checkpoint_sha256": "e048022e79c8173037e113ea6c47712eaad331713797ff062ae2a612ed1f8662",
+    "paired_group_bootstrap_vs_best": {
+     "vs_run_id": "lidarv4-logreg-realsyn-20261220-trn02w4-0d5297ec",
+     "gain_point": 0.03583071827607337,
+     "gain_ci95": [
+      0.0050368758249452125,
+      0.08236060193193126
+     ],
+     "p_gain_le_0": 0.01,
+     "B": 2000,
+     "unit": "frozen val groups (117)"
+    },
+    "val_pred_histogram": {
+     "BRIDGES": 190,
+     "BUILDINGS_COMMERCIAL": 79,
+     "BUILDINGS_INDUSTRIAL": 89,
+     "BUILDINGS_OTHER": 279,
+     "BUILDINGS_PUBLIC": 75,
+     "BUILDINGS_RESIDENTIAL": 219,
+     "BUILDINGS_UTILITY": 117,
+     "CANOPIES": 329,
+     "PATHS_AREA": 56,
+     "ROADS_AREA": 13,
+     "WATER": 26
+    },
+    "fit_seconds": 0.4
+   },
+   "label": "VERIFIED",
+   "evidence": [
+    "artifacts/lidar_v4/runs/lidarv4-logreg-realonly-20261220-trn02w4-a7f0e2d2/metrics.json",
+    "artifacts/lidar_v4/checkpoint_registry/history.jsonl"
+   ],
+   "note": "measured on the frozen real-only val (1,472 rows) from the reloaded checkpoint file (no pickle); sklearn vs reload mismatches 0"
+  },
+  {
+   "key": "lidar_v4.run.lidarv4-hgb-realsyn-20261220-trn02w4-8bf6626c",
+   "value": {
+    "model": "hgb",
+    "train_set": "realsyn",
+    "train_rows": 16718,
+    "balanced_accuracy": 0.5496466080750602,
+    "accuracy": 0.8158967391304348,
+    "macro_f1_val_classes": 0.5630387620524963,
+    "n_val": 1472,
+    "verdict": "PROMOTED",
+    "gain_vs_best": 0.09895389239419816,
+    "checkpoint_sha256": "31b78959fb33ccdf7b0787cb5eb33b1a820690a9deed813f5365de8ad8918524",
+    "paired_group_bootstrap_vs_best": {
+     "vs_run_id": "lidarv4-logreg-realonly-20261220-trn02w4-a7f0e2d2",
+     "gain_point": 0.09895389239419816,
+     "gain_ci95": [
+      -0.017678564501681503,
+      0.1975954240347507
+     ],
+     "p_gain_le_0": 0.0615,
+     "B": 2000,
+     "unit": "frozen val groups (117)"
+    },
+    "val_pred_histogram": {
+     "BRIDGES": 36,
+     "BUILDINGS_COMMERCIAL": 20,
+     "BUILDINGS_INDUSTRIAL": 6,
+     "BUILDINGS_OTHER": 786,
+     "BUILDINGS_PUBLIC": 5,
+     "BUILDINGS_RESIDENTIAL": 283,
+     "CANOPIES": 252,
+     "PATHS_AREA": 81,
+     "WATER": 3
+    },
+    "fit_seconds": 5.873
+   },
+   "label": "VERIFIED",
+   "evidence": [
+    "artifacts/lidar_v4/runs/lidarv4-hgb-realsyn-20261220-trn02w4-8bf6626c/metrics.json",
+    "artifacts/lidar_v4/checkpoint_registry/history.jsonl"
+   ],
+   "note": "measured on the frozen real-only val (1,472 rows) from the reloaded checkpoint file (no pickle); sklearn vs reload mismatches 0"
+  },
+  {
+   "key": "lidar_v4.run.lidarv4-hgb-realonly-20261220-trn02w4-6cfc9a06",
+   "value": {
+    "model": "hgb",
+    "train_set": "realonly",
+    "train_rows": 8259,
+    "balanced_accuracy": 0.550751149766364,
+    "accuracy": 0.8254076086956522,
+    "macro_f1_val_classes": 0.5707006909068961,
+    "n_val": 1472,
+    "verdict": "PROMOTED",
+    "gain_vs_best": 0.0011045416913038064,
+    "checkpoint_sha256": "a6197557286f9835bbfc117678a86aaabce9c7b3d0cabb89849d264dd5ec0020",
+    "paired_group_bootstrap_vs_best": {
+     "vs_run_id": "lidarv4-hgb-realsyn-20261220-trn02w4-8bf6626c",
+     "gain_point": 0.0011045416913038064,
+     "gain_ci95": [
+      -0.007567438875329773,
+      0.010688121791581505
+     ],
+     "p_gain_le_0": 0.383,
+     "B": 2000,
+     "unit": "frozen val groups (117)"
+    },
+    "val_pred_histogram": {
+     "BRIDGES": 37,
+     "BUILDINGS_COMMERCIAL": 13,
+     "BUILDINGS_INDUSTRIAL": 6,
+     "BUILDINGS_OTHER": 803,
+     "BUILDINGS_PUBLIC": 4,
+     "BUILDINGS_RESIDENTIAL": 272,
+     "CANOPIES": 252,
+     "PATHS_AREA": 82,
+     "WATER": 3
+    },
+    "fit_seconds": 7.46
+   },
+   "label": "VERIFIED",
+   "evidence": [
+    "artifacts/lidar_v4/runs/lidarv4-hgb-realonly-20261220-trn02w4-6cfc9a06/metrics.json",
+    "artifacts/lidar_v4/checkpoint_registry/history.jsonl"
+   ],
+   "note": "measured on the frozen real-only val (1,472 rows) from the reloaded checkpoint file (no pickle); sklearn vs reload mismatches 0"
+  },
+  {
+   "key": "lidar_v4.best",
+   "value": {
+    "run_id": "lidarv4-hgb-realonly-20261220-trn02w4-6cfc9a06",
+    "balanced_accuracy": 0.550751149766364,
+    "checkpoint_sha256": "a6197557286f9835bbfc117678a86aaabce9c7b3d0cabb89849d264dd5ec0020",
+    "previous": "31b78959fb33ccdf7b0787cb5eb33b1a820690a9deed813f5365de8ad8918524",
+    "val_manifest_sha256": "002384afca8aa5f8b05d9818f324cfb020c308337d7d84f7e22108b70c917755"
+   },
+   "label": "VERIFIED",
+   "evidence": [
+    "artifacts/lidar_v4/checkpoint_registry/best.json"
+   ],
+   "note": "PROPOSED; every proposal measured higher than the best before it (6 promotions, 0 regressions offered); see the noise flag"
+  },
+  {
+   "key": "lidar_v4.promotion_noise_flag",
+   "value": [
+    {
+     "candidate": "logreg.realonly",
+     "against": "logreg.realsyn",
+     "balanced_accuracy_gain": 0.03583071827607337,
+     "bal_ci95": [
+      0.0050368758249452125,
+      0.08236060193193126
+     ],
+     "accuracy_gain": 0.023777173913043514,
+     "acc_ci95": [
+      0.0093489566422062,
+      0.041943464244239476
+     ],
+     "macro_f1_gain": 0.011175300487055784,
+     "f1_ci95": [
+      -0.006572876431302406,
+      0.021013153175906667
+     ]
+    },
+    {
+     "candidate": "hgb.realsyn",
+     "against": "logreg.realonly",
+     "balanced_accuracy_gain": 0.09895389239419816,
+     "bal_ci95": [
+      -0.017678564501681503,
+      0.1975954240347507
+     ],
+     "accuracy_gain": 0.38654891304347827,
+     "acc_ci95": [
+      0.2890016820358834,
+      0.49554864145997685
+     ],
+     "macro_f1_gain": 0.27240540992822376,
+     "f1_ci95": [
+      0.17846651753416767,
+      0.35721645987868167
+     ]
+    },
+    {
+     "candidate": "hgb.realonly",
+     "against": "hgb.realsyn",
+     "balanced_accuracy_gain": 0.0011045416913038064,
+     "bal_ci95": [
+      -0.007567438875329773,
+      0.010688121791581505
+     ],
+     "accuracy_gain": 0.009510869565217406,
+     "acc_ci95": [
+      -0.007154501422890677,
+      0.026890901188061447
+     ],
+     "macro_f1_gain": 0.007661928854399869,
+     "f1_ci95": [
+      -0.009550411509755163,
+      0.023048049229966353
+     ]
+    },
+    {
+     "candidate": "hgb.realonly",
+     "against": "logreg.realonly",
+     "balanced_accuracy_gain": 0.10005843408550197,
+     "bal_ci95": [
+      -0.019177104354050217,
+      0.19986489013782222
+     ],
+     "accuracy_gain": 0.3960597826086957,
+     "acc_ci95": [
+      0.29549445872214153,
+      0.5115558034676708
+     ],
+     "macro_f1_gain": 0.28006733878262363,
+     "f1_ci95": [
+      0.17929600556515843,
+      0.36840307386604093
+     ]
+    },
+    {
+     "candidate": "hgb.realonly",
+     "against": "majority.realonly",
+     "balanced_accuracy_gain": 0.45984205885727303,
+     "bal_ci95": [
+      0.3775607375354796,
+      0.5286775980540331
+     ],
+     "accuracy_gain": 0.2785326086956522,
+     "acc_ci95": [
+      0.12277628759097677,
+      0.46840314539706596
+     ],
+     "macro_f1_gain": 0.50642153571865,
+     "f1_ci95": [
+      0.4117669757570591,
+      0.5684807114013548
+     ]
+    }
+   ],
+   "label": "VERIFIED",
+   "evidence": [
+    "artifacts/lidar_v4_paired_bootstrap.json"
+   ],
+   "note": "paired bootstrap over the 117 frozen val groups (B=2000, seed 20261220), reported, not gating: the promotions hgb.realsyn over logreg.realonly and hgb.realonly over hgb.realsyn pass the policy rule (gain > margin 0) but their balanced-accuracy 95% intervals include 0 (5 val classes hold 3-8 rows); hgb beats logreg clearly on accuracy and macro-F1"
+  },
+  {
+   "key": "lidar_v4.reproducible",
+   "value": {
+    "deterministic_runs": "6/6",
+    "manifest_policy_sha256_equal": true,
+    "source_registry_types_equal": true
+   },
+   "label": "VERIFIED",
+   "evidence": [
+    "artifacts/repro_check_not_for_commit/repro_and_gate_check.json"
+   ],
+   "note": "a second independent lane run in a separate folder: same run IDs, byte-identical checkpoints, identical scores"
+  },
+  {
+   "key": "lidar_v4.registry_gates_on_copy",
+   "value": {
+    "passed": "5/5",
+    "cases": [
+     [
+      "worse checkpoint (logreg.realsyn)",
+      "REJECTED_REGRESSION"
+     ],
+     [
+      "best again (hgb.realonly)",
+      "REJECTED_TIE"
+     ],
+     [
+      "other manifest hash",
+      "REFUSED_VAL_MISMATCH"
+     ],
+     [
+      "other metric",
+      "REFUSED_METRIC_MISMATCH"
+     ],
+     [
+      "no measurement",
+      "REFUSED_NO_MEASUREMENT"
+     ]
+    ],
+    "best_json_unchanged": true
+   },
+   "label": "VERIFIED",
+   "evidence": [
+    "artifacts/repro_check_not_for_commit/repro_and_gate_check.json"
+   ],
+   "note": "proposals to a COPY of the registry (the proposed registry's history holds only the 6 real runs)"
+  },
+  {
+   "key": "lidar_v4.checkpoints_pickle_free",
+   "value": "6/6 checkpoints JSON or npz (allow_pickle=False); reloaded predictions equal sklearn predict on all 1,472 val rows",
+   "label": "VERIFIED",
+   "evidence": [
+    "artifacts/lidar_v4/lane_summary.json"
+   ],
+   "note": "HGB stored as sklearn TreePredictor node records + baseline; LR as scaler + coef"
+  },
+  {
+   "key": "lidar_v4.repo_untouched",
+   "value": "training_policy.py sha256 abe2e33a... unchanged, its .pyc mtime 04:53:52Z unchanged; no file written in the repo",
+   "label": "VERIFIED",
+   "evidence": [
+    "artifacts/repo_untouched.txt"
+   ],
+   "note": "I ran 'git status --porcelain' once at 14:26:55Z; .git/index mtime is 2026-12-20 09:28:52.040827154 +0000 (not rewritten by it); no staging, commit, branch or worktree change"
+  },
+  {
+   "key": "lidar_v4.data_licence",
+   "value": "unproven: the pack's REPORT.md says verify licence before shipping, study/training use only until cleared",
+   "label": "UNVERIFIED (REPORTED)",
+   "evidence": [],
+   "note": "relayed by the pack's own README; nothing on this machine proves or disproves it"
+  },
+  {
+   "key": "lidar_v4.result_label",
+   "value": "PROPOSED for Ezra to commit",
+   "label": "VERIFIED",
+   "evidence": [
+    "artifacts/proposal/PROPOSAL_lidar_v4_policy_lane.json"
+   ],
+   "note": "proposal index lists every file, its sha256 and its proposed repo path (new files under neural/ only)"
+  }
+ ],
+ "open_questions": [
+  {
+   "for": "Steven",
+   "question": "Rule the lidar TREES rows' source type: their centroids come from the FBX tree objects, their ext 6.0/5.2/8.4 and verts 14 are literals (process.py line 68). They stay synthetic until you rule; a val that includes them needs a new manifest and a new registry."
+  },
+  {
+   "for": "Steven",
+   "question": "Should promotion require more than gain > 0 on a noisy metric (e.g. paired group-bootstrap 95% lower bound > 0, or a pre-registered margin)? Under such a rule the lidar v4 best would stay logreg.realonly (0.4507) instead of HGB (0.5508), though HGB is far better on accuracy and macro-F1."
+  },
+  {
+   "for": "AgentGPT",
+   "question": "Regrade the six runs independently from runs/*/val_preds.npz and the manifest; contest the two within-noise promotions if the register's rule differs."
+  },
+  {
+   "for": "Ezra",
+   "question": "Commit destination: neural/policy/lidar_v4/ and neural/tools/ proposed; commit both HGB checkpoints (2.4-2.6 MB) or only best.json's?"
+  },
+  {
+   "for": "Steven",
+   "question": "The lidar footprints' licence is unproven (pack REPORT.md); may these rows be used for training before it is cleared?"
+  }
+ ],
+ "usage": {
+  "minutes": 12.5,
+  "tool_calls": 28,
+  "cost_usd": 0
+ }
+}

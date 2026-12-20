@@ -1,0 +1,39 @@
+{
+ "wave": 3,
+ "merged": [
+  "ANM-02.w3.75aa64",
+  "ANM-07.w3.423172",
+  "TRN-21.w3.cdcdcc"
+ ],
+ "failed": [],
+ "new_results": 34,
+ "confirmed": 0,
+ "superseded": 0,
+ "weaker": 0,
+ "conflicts": 0,
+ "resolved": 0,
+ "lessons_added": 37,
+ "questions_added": 15,
+ "proposals_queued": [
+  "w3-anim-4000-plan.next1",
+  "w3-anim-4000-plan.next2",
+  "w3-anim-4000-plan.next3",
+  "w3-anim-4000-plan.next4",
+  "w3-foot-lock.next1",
+  "w3-foot-lock.next2",
+  "w3-foot-lock.next3",
+  "w3-foot-lock.next4",
+  "w1-training-inventory.next1",
+  "w1-training-inventory.next2"
+ ],
+ "proposals_refused": [],
+ "requeued": [],
+ "quarantined": [],
+ "dispelled": [
+  "ANM-02.w3.75aa64",
+  "ANM-07.w3.423172",
+  "TRN-21.w3.cdcdcc"
+ ],
+ "ledger_results": 203,
+ "open_conflicts": 0
+}

@@ -1,0 +1,519 @@
+{
+ "tool": "cloth_ipc_check",
+ "version": "9.10.4",
+ "library": "ipctk 1.6.2",
+ "input_sha256": "cf6634799cb2a2415a16445e4b2a970e4975af50a277b2ab2a4814034c6074d6",
+ "body": "Dreadlock_Jeans",
+ "garment": "ElRoble_jumpsuit",
+ "welded_vertices": {
+  "body": 1793,
+  "garment": 703
+ },
+ "faces": {
+  "body": 3513,
+  "garment": 1242
+ },
+ "dhat_m": 0.0036,
+ "fps": 5.0,
+ "max_frames_per_clip": 24,
+ "threads": 1,
+ "rest": {
+  "crossings": 165,
+  "self_crossings": 169,
+  "has_intersections_agrees": true,
+  "contact_pairs": null,
+  "min_distance_m": null
+ },
+ "rest_crossings_by_body_joint": {
+  "thigh_r": 47,
+  "calf_l": 39,
+  "foot_l": 23,
+  "upperarm_r": 22,
+  "upperarm_l": 16,
+  "pelvis": 14,
+  "spine_01": 2,
+  "thigh_l": 1,
+  "spine_02": 1
+ },
+ "clips": [
+  {
+   "name": "A_TPose",
+   "frames": 13,
+   "frames_crossing": 13,
+   "max_crossings": 460,
+   "frames_self_crossing": 13,
+   "max_self_crossings": 301,
+   "min_distance_m": null,
+   "has_intersections_agrees": true
+  },
+  {
+   "name": "Crouch_Fwd_Loop",
+   "frames": 11,
+   "frames_crossing": 11,
+   "max_crossings": 811,
+   "frames_self_crossing": 11,
+   "max_self_crossings": 358,
+   "min_distance_m": null,
+   "has_intersections_agrees": true
+  },
+  {
+   "name": "Crouch_Idle_Loop",
+   "frames": 16,
+   "frames_crossing": 16,
+   "max_crossings": 731,
+   "frames_self_crossing": 16,
+   "max_self_crossings": 361,
+   "min_distance_m": null,
+   "has_intersections_agrees": true
+  },
+  {
+   "name": "Dance_Loop",
+   "frames": 6,
+   "frames_crossing": 6,
+   "max_crossings": 592,
+   "frames_self_crossing": 6,
+   "max_self_crossings": 290,
+   "min_distance_m": null,
+   "has_intersections_agrees": true
+  },
+  {
+   "name": "Death01",
+   "frames": 13,
+   "frames_crossing": 13,
+   "max_crossings": 527,
+   "frames_self_crossing": 13,
+   "max_self_crossings": 279,
+   "min_distance_m": null,
+   "has_intersections_agrees": true
+  },
+  {
+   "name": "Driving_Loop",
+   "frames": 9,
+   "frames_crossing": 9,
+   "max_crossings": 574,
+   "frames_self_crossing": 9,
+   "max_self_crossings": 264,
+   "min_distance_m": null,
+   "has_intersections_agrees": true
+  },
+  {
+   "name": "Fixing_Kneeling",
+   "frames": 24,
+   "frames_crossing": 24,
+   "max_crossings": 687,
+   "frames_self_crossing": 24,
+   "max_self_crossings": 283,
+   "min_distance_m": null,
+   "has_intersections_agrees": true
+  },
+  {
+   "name": "Hit_Chest",
+   "frames": 3,
+   "frames_crossing": 3,
+   "max_crossings": 468,
+   "frames_self_crossing": 3,
+   "max_self_crossings": 241,
+   "min_distance_m": null,
+   "has_intersections_agrees": true
+  },
+  {
+   "name": "Hit_Head",
+   "frames": 3,
+   "frames_crossing": 3,
+   "max_crossings": 470,
+   "frames_self_crossing": 3,
+   "max_self_crossings": 246,
+   "min_distance_m": null,
+   "has_intersections_agrees": true
+  },
+  {
+   "name": "Idle_Loop",
+   "frames": 13,
+   "frames_crossing": 13,
+   "max_crossings": 481,
+   "frames_self_crossing": 13,
+   "max_self_crossings": 242,
+   "min_distance_m": null,
+   "has_intersections_agrees": true
+  },
+  {
+   "name": "Idle_Talking_Loop",
+   "frames": 16,
+   "frames_crossing": 16,
+   "max_crossings": 522,
+   "frames_self_crossing": 16,
+   "max_self_crossings": 240,
+   "min_distance_m": null,
+   "has_intersections_agrees": true
+  },
+  {
+   "name": "Idle_Torch_Loop",
+   "frames": 7,
+   "frames_crossing": 7,
+   "max_crossings": 530,
+   "frames_self_crossing": 7,
+   "max_self_crossings": 255,
+   "min_distance_m": null,
+   "has_intersections_agrees": true
+  },
+  {
+   "name": "Interact",
+   "frames": 11,
+   "frames_crossing": 11,
+   "max_crossings": 544,
+   "frames_self_crossing": 11,
+   "max_self_crossings": 267,
+   "min_distance_m": null,
+   "has_intersections_agrees": true
+  },
+  {
+   "name": "Jog_Fwd_Loop",
+   "frames": 6,
+   "frames_crossing": 6,
+   "max_crossings": 583,
+   "frames_self_crossing": 6,
+   "max_self_crossings": 314,
+   "min_distance_m": null,
+   "has_intersections_agrees": true
+  },
+  {
+   "name": "Jump_Land",
+   "frames": 7,
+   "frames_crossing": 7,
+   "max_crossings": 835,
+   "frames_self_crossing": 7,
+   "max_self_crossings": 328,
+   "min_distance_m": null,
+   "has_intersections_agrees": true
+  },
+  {
+   "name": "Jump_Loop",
+   "frames": 13,
+   "frames_crossing": 13,
+   "max_crossings": 399,
+   "frames_self_crossing": 13,
+   "max_self_crossings": 212,
+   "min_distance_m": null,
+   "has_intersections_agrees": true
+  },
+  {
+   "name": "Jump_Start",
+   "frames": 8,
+   "frames_crossing": 8,
+   "max_crossings": 729,
+   "frames_self_crossing": 8,
+   "max_self_crossings": 300,
+   "min_distance_m": null,
+   "has_intersections_agrees": true
+  },
+  {
+   "name": "PickUp_Table",
+   "frames": 5,
+   "frames_crossing": 5,
+   "max_crossings": 610,
+   "frames_self_crossing": 5,
+   "max_self_crossings": 258,
+   "min_distance_m": null,
+   "has_intersections_agrees": true
+  },
+  {
+   "name": "Pistol_Aim_Down",
+   "frames": 2,
+   "frames_crossing": 2,
+   "max_crossings": 641,
+   "frames_self_crossing": 2,
+   "max_self_crossings": 259,
+   "min_distance_m": null,
+   "has_intersections_agrees": true
+  },
+  {
+   "name": "Pistol_Aim_Neutral",
+   "frames": 2,
+   "frames_crossing": 2,
+   "max_crossings": 547,
+   "frames_self_crossing": 2,
+   "max_self_crossings": 261,
+   "min_distance_m": null,
+   "has_intersections_agrees": true
+  },
+  {
+   "name": "Pistol_Aim_Up",
+   "frames": 2,
+   "frames_crossing": 2,
+   "max_crossings": 599,
+   "frames_self_crossing": 2,
+   "max_self_crossings": 266,
+   "min_distance_m": null,
+   "has_intersections_agrees": true
+  },
+  {
+   "name": "Pistol_Idle_Loop",
+   "frames": 9,
+   "frames_crossing": 9,
+   "max_crossings": 554,
+   "frames_self_crossing": 9,
+   "max_self_crossings": 262,
+   "min_distance_m": null,
+   "has_intersections_agrees": true
+  },
+  {
+   "name": "Pistol_Reload",
+   "frames": 9,
+   "frames_crossing": 9,
+   "max_crossings": 550,
+   "frames_self_crossing": 9,
+   "max_self_crossings": 274,
+   "min_distance_m": null,
+   "has_intersections_agrees": true
+  },
+  {
+   "name": "Pistol_Shoot",
+   "frames": 4,
+   "frames_crossing": 4,
+   "max_crossings": 548,
+   "frames_self_crossing": 4,
+   "max_self_crossings": 262,
+   "min_distance_m": null,
+   "has_intersections_agrees": true
+  },
+  {
+   "name": "Punch_Cross",
+   "frames": 6,
+   "frames_crossing": 6,
+   "max_crossings": 549,
+   "frames_self_crossing": 6,
+   "max_self_crossings": 240,
+   "min_distance_m": null,
+   "has_intersections_agrees": true
+  },
+  {
+   "name": "Punch_Jab",
+   "frames": 5,
+   "frames_crossing": 5,
+   "max_crossings": 572,
+   "frames_self_crossing": 5,
+   "max_self_crossings": 262,
+   "min_distance_m": null,
+   "has_intersections_agrees": true
+  },
+  {
+   "name": "Push_Loop",
+   "frames": 14,
+   "frames_crossing": 14,
+   "max_crossings": 653,
+   "frames_self_crossing": 14,
+   "max_self_crossings": 282,
+   "min_distance_m": null,
+   "has_intersections_agrees": true
+  },
+  {
+   "name": "Roll",
+   "frames": 8,
+   "frames_crossing": 8,
+   "max_crossings": 716,
+   "frames_self_crossing": 8,
+   "max_self_crossings": 337,
+   "min_distance_m": null,
+   "has_intersections_agrees": true
+  },
+  {
+   "name": "Sitting_Enter",
+   "frames": 7,
+   "frames_crossing": 7,
+   "max_crossings": 684,
+   "frames_self_crossing": 7,
+   "max_self_crossings": 286,
+   "min_distance_m": null,
+   "has_intersections_agrees": true
+  },
+  {
+   "name": "Sitting_Exit",
+   "frames": 6,
+   "frames_crossing": 6,
+   "max_crossings": 683,
+   "frames_self_crossing": 6,
+   "max_self_crossings": 310,
+   "min_distance_m": null,
+   "has_intersections_agrees": true
+  },
+  {
+   "name": "Sitting_Idle_Loop",
+   "frames": 9,
+   "frames_crossing": 9,
+   "max_crossings": 678,
+   "frames_self_crossing": 9,
+   "max_self_crossings": 281,
+   "min_distance_m": null,
+   "has_intersections_agrees": true
+  },
+  {
+   "name": "Sitting_Talking_Loop",
+   "frames": 16,
+   "frames_crossing": 16,
+   "max_crossings": 562,
+   "frames_self_crossing": 16,
+   "max_self_crossings": 302,
+   "min_distance_m": null,
+   "has_intersections_agrees": true
+  },
+  {
+   "name": "Spell_Simple_Enter",
+   "frames": 3,
+   "frames_crossing": 3,
+   "max_crossings": 450,
+   "frames_self_crossing": 3,
+   "max_self_crossings": 239,
+   "min_distance_m": null,
+   "has_intersections_agrees": true
+  },
+  {
+   "name": "Spell_Simple_Exit",
+   "frames": 3,
+   "frames_crossing": 3,
+   "max_crossings": 451,
+   "frames_self_crossing": 3,
+   "max_self_crossings": 239,
+   "min_distance_m": null,
+   "has_intersections_agrees": true
+  },
+  {
+   "name": "Spell_Simple_Idle_Loop",
+   "frames": 11,
+   "frames_crossing": 11,
+   "max_crossings": 387,
+   "frames_self_crossing": 11,
+   "max_self_crossings": 193,
+   "min_distance_m": null,
+   "has_intersections_agrees": true
+  },
+  {
+   "name": "Spell_Simple_Shoot",
+   "frames": 3,
+   "frames_crossing": 3,
+   "max_crossings": 370,
+   "frames_self_crossing": 3,
+   "max_self_crossings": 194,
+   "min_distance_m": null,
+   "has_intersections_agrees": true
+  },
+  {
+   "name": "Sprint_Loop",
+   "frames": 4,
+   "frames_crossing": 4,
+   "max_crossings": 583,
+   "frames_self_crossing": 4,
+   "max_self_crossings": 286,
+   "min_distance_m": null,
+   "has_intersections_agrees": true
+  },
+  {
+   "name": "Swim_Fwd_Loop",
+   "frames": 8,
+   "frames_crossing": 8,
+   "max_crossings": 506,
+   "frames_self_crossing": 8,
+   "max_self_crossings": 268,
+   "min_distance_m": null,
+   "has_intersections_agrees": true
+  },
+  {
+   "name": "Swim_Idle_Loop",
+   "frames": 18,
+   "frames_crossing": 18,
+   "max_crossings": 424,
+   "frames_self_crossing": 18,
+   "max_self_crossings": 240,
+   "min_distance_m": null,
+   "has_intersections_agrees": true
+  },
+  {
+   "name": "Sword_Attack",
+   "frames": 9,
+   "frames_crossing": 9,
+   "max_crossings": 575,
+   "frames_self_crossing": 9,
+   "max_self_crossings": 261,
+   "min_distance_m": null,
+   "has_intersections_agrees": true
+  },
+  {
+   "name": "Sword_Idle",
+   "frames": 9,
+   "frames_crossing": 9,
+   "max_crossings": 574,
+   "frames_self_crossing": 9,
+   "max_self_crossings": 262,
+   "min_distance_m": null,
+   "has_intersections_agrees": true
+  },
+  {
+   "name": "Walk_Formal_Loop",
+   "frames": 8,
+   "frames_crossing": 8,
+   "max_crossings": 597,
+   "frames_self_crossing": 8,
+   "max_self_crossings": 294,
+   "min_distance_m": null,
+   "has_intersections_agrees": true
+  },
+  {
+   "name": "Walk_Loop",
+   "frames": 8,
+   "frames_crossing": 8,
+   "max_crossings": 589,
+   "frames_self_crossing": 8,
+   "max_self_crossings": 294,
+   "min_distance_m": null,
+   "has_intersections_agrees": true
+  }
+ ],
+ "totals": {
+  "frames": 368,
+  "frames_crossing": 368,
+  "frames_self_crossing": 368,
+  "clips_crossing": 43,
+  "max_crossings_in_a_pose": 835,
+  "max_self_crossings_in_a_pose": 361,
+  "has_intersections_agrees": true
+ },
+ "crossings_by_body_joint": {
+  "thigh_r": 46487,
+  "calf_l": 35975,
+  "thigh_l": 21327,
+  "pelvis": 21250,
+  "foot_l": 15689,
+  "upperarm_l": 14367,
+  "spine_02": 11105,
+  "upperarm_r": 8008,
+  "calf_r": 6408,
+  "spine_01": 2595,
+  "middle_02_r": 1570,
+  "spine_03": 1268,
+  "lowerarm_l": 1204,
+  "middle_02_l": 1172,
+  "foot_r": 295,
+  "index_02_l": 236,
+  "Head": 200,
+  "thumb_03_r": 175,
+  "middle_03_r": 163,
+  "thumb_02_r": 143,
+  "lowerarm_r": 118,
+  "clavicle_l": 114,
+  "hand_r": 106,
+  "hand_l": 88,
+  "index_02_r": 78,
+  "index_01_l": 75,
+  "ring_01_l": 63,
+  "clavicle_r": 61,
+  "ball_l": 43,
+  "ring_02_r": 42,
+  "thumb_02_l": 42,
+  "ring_01_r": 33,
+  "pinky_01_r": 30,
+  "ball_r": 26,
+  "middle_01_l": 2,
+  "index_01_r": 1
+ },
+ "result": "FAIL",
+ "note": "discrete check of the sampled frames with ipctk's geometry queries; not an IPC cloth simulation; the motion between frames is not tested"
+}

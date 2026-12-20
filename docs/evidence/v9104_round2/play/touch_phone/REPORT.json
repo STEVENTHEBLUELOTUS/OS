@@ -1,0 +1,327 @@
+{
+ "checks": [
+  {
+   "name": "map_built",
+   "pass": true,
+   "rule": ">= 12773 / 1692 (Sigma's counts)",
+   "value": {
+    "colliders": 1692,
+    "elements": 12773
+   }
+  },
+  {
+   "name": "element_index",
+   "pass": true,
+   "rule": "every element's node found in Sigma's build order",
+   "value": 0
+  },
+  {
+   "name": "trolley_parts",
+   "pass": true,
+   "rule": "moving trolley parts regrouped",
+   "value": 41
+  },
+  {
+   "name": "hero_loaded",
+   "pass": true,
+   "rule": "the hero GLB loads",
+   "value": null
+  },
+  {
+   "name": "hero_clips",
+   "pass": true,
+   "rule": "65 bones and every clip the slice plays",
+   "value": {
+    "all_clips": 43,
+    "bones": 65,
+    "clips": 11
+   }
+  },
+  {
+   "name": "clip_speeds",
+   "pass": true,
+   "rule": "stance-foot speed measured per clip (m/s)",
+   "value": {
+    "Jog_Fwd_Loop": 5.77731957038244,
+    "Sprint_Loop": 4.93251294925295,
+    "Walk_Loop": 0.981069907065361
+   }
+  },
+  {
+   "name": "hud_fits",
+   "pass": true,
+   "rule": "the errand list, at its longest, fits the screen: no line cut at this width",
+   "value": {
+    "hud": [
+     12.0,
+     10.0,
+     366.0,
+     197.0
+    ],
+    "lines": 8,
+    "viewport": [
+     390.0,
+     844.0
+    ],
+    "visible_lines": 8
+   }
+  },
+  {
+   "name": "prompt_fits",
+   "pass": true,
+   "rule": "the prompt fits, clear of the errand list and of every touch control; the controls are on the screen",
+   "value": {
+    "controls_off_screen_or_overlapping": [],
+    "lines": 1,
+    "prompt": [
+     12.0,
+     612.1,
+     366.0,
+     24.0
+    ],
+    "touch": true
+   }
+  },
+  {
+   "name": "touch_stick_jog",
+   "pass": true,
+   "rule": "stick full forward: the hero jogs straight ahead of the camera (>= 60% of the jog speed over 2 s, the jump included)",
+   "value": {
+    "forward_m": 10.57,
+    "gait": "jog",
+    "jog_mps": 5.77731957038244,
+    "s": 2.017,
+    "side_m": 0.0
+   }
+  },
+  {
+   "name": "touch_jump_second_finger",
+   "pass": true,
+   "rule": "a second finger taps Saltar while the first holds the stick: the hero jumps and runs on, the camera does not turn",
+   "value": {
+    "jumps": 1,
+    "rise_m": 0.941,
+    "stick_still_held": true,
+    "yaw_change": 0.0
+   }
+  },
+  {
+   "name": "touch_stick_walk",
+   "pass": true,
+   "rule": "stick half way: the hero walks at the walk clip's speed (within 25%)",
+   "value": {
+    "gait": "walk",
+    "mps": 0.981,
+    "walk_mps": 0.981069907065361
+   }
+  },
+  {
+   "name": "touch_sprint",
+   "pass": true,
+   "rule": "stick full and Correr held by another finger: the hero sprints (>= 90% of the sprint speed)",
+   "value": {
+    "gait": "sprint",
+    "mps": 6.644,
+    "sprint_mps": 6.6439175059398
+   }
+  },
+  {
+   "name": "touch_release_stops",
+   "pass": true,
+   "rule": "fingers up: the hero stops within 0.6 s and the controls let go",
+   "value": {
+    "mps": 0.0
+   }
+  },
+  {
+   "name": "touch_camera",
+   "pass": true,
+   "rule": "a 100 px drag on the right half turns the camera 0.5 rad and does not move the hero",
+   "value": {
+    "moved_m": 0.0,
+    "yaw_change": 0.5
+   }
+  },
+  {
+   "name": "touch_use_interacts",
+   "pass": true,
+   "rule": "at the colmado counter the prompt says Usar, and a tap on Usar buys the bread",
+   "value": {
+    "inventory": [
+     "pan"
+    ],
+    "prompt": "Usar - Comprar pan"
+   }
+  },
+  {
+   "name": "touch_events_delivered",
+   "pass": true,
+   "rule": "every injected touch (10) and drag (8) reached the controls",
+   "value": {
+    "drags": 8,
+    "touches": 10
+   }
+  }
+ ],
+ "fails": 0,
+ "format": "edon-mom-slice-touch/1",
+ "marks": {
+  "at_counter": {
+   "gait": "jog",
+   "mode": "ground",
+   "p": [
+    -33.0,
+    0.160148397088051,
+    184.25
+   ],
+   "t": 7.017,
+   "v": 0.0,
+   "yaw": 2.0707963267949
+  },
+  "cam1": {
+   "gait": "jog",
+   "mode": "ground",
+   "p": [
+    25.5126934051514,
+    0.11585596203804,
+    195.600006103516
+   ],
+   "t": 6.417,
+   "v": 0.0,
+   "yaw": 2.0707963267949
+  },
+  "cam_x": 192.5,
+  "jog0": {
+   "gait": "jog",
+   "mode": "ground",
+   "p": [
+    47.0,
+    0.100277774035931,
+    195.600006103516
+   ],
+   "t": 0.65,
+   "v": 0.0,
+   "yaw": 1.5707963267949
+  },
+  "jog1": {
+   "gait": "jog",
+   "mode": "ground",
+   "p": [
+    36.4331893920898,
+    0.11585596203804,
+    195.600006103516
+   ],
+   "t": 2.667,
+   "v": 5.77731943130493,
+   "yaw": 1.5707963267949
+  },
+  "prompt_at_counter": "Usar - Comprar pan",
+  "released": {
+   "gait": "jog",
+   "mode": "ground",
+   "p": [
+    25.5126934051514,
+    0.11585596203804,
+    195.600006103516
+   ],
+   "t": 6.017,
+   "v": 0.0,
+   "yaw": 1.5707963267949
+  },
+  "sprint0": {
+   "gait": "sprint",
+   "mode": "ground",
+   "p": [
+    30.2695922851562,
+    0.11585596203804,
+    195.600006103516
+   ],
+   "t": 4.917,
+   "v": 6.64391756057739,
+   "yaw": 1.5707963267949
+  },
+  "sprint1": {
+   "gait": "sprint",
+   "mode": "ground",
+   "p": [
+    26.9476585388184,
+    0.11585596203804,
+    195.600006103516
+   ],
+   "t": 5.417,
+   "v": 6.64391756057739,
+   "yaw": 1.5707963267949
+  },
+  "start": {
+   "gait": "jog",
+   "mode": "ground",
+   "p": [
+    47.0,
+    0.100277774035931,
+    195.600006103516
+   ],
+   "t": 0.517,
+   "v": 0.0,
+   "yaw": 1.5707963267949
+  },
+  "used": {
+   "gait": "jog",
+   "mode": "ground",
+   "p": [
+    -33.0,
+    0.160148397088051,
+    184.25
+   ],
+   "t": 7.617,
+   "v": 0.0,
+   "yaw": 2.0707963267949
+  },
+  "walk0": {
+   "gait": "walk",
+   "mode": "ground",
+   "p": [
+    34.9385566711426,
+    0.11585596203804,
+    195.600006103516
+   ],
+   "t": 3.417,
+   "v": 0.981069922447205,
+   "yaw": 1.5707963267949
+  },
+  "walk1": {
+   "gait": "walk",
+   "mode": "ground",
+   "p": [
+    34.2028160095215,
+    0.11585596203804,
+    195.600006103516
+   ],
+   "t": 4.167,
+   "v": 0.981069922447205,
+   "yaw": 1.5707963267949
+  }
+ },
+ "note": "touch events injected with Input.parse_input_event under xvfb; no device was touched (tablet NOT RUN)",
+ "pass": true,
+ "shots": [
+  "t1_touch_jog_390x844.png",
+  "t2_touch_sprint_390x844.png",
+  "t3_touch_use_390x844.png"
+ ],
+ "sim_s": 7.72,
+ "speeds": {
+  "jog": 5.77731957038244,
+  "sprint": 6.6439175059398,
+  "swim": 1.1,
+  "walk": 0.981069907065361
+ },
+ "touch": {
+  "drags": 8,
+  "radius": 62.0,
+  "touches": 10
+ },
+ "viewport": [
+  390,
+  844
+ ]
+}

@@ -39,6 +39,7 @@ var paused := false
 var shot_cam := false
 var shot_cam_inside := 0
 var shot_white := {}               # file -> [near-white fraction, phase]
+var suns: Array = []               # V9.10.3 door ground: the island's directional lights, copied out of the hidden island
 
 
 func run(w, tname: String, do_shots: bool) -> void:
@@ -47,6 +48,19 @@ func run(w, tname: String, do_shots: bool) -> void:
 	if do_shots:
 		DirAccess.make_dir_absolute("res://renders")
 	w.island.visible = false
+	# V9.10.3 door ground (BLD-19): Sigma's island adds the world's only sun as its own child, so hiding the island
+	# left the street lit by the blue sky alone. Measured on i01_door (the plate's photo under 64,220 sampled ground
+	# pixels, luminance correlation 0.95): linear gain rendered / photo (0.073, 0.757, 1.837), 81% of the ground pixels
+	# in the README's water colour, 0% of the photo under them; with the sun (w10_ponce_street) the gain is (1.90, 2.36,
+	# 2.55). The sun is kept as a copy outside the hidden island, lit outside and dark in the cell (the cell has its own
+	# lights and environment).
+	for c in w.island.get_children():
+		if c is DirectionalLight3D:
+			var sun: DirectionalLight3D = c.duplicate()
+			sun.name = "world_sun_%d" % suns.size()
+			add_child(sun)
+			sun.global_transform = c.global_transform
+			suns.append(sun)
 	w.streamer.enabled = false
 	tile = w.streamer.make_tile(tname, null)
 	tile.exterior = "v2"
@@ -163,6 +177,12 @@ func _blocked(space, foot: Vector3) -> bool:
 	return not space.intersect_shape(q, 4).is_empty()
 
 
+func _world_light(on: bool) -> void:
+	# the island's sun (copied out of the hidden island): on outside, off in the cell, which is lit by its own lights
+	for s in suns:
+		s.visible = on
+
+
 func _settle(n: int) -> void:
 	for k in n:
 		await get_tree().physics_frame
@@ -218,11 +238,13 @@ func _physics_process(delta: float) -> void:
 		max_up = maxf(max_up, body.global_position.y - cell.global_position.y)
 	if phase == "outside" and in_cell:
 		phase = "inside"
+		_world_light(false)
 		wps = _cell_waypoints()
 		wi = 0
 		t_wp = 0.0
 	elif phase == "inside" and not in_cell:
 		phase = "back"
+		_world_light(true)
 		wps = [body.global_position + Vector3(door.out.x, 0, door.out.z) * 0.6]
 		wi = 0
 		t_wp = 0.0

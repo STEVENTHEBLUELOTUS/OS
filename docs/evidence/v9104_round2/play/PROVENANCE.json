@@ -1,0 +1,35 @@
+{
+ "format": "edon-mom-slice-build/1",
+ "version": "9.10.3",
+ "mom_project": {
+  "path_name": "godot_project",
+  "files": 115,
+  "sha256": "77667d68f2babb5bcc00426aba0e37ddfd7f7b18f8f590bfa718adc6401abcf6",
+  "mipmap_audit": {
+   "texture_imports": 54,
+   "pass": true
+  }
+ },
+ "hero_glb": {
+  "sha256": "b16822f959c560be5a1fc3e07945a877b1dd209ac92a24311ea862b5b584f820",
+  "bytes": 4102228
+ },
+ "npcs": {
+  "mami": {
+   "sha256": "e22bbb565b02406ea482bcef4b1332071fc045ccf10fe52a2090a81ef9c5cf38",
+   "bytes": 2940920
+  },
+  "tio": {
+   "sha256": "abd0b06fff83b19c513e56e977dfabc8ce95e17d7041eb8ad57d7ba442f4390a",
+   "bytes": 3034492
+  }
+ },
+ "scripts": {
+  "mom_player.gd": "1c4da4140eb196f36b57d58fb3c6c544e796a1a1d7b61957c25903b7a1c8bd74",
+  "mom_slice.gd": "9926424bf255aba917ca0175d5ac03e2112105f61c9bd61a8209d2e86065208c",
+  "mom_touch.gd": "34cb85e6a278a74b72c7b7d7fb573133423e28a04fa09d4469ecae67c5826a68",
+  "foot_lock.gd": "39f6a1ee34bbeb9aa58b6b0d1b46e5d7427793aff86b02ce46f96e0565054b7d"
+ },
+ "main_scene": "res://slice/mom_slice.tscn",
+ "note": "Sigma's Mom project is copied, never edited; only the copy's main scene line changes"
+}

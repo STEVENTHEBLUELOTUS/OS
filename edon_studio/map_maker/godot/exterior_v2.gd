@@ -31,6 +31,17 @@ const PLAIN_V := [0.02, 0.045]     # the parapet's v in its atlas cell, as a fra
                                    # most 9.2 of 255, its stucco; the windows start at row 29 or lower); the walls map the
                                    # cell's top to 0.016
 const DOOR_MIN_EDGE := 0.8
+# V9.10.3 door ground (BLD-19, Steven's grade: the ground at the doors reads as blue water). In front of a door the
+# ground is the plate's NAIP photo (5,227 of 7,474 doors, 1 m out) or one of Sigma's road ribbons (1,372; 996 of them
+# the slate-blue (0.36, 0.40, 0.52) of residential, pedestrian and living streets): 57 of the 6,599 coloured samples
+# are in the README's water colour as painted, but in the world's light (w10_ponce_street: linear gain (1.90, 2.36,
+# 2.55)) 24% of the plate's rendered ground pixels are, and dark photo texels under the blue sky read as water. Every
+# door gets a paved apron in a warm stone colour, on the plate, as wide as a doorway and its frame and 1.4 m deep.
+const APRON_W := 0.6               # 2.4 m along the wall (the door's frame is 0.43)
+const APRON_D := 0.35              # 1.4 m out from the wall
+const APRON_LIFT := 0.01           # above the plate (scan_tile_node.gd PLATE_Y): drawn over the photo, under the ribbons
+const PLATE_Y := 0.02              # scan_tile_node.gd PLATE_Y, round 5's ground quad height
+const APRON_COLOUR := Color(0.62, 0.56, 0.48)
 const SIGN_RANGE := 120.0          # visibility range end, local units
 const DOOR_RANGE := 160.0
 const ROAD_CELL := 8.0             # local units per cell of the road-point hash
@@ -128,6 +139,9 @@ func run(n) -> void:
 	var dv := PackedVector3Array()
 	var dn := PackedVector3Array()
 	var dc := PackedColorArray()
+	var av := PackedVector3Array()        # V9.10.3: door aprons
+	var an := PackedVector3Array()
+	var ac := PackedColorArray()
 	var faces := PackedVector3Array()
 	var par_v := PackedVector3Array()     # parapets (not pv: the plate-collision loop below uses that name)
 	var par_n := PackedVector3Array()
@@ -257,6 +271,7 @@ func run(n) -> void:
 			c0.y = base
 			var h := minf(DOOR_H, (top - base) * 0.8)
 			_door(dv, dn, dc, c0, tang, nrm, h)
+			_apron(av, an, ac, c0, tang, nrm)
 			doors += 1
 			var mn := Vector2(INF, INF)
 			var mx := Vector2(-INF, -INF)
@@ -380,6 +395,23 @@ func run(n) -> void:
 		di.material_override = dmat
 		di.visibility_range_end = DOOR_RANGE
 		n.add_child(di)
+	if av.size() > 0:
+		var aa := []
+		aa.resize(Mesh.ARRAY_MAX)
+		aa[Mesh.ARRAY_VERTEX] = av
+		aa[Mesh.ARRAY_NORMAL] = an
+		aa[Mesh.ARRAY_COLOR] = ac
+		var am := ArrayMesh.new()
+		am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, aa)
+		var ai := MeshInstance3D.new()
+		ai.name = "door_aprons_v2"
+		ai.mesh = am
+		var amat := StandardMaterial3D.new()
+		amat.vertex_color_use_as_albedo = true
+		amat.roughness = 0.9
+		ai.material_override = amat
+		ai.visibility_range_end = DOOR_RANGE
+		n.add_child(ai)
 	_phase(n, "ext_signs")
 	for l in sign_nodes:
 		if n._over(): await n.slicer.next()
@@ -417,7 +449,8 @@ func run(n) -> void:
 		plate_tris += pv.size() / 3
 	report = {"buildings": blds.size(), "footprints_rewound": flipped, "wall_quads_sigma": edges,
 		"sigma_quads_smeared": smeared, "sigma_buildings_squeezed": squeezed, "wall_quads_v2": ov.size() / 6,
-		"roof_triangles_facing_down": down, "parapet_triangles": par_v.size() / 3, "door_w_h": [DOOR_W, DOOR_H], "doors": doors, "doors_on_the_wall_nearest_a_road": doors_road, "signs": signs,
+		"roof_triangles_facing_down": down, "parapet_triangles": par_v.size() / 3, "door_w_h": [DOOR_W, DOOR_H], "doors": doors, "door_aprons": av.size() / 6,
+		"doors_on_the_wall_nearest_a_road": doors_road, "signs": signs,
 		"collision_faces": nf, "collision_plate_faces": plate_tris, "collision_shapes": body.get_child_count(),
 		"ms_wall_clock": int((Time.get_ticks_usec() - t0) / 1000)}
 
@@ -518,6 +551,30 @@ func _door(dv: PackedVector3Array, dn: PackedVector3Array, dc: PackedColorArray,
 			dv.append(v)
 			dn.append(nrm)
 			dc.append(p[2])
+
+
+func _apron(av: PackedVector3Array, an: PackedVector3Array, ac: PackedColorArray, c0: Vector3, tang: Vector3,
+		nrm: Vector3) -> void:
+	# V9.10.3: a paved apron in front of the door, from the door's foot out APRON_D, APRON_W along the wall, on the
+	# plate (the door's foot c0 is at the building's base, which can lie under the plate's 0.02), facing up
+	var y := maxf(c0.y, PLATE_Y) + APRON_LIFT
+	var o := Vector3(c0.x, y, c0.z)
+	var a := o - tang * APRON_W * 0.5
+	var b := o + tang * APRON_W * 0.5
+	var c := b + nrm * APRON_D
+	var d := a + nrm * APRON_D
+	for tri in [[a, b, c], [a, c, d]]:
+		var t0: Vector3 = tri[0]
+		var t1: Vector3 = tri[1]
+		var t2: Vector3 = tri[2]
+		if (t2 - t0).cross(t1 - t0).y < 0.0:            # Godot's front: clockwise seen from above (as the parapet cap)
+			var tt := t1
+			t1 = t2
+			t2 = tt
+		for v in [t0, t1, t2]:
+			av.append(v)
+			an.append(Vector3.UP)
+			ac.append(APRON_COLOUR)
 
 
 func _phase(n, p: String) -> void:

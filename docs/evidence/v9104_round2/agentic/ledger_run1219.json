@@ -1,0 +1,6519 @@
+{
+ "format": "edon-ledger-export/1",
+ "run": "run1219",
+ "results": {
+  "agentgpt.anim.distinct": {
+   "value": "142; 3,858 to 4,000",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r21-22"
+   ]
+  },
+  "agentgpt.anim.independent_census": {
+   "value": "24 GLBs, 47 curve hashes, 11 clip names; 3,858 remaining",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r15-20"
+   ]
+  },
+  "agentgpt.anim.local_curve_sets": {
+   "value": 47,
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r15-20"
+   ]
+  },
+  "agentgpt.anim.relayed": {
+   "value": "142/4000",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r15-20"
+   ]
+  },
+  "agentgpt.datasets.v1.policy": {
+   "value": "FAIL",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r15-20"
+   ]
+  },
+  "agentgpt.datasets.v1v2.zip_intake": {
+   "value": "PASS: 15 records, 0 training rows",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r15-20"
+   ]
+  },
+  "agentgpt.datasets.v2.policy": {
+   "value": "design PASS, frozen enforcement FAIL",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r15-20"
+   ]
+  },
+  "agentgpt.doorway.harness_defects": {
+   "value": "fixed",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r15-20"
+   ]
+  },
+  "agentgpt.doorway.reference": {
+   "value": "Godot 4.8 doorway reference",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r15-20"
+   ]
+  },
+  "agentgpt.elroble.nedo": {
+   "value": "NeDo not located in AgentGPT's workspace; 0 NeDo runs",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r21-22"
+   ]
+  },
+  "agentgpt.elroble.run.R12-ELROBLE-PROC-20261220-A": {
+   "value": "procedural: 2 outfits / 4 pieces, 14-joint proxy, 768 triangles per outfit",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r21-22"
+   ]
+  },
+  "agentgpt.elroble.run.R13-ELROBLE-POSEQA-20261220-A": {
+   "value": "both outfits QUARANTINED; worst penetrations 35.36 / 44.21 / 44.28 / 51.01 mm",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r21-22"
+   ]
+  },
+  "agentgpt.elroble.run.R14-ELROBLE-FIT-20261220-A": {
+   "value": "contact 0/42 -> 42/42; penetration -> 0 sampled",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r21-22"
+   ]
+  },
+  "agentgpt.elroble.run.R15-ELROBLE-HOLDOUT-20261220-A": {
+   "value": "holdout of the R14 fit",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r21-22"
+   ]
+  },
+  "agentgpt.footlock.spec.gait_instances": {
+   "value": 2560,
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r15-20"
+   ]
+  },
+  "agentgpt.gates.relayed": {
+   "value": "6/26 + 1/6",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r15-20"
+   ]
+  },
+  "agentgpt.kaggle.snapshots_v15_v16_v17": {
+   "value": "successful",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r15-20"
+   ]
+  },
+  "agentgpt.kaggle.usage": {
+   "value": "24:57 of 30 h",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r21-22"
+   ]
+  },
+  "agentgpt.kaggle.usage_hours_estimate": {
+   "value": "23-24",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r15-20"
+   ]
+  },
+  "agentgpt.kaggle.v18.hash": {
+   "value": "29ffc493...73ce4",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r21-22"
+   ]
+  },
+  "agentgpt.locomotion.proxy_contact": {
+   "value": "walk/run 10/10",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r21-22"
+   ]
+  },
+  "agentgpt.mom.checks_relayed": {
+   "value": "17/19",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r15-20"
+   ]
+  },
+  "agentgpt.nedo.search.agentgpt": {
+   "value": "0 artifacts: workspace 604 files / 705 members / 31 archives; 7 historical packs; Drive zero; the V9.2.5 README line 17: Ip-Man_Sensei no corpus, no checkpoint",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r21-22"
+   ]
+  },
+  "agentgpt.orion.correction": {
+   "value": "4 images 1344x756: two El Roble lineups, one prison yard, one Olympus nightclub; lanes El Roble / Olympus / Orion companion / domino / Boriken radio / factions; do not expand Mom scope",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r21-22"
+   ]
+  },
+  "agentgpt.params.per_net": {
+   "value": "V13 572,967,662 / V14 1,208,825,198 / V15 1,649,039,854",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r21-22"
+   ]
+  },
+  "agentgpt.r12_13.checks": {
+   "value": "129 (R12 81, R13 48)",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r21-22"
+   ]
+  },
+  "agentgpt.r12_13.evidence_zip": {
+   "value": "edon-boriken-round-12-13-evidence-2026-12-20.zip, 59 entries",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r21-22"
+   ]
+  },
+  "agentgpt.r14_15.evidence_zip": {
+   "value": "70 entries; CRC + 69 manifest hashes verified by AgentGPT",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r21-22"
+   ]
+  },
+  "agentgpt.rig.finger_nodes_missing": {
+   "value": "4 assets, 54 nodes missing",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r15-20"
+   ]
+  },
+  "agentgpt.rig.meshy18.finger_roles_complete": {
+   "value": "14/18",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r15-20"
+   ]
+  },
+  "agentgpt.rig.meshy18.flagged": {
+   "value": "meshy-0cee3752 12/30, meshy-dc777c5e 12/30, meshy-93f1737b 21/30, meshy-a60d5fc3 21/30",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r15-20"
+   ]
+  },
+  "agentgpt.round16.p0_for_ezra": {
+   "value": "sprint foot-lock + Mom route, V15 Mocap save, NeDo recovery",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r21-22"
+   ]
+  },
+  "agentgpt.status.r13": {
+   "value": "gates 6/26 + 1/6; perfect 0; tablet NOT RUN; Meshy 279; $0",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r21-22"
+   ]
+  },
+  "agentgpt.swarm.fixtures": {
+   "value": "77/77",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r15-20"
+   ]
+  },
+  "agentgpt.terrain.lower_0_5m.submerged": {
+   "value": "VSJ 86.7%, Santurce 31.6%, Hato Rey 49.5% (confirms the rejection)",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r15-20"
+   ]
+  },
+  "agentgpt.tests.agentgpt.r11": {
+   "value": "137/137",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r15-20"
+   ]
+  },
+  "agentgpt.tests.agentgpt.r5_6": {
+   "value": "103/103",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r15-20"
+   ]
+  },
+  "agentgpt.tests.agentgpt.r9_10": {
+   "value": "164/164",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r15-20"
+   ]
+  },
+  "agentgpt.training.candidates.r13": {
+   "value": "synthetic 4, simulated 10, admitted 0",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r21-22"
+   ]
+  },
+  "agentgpt.usage.agentgpt.r11": {
+   "value": "3% of 5-h, 69% weekly; parked; Round 12 queued",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r15-20"
+   ]
+  },
+  "agentgpt.usage.agentgpt.r9_10": {
+   "value": "13% of 5-h, 71% weekly",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r15-20"
+   ]
+  },
+  "agentgpt.v15.map_kind.acc": {
+   "value": 0.9956785307004381,
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r15-20"
+   ]
+  },
+  "agentgpt.v15.map_kind.params": {
+   "value": 329535755,
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r15-20"
+   ]
+  },
+  "agentgpt.v15.map_tag.balanced_acc": {
+   "value": 0.6941969862478837,
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r15-20"
+   ]
+  },
+  "agentgpt.v15.map_tag.params": {
+   "value": 329730404,
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r15-20"
+   ]
+  },
+  "agentgpt.v15.mesh_family.balanced_acc": {
+   "value": 0.4915395842231147,
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r21-22"
+   ]
+  },
+  "agentgpt.v15.mesh_family.checkpoint_bytes": {
+   "value": 659325995,
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r21-22"
+   ]
+  },
+  "agentgpt.v15.mesh_family.params": {
+   "value": 329645435,
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r15-20"
+   ]
+  },
+  "agentgpt.v15.mocap": {
+   "value": "timed out, unsaved",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r21-22"
+   ]
+  },
+  "agentgpt.v15.mocap.status": {
+   "value": "queued",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r15-20"
+   ]
+  },
+  "agentgpt.v15.receipt_validator": {
+   "value": "14/14",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r15-20"
+   ]
+  },
+  "agentgpt.v15.weightnet_v3.params": {
+   "value": 329584193,
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r15-20"
+   ]
+  },
+  "agentgpt.v15.weightnet_v3.top4": {
+   "value": 0.940599964149623,
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r15-20"
+   ]
+  },
+  "agentgpt.v16.plan": {
+   "value": "about 516M parameters per net",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r21-22"
+   ]
+  },
+  "agentgpt.v16.policy_fields": {
+   "value": "data_sources_labeled, promoted_only_if_improvement; validation frozen real-only",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-r15-20"
+   ]
+  },
+  "anim.census.labelled": {
+   "value": {
+    "files_with_clips": 126,
+    "instances": 2939,
+    "distinct_motion": 151,
+    "distinct_moving_motion": 138,
+    "pose_holds": 13,
+    "distinct_names": 58,
+    "moving_names": 53,
+    "gap": 3947,
+    "by_source": {
+     "UNLABELLED": {
+      "instances": 2494,
+      "distinct_motion": 129
+     },
+     "synthetic": {
+      "instances": 445,
+      "distinct_motion": 22
+     }
+    }
+   },
+   "label": "VERIFIED",
+   "from": [
+    "ANM-02.w3.75aa64"
+   ]
+  },
+  "anim.census.public_glb": {
+   "value": {
+    "files_with_clips": 7,
+    "instances": 25,
+    "distinct_motion": 25,
+    "distinct_moving_motion": 24,
+    "pose_holds": 1,
+    "moving_names": 21
+   },
+   "label": "VERIFIED",
+   "from": [
+    "ANM-02.w3.75aa64"
+   ]
+  },
+  "anim.census.r1_reproduced": {
+   "value": {
+    "sha12_found": 168,
+    "sha12_missing": 0,
+    "r1_motions_subset_of_labelled": true
+   },
+   "label": "VERIFIED",
+   "from": [
+    "ANM-02.w3.75aa64"
+   ]
+  },
+  "anim.census.repo": {
+   "value": {
+    "files_with_clips": 11,
+    "instances": 12,
+    "distinct_motion": 11,
+    "moving_names": 6
+   },
+   "label": "VERIFIED",
+   "from": [
+    "ANM-02.w3.75aa64"
+   ]
+  },
+  "anim.cmu.indexed_trials": {
+   "value": 2435,
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "ANM-02.w3.75aa64"
+   ]
+  },
+  "anim.cmu.sample": {
+   "value": {
+    "downloaded": 126,
+    "moving": 126,
+    "bytes": 271488513,
+    "frames": 358817,
+    "seconds": 2990.1,
+    "mean_s": 23.73,
+    "frame_count_mismatches": 0,
+    "by_category": {
+     "walk": 10,
+     "run": 10,
+     "jump": 10,
+     "sit": 10,
+     "idle": 10,
+     "dance": 10,
+     "fight": 10,
+     "swim": 9,
+     "climb": 10,
+     "carry": 10,
+     "gesture": 10,
+     "vehicle": 10,
+     "fall_getup": 7
+    }
+   },
+   "label": "VERIFIED",
+   "from": [
+    "ANM-02.w3.75aa64"
+   ]
+  },
+  "anim.downloads": {
+   "value": {
+    "bytes_total": 278387346,
+    "requests": 218,
+    "cap_bytes": 300000000,
+    "ledger": "dl/ledger.jsonl"
+   },
+   "label": "VERIFIED",
+   "from": [
+    "ANM-02.w3.75aa64"
+   ]
+  },
+  "anim.foot_lock.below_floor": {
+   "value": {
+    "Walk_Loop": {
+     "with": 0,
+     "without": 0,
+     "without_same_ticks_paired": 0,
+     "ticks_measured": 720,
+     "with_brief_blend_in_0.1": 0,
+     "min_height_above_floor_m_with": {
+      "l_foot": 0.109,
+      "l_ball": 0.0205,
+      "l_leaf": -0.0019,
+      "r_foot": 0.1001,
+      "r_ball": 0.0135,
+      "r_leaf": -0.0098
+     },
+     "min_height_above_floor_m_without": {
+      "l_foot": 0.1049,
+      "l_ball": 0.0182,
+      "l_leaf": -0.0019,
+      "r_foot": 0.0961,
+      "r_ball": 0.0097,
+      "r_leaf": -0.0098
+     },
+     "body_origin_above_floor_m": 0.01728
+    },
+    "Jog_Fwd_Loop": {
+     "with": 83,
+     "without": 65,
+     "without_same_ticks_paired": 65,
+     "ticks_measured": 720,
+     "with_brief_blend_in_0.1": 0,
+     "min_height_above_floor_m_with": {
+      "l_foot": 0.1181,
+      "l_ball": -0.0088,
+      "l_leaf": -0.0135,
+      "r_foot": 0.1354,
+      "r_ball": 0.0089,
+      "r_leaf": -0.0047
+     },
+     "min_height_above_floor_m_without": {
+      "l_foot": 0.118,
+      "l_ball": 0.0028,
+      "l_leaf": 0.0028,
+      "r_foot": 0.1161,
+      "r_ball": -0.0112,
+      "r_leaf": -0.0112
+     },
+     "body_origin_above_floor_m": 0.01728
+    },
+    "Sprint_Loop": {
+     "with": 93,
+     "without": 95,
+     "without_same_ticks_paired": 93,
+     "ticks_measured": 720,
+     "with_brief_blend_in_0.1": 94,
+     "min_height_above_floor_m_with": {
+      "l_foot": 0.0704,
+      "l_ball": -0.092,
+      "l_leaf": -0.0994,
+      "r_foot": 0.1048,
+      "r_ball": -0.0513,
+      "r_leaf": -0.0513
+     },
+     "min_height_above_floor_m_without": {
+      "l_foot": 0.0937,
+      "l_ball": -0.0433,
+      "l_leaf": -0.0441,
+      "r_foot": 0.1065,
+      "r_ball": -0.0497,
+      "r_leaf": -0.0498
+     },
+     "body_origin_above_floor_m": 0.01728
+    }
+   },
+   "label": "VERIFIED",
+   "from": [
+    "ANM-07.w3.423172"
+   ]
+  },
+  "anim.foot_lock.clip_floor": {
+   "value": {
+    "godot_calibrate": {
+     "Walk_Loop": 0.0409,
+     "Jog_Fwd_Loop": 0.0476,
+     "Sprint_Loop": 0.5706
+    },
+    "offline_contact_defs_rerun_thr0.035_lowest": {
+     "Walk_Loop": 0.033,
+     "Jog_Fwd_Loop": 0.049,
+     "Sprint_Loop": 0.63
+    },
+    "godot_clip_speed": {
+     "Walk_Loop": 0.981078767007397,
+     "Jog_Fwd_Loop": 5.77735215425491,
+     "Sprint_Loop": 4.93251492237223
+    },
+    "speeds": {
+     "walk": 0.981078767007397,
+     "jog": 5.77735215425491,
+     "sprint": 6.64395497739315,
+     "swim": 1.1
+    }
+   },
+   "label": "VERIFIED",
+   "from": [
+    "ANM-07.w3.423172"
+   ]
+  },
+  "anim.foot_lock.integration_patch": {
+   "value": {
+    "patch": "artifacts/proposal_slice_integration.patch",
+    "parse_check_patched_copies": "exit 0 (mom_player.gd, mom_slice.gd against repo bases 51391334 / d3c112eb)",
+    "slice_playthrough": "NOT RUN"
+   },
+   "label": "NOT RUN",
+   "from": [
+    "ANM-07.w3.423172"
+   ]
+  },
+  "anim.foot_lock.knee_jump_max_m": {
+   "value": {
+    "Walk_Loop": {
+     "with": 0.01571,
+     "gate_5cm": "PASS",
+     "by_phase": {
+      "hold": 0.01571,
+      "free": 0.0,
+      "release": 0.00404
+     },
+     "with_hold_no_knee_limit": 0.01571,
+     "with_brief_blend_in_0.1": 0.0076,
+     "knee_excess_over_clip_step_max_m": 0.01275,
+     "knee_step_body_frame_max_m_drawn_vs_clip": [
+      0.02959,
+      0.02959
+     ],
+     "knee_limited_ticks": 0
+    },
+    "Jog_Fwd_Loop": {
+     "with": 0.02443,
+     "gate_5cm": "PASS",
+     "by_phase": {
+      "hold": 0.02443,
+      "free": 6e-05,
+      "release": 0.01761
+     },
+     "with_hold_no_knee_limit": 0.02443,
+     "with_brief_blend_in_0.1": 0.01567,
+     "knee_excess_over_clip_step_max_m": 0.0213,
+     "knee_step_body_frame_max_m_drawn_vs_clip": [
+      0.12788,
+      0.12788
+     ],
+     "knee_limited_ticks": 0
+    },
+    "Sprint_Loop": {
+     "with": 0.04572,
+     "gate_5cm": "PASS",
+     "by_phase": {
+      "release": 0.04572,
+      "free": 0.01421,
+      "hold": 0.04554
+     },
+     "with_hold_no_knee_limit": 0.09293,
+     "with_brief_blend_in_0.1": 0.04559,
+     "knee_excess_over_clip_step_max_m": 0.04454,
+     "knee_step_body_frame_max_m_drawn_vs_clip": [
+      0.20114,
+      0.24504
+     ],
+     "knee_limited_ticks": 238
+    }
+   },
+   "label": "VERIFIED",
+   "from": [
+    "ANM-07.w3.423172"
+   ]
+  },
+  "anim.foot_lock.mechanism": {
+   "value": {
+    "used": "SkeletonModifier3D child of the hero Skeleton3D (slice/foot_lock.gd), _process_modification(), Skeleton3D.modifier_callback_mode_process = PHYSICS; AnimationPlayer callback_mode_process = PHYSICS (mom_player.setup)",
+    "parse_check_only": {
+     "test/checkonly/co_1_skeleton_modifier.gd": {
+      "errors": [],
+      "exit": 0
+     },
+     "test/checkonly/co_2_after_animplayer.gd": {
+      "errors": [],
+      "exit": 0
+     },
+     "test/checkonly/co_3_twoboneik3d.gd": {
+      "errors": [
+       "Parse Error: Could not find base class \"TwoBoneIK3D\"."
+      ],
+      "exit": 1
+     },
+     "test/checkonly/co_4_modification_stack.gd": {
+      "errors": [
+       "Parse Error: Identifier \"SkeletonModificationStack3D\" not declared in the current scope.",
+       "Parse Error: Cannot infer the type of \"stack\" variable because the value doesn't have a set type.",
+       "Parse Error: Identifier \"SkeletonModification3DTwoBoneIK\" not declared in the current scope.",
+       "Parse Error: Cannot infer the type of \"m\" variable because the value doesn't have a set type."
+      ],
+      "exit": 1
+     },
+     "test/checkonly/co_5_skeletonik3d.gd": {
+      "errors": [],
+      "exit": 0
+     },
+     "test/checkonly/co_6_manual_mode.gd": {
+      "errors": [
+       "Parse Error: Cannot find member \"MODIFIER_CALLBACK_MODE_PROCESS_MANUAL\" in base \"Skeleton3D\"."
+      ],
+      "exit": 1
+     },
+     "test/checkonly/co_7_delta_super.gd": {
+      "errors": [
+       "Parse Error: Function \"_process_modification_with_delta()\" not found in base SkeletonModifier3D."
+      ],
+      "exit": 1
+     },
+     "slice/foot_lock.gd": {
+      "errors": [],
+      "exit": 0
+     },
+     "test/probe_modifier.gd": {
+      "errors": [],
+      "exit": 0
+     },
+     "test/foot_lock_test.gd": {
+      "errors": [],
+      "exit": 0
+     },
+     "slice/mom_player.gd": {
+      "errors": [],
+      "exit": 0
+     }
+    },
+    "class_exists": {
+     "SkeletonModifier3D": true,
+     "TwoBoneIK3D": false,
+     "SkeletonIK3D": true,
+     "SkeletonModification3DTwoBoneIK": false,
+     "SkeletonModificationStack3D": false,
+     "LookAtModifier3D": true,
+     "SpringBoneSimulator3D": true,
+     "RetargetModifier3D": true,
+     "IKModifier3D": false,
+     "ChainIK3D": false,
+     "FABRIK3D": false,
+     "CCDIK3D": false,
+     "BoneConstraint3D": false,
+     "PhysicalBoneSimulator3D": true
+    },
+    "skeleton_modifier_inheriters": [
+     "XRBodyModifier3D",
+     "XRHandModifier3D",
+     "RetargetModifier3D",
+     "SpringBoneSimulator3D",
+     "PhysicalBoneSimulator3D",
+     "SkeletonIK3D",
+     "LookAtModifier3D"
+    ],
+    "SkeletonModifier3D_virtual_methods": [
+     "_process_modification"
+    ],
+    "Skeleton3D_ModifierCallbackModeProcess": [
+     "MODIFIER_CALLBACK_MODE_PROCESS_PHYSICS",
+     "MODIFIER_CALLBACK_MODE_PROCESS_IDLE"
+    ],
+    "Skeleton3D_default_modifier_callback_mode_process": 1,
+    "mode_before_after_adding_module": [
+     1,
+     0
+    ],
+    "call_order_physics_frames_40_41": [
+     [
+      40,
+      "harness Node3D._physics_process (priority 0)"
+     ],
+     [
+      40,
+      "AnimationPlayer.mixer_applied"
+     ],
+     [
+      40,
+      "Node(process_physics_priority=100)._physics_process"
+     ],
+     [
+      40,
+      "FootLock.modification_processed"
+     ],
+     [
+      40,
+      "Skeleton3D.skeleton_updated"
+     ],
+     [
+      41,
+      "harness Node3D._physics_process (priority 0)"
+     ],
+     [
+      41,
+      "AnimationPlayer.mixer_applied"
+     ],
+     [
+      41,
+      "Node(process_physics_priority=100)._physics_process"
+     ],
+     [
+      41,
+      "FootLock.modification_processed"
+     ],
+     [
+      41,
+      "Skeleton3D.skeleton_updated"
+     ]
+    ],
+    "restore_probe": {
+     "unmodified_rot": [
+      0.048866,
+      0.971709,
+      0.168795,
+      0.157805
+     ],
+     "at_skeleton_updated": [
+      0.086389,
+      0.983261,
+      -0.076857,
+      0.14081
+     ],
+     "f20": {
+      "in_physics_process": [
+       0.048866,
+       0.971709,
+       0.168795,
+       0.157805
+      ],
+      "modifier_saw_before": [
+       0.048866,
+       0.971709,
+       0.168795,
+       0.157805
+      ],
+      "modifier_set": [
+       0.086389,
+       0.983261,
+       -0.076857,
+       0.14081
+      ],
+      "calls": 21,
+      "delta_calls": 0,
+      "physics_frame": 20
+     },
+     "f40": {
+      "in_physics_process": [
+       0.048866,
+       0.971709,
+       0.168795,
+       0.157805
+      ],
+      "modifier_saw_before": [
+       0.048866,
+       0.971709,
+       0.168795,
+       0.157805
+      ],
+      "modifier_set": [
+       0.086389,
+       0.983261,
+       -0.076857,
+       0.14081
+      ],
+      "calls": 41,
+      "delta_calls": 0,
+      "physics_frame": 40
+     },
+     "restored_after_update": true,
+     "modifier_input_constant": true,
+     "modifier_frames": [
+      1,
+      1,
+      1,
+      2,
+      3
+     ]
+    },
+    "modifier_calls_vs_physics_frames": [
+     9361,
+     9360
+    ],
+    "skeleton_updated_twice_in_a_frame": 0,
+    "engine": "4.4.1-stable (official)"
+   },
+   "label": "VERIFIED",
+   "from": [
+    "ANM-07.w3.423172"
+   ]
+  },
+  "anim.foot_lock.slide": {
+   "value": {
+    "Walk_Loop": {
+     "without": 0.0341,
+     "with": 0.0003,
+     "samples_without": 683,
+     "samples_with": 683,
+     "without_same_ticks_paired": 0.0341,
+     "with_brief_blend_in_0.1": 0.0321,
+     "with_hold_no_knee_limit": 0.0003,
+     "turning_samples": 0,
+     "body_speed_mps": 0.9811,
+     "clip_speed_scale": 1.0
+    },
+    "Jog_Fwd_Loop": {
+     "without": 0.0387,
+     "with": 0.0001,
+     "samples_without": 195,
+     "samples_with": 199,
+     "without_same_ticks_paired": 0.0386,
+     "with_brief_blend_in_0.1": 0.0167,
+     "with_hold_no_knee_limit": 0.0002,
+     "turning_samples": 0,
+     "body_speed_mps": 5.7774,
+     "clip_speed_scale": 1.0
+    },
+    "Sprint_Loop": {
+     "without": 0.5013,
+     "with": 0.0325,
+     "samples_without": 224,
+     "samples_with": 221,
+     "without_same_ticks_paired": 0.5005,
+     "with_brief_blend_in_0.1": 0.3446,
+     "with_hold_no_knee_limit": 0.0,
+     "turning_samples": 0,
+     "body_speed_mps": 6.644,
+     "clip_speed_scale": 1.347
+    }
+   },
+   "label": "VERIFIED",
+   "from": [
+    "ANM-07.w3.423172"
+   ]
+  },
+  "anim.foot_lock.sprint_slide_without_vs_ezra_ingame": {
+   "value": {
+    "here_straight_steady": 0.5013,
+    "ezra_ingame": 0.509
+   },
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "ANM-07.w3.423172"
+   ]
+  },
+  "anim.foot_lock.stretch_max_m": {
+   "value": {
+    "Walk_Loop": {
+     "with": 0.00698,
+     "at": [
+      3.683,
+      "l",
+      0.812,
+      0.8189
+     ],
+     "bone_length_change_max_m": 0.0,
+     "hip_moved_max_m": 0.0,
+     "reach_clamped_ticks": 270,
+     "with_hold_no_knee_limit": 0.00695
+    },
+    "Jog_Fwd_Loop": {
+     "with": 0.02963,
+     "at": [
+      6.133,
+      "r",
+      0.7467,
+      0.7763
+     ],
+     "bone_length_change_max_m": 2e-05,
+     "hip_moved_max_m": 2e-05,
+     "reach_clamped_ticks": 0,
+     "with_hold_no_knee_limit": 0.02965
+    },
+    "Sprint_Loop": {
+     "with": 0.02527,
+     "at": [
+      6.65,
+      "r",
+      0.7494,
+      0.7746
+     ],
+     "bone_length_change_max_m": 8e-05,
+     "hip_moved_max_m": 3e-05,
+     "reach_clamped_ticks": 315,
+     "with_hold_no_knee_limit": 0.02503
+    }
+   },
+   "label": "VERIFIED",
+   "from": [
+    "ANM-07.w3.423172"
+   ]
+  },
+  "anim.labels_new": {
+   "value": {
+    "files": {},
+    "clips": {
+     "Sport_Baseball_Pitch": "synthetic",
+     "Sport_Baseball_Swing": "synthetic",
+     "Sport_Basketball_Dribble": "synthetic",
+     "Sport_Basketball_Shot": "synthetic",
+     "Sport_Soccer_Kick": "synthetic"
+    }
+   },
+   "label": "VERIFIED",
+   "from": [
+    "ANM-02.w3.75aa64"
+   ]
+  },
+  "anim.plan_4000": {
+   "value": [
+    {
+     "round": 0,
+     "clips_added_by_name": 0,
+     "cumulative_by_name": 48,
+     "sources": [
+      "census_r1"
+     ],
+     "label": "VERIFIED",
+     "what the census must show": "moving_names 48, gap 3952 (census_r1.json)"
+    },
+    {
+     "round": 1,
+     "clips_added_by_name": 5,
+     "cumulative_by_name": 53,
+     "sources": [
+      "repo sport lab (synthetic, in hand)"
+     ],
+     "label": "VERIFIED",
+     "what the census must show": "python3 -I edon_studio/acceptance/anim_census.py <census_r1 folders> <new clip folders> --labels labels.json --target 4000 --json census_rN.json with docs/evidence/v926/sport: moving_names >= 53; synthetic distinct_motion >= 22; the 5 Sport_* names labelled synthetic (artifacts/census_labelled.json shows this now)"
+    },
+    {
+     "round": 2,
+     "clips_added_by_name": 16,
+     "cumulative_by_name": 69,
+     "sources": [
+      "three.js RobotExpressive 14 (CC0)",
+      "Khronos CesiumMan 1 + RiggedFigure 1 (CC BY 4.0)"
+     ],
+     "label": "ARITHMETIC ONLY (sources measured; retarget NOT RUN)",
+     "what the census must show": "moving_names >= 69; 16 new names prefixed by source (pub_rx_*, pub_khr_*) so 'Wave'/'animation0' do not merge; every new file labelled 'retargeted' by sha12; credits file lists CC BY 4.0"
+    },
+    {
+     "round": 3,
+     "clips_added_by_name": 126,
+     "cumulative_by_name": 195,
+     "sources": [
+      "CMU sample: 126 whole trials downloaded and measured here (walk 10, run 10, jump 10, sit 10, idle 10, dance 10, fight 10, swim 9, climb 10, carry 10, gesture 10, vehicle 10, fall_getup 7)"
+     ],
+     "label": "ARITHMETIC ONLY (BVH measured; retarget NOT RUN)",
+     "what the census must show": "moving_names >= 195; distinct_moving_motion up by >= 126; names cmu_SS_TT_<desc>; labels 'retargeted' + sidecar provenance real + BVH sha256; locomotion_test.py on the 20 walk/run clips"
+    },
+    {
+     "round": 4,
+     "clips_added_by_name": 2309,
+     "cumulative_by_name": 2504,
+     "sources": [
+      "CMU remaining 2309 indexed trials (UNVERIFIED (REPORTED): index listing)"
+     ],
+     "label": "ARITHMETIC ONLY on a REPORTED count",
+     "what the census must show": "moving_names >= 2504 or each shortfall named (static, broken, duplicate takes); a manifest of every BVH sha256; ~5.0 GB to download (needs Steven's approval or ~17 waves of 300 MB)"
+    },
+    {
+     "round": 5,
+     "clips_added_by_name": 439,
+     "cumulative_by_name": 2943,
+     "sources": [
+      "Mixamo-union bank 272 (REPORTED; licence decision)",
+      "salsa phone-video mocap 37 (REPORTED)",
+      "UAL2 130+ (REPORTED; licence file)",
+      "FIGHT_LIBRARY_V1 (count not stated)"
+     ],
+     "label": "UNVERIFIED (REPORTED) inputs; ARITHMETIC ONLY",
+     "what the census must show": "each bank's GLB measured here; overlap with the UAL 43 by motion hash reported; names namespaced; licences read"
+    },
+    {
+     "round": 6,
+     "clips_added_by_name": 1057,
+     "cumulative_by_name": 4000,
+     "sources": [
+      "CMU takes cut into action clips under a published cut rule (sample mean 23.73 s per take), and/or new own capture"
+     ],
+     "label": "ARITHMETIC ONLY; needs a rule decision",
+     "what the census must show": "moving_names >= 4000; distinct_moving_motion >= moving_names; UNLABELLED = 0; a cut list (take, start, end, action) with no overlapping cuts inside a take; mirrors and speed/loop edits reported as variants, not names"
+    }
+   ],
+   "label": "ARITHMETIC ONLY",
+   "from": [
+    "ANM-02.w3.75aa64"
+   ]
+  },
+  "anim.reconciliation": {
+   "value": {
+    "rule": "library size = moving motions by name (anim_census.py)",
+    "census_r1": {
+     "moving_names": 48,
+     "gap": 3952,
+     "distinct_moving_motion": 129,
+     "gap_moving_distinct (Ezra r1)": 3871,
+     "distinct_motion_incl_holds": 142,
+     "gap_all_distinct (AgentGPT)": 3858
+    },
+    "this_wave (census_r1 folders + repo)": {
+     "moving_names": 53,
+     "gap": 3947,
+     "distinct_moving_motion": 138,
+     "gap_moving_distinct": 3862,
+     "distinct_motion_incl_holds": 151,
+     "gap_all_distinct": 3849
+    },
+    "why_they_differ": "142 counts 13 pose holds and 81 edited variants (same name, other curves: fitted rigs); 129 drops the holds; 48 also folds variants by name"
+   },
+   "label": "ARITHMETIC ONLY",
+   "from": [
+    "ANM-02.w3.75aa64"
+   ]
+  },
+  "anim.sources": {
+   "value": [
+    {
+     "source": "Studio library today (census_r1 folders: game rigs with the UAL 43-clip set + 10 screen clips)",
+     "use": "counted (baseline)",
+     "licence": "UAL set: licence text MISSING here (the archive 'Universal Animation Library[Standard].zip' is listed in docs/evidence/v911/legacy_report_reaudited.json; no licence member recorded); screen clips: studio-made",
+     "licence_text_location": null,
+     "format": "GLB (glTF animations)",
+     "clips_measured": {
+      "moving_names": 48,
+      "distinct_motion": 142,
+      "distinct_moving_motion": 129,
+      "pose_holds": 13,
+      "instances": 2929
+     },
+     "clips_reported": null,
+     "source_type": {
+      "UAL 39 moving + 4 holds": "UNLABELLED (capture method not stated anywhere here)",
+      "screen 9 moving + TPose": "synthetic (labels_r1)"
+     },
+     "retarget_path": "already on UAL65 (fitted rigs keep the clip rotations)",
+     "cost": "$0 (in hand)",
+     "blockers": [
+      "UAL licence file and capture method not in the repo or uploads: Steven to supply"
+     ],
+     "label": "VERIFIED",
+     "evidence": [
+      "artifacts/census_r1_input_folders.json",
+      "artifacts/census_labelled.json"
+     ]
+    },
+    {
+     "source": "Repo: sport lab clips (docs/evidence/v926/sport, 10 GLBs) + screen fixture",
+     "use": "counted (+5 names)",
+     "licence": "studio-made (repo)",
+     "licence_text_location": "edon_studio/sport_lab/sport_author.py docstring: 'Choreography is SYNTHETIC ... not motion capture'",
+     "format": "GLB",
+     "clips_measured": {
+      "files": 11,
+      "instances": 12,
+      "distinct_motion": 11,
+      "moving_names": 6,
+      "new_names_vs_r1": [
+       "Sport_Baseball_Pitch",
+       "Sport_Baseball_Swing",
+       "Sport_Basketball_Dribble",
+       "Sport_Basketball_Shot",
+       "Sport_Soccer_Kick"
+      ]
+     },
+     "clips_reported": null,
+     "source_type": "synthetic",
+     "retarget_path": "already UAL65 (pr_flag and leo rigs)",
+     "cost": "$0 (in hand)",
+     "blockers": [],
+     "label": "VERIFIED",
+     "evidence": [
+      "artifacts/census_repo.json",
+      "artifacts/census_labelled.json",
+      "artifacts/labels_new.json"
+     ]
+    },
+    {
+     "source": "Repo: fight lab (fight_author.py 5 styles, retarget_mixamo.py, export_clips.py)",
+     "use": "tools only",
+     "licence": "studio-made",
+     "licence_text_location": "edon_studio/fight_lab/fight_author.py docstring ('Choreography is SYNTHETIC')",
+     "format": "tools (Blender) -> pose.npz -> GLB",
+     "clips_measured": {
+      "fight clip GLBs in repo": 0
+     },
+     "clips_reported": {
+      "value": "FIGHT_LIBRARY_V1.glb (count not stated)",
+      "origin": "upload 5d0f73a4 export_real_data*.py (sha12 c215e3dc0416, f710fcfc6e1c) read it from Sigma's device path; MISSING here"
+     },
+     "source_type": "synthetic (fight_author) / real (the reported fight mocap)",
+     "retarget_path": "native",
+     "cost": "$0; Blender CPU time NOT RUN",
+     "blockers": [
+      "FIGHT_LIBRARY_V1.glb not in this sandbox"
+     ],
+     "label": "MISSING"
+    },
+    {
+     "source": "Uploads (10 zips + 1 md in /root/.claude/uploads)",
+     "use": "counted (adds 0)",
+     "licence": "Steven's/Sigma's deliveries",
+     "licence_text_location": null,
+     "format": "1 GLB with clips; 0 FBX; 0 BVH; 7 npz training tables",
+     "clips_measured": {
+      "glb_with_clips": 1,
+      "clips": 43,
+      "moving": 39,
+      "holds": 4,
+      "new_motions_vs_r1": 0,
+      "zips_crc_failures": 0
+     },
+     "clips_reported": [
+      {
+       "value": "443-clip bank; 272 Mixamo-union clips; Quaternius UAL2 130+ (Steven download); CMU 2,548 sequences",
+       "origin": "upload 5d0f73a4 SCALE_PLAN.md (sha12 1c19ed680634)"
+      },
+      {
+       "value": "37 salsa clips (own phone-video mocap)",
+       "origin": "uploads c18adc31 / 9d121186 PLAN.md (sha12 b95658ab7ad0 / 01c2c6004db6)"
+      },
+      {
+       "value": "generic_male_base_UAL65_CLIPBANK272_R2.glb",
+       "origin": "upload 5d0f73a4 export_real_data*.py path on Sigma's device; MISSING here"
+      }
+     ],
+     "source_type": "UAL set: UNLABELLED",
+     "retarget_path": "already UAL65",
+     "cost": "$0",
+     "blockers": [
+      "the reported banks (272/443/fight/salsa/UAL2) are not in any upload: Steven/Sigma to deliver"
+     ],
+     "label": "VERIFIED",
+     "evidence": [
+      "artifacts/uploads_inventory.json",
+      "artifacts/census_upload_5d0f73a4.json"
+     ]
+    },
+    {
+     "source": "CMU Graphics Lab Motion Capture Database, cgspeed 2010 MotionBuilder-friendly BVH (GitHub copy una-dinosauria/cmu-mocap)",
+     "use": "counted (plan rounds 3-4)",
+     "licence": "CMU: 'free for use in research and commercial projects worldwide' (acknowledgement requested); B. Hahne: 'no additional restrictions on the use of this particular BVH conversion'",
+     "licence_text_location": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/READMEFIRST.txt (USAGE RIGHTS section; copy dl/lic/una-dinosauria_cmu-mocap/READMEFIRST.txt); original at mocap.cs.cmu.edu (not reachable here)",
+     "format": "BVH, 31 joints, 120 fps (frame time 0.008333 s on all 126), path data/NNN/SS_TT.bvh",
+     "clips_measured": {
+      "downloaded": 126,
+      "moving": 126,
+      "bytes": 271488513,
+      "frames": 358817,
+      "seconds": 2990.1,
+      "mean_s": 23.73,
+      "frame_count_mismatches": 0,
+      "by_category": {
+       "walk": 10,
+       "run": 10,
+       "jump": 10,
+       "sit": 10,
+       "idle": 10,
+       "dance": 10,
+       "fight": 10,
+       "swim": 9,
+       "climb": 10,
+       "carry": 10,
+       "gesture": 10,
+       "vehicle": 10,
+       "fall_getup": 7
+      }
+     },
+     "clips_reported": [
+      {
+       "value": 2435,
+       "origin": "cmu-mocap-index-text.txt v1.00 (2008) in the same repo: 2435 trials, 109 subjects (listing, not bytes)"
+      },
+      {
+       "value": 2548,
+       "origin": "upload 5d0f73a4 SCALE_PLAN.md (no source given)"
+      }
+     ],
+     "source_type": "real (motion capture); output GLBs label 'retargeted' (census rule), provenance real in a sidecar",
+     "retarget_path": "Blender BVH import (bpy.ops.import_anim.bvh; retarget_mixamo.py reads FBX only: a BVH source option is a proposal) -> retarget_mixamo.py method with artifacts/proposal_cmu_ual65_map.json (CMU names are Mixamo-like without the prefix; LHipJoint/RHipJoint/Neck1/finger stubs unmapped) -> 120 fps resampled -> pose.npz -> fight_lab/export_clips.py -> acceptance/anim_census.py --labels; acceptance/locomotion_test.py on walk/run",
+     "cost": "$0 licence; download 2.15 MB per trial measured mean (70) -> ARITHMETIC ONLY ~4.98 GB for the other 2309 indexed trials; retarget CPU time NOT RUN",
+     "blockers": [
+      "300 MB per-wave download cap: ~139 trials per wave at the measured mean",
+      "retarget_mixamo.py has no BVH input or CMU map (proposal in artifacts)",
+      "takes average 23.73 s (1.075-191.241 s): game clips need a cut rule Steven/AgentGPT accept",
+      "finger joints absent (FingerBase/Index1/Thumb stubs): UAL65 fingers stay at rest",
+      "acknowledgement text to ship in credits"
+     ],
+     "label": "VERIFIED (126 measured) / UNVERIFIED (REPORTED) for the rest",
+     "evidence": [
+      "artifacts/cmu_sample2_measure.json",
+      "artifacts/cmu_sample_measure.json",
+      "dl/lic/una-dinosauria_cmu-mocap/READMEFIRST.txt",
+      "dl/lic/una-dinosauria_cmu-mocap/index_text.txt"
+     ]
+    },
+    {
+     "source": "three.js RobotExpressive (Tom\u00e1s Laulh\u00e9; mods Don McCurdy)",
+     "use": "counted (round 2)",
+     "licence": "CC0 1.0",
+     "licence_text_location": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/gltf/RobotExpressive/README.md",
+     "format": "GLB, 43 joints",
+     "clips_measured": {
+      "clips": 14,
+      "moving": 14,
+      "names": [
+       "Dance",
+       "Death",
+       "Idle",
+       "Jump",
+       "No",
+       "Punch",
+       "Running",
+       "Sitting",
+       "Standing",
+       "ThumbsUp",
+       "Walking",
+       "WalkJump",
+       "Wave",
+       "Yes"
+      ],
+      "sha256": "047f5e5fb3bb6d378bd1df16ca6137f2a596c99b3a1b5690b4020c05aaf6f319"
+     },
+     "clips_reported": null,
+     "source_type": "UNLABELLED (capture method not stated)",
+     "retarget_path": "Blender glTF import of the source rig -> fight_lab/retarget_mixamo.py method (swing each target bone to the source rest direction, then follow its world rotation change; hip translation scaled by hip height) with a new name map for this rig (the tool's map is Mixamo-only) -> pose.npz -> fight_lab/export_clips.py onto the UAL65 rig -> acceptance/anim_census.py; then acceptance/locomotion_test.py for gait clips",
+     "cost": "$0",
+     "blockers": [
+      "robot rig (43 joints, own names): needs a name map",
+      "'Wave' collides with the screen clip 'Wave': namespace names"
+     ],
+     "label": "VERIFIED",
+     "evidence": [
+      "artifacts/public_glb_clips.json",
+      "artifacts/census_public_glb.json"
+     ]
+    },
+    {
+     "source": "Khronos glTF-Sample-Assets CesiumMan",
+     "use": "counted (round 2)",
+     "licence": "CC BY 4.0 (c) 2017 Cesium; Cesium logo under LicenseRef-LegalMark-Cesium",
+     "licence_text_location": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CesiumMan/README.md (Legal)",
+     "format": "GLB, 19 joints",
+     "clips_measured": {
+      "clips": 1,
+      "moving": 1,
+      "names": [
+       "animation0"
+      ],
+      "sha256": "b7001eaeea8254bd44773bcd247e78696d94169388fbb2a1800fc69434e777d9"
+     },
+     "clips_reported": null,
+     "source_type": "UNLABELLED (not stated)",
+     "retarget_path": "Blender glTF import of the source rig -> fight_lab/retarget_mixamo.py method (swing each target bone to the source rest direction, then follow its world rotation change; hip translation scaled by hip height) with a new name map for this rig (the tool's map is Mixamo-only) -> pose.npz -> fight_lab/export_clips.py onto the UAL65 rig -> acceptance/anim_census.py; then acceptance/locomotion_test.py for gait clips",
+     "cost": "$0",
+     "blockers": [
+      "attribution in credits; do not ship the Cesium logo texture",
+      "unnamed clip 'animation0'"
+     ],
+     "label": "VERIFIED",
+     "evidence": [
+      "artifacts/public_glb_clips.json",
+      "artifacts/census_public_glb.json"
+     ]
+    },
+    {
+     "source": "Khronos glTF-Sample-Assets RiggedFigure",
+     "use": "counted (round 2)",
+     "licence": "CC BY 4.0 (c) 2017 Cesium",
+     "licence_text_location": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/RiggedFigure/README.md (Legal)",
+     "format": "GLB, 19 joints",
+     "clips_measured": {
+      "clips": 1,
+      "moving": 1,
+      "names": [
+       "animation0"
+      ],
+      "sha256": "d6be85417d3e256861ee733eea6916093a7af7c79c16366181fd8abcaeb38cf5"
+     },
+     "clips_reported": null,
+     "source_type": "UNLABELLED (not stated)",
+     "retarget_path": "Blender glTF import of the source rig -> fight_lab/retarget_mixamo.py method (swing each target bone to the source rest direction, then follow its world rotation change; hip translation scaled by hip height) with a new name map for this rig (the tool's map is Mixamo-only) -> pose.npz -> fight_lab/export_clips.py onto the UAL65 rig -> acceptance/anim_census.py; then acceptance/locomotion_test.py for gait clips",
+     "cost": "$0",
+     "blockers": [
+      "attribution",
+      "unnamed clip 'animation0'"
+     ],
+     "label": "VERIFIED",
+     "evidence": [
+      "artifacts/public_glb_clips.json",
+      "artifacts/census_public_glb.json"
+     ]
+    },
+    {
+     "source": "Khronos glTF-Sample-Assets Fox",
+     "use": "animal set only (quadruped: no UAL65 path)",
+     "licence": "model CC0 (PixelMannen); rigging & animation CC BY 4.0 (tomkranis); conversion CC BY 4.0",
+     "licence_text_location": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Fox/README.md (Legal)",
+     "format": "GLB, 24 joints",
+     "clips_measured": {
+      "clips": 3,
+      "moving": 3,
+      "names": [
+       "Survey",
+       "Walk",
+       "Run"
+      ],
+      "sha256": "d97044e701822bac5a62696459b27d7b375aada5de8574ed4362edbba94771f7"
+     },
+     "clips_reported": null,
+     "source_type": "UNLABELLED (not stated)",
+     "retarget_path": "none for UAL65",
+     "cost": "$0",
+     "blockers": [
+      "quadruped"
+     ],
+     "label": "VERIFIED",
+     "evidence": [
+      "artifacts/public_glb_clips.json",
+      "artifacts/census_public_glb.json"
+     ]
+    },
+    {
+     "source": "Kenney Starter-Kit-3D-Platformer character.glb",
+     "use": "not counted (node animation, no skin)",
+     "licence": "CC0 (README: 'Assets ... are CC0 licensed'; code MIT)",
+     "licence_text_location": "https://raw.githubusercontent.com/KenneyNL/Starter-Kit-3D-Platformer/main/README.md (License)",
+     "format": "GLB, 0 joints",
+     "clips_measured": {
+      "clips": 4,
+      "moving": 3,
+      "names": [
+       "static",
+       "idle",
+       "walk",
+       "jump"
+      ],
+      "sha256": "7112f6a08400914f9da546f3e6029e947cc9eab2b4a6da5eb99776111289efb1"
+     },
+     "clips_reported": null,
+     "source_type": "UNLABELLED (not stated)",
+     "retarget_path": "none for UAL65",
+     "cost": "$0",
+     "blockers": [
+      "0 joints: rigid-part animation does not retarget onto a skeleton"
+     ],
+     "label": "VERIFIED",
+     "evidence": [
+      "artifacts/public_glb_clips.json",
+      "artifacts/census_public_glb.json"
+     ]
+    },
+    {
+     "source": "Khronos glTF-Sample-Assets RiggedSimple",
+     "use": "not counted (2-joint test asset)",
+     "licence": "CC BY 4.0 (c) 2017 Cesium",
+     "licence_text_location": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/RiggedSimple/README.md",
+     "format": "GLB, 2 joints",
+     "clips_measured": {
+      "clips": 1,
+      "moving": 1,
+      "names": [
+       "animation0"
+      ],
+      "sha256": "3a79dabb67bb0cd598a18d08b954d9d357c27c30672f82ef5d3f4e7fe6ca3401"
+     },
+     "clips_reported": null,
+     "source_type": "UNLABELLED",
+     "retarget_path": "none for UAL65",
+     "cost": "$0",
+     "blockers": [
+      "not a character motion"
+     ],
+     "label": "VERIFIED",
+     "evidence": [
+      "artifacts/public_glb_clips.json",
+      "artifacts/census_public_glb.json"
+     ]
+    },
+    {
+     "source": "Khronos glTF-Sample-Assets BrainStem",
+     "use": "skip (licence not read)",
+     "licence": "Poser EULA (text not read)",
+     "licence_text_location": "LICENSES/LicenseRef-Poser-EULA.txt in glTF-Sample-Assets (not fetched)",
+     "format": "GLB, 18 joints",
+     "clips_measured": {
+      "clips": 1,
+      "moving": 1,
+      "names": [
+       "animation0"
+      ],
+      "sha256": "ddda3a53b5c9771f992463034a430340ba2bac571e5869c723f7cba4976e9174"
+     },
+     "clips_reported": null,
+     "source_type": "UNLABELLED",
+     "retarget_path": "Blender glTF import of the source rig -> fight_lab/retarget_mixamo.py method (swing each target bone to the source rest direction, then follow its world rotation change; hip translation scaled by hip height) with a new name map for this rig (the tool's map is Mixamo-only) -> pose.npz -> fight_lab/export_clips.py onto the UAL65 rig -> acceptance/anim_census.py; then acceptance/locomotion_test.py for gait clips",
+     "cost": "$0",
+     "blockers": [
+      "licence not read"
+     ],
+     "label": "VERIFIED",
+     "evidence": [
+      "artifacts/public_glb_clips.json",
+      "artifacts/census_public_glb.json"
+     ]
+    },
+    {
+     "source": "Ubisoft LaFAN1 (ubisoft-laforge-animation-dataset)",
+     "use": "skipped",
+     "licence": "CC BY-NC-ND 4.0 (README line 8) -> non-commercial: skipped",
+     "licence_text_location": "https://raw.githubusercontent.com/ubisoft/ubisoft-laforge-animation-dataset/master/README.md",
+     "format": null,
+     "clips_measured": null,
+     "clips_reported": null,
+     "source_type": null,
+     "retarget_path": null,
+     "cost": null,
+     "blockers": [
+      "CC BY-NC-ND 4.0 (README line 8) -> non-commercial: skipped"
+     ],
+     "label": "VERIFIED (text read)"
+    },
+    {
+     "source": "Ready Player Me animation-library (200+ mocap clips, REPORTED README line 24)",
+     "use": "skipped",
+     "licence": "LICENSE.md clause 2: use only with Ready Player Me avatars; clauses 3-4: no redistribution -> forbids our characters: skipped",
+     "licence_text_location": "https://raw.githubusercontent.com/readyplayerme/animation-library/master/LICENSE.md",
+     "format": null,
+     "clips_measured": null,
+     "clips_reported": null,
+     "source_type": null,
+     "retarget_path": null,
+     "cost": null,
+     "blockers": [
+      "LICENSE.md clause 2: use only with Ready Player Me avatars; clauses 3-4: no redistribution -> forbids our characters: skipped"
+     ],
+     "label": "VERIFIED (text read)"
+    },
+    {
+     "source": "DeepMimic data/motions",
+     "use": "skipped",
+     "licence": "repo MIT (LICENSE) but README names no upstream terms for the mocap clips -> chain cannot be read: skipped",
+     "licence_text_location": "https://raw.githubusercontent.com/xbpeng/DeepMimic/master/README.md (Mocap Data section)",
+     "format": null,
+     "clips_measured": null,
+     "clips_reported": null,
+     "source_type": null,
+     "retarget_path": null,
+     "cost": null,
+     "blockers": [
+      "repo MIT (LICENSE) but README names no upstream terms for the mocap clips -> chain cannot be read: skipped"
+     ],
+     "label": "VERIFIED (text read)"
+    },
+    {
+     "source": "Bandai Namco Research motion dataset",
+     "use": "skipped",
+     "licence": "README/LICENSE not found at the guessed raw paths -> licence not read: skipped",
+     "licence_text_location": null,
+     "format": null,
+     "clips_measured": null,
+     "clips_reported": null,
+     "source_type": null,
+     "retarget_path": null,
+     "cost": null,
+     "blockers": [
+      "README/LICENSE not found at the guessed raw paths -> licence not read: skipped"
+     ],
+     "label": "NOT RUN"
+    },
+    {
+     "source": "Mixamo (272-clip union bank REPORTED)",
+     "use": "skipped",
+     "licence": "Adobe terms not reachable here; registry in uploads c18adc31/9d121186 says 'Adobe project-use, no raw redistribution'; needs an Adobe account -> outside this brief",
+     "licence_text_location": null,
+     "format": null,
+     "clips_measured": null,
+     "clips_reported": null,
+     "source_type": null,
+     "retarget_path": null,
+     "cost": null,
+     "blockers": [
+      "Adobe terms not reachable here; registry in uploads c18adc31/9d121186 says 'Adobe project-use, no raw redistribution'; needs an Adobe account -> outside this brief"
+     ],
+     "label": "UNVERIFIED (REPORTED)"
+    },
+    {
+     "source": "AMASS / HumanML3D",
+     "use": "skipped",
+     "licence": "upload registry: research terms + SMPL licence chain under REVIEW -> not used",
+     "licence_text_location": null,
+     "format": null,
+     "clips_measured": null,
+     "clips_reported": null,
+     "source_type": null,
+     "retarget_path": null,
+     "cost": null,
+     "blockers": [
+      "upload registry: research terms + SMPL licence chain under REVIEW -> not used"
+     ],
+     "label": "UNVERIFIED (REPORTED)"
+    },
+    {
+     "source": "Quaternius UAL2 (130+ REPORTED)",
+     "use": "skipped",
+     "licence": "licence file not here (quaternius.com not reachable); Steven's download",
+     "licence_text_location": null,
+     "format": null,
+     "clips_measured": null,
+     "clips_reported": null,
+     "source_type": null,
+     "retarget_path": null,
+     "cost": null,
+     "blockers": [
+      "licence file not here (quaternius.com not reachable); Steven's download"
+     ],
+     "label": "UNVERIFIED (REPORTED)"
+    }
+   ],
+   "label": "VERIFIED",
+   "from": [
+    "ANM-02.w3.75aa64"
+   ]
+  },
+  "anim.ual43.licence": {
+   "value": null,
+   "label": "MISSING",
+   "from": [
+    "ANM-02.w3.75aa64"
+   ]
+  },
+  "anim.uploads": {
+   "value": {
+    "zips": 10,
+    "glb_with_clips": 1,
+    "new_motions": 0,
+    "crc_failures": 0
+   },
+   "label": "VERIFIED",
+   "from": [
+    "ANM-02.w3.75aa64"
+   ]
+  },
+  "census.baseline": {
+   "value": {
+    "files": 126,
+    "instances": 2939,
+    "distinct_bytes": 1620,
+    "distinct_motion": 151,
+    "moving": 138,
+    "holds": 13,
+    "names": 58,
+    "moving_names": 53,
+    "variants": 85,
+    "gap": 3947
+   },
+   "label": "VERIFIED",
+   "from": [
+    "ANM-03.w4.31a157"
+   ]
+  },
+  "census.cmu126_glb_alone": {
+   "value": {
+    "instances": 169,
+    "distinct_motion": 168,
+    "moving_names": 164,
+    "holds": 4
+   },
+   "label": "VERIFIED",
+   "from": [
+    "ANM-03.w4.31a157"
+   ]
+  },
+  "census.delta_cmu126": {
+   "value": {
+    "names": 126,
+    "moving_names": 125,
+    "distinct_moving_motion": 125,
+    "instances": 169,
+    "gap": -125
+   },
+   "label": "CONTRADICTED",
+   "from": [
+    "ANM-03.w4.31a157"
+   ]
+  },
+  "census.plus_cmu126": {
+   "value": {
+    "files": 127,
+    "instances": 3108,
+    "distinct_bytes": 1745,
+    "distinct_motion": 276,
+    "moving": 263,
+    "holds": 13,
+    "names": 184,
+    "moving_names": 178,
+    "variants": 85,
+    "gap": 3822,
+    "retargeted": {
+     "instances": 126,
+     "distinct_motion": 125
+    }
+   },
+   "label": "VERIFIED",
+   "from": [
+    "ANM-03.w4.31a157"
+   ]
+  },
+  "cmu126.export": {
+   "value": {
+    "out": "artifacts/cmu126_ual65.glb",
+    "sha256": "638f26d388e3c0442e0f5389a2fe0aad612489db0823e1c1dbaf3a358f279647",
+    "bytes": 100756356,
+    "animations_before": 43,
+    "animations_after": 169,
+    "bin_prefix_kept": true,
+    "channels_per_clip": 66,
+    "translation_channels": [
+     "pelvis"
+    ],
+    "frames": 89687,
+    "roundtrip_max_abs_diff": 2.36e-07
+   },
+   "label": "VERIFIED",
+   "from": [
+    "ANM-03.w4.31a157"
+   ]
+  },
+  "cmu126.floor.floor_to_floor_variant": {
+   "value": {
+    "median": 0.0494,
+    "p10": -0.0233,
+    "p90": 0.1103
+   },
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "ANM-03.w4.31a157"
+   ]
+  },
+  "cmu126.floor.source_lowest_y_m": {
+   "value": {
+    "p10": -0.0514,
+    "median": -0.0054,
+    "p90": 0.0388
+   },
+   "label": "VERIFIED",
+   "from": [
+    "ANM-03.w4.31a157"
+   ]
+  },
+  "cmu126.floor.target_foot_min_minus_rest_m": {
+   "value": {
+    "min": -0.2003,
+    "p10": -0.0915,
+    "median": -0.0246,
+    "p90": 0.0447,
+    "max": 0.1229,
+    "clips_below_rest_by_2cm": 68,
+    "clips_above_rest_by_5cm": 10
+   },
+   "label": "VERIFIED",
+   "from": [
+    "ANM-03.w4.31a157"
+   ]
+  },
+  "cmu126.godot_import": {
+   "value": null,
+   "label": "NOT RUN",
+   "from": [
+    "ANM-03.w4.31a157"
+   ]
+  },
+  "cmu126.inputs.bvh_sha256_match": {
+   "value": "126/126",
+   "label": "VERIFIED",
+   "from": [
+    "ANM-03.w4.31a157"
+   ]
+  },
+  "cmu126.retarget.clips": {
+   "value": {
+    "clips": 126,
+    "distinct_names": 126,
+    "frames_30fps": 89687,
+    "seconds": 2985.4,
+    "source_frames_120fps": 358817,
+    "wall_s": 22.8
+   },
+   "label": "VERIFIED",
+   "from": [
+    "ANM-03.w4.31a157"
+   ]
+  },
+  "cmu126.retarget.dir_err_max_deg": {
+   "value": 8.6741e-05,
+   "label": "VERIFIED",
+   "from": [
+    "ANM-03.w4.31a157"
+   ]
+  },
+  "cmu126.retarget.facing_yaw_deg": {
+   "value": [
+    4.187,
+    4.188
+   ],
+   "label": "VERIFIED",
+   "from": [
+    "ANM-03.w4.31a157"
+   ]
+  },
+  "cmu126.retarget.hip_scale_m_per_unit": {
+   "value": {
+    "min": 0.054039874,
+    "median": 0.056438058,
+    "max": 0.063962389
+   },
+   "label": "VERIFIED",
+   "from": [
+    "ANM-03.w4.31a157"
+   ]
+  },
+  "cmu126.retarget.hip_scale_vs_cmu_unit": {
+   "value": "median 0.056438 m/unit vs 0.0254/0.45 = 0.056444 m (CMU ASF length unit 0.45 in)",
+   "label": "ARITHMETIC ONLY",
+   "from": [
+    "ANM-03.w4.31a157"
+   ]
+  },
+  "cmu126.retarget.neck_chord_err_deg": {
+   "value": {
+    "median": 19.148,
+    "max": 25.629
+   },
+   "label": "VERIFIED",
+   "from": [
+    "ANM-03.w4.31a157"
+   ]
+  },
+  "cmu126.target.ual65_glb": {
+   "value": {
+    "sha256": "b16822f959c560be5a1fc3e07945a877b1dd209ac92a24311ea862b5b584f820",
+    "bytes": 4102228,
+    "skin_joints": 65,
+    "animations": 43,
+    "pelvis_rest_y_m": 0.9167,
+    "lowest_foot_joint_rest_y_m": 0.0152,
+    "top_frame_scale": 1.0
+   },
+   "label": "VERIFIED",
+   "from": [
+    "ANM-03.w4.31a157"
+   ]
+  },
+  "cmu126.tpose_frame0": {
+   "value": {
+    "frame0_root_equals_frame1": "126/126",
+    "frame0_nonzero_rotation_channels_max": 7,
+    "frame1_nonzero_rotation_channels_median": 73
+   },
+   "label": "VERIFIED",
+   "from": [
+    "ANM-03.w4.31a157"
+   ]
+  },
+  "cmu126.visual_grade": {
+   "value": null,
+   "label": "NOT RUN",
+   "from": [
+    "ANM-03.w4.31a157"
+   ]
+  },
+  "cmu_map.coverage": {
+   "value": {
+    "source_joints": 31,
+    "mapped": 22,
+    "target_joints_unmapped_at_rest": 43
+   },
+   "label": "VERIFIED",
+   "from": [
+    "ANM-03.w4.31a157"
+   ]
+  },
+  "ds.claim.allow_download_flag": {
+   "value": "argparse rejects --allow-download (exit 2) in both; no fetch, stream or byte-cap code exists",
+   "label": "CONTRADICTED",
+   "from": [
+    "TRN-02.w2.61fec4"
+   ]
+  },
+  "ds.claim.dedup_by_sha256_of_file_bytes": {
+   "value": "the code dedups on the metadata's typed-in 'sha256' string (v1 :116-122, v2 :134-140); sha256_file is defined (v1 :72-77, v2 :80-85) but never called; case-variant hashes are not deduped (P12a train, P12b val); within one run only",
+   "label": "CONTRADICTED",
+   "from": [
+    "TRN-02.w2.61fec4"
+   ]
+  },
+  "ds.claim.group_splits_never_per_row": {
+   "value": "a record without group_id is split by its id (P09b goes to val while its block's group P09a goes to train); an empty group_id hashes to val for every such row (group_split('')=1, P10)",
+   "label": "CONTRADICTED",
+   "from": [
+    "TRN-02.w2.61fec4"
+   ]
+  },
+  "ds.claim.provenance_manifest_every_row": {
+   "value": "no manifest is written; url and bytes are never read; sha256 is optional (P16 is accepted with neither sha256 nor url)",
+   "label": "CONTRADICTED",
+   "from": [
+    "TRN-02.w2.61fec4"
+   ]
+  },
+  "ds.claim.v2_nonreal_never_validation": {
+   "value": "P03 (cloth3d registry kind synthetic, gate TRAIN-SYNTHETIC; record source_kind 'real') accepted with split=1, source_kind=real",
+   "label": "CONTRADICTED",
+   "from": [
+    "TRN-02.w2.61fec4"
+   ]
+  },
+  "ds.grade_table": {
+   "value": "artifacts/DS_GRADE.md",
+   "label": "VERIFIED",
+   "from": [
+    "TRN-02.w2.61fec4"
+   ]
+  },
+  "ds.leakage": {
+   "value": [
+    "v4 typed-in shortcut: 9,788 rows (50.15%), all TREES rows, have ext (6.0, 5.2, 8.4) and verts 14 written as literals (lidar process.py:68); 1,727 of 3,225 val rows; a no-learning rule (constant -> TREES, else BUILDINGS_OTHER) scores 85.09% val accuracy, TREES recall/precision 1.0/1.0; majority baseline 53.55%",
+    "v4 defaulted heights: 1,024 of 7,417 building rows have ext_z exactly 9.0 m",
+    "v4 spatial adjacency: all 146 val blocks touch a train block; median val-to-nearest-train centroid 28.31 m, 87.5% under 50 m; 238 rows span more than 100 m (196 train, 42 val); all 3 tiles appear in both splits, so val tests within-tile interpolation only",
+    "v4: 0 group leaks, 0 exact duplicate feature rows, 0 NaN/inf, 0 labels of -1",
+    "v4: on non-tree rows a lookup on verts (66.2%) does no better than the majority (67.9%), so the shortcut is the tree constants",
+    "v4: no source_kind, licence or provenance field per row",
+    "code v1+v2: a missing group_id becomes a per-row split (P09b); an empty group_id puts every such row in val (P10)",
+    "code v1+v2: dedup uses a case-sensitive typed-in hash, so the same bytes can sit in train and val (P12); no dedup against earlier runs or a frozen val set",
+    "code v1: rows that declare themselves synthetic or integrated enter val (P06, P08)",
+    "code v2: a record-level 'real' override puts a synthetic source in val (P03)"
+   ],
+   "label": "VERIFIED",
+   "from": [
+    "TRN-02.w2.61fec4"
+   ]
+  },
+  "ds.licence_gate": {
+   "value": {
+    "implemented": "exact-match allowlist plus deny markers; unknown -> deny (both)",
+    "v4_rows_without_licence": "19,519 denied in v1 and v2",
+    "weaknesses": [
+     "the licence is a typed-in field and no evidence is checked: a typed 'public domain' passes all 19,519 v4 rows",
+     "CC-BY is accepted with no attribution text (P01b)",
+     "substring markers cause false denies: PDDL 'and' read as nd (P14a); the registry's own strings for cloth3d, omniverse and blender are denied ('sequences', 'randomization', 'underlying')",
+     "'Creative Commons Attribution 4.0' and 'CC0 1.0 Universal' go to review",
+     "v2 only: a self-asserted 'ours' passes on a third-party source (P04 omniverse_isaac, registry licence 'NVIDIA terms')"
+    ]
+   },
+   "label": "VERIFIED",
+   "from": [
+    "TRN-02.w2.61fec4"
+   ]
+  },
+  "ds.lidar.process_py": {
+   "value": "read only; it is a Blender script (bpy) and was not run",
+   "label": "NOT RUN",
+   "from": [
+    "TRN-02.w2.61fec4"
+   ]
+  },
+  "ds.lidar_ref.zip": {
+   "value": {
+    "sha256": "69397ce97f71413c9dda0ca13cfbc217e6fe18bad9abb76b54f1dd139dc9454f",
+    "members": 23,
+    "file_members": 18,
+    "bytes": 22043345,
+    "uncompressed_bytes": 30131188,
+    "crc_failures": 0
+   },
+   "label": "VERIFIED",
+   "from": [
+    "TRN-02.w2.61fec4"
+   ]
+  },
+  "ds.proposal.v2_policy_fixes": {
+   "value": {
+    "patch": "artifacts/proposal/v2_ingest_policy_fixes.patch",
+    "test": "artifacts/proposal/test_v2_policy_fixes.py",
+    "original_v2": "FAIL 6 of 10 checks",
+    "patched_copy": "PASS 10 of 10; selftest still PASS",
+    "fixes": [
+     "the registry kind governs: a record cannot claim real for a non-real or TRAIN-SYNTHETIC source",
+     "group_id required",
+     "sha256 required as 64 hex and compared in lower case",
+     "'ours' on a third-party source goes to review",
+     "deny markers matched as whole tokens"
+    ],
+    "limits": [
+     "check 2 reads the label only",
+     "it cannot detect typed-in feature constants: v4 still passes 19,519 rows, 1,727 typed-in val rows labelled real"
+    ]
+   },
+   "label": "VERIFIED",
+   "from": [
+    "TRN-02.w2.61fec4"
+   ]
+  },
+  "ds.v1.files": {
+   "value": [
+    {
+     "name": "dataset_ingestion_2026-12-19/edon_dataset_ingest.py",
+     "bytes": 7441,
+     "sha256": "47f3eac08585985326c8c48ece27dd90de973d1a18daaa16cc6917445b82641f",
+     "kind": "code (python CLI: plan/filter/selftest)"
+    },
+    {
+     "name": "dataset_ingestion_2026-12-19/sources.json",
+     "bytes": 6437,
+     "sha256": "a4613e777f99a5a6b90c00fd27d75194d15b457e2cde1abde3a06780979c2837",
+     "kind": "source registry (JSON)"
+    },
+    {
+     "name": "dataset_ingestion_2026-12-19/PLAN.md",
+     "bytes": 4653,
+     "sha256": "b95658ab7ad0b2cc8d687c7b6ced9fe2661b190bf64a7f2c929ac961e6edc3d8",
+     "kind": "doc: plan"
+    },
+    {
+     "name": "dataset_ingestion_2026-12-19/LICENSE_MATRIX.md",
+     "bytes": 2172,
+     "sha256": "adbcc4946094741fcda490ed6c21b72660ca73accead341d9726e23b471b2eae",
+     "kind": "doc: licence matrix"
+    }
+   ],
+   "label": "VERIFIED",
+   "from": [
+    "TRN-02.w2.61fec4"
+   ]
+  },
+  "ds.v1.policy": {
+   "value": {
+    "R0_all_four_source_types_allowed": {
+     "label": "MISSING",
+     "detail": "contradicts the 12-19 policy: enforces the superseded 12-14 no-synthetic rule",
+     "where": "edon_dataset_ingest.py:5-8, :111-114, selftest :145-148; sources.json cloth3d/blender_procedural/omniverse_isaac gate STUDY",
+     "probe": "P02, P04, P05 gate_blocked"
+    },
+    "R1_every_example_labelled_by_source_type": {
+     "label": "MISSING",
+     "where": "no per-row field read or written (code_facts record_fields_read); registry boolean 'synthetic' only, used in selftest :147",
+     "probe": "P08 (record says synthetic) accepted into val with no handling"
+    },
+    "R2a_validation_real_only": {
+     "label": "MISSING",
+     "where": "split from group hash only, :124-125",
+     "probe": "P06 (integrated) and P08 (synthetic) accepted with split=1 (val); real-only holds only because non-real sources are blocked outright"
+    },
+    "R2b_deterministic_group_split": {
+     "label": "IMPLEMENTED",
+     "where": ":67-70, selftest :141-143"
+    },
+    "R2b_frozen_validation_set": {
+     "label": "DESCRIBED ONLY",
+     "where": "PLAN.md:64-66 'frozen group-val split'; no persisted val-group list; id and empty-string fallbacks at :125"
+    },
+    "R3_promotion_only_on_measured_improvement": {
+     "label": "DESCRIBED ONLY",
+     "where": "PLAN.md:64-67, :76-77; no promotion code (v1_has_promotion_verdict=false)"
+    },
+    "R4_no_regression_replaces_best": {
+     "label": "DESCRIBED ONLY",
+     "where": "PLAN.md:64-67, :76-77 (implied); no checkpoint code"
+    }
+   },
+   "label": "VERIFIED",
+   "from": [
+    "TRN-02.w2.61fec4"
+   ]
+  },
+  "ds.v1.rows": {
+   "value": "NOT PRESENT",
+   "label": "VERIFIED",
+   "from": [
+    "TRN-02.w2.61fec4"
+   ]
+  },
+  "ds.v1.schema": {
+   "value": {
+    "metadata_fields_read_by_code": {
+     "source_id": "required (missing/unknown -> gate_blocked)",
+     "license": "required for acceptance (missing -> deny)",
+     "sha256": "optional typed-in string, dedup only if present, never verified",
+     "group_id": "optional; falls back to id, then empty string",
+     "id": "optional"
+    },
+    "documented_but_never_read": [
+     "url",
+     "bytes"
+    ],
+    "output_adds": [
+     "verdict(allow|review|deny)",
+     "attribution_required(bool)",
+     "split(0 train / 1 val)"
+    ],
+    "registry_fields": [
+     "id",
+     "name",
+     "priority:int",
+     "gate:TRAIN|STUDY|REVIEW",
+     "feeds:list",
+     "license:str (dataset-level)",
+     "synthetic:bool",
+     "url",
+     "notes"
+    ],
+    "provenance_or_source_type_field": "NONE per row; per-source boolean 'synthetic' only (used only in selftest line 147)",
+    "registry_gate_counts": {
+     "TRAIN": 3,
+     "REVIEW": 8,
+     "STUDY": 4
+    },
+    "claimed_row_schemas_docstring_only": "mesh_verts x14; weightnet x12; map x=pos3+size3+rot/sin/cos+color3, y kind/tag/source, group=source+100m block; mocap pose195->delta195; cloth gated"
+   },
+   "label": "VERIFIED",
+   "from": [
+    "TRN-02.w2.61fec4"
+   ]
+  },
+  "ds.v1.selftest": {
+   "value": "PASS: 9 license cases, group splits, 15 sources gated (exit 0)",
+   "label": "VERIFIED",
+   "from": [
+    "TRN-02.w2.61fec4"
+   ]
+  },
+  "ds.v1.zip": {
+   "value": {
+    "sha256": "88fb75520c01323d366e586c4185cd7ed31bf1bebefb862526adce5d31380c80",
+    "members": 5,
+    "file_members": 4,
+    "bytes": 10564,
+    "uncompressed_bytes": 20703,
+    "crc_failures": 0,
+    "name_problems": 0
+   },
+   "label": "VERIFIED",
+   "from": [
+    "TRN-02.w2.61fec4"
+   ]
+  },
+  "ds.v2.files": {
+   "value": [
+    {
+     "name": "dataset_ingestion_v2_2026-12-19/LICENSE_MATRIX.md",
+     "bytes": 2466,
+     "sha256": "cf07489cc130a7f4d20bb6ec2964cbf2533bd815f21c5037f308963a408da71f",
+     "kind": "doc: licence matrix"
+    },
+    {
+     "name": "dataset_ingestion_v2_2026-12-19/PLAN.md",
+     "bytes": 6471,
+     "sha256": "01c2c6004db6d250e7f3838a77120ebe84f9d702f37a0bbde577d823138b8fbf",
+     "kind": "doc: plan"
+    },
+    {
+     "name": "dataset_ingestion_v2_2026-12-19/edon_dataset_ingest.py",
+     "bytes": 10365,
+     "sha256": "806b33a0321037ae46e7ae270904484a2469128f17329b57148fafc70b006317",
+     "kind": "code (python CLI: plan/filter/selftest)"
+    },
+    {
+     "name": "dataset_ingestion_v2_2026-12-19/sources.json",
+     "bytes": 9404,
+     "sha256": "45c550f9f3038017f68dd3659b0c4dcd76ff5217e14596d6740a1bede6e09035",
+     "kind": "source registry (JSON)"
+    }
+   ],
+   "label": "VERIFIED",
+   "from": [
+    "TRN-02.w2.61fec4"
+   ]
+  },
+  "ds.v2.policy": {
+   "value": {
+    "R0_all_four_source_types_allowed": {
+     "label": "IMPLEMENTED",
+     "where": "edon_dataset_ingest.py:124, :128-132; sources.json:152, 167, 196 TRAIN-SYNTHETIC",
+     "probe": "P02 synthetic, P04 simulated, P05 synthetic, P06 integrated accepted; integrated rows only via a record label (opengeoworld still REVIEW, sources.json:182-189)"
+    },
+    "R1_every_example_labelled_by_source_type": {
+     "label": "IMPLEMENTED",
+     "caveats": "the record value overrides the registry with no consistency check (:128, P03); defaults to 'real' when absent (:128); the label is a typed-in claim that is never checked against the data",
+     "where": ":128-132, :145",
+     "probe": "every accepted row carries source_kind; P08b 'Synthetic' rejected as an unknown kind"
+    },
+    "R2a_validation_real_only": {
+     "label": "IMPLEMENTED",
+     "caveats": "HOLE: P03, a cloth3d (TRAIN-SYNTHETIC) record that claims source_kind real, is accepted with split=1 (val); the gate is never used for the split decision; no selftest covers cmd_filter",
+     "where": ":142-143",
+     "probe": "P02, P04, P05, P06, P08 forced to split 0"
+    },
+    "R2b_deterministic_group_split": {
+     "label": "IMPLEMENTED",
+     "where": ":75-78"
+    },
+    "R2b_frozen_validation_set": {
+     "label": "DESCRIBED ONLY",
+     "where": "docstring :11-12, PLAN.md:106-109; no persisted list; new real groups join val at 15%"
+    },
+    "R3_promotion_only_on_measured_improvement": {
+     "label": "IMPLEMENTED",
+     "caveats": "unit level only: promotion_verdict :161-167 is called only by selftest :190-195; the CLI has only plan/filter/selftest (:199-207); margin defaults to 0.0, so 0.9400001 vs 0.94 promotes, although PLAN.md:66 asks for significant improvement; no same-groups check (signature has no group argument); a first model with no baseline is always discarded"
+    },
+    "R4_no_regression_replaces_best": {
+     "label": "DESCRIBED ONLY",
+     "where": "docstring :13-15, PLAN.md:113-116, LICENSE_MATRIX.md:33-34; :167 returns the string 'roll back, keep previous best' but no code stores, compares or restores a checkpoint"
+    }
+   },
+   "label": "VERIFIED",
+   "from": [
+    "TRN-02.w2.61fec4"
+   ]
+  },
+  "ds.v2.rows": {
+   "value": "NOT PRESENT",
+   "label": "VERIFIED",
+   "from": [
+    "TRN-02.w2.61fec4"
+   ]
+  },
+  "ds.v2.schema": {
+   "value": {
+    "metadata_fields_read_by_code": {
+     "source_id": "required",
+     "license": "required for acceptance",
+     "sha256": "optional typed-in string, never verified",
+     "group_id": "optional; falls back to id, then empty string",
+     "id": "optional",
+     "source_kind": "optional on the record; else the registry value; else defaults to 'real' (line 128); must be in {real, synthetic, simulated, integrated}"
+    },
+    "documented_but_never_read": [
+     "url",
+     "bytes"
+    ],
+    "output_adds": [
+     "verdict",
+     "attribution_required",
+     "source_kind",
+     "split"
+    ],
+    "registry_fields": [
+     "v1 fields",
+     "source_kind:real|synthetic|simulated|integrated (all 15 sources)",
+     "gate adds TRAIN-SYNTHETIC"
+    ],
+    "provenance_or_source_type_field": "source_kind per row (stamped line 145)",
+    "registry_gate_counts": {
+     "TRAIN": 3,
+     "TRAIN-SYNTHETIC": 3,
+     "REVIEW": 8,
+     "STUDY": 1
+    },
+    "registry_kind_counts": {
+     "real": 11,
+     "synthetic": 2,
+     "simulated": 1,
+     "integrated": 1
+    },
+    "claimed_row_schemas_docstring_only": "identical to v1 except cloth: CLOTH3D synthetic (train-only) + IPC solver loss"
+   },
+   "label": "VERIFIED",
+   "from": [
+    "TRN-02.w2.61fec4"
+   ]
+  },
+  "ds.v2.selftest": {
+   "value": "PASS: 9 license cases, group splits, 15 sources gated/labeled, promotion gate (exit 0)",
+   "label": "VERIFIED",
+   "from": [
+    "TRN-02.w2.61fec4"
+   ]
+  },
+  "ds.v2.zip": {
+   "value": {
+    "sha256": "d03a33196c6e531e82e249db041eb8b68830acf2b31a3deed469d5e9b3fab61c",
+    "members": 4,
+    "file_members": 4,
+    "bytes": 12332,
+    "uncompressed_bytes": 28706,
+    "crc_failures": 0,
+    "name_problems": 0
+   },
+   "label": "VERIFIED",
+   "from": [
+    "TRN-02.w2.61fec4"
+   ]
+  },
+  "ds.v2_vs_v1": {
+   "value": {
+    "improves": [
+     "R0: synthetic, simulated and integrated rows accepted (P02, P04, P05, P06); v1 gate-blocks them",
+     "R1: source_kind on every output row; unknown kinds rejected (P08b); v1 has no label",
+     "R2a: non-real rows forced to train (P06 and P08 go to train in v2, to val in v1)",
+     "mixture counts, ratios and split counts printed per run",
+     "R3: promotion_verdict with 6 selftest assertions (tie and None -> discard)",
+     "registry: every source carries source_kind"
+    ],
+    "unchanged": [
+     "licence gate logic",
+     "dedup on a typed-in hash; sha256_file unused",
+     "group_id fallbacks",
+     "no download path",
+     "no manifest",
+     "no frozen val list",
+     "no checkpoint handling",
+     "no data-v4 reference",
+     "identical row-schema claims"
+    ],
+    "regresses_or_new_risk": [
+     "P03: a record-level 'real' override lets a TRAIN-SYNTHETIC source into real-only val (new surface: v1 blocked those sources)",
+     "P04: licence 'ours'/'self-generated' (:54) can be typed onto third-party sources",
+     "unlabelled rows default to 'real' (:128)",
+     "self-contradicting docs: PLAN.md:10-14 still says no synthetic, never TRAIN; LICENSE_MATRIX.md:20-22 table still says STUDY, against the appendices at PLAN.md:89-120 and LICENSE_MATRIX.md:30-34; sources.json notes keep 'Script blocks training rows' next to 'v2 UNLOCKED'"
+    ],
+    "verdict": "v2 supersedes v1 for policy conformance on R0, R1 and R2a, conditional on closing the P03 and P04 holes; it does not supersede v1 on R2b (frozen list), R3 (wiring), R4, dedup, licence evidence, manifests or v4 handling, where the two are equal"
+   },
+   "label": "VERIFIED",
+   "from": [
+    "TRN-02.w2.61fec4"
+   ]
+  },
+  "ds.v4.rows": {
+   "value": {
+    "rows": 19519,
+    "train": 16294,
+    "val": 3225,
+    "per_tile": {
+     "tile0": {
+      "train": 2270,
+      "val": 446
+     },
+     "tile1": {
+      "train": 4601,
+      "val": 735
+     },
+     "tile2": {
+      "train": 9423,
+      "val": 2044
+     }
+    },
+    "groups": 916,
+    "groups_train_only": 770,
+    "groups_val_only": 146,
+    "groups_in_both_splits": 0,
+    "features": [
+     "cx_m",
+     "cy_m",
+     "cz_m",
+     "ext_x_m",
+     "ext_y_m",
+     "ext_z_m",
+     "verts"
+    ],
+    "classes": 13,
+    "nan_inf": 0
+   },
+   "label": "VERIFIED",
+   "from": [
+    "TRN-02.w2.61fec4"
+   ]
+  },
+  "ds.v4_reference": {
+   "value": {
+    "data_v4_referenced": false,
+    "data_v4_hits": 0,
+    "data_v3_referenced": "prose only: docstring v1 :22-28 / v2 :29-35, comments v1 :66 / v2 :74, PLAN map_elements_v3 and mocap_v3; no code loads or validates rows",
+    "schema_match_with_v4": "NO: v4 x = 7 [cx,cy,cz,ext_x,ext_y,ext_z,verts] vs claimed pos3+size3+rot/sin/cos+color3; v4 y = one 13-class label vs claimed kind/tag/source; v4 has no source_kind, licence, source_id or sha256",
+    "split_rule_compatible": "YES: the packs' group_split reproduces the v4 split on 19,519/19,519 rows; v4 group ids = tile + floor((c+1115)/100) blocks on 100% of rows",
+    "v4_through_filters": {
+     "no_licence": "19,519 deny (v1 and v2)",
+     "typed_public_domain": "19,519 accepted, 16,294 train / 3,225 val, identical split; v2 labels all 'real', including 1,727 val TREES rows with typed-in constant features"
+    }
+   },
+   "label": "VERIFIED",
+   "from": [
+    "TRN-02.w2.61fec4"
+   ]
+  },
+  "gates.register.score": {
+   "value": "6/26 + supplemental 1/6",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-1219"
+   ]
+  },
+  "lidar.buildings.components.claim_mechanism": {
+   "value": {
+    "tile0_vsj": true,
+    "tile1_santurce": true,
+    "tile2_hatorey": true
+   },
+   "label": "ARITHMETIC ONLY",
+   "from": [
+    "QAG-09.w2.7bcec9"
+   ]
+  },
+  "lidar.grade.intake": {
+   "value": "PASS",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-1219"
+   ]
+  },
+  "lidar.grade.production": {
+   "value": "QUARANTINE",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-1219"
+   ]
+  },
+  "lidar.hatorey.buildings.components": {
+   "value": 4637,
+   "label": "CONTRADICTED",
+   "from": [
+    "QAG-09.w2.7bcec9"
+   ]
+  },
+  "lidar.hatorey.buildings.components_gridweld_1mm": {
+   "value": 4640,
+   "label": "VERIFIED",
+   "from": [
+    "Ezra.ezra-grade-1219"
+   ]
+  },
+  "lidar.hatorey.buildings.h9_count": {
+   "value": 392,
+   "label": "VERIFIED",
+   "from": [
+    "Ezra.ezra-grade-1219",
+    "QAG-09.w2.7bcec9"
+   ]
+  },
+  "lidar.hatorey.glb_sha256": {
+   "value": "da6d14e262a6388bc9a72b51ca4477da398e8b771b5e4d0769621de589246f38",
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.7bcec9"
+   ]
+  },
+  "lidar.hatorey.khronos": {
+   "value": [
+    0,
+    0
+   ],
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.7bcec9"
+   ]
+  },
+  "lidar.hatorey.paths.clearance_m": {
+   "value": 0.1,
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.7bcec9"
+   ]
+  },
+  "lidar.hatorey.roads.clearance_m": {
+   "value": 0.12,
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.7bcec9"
+   ]
+  },
+  "lidar.hatorey.terrain.grid": {
+   "value": [
+    181,
+    181
+   ],
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.7bcec9"
+   ]
+  },
+  "lidar.hatorey.terrain.spacing_m": {
+   "value": 12.389,
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.7bcec9"
+   ]
+  },
+  "lidar.hatorey.terrain.y_max_m": {
+   "value": 24.32,
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.7bcec9"
+   ]
+  },
+  "lidar.hatorey.trees.count": {
+   "value": 6300,
+   "label": "VERIFIED",
+   "from": [
+    "Ezra.ezra-grade-1219",
+    "QAG-09.w2.7bcec9"
+   ]
+  },
+  "lidar.hatorey.tris_total": {
+   "value": 348000,
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.7bcec9"
+   ]
+  },
+  "lidar.hatorey.water.minus_terrain_median_m": {
+   "value": -0.039,
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.7bcec9"
+   ]
+  },
+  "lidar.hatorey.water.zero_area_tris": {
+   "value": 28,
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.7bcec9"
+   ]
+  },
+  "lidar.hatorey.water.zero_area_tris_location": {
+   "value": {
+    "on_tile_border": 0,
+    "y_range_m": [
+     0.5853325724601746,
+     0.8917445540428162
+    ]
+   },
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.7bcec9"
+   ]
+  },
+  "lidar.santurce.buildings.components": {
+   "value": 1174,
+   "label": "CONTRADICTED",
+   "from": [
+    "QAG-09.w2.7bcec9"
+   ]
+  },
+  "lidar.santurce.buildings.components_gridweld_1mm": {
+   "value": 1174,
+   "label": "VERIFIED",
+   "from": [
+    "Ezra.ezra-grade-1219"
+   ]
+  },
+  "lidar.santurce.buildings.h9_count": {
+   "value": 187,
+   "label": "VERIFIED",
+   "from": [
+    "Ezra.ezra-grade-1219",
+    "QAG-09.w2.7bcec9"
+   ]
+  },
+  "lidar.santurce.glb_sha256": {
+   "value": "a33a1f26f030078122abdaa236c666fc9639b75f00fe227231f253269e45e017",
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.7bcec9"
+   ]
+  },
+  "lidar.santurce.khronos": {
+   "value": [
+    0,
+    0
+   ],
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.7bcec9"
+   ]
+  },
+  "lidar.santurce.paths.clearance_m": {
+   "value": 0.1,
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.7bcec9"
+   ]
+  },
+  "lidar.santurce.roads.clearance_m": {
+   "value": 0.12,
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.7bcec9"
+   ]
+  },
+  "lidar.santurce.terrain.grid": {
+   "value": [
+    181,
+    181
+   ],
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.7bcec9"
+   ]
+  },
+  "lidar.santurce.terrain.spacing_m": {
+   "value": 12.389,
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.7bcec9"
+   ]
+  },
+  "lidar.santurce.terrain.y_max_m": {
+   "value": 20.6,
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.7bcec9"
+   ]
+  },
+  "lidar.santurce.trees.count": {
+   "value": 2505,
+   "label": "VERIFIED",
+   "from": [
+    "Ezra.ezra-grade-1219",
+    "QAG-09.w2.7bcec9"
+   ]
+  },
+  "lidar.santurce.tris_total": {
+   "value": 205631,
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.7bcec9"
+   ]
+  },
+  "lidar.santurce.water.minus_terrain_median_m": {
+   "value": -0.068,
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.7bcec9"
+   ]
+  },
+  "lidar.santurce.water.zero_area_tris": {
+   "value": 54,
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.7bcec9"
+   ]
+  },
+  "lidar.santurce.water.zero_area_tris_location": {
+   "value": {
+    "on_tile_border": 0,
+    "y_range_m": [
+     0.8230195045471191,
+     2.998396635055542
+    ]
+   },
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.7bcec9"
+   ]
+  },
+  "lidar.v4.claim_real_no_synthetic": {
+   "value": "9788 of 19519 rows (all TREES) have literal features 6.0/5.2/8.4/14 written by process.py line 68",
+   "label": "CONTRADICTED",
+   "from": [
+    "TRN-21.w3.cdcdcc"
+   ]
+  },
+  "lidar.v4.policy_freeze_dryrun": {
+   "value": {
+    "registry_PROPOSED": {
+     "lidar_tile0_vsj": {
+      "type": "real",
+      "note": "PROPOSED: FBX urban export, lidar DTM per file metadata; licence unproven"
+     },
+     "lidar_tile1_santurce": {
+      "type": "real",
+      "note": "PROPOSED: FBX urban export, lidar DTM per file metadata; licence unproven"
+     },
+     "lidar_tile2_hatorey": {
+      "type": "real",
+      "note": "PROPOSED: FBX urban export, lidar DTM per file metadata; licence unproven"
+     },
+     "lidar_trees_literal": {
+      "type": "synthetic",
+      "note": "PROPOSED: process.py writes ext 6.0/5.2/8.4 and verts 14 as literals"
+     }
+    },
+    "counts_by_source": {
+     "real": 9731,
+     "synthetic": 9788,
+     "simulated": 0,
+     "integrated": 0
+    },
+    "manifest": "PROPOSAL_lidar_v4_frozen_val_DRYRUN.json",
+    "manifest_sha256_property": "002384afca8aa5f8b05d9818f324cfb020c308337d7d84f7e22108b70c917755",
+    "val_groups": 117,
+    "val_rows": 1472,
+    "train_rows": 16718,
+    "dropped_rows_nonreal_in_val_groups": 1329,
+    "real_rows_total": 9731,
+    "val_class_counts": {
+     "BRIDGES": 51,
+     "BUILDINGS_COMMERCIAL": 29,
+     "BUILDINGS_INDUSTRIAL": 6,
+     "BUILDINGS_OTHER": 805,
+     "BUILDINGS_PUBLIC": 8,
+     "BUILDINGS_RESIDENTIAL": 235,
+     "BUILDINGS_UTILITY": 4,
+     "CANOPIES": 254,
+     "PATHS_AREA": 72,
+     "ROADS_AREA": 5,
+     "WATER": 3
+    },
+    "overlap_with_npz_split_val_groups": 14,
+    "npz_split_val_groups": 146
+   },
+   "label": "VERIFIED",
+   "from": [
+    "TRN-21.w3.cdcdcc"
+   ]
+  },
+  "lidar.v4.real_val_baseline_majority": {
+   "value": {
+    "acc": 0.6789052069425902,
+    "bal_acc": 0.08333333333333333,
+    "rows": 1498
+   },
+   "label": "VERIFIED",
+   "from": [
+    "TRN-21.w3.cdcdcc"
+   ]
+  },
+  "lidar.vsj.buildings.components": {
+   "value": 1525,
+   "label": "CONTRADICTED",
+   "from": [
+    "QAG-09.w2.7bcec9"
+   ]
+  },
+  "lidar.vsj.buildings.components_gridweld_1mm": {
+   "value": 1528,
+   "label": "VERIFIED",
+   "from": [
+    "Ezra.ezra-grade-1219"
+   ]
+  },
+  "lidar.vsj.buildings.h9_count": {
+   "value": 438,
+   "label": "VERIFIED",
+   "from": [
+    "Ezra.ezra-grade-1219",
+    "QAG-09.w2.7bcec9"
+   ]
+  },
+  "lidar.vsj.glb_sha256": {
+   "value": "d15b06eb89f8ef3b9d0c3f9774b89e98f3fa002017713bf78206acd00e2394a4",
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.7bcec9"
+   ]
+  },
+  "lidar.vsj.khronos": {
+   "value": [
+    0,
+    0
+   ],
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.7bcec9"
+   ]
+  },
+  "lidar.vsj.paths.clearance_m": {
+   "value": 0.1,
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.7bcec9"
+   ]
+  },
+  "lidar.vsj.roads.clearance_m": {
+   "value": 0.12,
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.7bcec9"
+   ]
+  },
+  "lidar.vsj.terrain.grid": {
+   "value": [
+    181,
+    181
+   ],
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.7bcec9"
+   ]
+  },
+  "lidar.vsj.terrain.spacing_m": {
+   "value": 12.389,
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.7bcec9"
+   ]
+  },
+  "lidar.vsj.terrain.y_max_m": {
+   "value": 42.87,
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.7bcec9"
+   ]
+  },
+  "lidar.vsj.trees.count": {
+   "value": 983,
+   "label": "VERIFIED",
+   "from": [
+    "Ezra.ezra-grade-1219",
+    "QAG-09.w2.7bcec9"
+   ]
+  },
+  "lidar.vsj.tris_total": {
+   "value": 140014,
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.7bcec9"
+   ]
+  },
+  "lidar.vsj.water.minus_terrain_median_m": {
+   "value": -0.14,
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.7bcec9"
+   ]
+  },
+  "lidar.vsj.water.zero_area_tris": {
+   "value": 30,
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.7bcec9"
+   ]
+  },
+  "lidar.vsj.water.zero_area_tris_location": {
+   "value": {
+    "on_tile_border": 0,
+    "y_range_m": [
+     0.7040411829948425,
+     0.7040411829948425
+    ]
+   },
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.7bcec9"
+   ]
+  },
+  "lidar.zip.sha256": {
+   "value": "69397ce97f71413c9dda0ca13cfbc217e6fe18bad9abb76b54f1dd139dc9454f",
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.7bcec9"
+   ]
+  },
+  "lidar_v4.best": {
+   "value": {
+    "run_id": "lidarv4-hgb-realonly-20261220-trn02w4-6cfc9a06",
+    "balanced_accuracy": 0.550751149766364,
+    "checkpoint_sha256": "a6197557286f9835bbfc117678a86aaabce9c7b3d0cabb89849d264dd5ec0020",
+    "previous": "31b78959fb33ccdf7b0787cb5eb33b1a820690a9deed813f5365de8ad8918524",
+    "val_manifest_sha256": "002384afca8aa5f8b05d9818f324cfb020c308337d7d84f7e22108b70c917755"
+   },
+   "label": "VERIFIED",
+   "from": [
+    "TRN-02.w4.bf6fe4"
+   ]
+  },
+  "lidar_v4.checkpoints_pickle_free": {
+   "value": "6/6 checkpoints JSON or npz (allow_pickle=False); reloaded predictions equal sklearn predict on all 1,472 val rows",
+   "label": "VERIFIED",
+   "from": [
+    "TRN-02.w4.bf6fe4"
+   ]
+  },
+  "lidar_v4.counts_by_source": {
+   "value": {
+    "real": 9731,
+    "synthetic": 9788,
+    "simulated": 0,
+    "integrated": 0
+   },
+   "label": "VERIFIED",
+   "from": [
+    "TRN-02.w4.bf6fe4"
+   ]
+  },
+  "lidar_v4.data_licence": {
+   "value": "unproven: the pack's REPORT.md says verify licence before shipping, study/training use only until cleared",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "TRN-02.w4.bf6fe4"
+   ]
+  },
+  "lidar_v4.npz.sha256": {
+   "value": "6904b6f78fefde80fd4093629bc359427106930be935c43c6ed790468d9ea672",
+   "label": "VERIFIED",
+   "from": [
+    "TRN-02.w4.bf6fe4"
+   ]
+  },
+  "lidar_v4.process_py.line68": {
+   "value": "rows.append([t.location.x,t.location.y,t.location.z,6.0,5.2,8.4,14,CLASS_ID['TREES']])",
+   "label": "VERIFIED",
+   "from": [
+    "TRN-02.w4.bf6fe4"
+   ]
+  },
+  "lidar_v4.promotion_noise_flag": {
+   "value": [
+    {
+     "candidate": "logreg.realonly",
+     "against": "logreg.realsyn",
+     "balanced_accuracy_gain": 0.03583071827607337,
+     "bal_ci95": [
+      0.0050368758249452125,
+      0.08236060193193126
+     ],
+     "accuracy_gain": 0.023777173913043514,
+     "acc_ci95": [
+      0.0093489566422062,
+      0.041943464244239476
+     ],
+     "macro_f1_gain": 0.011175300487055784,
+     "f1_ci95": [
+      -0.006572876431302406,
+      0.021013153175906667
+     ]
+    },
+    {
+     "candidate": "hgb.realsyn",
+     "against": "logreg.realonly",
+     "balanced_accuracy_gain": 0.09895389239419816,
+     "bal_ci95": [
+      -0.017678564501681503,
+      0.1975954240347507
+     ],
+     "accuracy_gain": 0.38654891304347827,
+     "acc_ci95": [
+      0.2890016820358834,
+      0.49554864145997685
+     ],
+     "macro_f1_gain": 0.27240540992822376,
+     "f1_ci95": [
+      0.17846651753416767,
+      0.35721645987868167
+     ]
+    },
+    {
+     "candidate": "hgb.realonly",
+     "against": "hgb.realsyn",
+     "balanced_accuracy_gain": 0.0011045416913038064,
+     "bal_ci95": [
+      -0.007567438875329773,
+      0.010688121791581505
+     ],
+     "accuracy_gain": 0.009510869565217406,
+     "acc_ci95": [
+      -0.007154501422890677,
+      0.026890901188061447
+     ],
+     "macro_f1_gain": 0.007661928854399869,
+     "f1_ci95": [
+      -0.009550411509755163,
+      0.023048049229966353
+     ]
+    },
+    {
+     "candidate": "hgb.realonly",
+     "against": "logreg.realonly",
+     "balanced_accuracy_gain": 0.10005843408550197,
+     "bal_ci95": [
+      -0.019177104354050217,
+      0.19986489013782222
+     ],
+     "accuracy_gain": 0.3960597826086957,
+     "acc_ci95": [
+      0.29549445872214153,
+      0.5115558034676708
+     ],
+     "macro_f1_gain": 0.28006733878262363,
+     "f1_ci95": [
+      0.17929600556515843,
+      0.36840307386604093
+     ]
+    },
+    {
+     "candidate": "hgb.realonly",
+     "against": "majority.realonly",
+     "balanced_accuracy_gain": 0.45984205885727303,
+     "bal_ci95": [
+      0.3775607375354796,
+      0.5286775980540331
+     ],
+     "accuracy_gain": 0.2785326086956522,
+     "acc_ci95": [
+      0.12277628759097677,
+      0.46840314539706596
+     ],
+     "macro_f1_gain": 0.50642153571865,
+     "f1_ci95": [
+      0.4117669757570591,
+      0.5684807114013548
+     ]
+    }
+   ],
+   "label": "VERIFIED",
+   "from": [
+    "TRN-02.w4.bf6fe4"
+   ]
+  },
+  "lidar_v4.registry": {
+   "value": {
+    "metric": "balanced_accuracy",
+    "higher_is_better": true,
+    "margin": 0.0,
+    "val_manifest_sha256": "002384afca8aa5f8b05d9818f324cfb020c308337d7d84f7e22108b70c917755",
+    "prereg_sha256": "9c3152d44baf826525765d41dd8f05ea160d2da4c369862a9c6b1ac789e888b1"
+   },
+   "label": "VERIFIED",
+   "from": [
+    "TRN-02.w4.bf6fe4"
+   ]
+  },
+  "lidar_v4.registry_gates_on_copy": {
+   "value": {
+    "passed": "5/5",
+    "cases": [
+     [
+      "worse checkpoint (logreg.realsyn)",
+      "REJECTED_REGRESSION"
+     ],
+     [
+      "best again (hgb.realonly)",
+      "REJECTED_TIE"
+     ],
+     [
+      "other manifest hash",
+      "REFUSED_VAL_MISMATCH"
+     ],
+     [
+      "other metric",
+      "REFUSED_METRIC_MISMATCH"
+     ],
+     [
+      "no measurement",
+      "REFUSED_NO_MEASUREMENT"
+     ]
+    ],
+    "best_json_unchanged": true
+   },
+   "label": "VERIFIED",
+   "from": [
+    "TRN-02.w4.bf6fe4"
+   ]
+  },
+  "lidar_v4.repo_untouched": {
+   "value": "training_policy.py sha256 abe2e33a... unchanged, its .pyc mtime 04:53:52Z unchanged; no file written in the repo",
+   "label": "VERIFIED",
+   "from": [
+    "TRN-02.w4.bf6fe4"
+   ]
+  },
+  "lidar_v4.reproducible": {
+   "value": {
+    "deterministic_runs": "6/6",
+    "manifest_policy_sha256_equal": true,
+    "source_registry_types_equal": true
+   },
+   "label": "VERIFIED",
+   "from": [
+    "TRN-02.w4.bf6fe4"
+   ]
+  },
+  "lidar_v4.result_label": {
+   "value": "PROPOSED for Ezra to commit",
+   "label": "VERIFIED",
+   "from": [
+    "TRN-02.w4.bf6fe4"
+   ]
+  },
+  "lidar_v4.rows": {
+   "value": {
+    "n": 19519,
+    "groups": 916,
+    "tiles": [
+     0,
+     1,
+     2
+    ],
+    "trees_rows": 9788,
+    "trees_rows_with_literals": 9788,
+    "non_trees_rows_with_literals": 0,
+    "npz_split_counts": {
+     "train": 16294,
+     "val": 3225
+    }
+   },
+   "label": "VERIFIED",
+   "from": [
+    "TRN-02.w4.bf6fe4"
+   ]
+  },
+  "lidar_v4.run.lidarv4-hgb-realonly-20261220-trn02w4-6cfc9a06": {
+   "value": {
+    "model": "hgb",
+    "train_set": "realonly",
+    "train_rows": 8259,
+    "balanced_accuracy": 0.550751149766364,
+    "accuracy": 0.8254076086956522,
+    "macro_f1_val_classes": 0.5707006909068961,
+    "n_val": 1472,
+    "verdict": "PROMOTED",
+    "gain_vs_best": 0.0011045416913038064,
+    "checkpoint_sha256": "a6197557286f9835bbfc117678a86aaabce9c7b3d0cabb89849d264dd5ec0020",
+    "paired_group_bootstrap_vs_best": {
+     "vs_run_id": "lidarv4-hgb-realsyn-20261220-trn02w4-8bf6626c",
+     "gain_point": 0.0011045416913038064,
+     "gain_ci95": [
+      -0.007567438875329773,
+      0.010688121791581505
+     ],
+     "p_gain_le_0": 0.383,
+     "B": 2000,
+     "unit": "frozen val groups (117)"
+    },
+    "val_pred_histogram": {
+     "BRIDGES": 37,
+     "BUILDINGS_COMMERCIAL": 13,
+     "BUILDINGS_INDUSTRIAL": 6,
+     "BUILDINGS_OTHER": 803,
+     "BUILDINGS_PUBLIC": 4,
+     "BUILDINGS_RESIDENTIAL": 272,
+     "CANOPIES": 252,
+     "PATHS_AREA": 82,
+     "WATER": 3
+    },
+    "fit_seconds": 7.46
+   },
+   "label": "VERIFIED",
+   "from": [
+    "TRN-02.w4.bf6fe4"
+   ]
+  },
+  "lidar_v4.run.lidarv4-hgb-realsyn-20261220-trn02w4-8bf6626c": {
+   "value": {
+    "model": "hgb",
+    "train_set": "realsyn",
+    "train_rows": 16718,
+    "balanced_accuracy": 0.5496466080750602,
+    "accuracy": 0.8158967391304348,
+    "macro_f1_val_classes": 0.5630387620524963,
+    "n_val": 1472,
+    "verdict": "PROMOTED",
+    "gain_vs_best": 0.09895389239419816,
+    "checkpoint_sha256": "31b78959fb33ccdf7b0787cb5eb33b1a820690a9deed813f5365de8ad8918524",
+    "paired_group_bootstrap_vs_best": {
+     "vs_run_id": "lidarv4-logreg-realonly-20261220-trn02w4-a7f0e2d2",
+     "gain_point": 0.09895389239419816,
+     "gain_ci95": [
+      -0.017678564501681503,
+      0.1975954240347507
+     ],
+     "p_gain_le_0": 0.0615,
+     "B": 2000,
+     "unit": "frozen val groups (117)"
+    },
+    "val_pred_histogram": {
+     "BRIDGES": 36,
+     "BUILDINGS_COMMERCIAL": 20,
+     "BUILDINGS_INDUSTRIAL": 6,
+     "BUILDINGS_OTHER": 786,
+     "BUILDINGS_PUBLIC": 5,
+     "BUILDINGS_RESIDENTIAL": 283,
+     "CANOPIES": 252,
+     "PATHS_AREA": 81,
+     "WATER": 3
+    },
+    "fit_seconds": 5.873
+   },
+   "label": "VERIFIED",
+   "from": [
+    "TRN-02.w4.bf6fe4"
+   ]
+  },
+  "lidar_v4.run.lidarv4-logreg-realonly-20261220-trn02w4-a7f0e2d2": {
+   "value": {
+    "model": "logreg",
+    "train_set": "realonly",
+    "train_rows": 8259,
+    "balanced_accuracy": 0.450692715680862,
+    "accuracy": 0.42934782608695654,
+    "macro_f1_val_classes": 0.2906333521242725,
+    "n_val": 1472,
+    "verdict": "PROMOTED",
+    "gain_vs_best": 0.03583071827607337,
+    "checkpoint_sha256": "e048022e79c8173037e113ea6c47712eaad331713797ff062ae2a612ed1f8662",
+    "paired_group_bootstrap_vs_best": {
+     "vs_run_id": "lidarv4-logreg-realsyn-20261220-trn02w4-0d5297ec",
+     "gain_point": 0.03583071827607337,
+     "gain_ci95": [
+      0.0050368758249452125,
+      0.08236060193193126
+     ],
+     "p_gain_le_0": 0.01,
+     "B": 2000,
+     "unit": "frozen val groups (117)"
+    },
+    "val_pred_histogram": {
+     "BRIDGES": 190,
+     "BUILDINGS_COMMERCIAL": 79,
+     "BUILDINGS_INDUSTRIAL": 89,
+     "BUILDINGS_OTHER": 279,
+     "BUILDINGS_PUBLIC": 75,
+     "BUILDINGS_RESIDENTIAL": 219,
+     "BUILDINGS_UTILITY": 117,
+     "CANOPIES": 329,
+     "PATHS_AREA": 56,
+     "ROADS_AREA": 13,
+     "WATER": 26
+    },
+    "fit_seconds": 0.4
+   },
+   "label": "VERIFIED",
+   "from": [
+    "TRN-02.w4.bf6fe4"
+   ]
+  },
+  "lidar_v4.run.lidarv4-logreg-realsyn-20261220-trn02w4-0d5297ec": {
+   "value": {
+    "model": "logreg",
+    "train_set": "realsyn",
+    "train_rows": 16718,
+    "balanced_accuracy": 0.41486199740478863,
+    "accuracy": 0.405570652173913,
+    "macro_f1_val_classes": 0.2794580516372167,
+    "n_val": 1472,
+    "verdict": "PROMOTED",
+    "gain_vs_best": 0.32395290649569775,
+    "checkpoint_sha256": "ea80fd5b28c0e20e6e4945e8d76779350875bf1dbff78c8634850710158ffc3b",
+    "paired_group_bootstrap_vs_best": {
+     "vs_run_id": "lidarv4-majority-realonly-20261220-trn02w4-d46a9fb0",
+     "gain_point": 0.32395290649569775,
+     "gain_ci95": [
+      0.23578588561376201,
+      0.40877861478493166
+     ],
+     "p_gain_le_0": 0.0,
+     "B": 2000,
+     "unit": "frozen val groups (117)"
+    },
+    "val_pred_histogram": {
+     "BRIDGES": 163,
+     "BUILDINGS_COMMERCIAL": 83,
+     "BUILDINGS_INDUSTRIAL": 66,
+     "BUILDINGS_OTHER": 249,
+     "BUILDINGS_PUBLIC": 82,
+     "BUILDINGS_RESIDENTIAL": 214,
+     "BUILDINGS_UTILITY": 146,
+     "CANOPIES": 327,
+     "PATHS_AREA": 57,
+     "ROADS_AREA": 14,
+     "TREES": 48,
+     "WATER": 23
+    },
+    "fit_seconds": 4.329
+   },
+   "label": "VERIFIED",
+   "from": [
+    "TRN-02.w4.bf6fe4"
+   ]
+  },
+  "lidar_v4.run.lidarv4-majority-realonly-20261220-trn02w4-d46a9fb0": {
+   "value": {
+    "model": "majority",
+    "train_set": "realonly",
+    "train_rows": 8259,
+    "balanced_accuracy": 0.09090909090909091,
+    "accuracy": 0.546875,
+    "macro_f1_val_classes": 0.0642791551882461,
+    "n_val": 1472,
+    "verdict": "PROMOTED",
+    "gain_vs_best": 0.09090909090909091,
+    "checkpoint_sha256": "38a04d664b77fa84c4b09a70f5bbb60169e52b1bab198954f5f9ce55857f0426",
+    "paired_group_bootstrap_vs_best": {
+     "vs_run_id": "lidarv4-majority-realsyn-20261220-trn02w4-5539dce4",
+     "gain_point": 0.09090909090909091,
+     "gain_ci95": [
+      0.09090909090909091,
+      0.1
+     ],
+     "p_gain_le_0": 0.0,
+     "B": 2000,
+     "unit": "frozen val groups (117)"
+    },
+    "val_pred_histogram": {
+     "BUILDINGS_OTHER": 1472
+    },
+    "fit_seconds": 0.0
+   },
+   "label": "VERIFIED",
+   "from": [
+    "TRN-02.w4.bf6fe4"
+   ]
+  },
+  "lidar_v4.run.lidarv4-majority-realsyn-20261220-trn02w4-5539dce4": {
+   "value": {
+    "model": "majority",
+    "train_set": "realsyn",
+    "train_rows": 16718,
+    "balanced_accuracy": 0.0,
+    "accuracy": 0.0,
+    "macro_f1_val_classes": 0.0,
+    "n_val": 1472,
+    "verdict": "PROMOTED_BASELINE",
+    "gain_vs_best": null,
+    "checkpoint_sha256": "ba995750492fdcf24da8faefa12b9f5d5ee53870cd5bd13b10d23154fcdef481",
+    "paired_group_bootstrap_vs_best": null,
+    "val_pred_histogram": {
+     "TREES": 1472
+    },
+    "fit_seconds": 0.0
+   },
+   "label": "VERIFIED",
+   "from": [
+    "TRN-02.w4.bf6fe4"
+   ]
+  },
+  "lidar_v4.source_registry": {
+   "value": {
+    "lidar_tile0_vsj": {
+     "type": "real",
+     "rows": 1733,
+     "status": "PROPOSED"
+    },
+    "lidar_tile1_santurce": {
+     "type": "real",
+     "rows": 2831,
+     "status": "PROPOSED"
+    },
+    "lidar_tile2_hatorey": {
+     "type": "real",
+     "rows": 5167,
+     "status": "PROPOSED"
+    },
+    "lidar_trees_literal": {
+     "type": "synthetic",
+     "rows": 9788,
+     "status": "PROPOSED"
+    }
+   },
+   "label": "VERIFIED",
+   "from": [
+    "TRN-02.w4.bf6fe4"
+   ]
+  },
+  "lidar_v4.val.overlap_with_npz_split": {
+   "value": {
+    "frozen_val_groups_in_npz_val_split": 14,
+    "npz_val_groups": 146
+   },
+   "label": "VERIFIED",
+   "from": [
+    "TRN-02.w4.bf6fe4"
+   ]
+  },
+  "lidar_v4.val.split": {
+   "value": {
+    "val_groups": 117,
+    "val_rows": 1472,
+    "val_by_type": {
+     "real": 1472,
+     "synthetic": 0,
+     "simulated": 0,
+     "integrated": 0
+    },
+    "synthetic_rows_in_val": 0,
+    "groups_in_train_and_val": 0,
+    "dropped_rows": 1329,
+    "dropped_by_type": {
+     "real": 0,
+     "synthetic": 1329,
+     "simulated": 0,
+     "integrated": 0
+    },
+    "train_rows_realsyn": 16718,
+    "train_by_type": {
+     "real": 8259,
+     "synthetic": 8459,
+     "simulated": 0,
+     "integrated": 0
+    },
+    "train_rows_realonly": 8259,
+    "val_class_counts": {
+     "BRIDGES": 51,
+     "BUILDINGS_COMMERCIAL": 29,
+     "BUILDINGS_INDUSTRIAL": 6,
+     "BUILDINGS_OTHER": 805,
+     "BUILDINGS_PUBLIC": 8,
+     "BUILDINGS_RESIDENTIAL": 235,
+     "BUILDINGS_UTILITY": 4,
+     "CANOPIES": 254,
+     "PATHS_AREA": 72,
+     "ROADS_AREA": 5,
+     "WATER": 3
+    }
+   },
+   "label": "VERIFIED",
+   "from": [
+    "TRN-02.w4.bf6fe4"
+   ]
+  },
+  "lidar_v4.val_manifest.sha256": {
+   "value": {
+    "policy_sha256 (FrozenVal.sha256, the registry's val_manifest_sha256)": "002384afca8aa5f8b05d9818f324cfb020c308337d7d84f7e22108b70c917755",
+    "file_sha256": "e20f06512340cf127c8dd7fdb9044ca8a6c744ed08c01715541d7393e390b3db",
+    "groups_sha256": "52034a4a3ac237033433d0c12c8d9e4fe62e2a55cbbd66d9805261d59c853a34",
+    "rows_sha256": "c5467cb1680acbde87b721423965fd56358edfe05453219ffa49c4cb4eeed60e",
+    "created": "2026-12-20T14:23:30+00:00"
+   },
+   "label": "VERIFIED",
+   "from": [
+    "TRN-02.w4.bf6fe4"
+   ]
+  },
+  "map.doors.apron_colour_predicted": {
+   "value": {
+    "apron_under_sun": [
+     211.0,
+     210.1,
+     187.5
+    ],
+    "apron_under_sky_only": [
+     43.8,
+     125.6,
+     161.7
+    ],
+    "slate_blue_ribbon_under_sun": [
+     124.3,
+     151.8,
+     202.6
+    ],
+    "measured_w10_slate_blue_ribbon_pixels_mean": [
+     138.1,
+     172.5,
+     197.0
+    ]
+   },
+   "label": "ARITHMETIC ONLY",
+   "from": [
+    "BLD-19.w4.939780"
+   ]
+  },
+  "map.doors.facing_another_footprint": {
+   "value": {
+    "at_1m": {
+     "vsj": 280,
+     "santurce": 170,
+     "ponce": 166,
+     "mayaguez": 146,
+     "total": 762,
+     "of": 7474
+    },
+    "at_0.4m_total": 493
+   },
+   "label": "VERIFIED",
+   "from": [
+    "BLD-19.w4.939780"
+   ]
+  },
+  "map.doors.fix_proposal": {
+   "value": {
+    "patch": "artifacts/door_ground.patch",
+    "parts": [
+     "interior_test.gd: copy the island's DirectionalLight3D out of the hidden island (world_sun_N), off while the walker is in the cell, on outside",
+     "exterior_v2.gd: a door apron per door (APRON_W 0.6, APRON_D 0.35, on the plate at max(base, 0.02) + 0.01, faces up, APRON_COLOUR (0.62, 0.56, 0.48), mesh door_aprons_v2 with DOOR_RANGE, report door_aprons)",
+     "tests/test_door_ground_v9103.py (= artifacts/test_door_ground.py)"
+    ],
+    "pytest_current_scripts": "3 failed (the 3 new tests), 13 passed (test_exterior_closeout_v9102.py, test_map_godot_v9102.py)",
+    "pytest_patched_copies": "16 passed",
+    "applies_clean_to_repo_head": "b1a29194 (dry run and apply on copies; files byte-identical to the patched copies)",
+    "godot_runs": "NOT RUN (no Godot started): interior test --shots, stream test, slice check still to run"
+   },
+   "label": "VERIFIED",
+   "from": [
+    "BLD-19.w4.939780"
+   ]
+  },
+  "map.doors.ground_colour_cause": {
+   "value": "What paints the ground at the door: the tile's plate, i.e. Sigma's NAIP city photo (naip_ponce.png) drawn with round 5's quad uvs (scan_tile_node.gd trim_to_plate). In the graded door render (interior test, i01_door_1920x1080.png, Parque de Bombas) 63,292 of 64,220 sampled ground pixels (every 4th pixel) are that photo and 928 a grey road ribbon; luminance correlation render vs the photo under each pixel 0.953 (camera rebuilt from interior_test.gd, fitted to the door panel: 124.06 px model vs 124 px render). The photo there is not water: neutral dark grey, mean sRGB (89.7, 84.8, 93.6), 0% of pixels in the README water colour. Why it reads as water: the light. interior_test.gd run() sets w.island.visible = false, and Sigma's boriken_island.gd adds the world's only DirectionalLight3D (the sun) as a child of that island node, so the door renders are lit by the ProceduralSky alone (sky_top (0.25,0.55,0.9), ground_bottom (0.1,0.4,0.65), ambient 0.95, ACES, saturation 1.14). Measured linear gain rendered/albedo on the ground: (0.073, 0.757, 1.837), blue/red 25.2; on the same Ponce plate in the sun-lit shot w10_ponce_street (island shown): (1.903, 2.356, 2.552), blue/red 1.34 (correlation 0.901). Known albedos in i01 agree: the door frame's cream (219,209,189) renders (135,190,217), the brown panel (77,46,26) renders (16,19,23), the red walker (217,64,51) renders (123,26,40). So 80.6% of the door's ground pixels render in the README water colour against 0% of their albedo. Contributing in every view: the ground albedo at doors is blue-grey or blue (the NAIP photo 1 m out averages B-R 12-23 per tile; 996 of 7,474 doors have Sigma's slate-blue (0.36,0.40,0.52) residential/pedestrian/living-street ribbon 1 m out, 376 a grey one) and the sky ambient adds blue: with the sun, 23.7% of the plate and ribbon ground pixels in w10 are still in the water colour. Not the island photo: 0 of 7,474 door fronts are off the plate; the island is hidden in the interior test and lowered under the plate while a tile is shown.",
+   "label": "VERIFIED",
+   "from": [
+    "BLD-19.w4.939780"
+   ]
+  },
+  "map.doors.island_photo_at_door_positions": {
+   "value": {
+    "water_of_doors": {
+     "vsj": [
+      752,
+      1230
+     ],
+     "santurce": [
+      94,
+      1803
+     ],
+     "ponce": [
+      0,
+      2345
+     ],
+     "mayaguez": [
+      1,
+      2096
+     ]
+    },
+    "drawn_at_doors": false
+   },
+   "label": "VERIFIED",
+   "from": [
+    "BLD-19.w4.939780"
+   ]
+  },
+  "map.doors.replication_matches_godot": {
+   "value": {
+    "doors": {
+     "vsj": 1230,
+     "santurce": 1803,
+     "ponce": 2345,
+     "mayaguez": 2096
+    },
+    "all_on_road_side": true,
+    "parque_de_bombas": {
+     "building": 1,
+     "wall": 3.0889,
+     "log_wall": 3.09,
+     "door_world": [
+      -994.6099,
+      12.5,
+      1380.1407
+     ],
+     "log_cell_x": -994.6099,
+     "walker_move_logged": [
+      -994.6863,
+      12.5217,
+      1379.77
+     ],
+     "equals_door_plus_out_times": 0.38
+    }
+   },
+   "label": "VERIFIED",
+   "from": [
+    "BLD-19.w4.939780"
+   ]
+  },
+  "map.doors.sampled": {
+   "value": {
+    "rule": "README V9.10.2 section 2.2 water colour, 8-bit sRGB: the no-data fill (22,110,193), or B-R >= 60 and B-G >= 30",
+    "sample": "the ground 0.25 local units (1 m) out from each door's foot along its outward normal; doors replicated from exterior_v2.gd",
+    "doors": 7474,
+    "as_painted_albedo": {
+     "doors_with_a_ground_colour": 6599,
+     "water": 57,
+     "share": 0.0086,
+     "per_tile_water_of_coloured": {
+      "vsj": [
+       33,
+       949
+      ],
+      "santurce": [
+       14,
+       1594
+      ],
+      "ponce": [
+       0,
+       2130
+      ],
+      "mayaguez": [
+       10,
+       1926
+      ]
+     },
+     "painted_by": {
+      "naip_photo": 5227,
+      "road_ribbon_slate_blue": 996,
+      "road_ribbon_grey": 376,
+      "grass": 113,
+      "another_building_footprint": 762,
+      "off_plate": 0
+     }
+    },
+    "as_rendered_graded_door_render_i01_no_sun": {
+     "ground_pixels": 64220,
+     "water_share": 0.8064,
+     "water_share_of_their_albedo": 0.0
+    },
+    "as_rendered_with_sun_w10": {
+     "ground_pixels_with_albedo": 1976,
+     "water_share": 0.2368,
+     "water_share_of_their_albedo": 0.0
+    },
+    "looser_rule_blue_cast (B-R >= 25 and B-G >= 15)": {
+     "albedo_1m": [
+      1924,
+      6599,
+      0.2916
+     ],
+     "i01_render": 0.9985,
+     "w10_render": 0.8183
+    }
+   },
+   "label": "VERIFIED",
+   "from": [
+    "BLD-19.w4.939780"
+   ]
+  },
+  "map.doors.sampled_per_door_model": {
+   "value": {
+    "island_hidden_light": [
+     6189,
+     6599,
+     0.9379
+    ],
+    "sun_light": [
+     3086,
+     6599,
+     0.4676
+    ]
+   },
+   "label": "ARITHMETIC ONLY",
+   "from": [
+    "BLD-19.w4.939780"
+   ]
+  },
+  "map.road_ribbons.height_and_colour": {
+   "value": {
+    "ribbon_y_local": 0.225,
+    "plate_y_local": 0.02,
+    "gap_units": 0.205,
+    "gap_m_at_4m_per_unit": 0.82,
+    "collision": false,
+    "slate_blue_kinds": [
+     "residential",
+     "living_street",
+     "pedestrian"
+    ],
+    "doors_with_a_ribbon_1m_out": 1372
+   },
+   "label": "VERIFIED",
+   "from": [
+    "BLD-19.w4.939780"
+   ]
+  },
+  "outfits.female.animations": {
+   "value": 0,
+   "label": "VERIFIED",
+   "from": [
+    "Ezra.ezra-grade-1219"
+   ]
+  },
+  "outfits.female.dress.inward_wound_triangles": {
+   "value": {
+    "inward": 478,
+    "of": 504
+   },
+   "label": "VERIFIED",
+   "from": [
+    "Ezra.ezra-grade-1219"
+   ]
+  },
+  "outfits.female.dress.rest_poke_vertices": {
+   "value": 106,
+   "label": "VERIFIED",
+   "from": [
+    "Ezra.ezra-grade-1219"
+   ]
+  },
+  "outfits.female.dressed_bbox_height_m": {
+   "value": 1.709,
+   "label": "VERIFIED",
+   "from": [
+    "Ezra.ezra-grade-1219"
+   ]
+  },
+  "outfits.female.sandals.inward_wound_triangles": {
+   "value": {
+    "inward": 347,
+    "of": 560
+   },
+   "label": "VERIFIED",
+   "from": [
+    "Ezra.ezra-grade-1219"
+   ]
+  },
+  "outfits.female.sandals.rest_poke_vertices": {
+   "value": 36,
+   "label": "VERIFIED",
+   "from": [
+    "Ezra.ezra-grade-1219"
+   ]
+  },
+  "outfits.female.skins": {
+   "value": 0,
+   "label": "VERIFIED",
+   "from": [
+    "Ezra.ezra-grade-1219"
+   ]
+  },
+  "outfits.female.triangles": {
+   "value": 6836,
+   "label": "VERIFIED",
+   "from": [
+    "Ezra.ezra-grade-1219"
+   ]
+  },
+  "outfits.grade.animated": {
+   "value": "FAIL",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-1219"
+   ]
+  },
+  "outfits.grade.static": {
+   "value": "PASS",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-1219"
+   ]
+  },
+  "outfits.male.animations": {
+   "value": 0,
+   "label": "VERIFIED",
+   "from": [
+    "Ezra.ezra-grade-1219"
+   ]
+  },
+  "outfits.male.dressed_bbox_height_m": {
+   "value": 1.846,
+   "label": "VERIFIED",
+   "from": [
+    "Ezra.ezra-grade-1219"
+   ]
+  },
+  "outfits.male.jeans.inward_wound_triangles": {
+   "value": {
+    "inward": 529,
+    "of": 632
+   },
+   "label": "VERIFIED",
+   "from": [
+    "Ezra.ezra-grade-1219"
+   ]
+  },
+  "outfits.male.jeans.rest_poke_vertices": {
+   "value": 91,
+   "label": "VERIFIED",
+   "from": [
+    "Ezra.ezra-grade-1219"
+   ]
+  },
+  "outfits.male.shirt.inward_wound_triangles": {
+   "value": {
+    "inward": 295,
+    "of": 352
+   },
+   "label": "VERIFIED",
+   "from": [
+    "Ezra.ezra-grade-1219"
+   ]
+  },
+  "outfits.male.shirt.rest_poke_vertices": {
+   "value": 48,
+   "label": "VERIFIED",
+   "from": [
+    "Ezra.ezra-grade-1219"
+   ]
+  },
+  "outfits.male.shoes.inward_wound_triangles": {
+   "value": {
+    "inward": 866,
+    "of": 1440
+   },
+   "label": "VERIFIED",
+   "from": [
+    "Ezra.ezra-grade-1219"
+   ]
+  },
+  "outfits.male.shoes.rest_poke_vertices": {
+   "value": 250,
+   "label": "VERIFIED",
+   "from": [
+    "Ezra.ezra-grade-1219"
+   ]
+  },
+  "outfits.male.skins": {
+   "value": 0,
+   "label": "VERIFIED",
+   "from": [
+    "Ezra.ezra-grade-1219"
+   ]
+  },
+  "outfits.male.triangles": {
+   "value": 8168,
+   "label": "VERIFIED",
+   "from": [
+    "Ezra.ezra-grade-1219"
+   ]
+  },
+  "quota.snapshot.agentgpt_1219_2143": {
+   "value": {
+    "meshy_credits": 279,
+    "chatgpt_5h_pct": 13,
+    "chatgpt_weekly_pct": 86
+   },
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-1219"
+   ]
+  },
+  "retarget_mixamo.bvh_option.failing_first": {
+   "value": {
+    "before_patch": "collection error: ModuleNotFoundError: No module named 'bpy' (pytest exit 2)",
+    "after_patch": "4 passed (exit 0)"
+   },
+   "label": "VERIFIED",
+   "from": [
+    "ANM-03.w4.31a157"
+   ]
+  },
+  "retarget_mixamo.bvh_option.patch_applies": {
+   "value": "applies with patch -p1 to the repo file (sha256 4e62e2b2d1943698...) and reproduces both proposal files byte for byte",
+   "label": "VERIFIED",
+   "from": [
+    "ANM-03.w4.31a157"
+   ]
+  },
+  "retarget_mixamo.fbx_path.argv_compat": {
+   "value": true,
+   "label": "VERIFIED",
+   "from": [
+    "ANM-03.w4.31a157"
+   ]
+  },
+  "retarget_mixamo.fbx_path.blender_run_after_patch": {
+   "value": null,
+   "label": "NOT RUN",
+   "from": [
+    "ANM-03.w4.31a157"
+   ]
+  },
+  "round2.instances": {
+   "value": "7/7",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-1219"
+   ]
+  },
+  "street.wide.nodes": {
+   "value": 656,
+   "label": "VERIFIED",
+   "from": [
+    "Ezra.ezra-grade-1219"
+   ]
+  },
+  "street.wide.skins_animations": {
+   "value": [
+    0,
+    0
+   ],
+   "label": "VERIFIED",
+   "from": [
+    "Ezra.ezra-grade-1219"
+   ]
+  },
+  "training.blockers": {
+   "value": [
+    {
+     "lane": "all local lanes",
+     "needs": "a source registry (source_id -> real|synthetic|simulated|integrated) and a frozen real-only manifest: 0 exist on this machine outside pytest fixtures",
+     "label": "VERIFIED",
+     "evidence": [
+      "artifacts/registry_suite_search.txt"
+     ]
+    },
+    {
+     "lane": "enmd_* (v4/E1/E2/D/V9.4)",
+     "needs": "the V9.2.3 integrated suite (motion_brain.py, enmd_v4.npz, teacher data): not on this machine; Steven's held-out policy choice (a/b/c); performer/style conditioning",
+     "label": "VERIFIED",
+     "evidence": [
+      "artifacts/registry_suite_search.txt"
+     ]
+    },
+    {
+     "lane": "chaos_control_v2",
+     "needs": "more distinct runs (4,757 of 7,018 rows share inputs, IoU sd 0.1768 at identical inputs); a decision whether measured outputs of our own generator count as 'real' (otherwise freeze() refuses: no real rows)",
+     "label": "UNVERIFIED (REPORTED)",
+     "evidence": []
+    },
+    {
+     "lane": "lidar_map_elements_v4",
+     "needs": "Steven/AgentGPT: TREES rows' source type (features are literals); licence of the building footprints; approval to freeze the proposed manifest",
+     "label": "VERIFIED",
+     "evidence": [
+      "artifacts/cpu_ready_measure.json",
+      "artifacts/proposal/lidar_v4_freeze_dryrun_summary.json",
+      "artifacts/proposal/PROPOSAL_lidar_v4_frozen_val_DRYRUN.json"
+     ]
+    },
+    {
+     "lane": "map_elements / garment_verts / anim_screener_v2 / chaos_control_v2",
+     "needs": "group ids: none of these npz holds a group column; garment class == garment (a group split leaves val classes unseen)",
+     "label": "VERIFIED",
+     "evidence": [
+      "artifacts/cpu_ready_measure.json"
+     ]
+    },
+    {
+     "lane": "kaggle_*",
+     "needs": "bytes: metrics JSON + checkpoints + val manifest hash; kaggle.com not reachable; no torch, no GPU here",
+     "label": "VERIFIED",
+     "evidence": [
+      "artifacts/v15_bytes_search.txt",
+      "artifacts/running_training_check_w3.txt"
+     ]
+    }
+   ],
+   "label": "VERIFIED",
+   "from": [
+    "TRN-21.w3.cdcdcc"
+   ]
+  },
+  "training.cpu.free_now": {
+   "value": {
+    "cores": 4,
+    "load_1m": 0.0,
+    "mem_free_mb": 15543,
+    "torch": false,
+    "sklearn": true,
+    "numpy": true,
+    "gpu": false
+   },
+   "label": "VERIFIED",
+   "from": [
+    "TRN-21.w3.cdcdcc"
+   ]
+  },
+  "training.cpu_ready": {
+   "value": [
+    {
+     "lane": "lidar_map_elements_v4",
+     "rows": {
+      "total": 19519,
+      "train": 16294,
+      "val": 3225,
+      "groups": 916
+     },
+     "source_types": {
+      "claimed": "real, no synthetic (REPORT.md, REPORTED)",
+      "measured": "9788 TREES rows carry literal features 6.0/5.2/8.4/14 (not measured geometry); 9731 other rows from the 3 FBX tiles",
+      "proposed_registry": "3 tiles real (licence unproven), TREES synthetic"
+     },
+     "real_val_groups": {
+      "npz_split": "139 of 146 val groups hold non-TREES rows (1498 rows)",
+      "policy_freeze_dryrun": "117 groups, 1472 real rows, manifest hash 002384afca8aa5f8b05d9818f324cfb020c308337d7d84f7e22108b70c917755; only 14 groups shared with the npz split",
+      "frozen": false
+     },
+     "metric": "balanced accuracy (13 classes) on the frozen real val rows",
+     "baseline": {
+      "majority BUILDINGS_OTHER on real val rows": {
+       "acc": 0.6789052069425902,
+       "bal_acc": 0.08333333333333333
+      },
+      "no best checkpoint exists": "first proposal = PROMOTED_BASELINE"
+     },
+     "est_minutes": "about 1 per fit on 4 cores (ARITHMETIC ONLY: the measured 43.3 s CPU-baseline run fitted 7 sets x 5 seeds, incl. RF200 on 20,814 map_tag rows)",
+     "blocker": "registry + licence + freezing approved by Steven; task says start nothing",
+     "could_start_now_on_cpu": "technically yes (numpy/sklearn here, 4 idle cores); policy: no until a registry exists"
+    },
+    {
+     "lane": "enmd_full",
+     "rows": {
+      "total": 57830,
+      "clips": 443
+     },
+     "source_types": {
+      "claimed": "Real data v2, no synthetic (README_DATA_V2.md, REPORTED)",
+      "measured_name_prefixes": {
+       "MX": 272,
+       "Fight": 46,
+       "Salsa": 37,
+       "Pistol": 12,
+       "Sitting": 8,
+       "Spell": 8,
+       "Idle": 6,
+       "Jump": 6,
+       "Crouch": 4,
+       "Hit": 4,
+       "Punch": 4,
+       "Swim": 4,
+       "Sword": 4,
+       "Walk": 4,
+       "A": 2,
+       "Dance": 2,
+       "Death01": 2,
+       "Driving": 2,
+       "Fixing": 2,
+       "Interact": 2,
+       "Jog": 2,
+       "PickUp": 2,
+       "Push": 2,
+       "Roll": 2,
+       "Sprint": 2
+      },
+      "registry": "none"
+     },
+     "real_val_groups": "none frozen; whole clips are the groups (443)",
+     "metric": "pose-delta RMSE on whole held-out clips",
+     "baseline": {
+      "no-motion clip holdout": "about 0.038-0.042 (training_cpu_knn.json, REPORTED)",
+      "V9 reported": 0.035488
+     },
+     "est_minutes": "ridge/HGB < 1 (ARITHMETIC ONLY from the 43.3 s run); a neural trainer for this 195->195 task does not exist on CPU here (edon_gpu_train.py needs torch)",
+     "blocker": "registry for MX/Fight/Salsa clips; 30 duplicate clips to drop; torch absent",
+     "could_start_now_on_cpu": "no"
+    },
+    {
+     "lane": "enmd_bodies76",
+     "rows": {
+      "total": 94772,
+      "bodies": 76,
+      "clips": 43
+     },
+     "source_types": {
+      "claimed": "real body proportions; rotations are shared retargets (README_DATA_V2.md)",
+      "registry": "none"
+     },
+     "real_val_groups": "none: every row is a retarget (no real rows unless Steven says otherwise)",
+     "metric": "FK delta RMSE, whole-clip holdout",
+     "baseline": {
+      "no-motion clip holdout": "0.026-0.035 (training_cpu_knn.json, REPORTED)",
+      "V9 reported (random rows)": 0.001528
+     },
+     "est_minutes": "1-NN/ridge < 1 (ARITHMETIC ONLY)",
+     "blocker": "freeze() refuses without real rows",
+     "could_start_now_on_cpu": "no"
+    },
+    {
+     "lane": "weightnet",
+     "rows": {
+      "total": 478553,
+      "sources": 99
+     },
+     "source_types": {
+      "claimed": "real (README_DATA_V2.md)",
+      "source_categories": {
+       "ezra76": 70,
+       "modeled": 4,
+       "facesculpt": 4
+      },
+      "registry": "none"
+     },
+     "real_val_groups": "none frozen; sources are the groups (99)",
+     "metric": "top-4 weight mass / top-1 joint on held-out sources",
+     "baseline": {
+      "V9 reported top4_mass": 0.990041,
+      "V13 reported top4": 0.9436735082400246,
+      "V15 reported top4": 0.940599964149623
+     },
+     "est_minutes": "<= 5 per seed for a tree model (ARITHMETIC ONLY: 23x the map_tag rows)",
+     "blocker": "registry (skin weights are our rigging tools' outputs); metric definitions differ between V9 and V13/V15",
+     "could_start_now_on_cpu": "no"
+    },
+    {
+     "lane": "garment_verts",
+     "rows": {
+      "total": 43761,
+      "garments": 64
+     },
+     "source_types": {
+      "claimed": "real (README_DATA_V2.md)",
+      "registry": "none"
+     },
+     "real_val_groups": "none: y is the garment, so a whole-garment val holds unseen classes",
+     "metric": "balanced accuracy",
+     "baseline": {
+      "CPU RF200 random rows": 0.777099,
+      "V9 reported": 0.888293
+     },
+     "est_minutes": "< 1 (ARITHMETIC ONLY)",
+     "blocker": "task design conflicts with group-frozen val",
+     "could_start_now_on_cpu": "no"
+    },
+    {
+     "lane": "map_elements",
+     "rows": {
+      "total": 20814,
+      "tags": 298
+     },
+     "source_types": {
+      "claimed": "real (README_DATA_V2.md): Sigma's Mom map elements",
+      "registry": "none"
+     },
+     "real_val_groups": "none: no group column",
+     "metric": "balanced accuracy (tag), balanced accuracy (collision)",
+     "baseline": {
+      "CPU RF200 tag (random rows)": 0.806937,
+      "CPU HGB collision": 0.998738,
+      "V9 tag": 0.642745,
+      "V15 Map Tag (REPORTED)": 0.6941969862478837
+     },
+     "est_minutes": "< 1 (ARITHMETIC ONLY)",
+     "blocker": "no groups, no registry",
+     "could_start_now_on_cpu": "no"
+    },
+    {
+     "lane": "anim_screener_v2",
+     "rows": {
+      "total": 443
+     },
+     "source_types": {
+      "claimed": "real",
+      "registry": "none"
+     },
+     "real_val_groups": "none: one row per clip, no group column",
+     "metric": "balanced accuracy",
+     "baseline": {
+      "majority": 0.5,
+      "CPU HGB (random rows)": 0.974902,
+      "V9": 0.961806
+     },
+     "est_minutes": "< 1",
+     "blocker": "registry; 66-clip test sets move 1.5 points per clip",
+     "could_start_now_on_cpu": "no"
+    },
+    {
+     "lane": "chaos_control_v2",
+     "rows": {
+      "total": 7018
+     },
+     "source_types": {
+      "claimed": "real ledger rows (README_DATA_V2.md)",
+      "nature": "IoU of our generator's outputs per dial setting (simulated unless Steven rules otherwise)"
+     },
+     "real_val_groups": "none: no group column (chaos_ab derives config/batch groups from inputs)",
+     "metric": "RMSE of IoU",
+     "baseline": {
+      "mean": "0.1788-0.2631 by split",
+      "HGB random": 0.1456,
+      "bar REPORTED": 0.173957
+     },
+     "est_minutes": "about 18 for PINO x 5 seeds (ARITHMETIC ONLY: 215.1 s per seed in chaos_ab_pino_random.log)",
+     "blocker": "noise floor 0.1768; no real rows -> freeze() refuses",
+     "could_start_now_on_cpu": "no"
+    },
+    {
+     "lane": "enmd_suite_v4_E1_E2_D",
+     "rows": {
+      "total": "teacher rows inside the V9.2.3 suite (2,560 teacher rows in the V9.2 gate record)"
+     },
+     "source_types": {
+      "registry": "none"
+     },
+     "real_val_groups": "held-out salsa performers (4) - not frozen under the 12-19 manifest",
+     "metric": "held-out FK RMS + pre-registered gates",
+     "baseline": {
+      "enmd_v4.npz": "151.14 mm held-out, teacher MSE 0.000697 (REPORTED)"
+     },
+     "est_minutes": "1.6 / 7.5 / 30.4 per seed on one core (VERIFIED run_meta/curve: 97.6 s, 447.1 s, 1,826.8 s)",
+     "blocker": "suite absent here",
+     "could_start_now_on_cpu": "no"
+    },
+    {
+     "lane": "kaggle_v15_nets",
+     "rows": {
+      "total": "unknown"
+     },
+     "source_types": {
+      "reported": "V16 policy field data_sources_labeled"
+     },
+     "real_val_groups": "unknown",
+     "metric": "top4 / acc / balanced acc (reported)",
+     "baseline": {
+      "reported": "V13 0.9436735, V14 not relayed"
+     },
+     "est_minutes": "not a CPU job: about 329.6M params per net (REPORTED)",
+     "blocker": "no torch, no GPU, no bytes",
+     "could_start_now_on_cpu": "no"
+    }
+   ],
+   "label": "VERIFIED",
+   "from": [
+    "TRN-21.w3.cdcdcc"
+   ]
+  },
+  "training.enmd.suite_present": {
+   "value": false,
+   "label": "VERIFIED",
+   "from": [
+    "TRN-21.w3.cdcdcc"
+   ]
+  },
+  "training.kaggle.v15": {
+   "value": {
+    "run_id": "20261219T202010Z",
+    "status": "UNKNOWN",
+    "bytes_on_machine": "none found"
+   },
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "TRN-21.w3.cdcdcc"
+   ]
+  },
+  "training.kaggle.v15.arithmetic": {
+   "value": {
+    "v15_params_sum_4_nets": 1318495787,
+    "v15_weightnet_minus_v13": -0.0030735440904016142,
+    "fp16_bytes_one_v15_net": 659168386
+   },
+   "label": "ARITHMETIC ONLY",
+   "from": [
+    "TRN-21.w3.cdcdcc"
+   ]
+  },
+  "training.kaggle.v15.bytes_search": {
+   "value": "0 files: no checkpoint (safetensors/pt/pth/ckpt other than 1-byte pytest fixtures), no receipt, no metrics JSON holding the relayed numbers",
+   "label": "VERIFIED",
+   "from": [
+    "TRN-21.w3.cdcdcc"
+   ]
+  },
+  "training.lanes": {
+   "value": [
+    {
+     "lane": "enmd_v925_experiments",
+     "run_id": "repro_v4, E1_s876001, E1_s924001, E2_s876001, E2_s924001",
+     "where": "$REPO/docs/evidence/v925_neural (trained 2026-12-08 on CPU in an earlier session's scratch; the V9.2.3 suite is not on this machine)",
+     "status": "FINISHED",
+     "labels": {
+      "status": "VERIFIED",
+      "last_metric": "UNVERIFIED (REPORTED)"
+     },
+     "evidence": {
+      "checkpoints": {
+       "enmd_v925_E1_s876001.npz": "d7eec59c8981f7ce0453346d7da2c10cc67e0f1a1c94cb7c4e68bde769c7f6f1",
+       "enmd_v925_E1_s924001.npz": "472787619cb98d3f2bbdd4cafbd2362af2aa83481dc0ad2d5df3fa520f701286",
+       "enmd_v925_E2_s876001.npz": "634f40662361f3776c8ab432e8cd0b40bf39b28e66fc970074a207495cb1aea1",
+       "enmd_v925_E2_s924001.npz": "7909485a145499277a4a36469bd8950e8691ae67faf508bf43bee982c87ecb55",
+       "enmd_v925_repro_v4.npz": "bb32c36293687a426a94c07d0b34e6699ee3cf821d4c0fefb3d1abdec9204afb"
+      },
+      "run_seconds": "repro_v4 97.6, E1 447.1 / 446.4 (run_meta.json)",
+      "last_log_line": "train.log of repro_v4: 'exit 0'",
+      "files": [
+       "artifacts/lane_evidence.json",
+       "artifacts/checkpoints_and_data_sha256.txt"
+      ]
+     },
+     "last_metric": {
+      "value": "E2 s924001: teacher Euler MSE 0.000262, held-out salsa FK 0.15163 m, fails G2; v4 stays default",
+      "source": "$REPO/docs/evidence/v925_neural/README.md table + enmd_gates_all.json (not rerun here)"
+     },
+     "next_checkpoint_or_blocker": "none planned; nothing promoted (pre-registered G2 failed); rerun needs the V9.2.3 suite (absent here) and Steven's choice of held-out policy (a/b/c)"
+    },
+    {
+     "lane": "enmd_v926_deep",
+     "run_id": "D_s926001, D_s926002",
+     "where": "$REPO/docs/evidence/v926/neural/runs (50,000 steps, cosine LR, one CPU core each; run 2026-12-08)",
+     "status": "FINISHED",
+     "labels": {
+      "status": "VERIFIED",
+      "last_metric": "UNVERIFIED (REPORTED)"
+     },
+     "evidence": {
+      "checkpoints": {
+       "D_s926001": "f78763985ad5684c110dc6f5c112c8703422f6277b8eb9851bff260f1ea51b80",
+       "D_s926002": "09ad19035c91918f587427ddeaf1646245c5ab633cc8e4e96c1e848c29a66681"
+      },
+      "curve_points": {
+       "D_s926001": 501,
+       "D_s926002": 501
+      },
+      "last_curve_line": {
+       "D_s926001": {
+        "step": 50000,
+        "seconds": 1826.8,
+        "teacher_euler_mse": 7.782877946738154e-05,
+        "held_out_fk_rms_m": 0.1522773805824085,
+        "mean_action_fk_rms_m": 0.005815161487986932
+       },
+       "D_s926002": {
+        "step": 50000,
+        "seconds": 1826.3,
+        "teacher_euler_mse": 7.906492101028562e-05,
+        "held_out_fk_rms_m": 0.15209537379979735,
+        "mean_action_fk_rms_m": 0.005774714922884411
+       }
+      },
+      "files": [
+       "artifacts/lane_evidence.json",
+       "artifacts/checkpoints_and_data_sha256.txt"
+      ]
+     },
+     "last_metric": {
+      "value": {
+       "D_s926001": 0.1522773805824085,
+       "D_s926002": 0.15209537379979735
+      },
+      "unit": "held-out salsa FK RMS (m) at step 50,000",
+      "source": "runs/D_*/curve.jsonl last line (values as written, not rerun)"
+     },
+     "next_checkpoint_or_blocker": "none; both fail held-out policies (a) and (b); per-performer (c) shows dancer variation; needs style/performer conditioning + the suite"
+    },
+    {
+     "lane": "enmd_v94_salsa_video_holdout",
+     "run_id": "V9.4 candidates (see v94_sigma_handoff)",
+     "where": "$REPO/docs/evidence/v94_sigma_handoff/README.md",
+     "status": "FINISHED",
+     "labels": {
+      "status": "UNVERIFIED (REPORTED)",
+      "last_metric": "UNVERIFIED (REPORTED)"
+     },
+     "evidence": {
+      "files": [],
+      "readme_lines": "58-67: nothing promoted, enmd_v4.npz stays default; leave-one-video-out built 2 of 11 folds"
+     },
+     "last_metric": {
+      "value": "candidates within 0.2-1.0 mm of the honest floor 156.33 mm; G2v fail",
+      "source": "$REPO/docs/evidence/v94_sigma_handoff/README.md (not rerun)"
+     },
+     "next_checkpoint_or_blocker": "Sigma's teacher builder survives only 2 of 11 LOVO folds; needs the builder fix + suite"
+    },
+    {
+     "lane": "chaos_pino_ab_v9101",
+     "run_id": "chaos_ab_base, chaos_ab_base_v2, chaos_ab_pino_batch, chaos_ab_pino_config, chaos_ab_pino_random, chaos_ab_t1",
+     "where": "$S/chaos_ab_* (+ $REPO/docs/evidence/v9101_map_training/measurements/chaos_ab_*.json)",
+     "status": "FINISHED",
+     "labels": {
+      "status": "VERIFIED",
+      "last_metric": "UNVERIFIED (REPORTED)"
+     },
+     "evidence": {
+      "last_log_line": "AB FLOOR: 4,757 of 7,018 rows repeat an input; IoU spread at identical inputs 0.1768 (leave-one-out group mean rmse 0.1894)",
+      "last_log_mtime": "2026-12-17T05:00:53+00:00",
+      "json_sha256": {
+       "chaos_ab_base": "8cf739696c2f4459f02b28b0b7bb0f0eb544af0f785e5e04610b57abdd405f2d",
+       "chaos_ab_base_v2": "f244c44e1c3d5b5624b65f60db4fa1c351fe88766675f6f34ade33f76f38e2ee",
+       "chaos_ab_pino_batch": "e9bd459163d05cb15e756cef54d9fb532ab361c8e782b3a93f81233831a203fb",
+       "chaos_ab_pino_config": "2de059952231627ed935756a7c2f1c1759e70c4755457b65d4a283e22ff73386",
+       "chaos_ab_pino_random": "b11c4c9fab0a4339956c73daf42ef98baca57e1a57836e51b587fe188a5d9f7d",
+       "chaos_ab_t1": "5328a10a1ae5f141f0f87874ff4346fc2bc80b7be4fdd281b59d52b308ad0060"
+      },
+      "files": [
+       "artifacts/lane_evidence.json"
+      ]
+     },
+     "last_metric": {
+      "value": {
+       "random/pino_rmse": 0.17175312134569024,
+       "config/pino_rmse": 0.2752036666396077,
+       "batch/pino_rmse": 0.44975931643360945,
+       "bar": 0.173957,
+       "bar_label": "REPORTED",
+       "noise_floor_sd": 0.1768
+      },
+      "source": "$S/chaos_ab_pino_*/CHAOS_AB.json summary (as written 12-17, not rerun)"
+     },
+     "next_checkpoint_or_blocker": "none; the bar sits at the noise floor: needs more distinct chaos runs, not a bigger net"
+    },
+    {
+     "lane": "cpu_baselines_v9101",
+     "run_id": "cpu_baselines.py + cpu_knn.py (seeds 42-46)",
+     "where": "$REPO/docs/evidence/v9101_map_training/measurements/training_cpu_*.json",
+     "status": "FINISHED",
+     "labels": {
+      "status": "VERIFIED",
+      "last_metric": "UNVERIFIED (REPORTED)"
+     },
+     "evidence": {
+      "seconds": {
+       "cpu_baselines": 43.3,
+       "cpu_knn": 27.8
+      },
+      "last_log_line": "done 27.8 s",
+      "mtime": "2026-12-17T06:08:47+00:00",
+      "files": [
+       "artifacts/lane_evidence.json"
+      ]
+     },
+     "last_metric": {
+      "value": "map_tag RF200 bal_acc 0.806937; map_collision HGB 0.998738; anim_screener HGB 0.974902; garment RF200 0.777099; enmd_full ridge 0.039686 (random rows)",
+      "source": "training_cpu_baselines.json (random 85/15 row splits; not group splits; not rerun)"
+     },
+     "next_checkpoint_or_blocker": "random-row splits only: redo under the 12-19 rule (registry, frozen real-only val by group)"
+    },
+    {
+     "lane": "almanac_neuralmind",
+     "run_id": "evolve benchmark (10 seeds x 200 generations)",
+     "where": "$REPO/docs/evidence/v925_neural/almanac_evolve_benchmark_*.json",
+     "status": "FINISHED",
+     "labels": {
+      "status": "UNVERIFIED (REPORTED)",
+      "last_metric": "UNVERIFIED (REPORTED)"
+     },
+     "evidence": {
+      "files": []
+     },
+     "last_metric": {
+      "value": "median held-out MSE 0.907 -> 0.0088 after the clone() fix",
+      "source": "$REPO/docs/evidence/v925_neural/README.md"
+     },
+     "next_checkpoint_or_blocker": "no checkpoint and no task defined"
+    },
+    {
+     "lane": "encd",
+     "run_id": null,
+     "where": "V9.2.3 suite (absent here)",
+     "status": "NOT STARTED",
+     "labels": {
+      "status": "VERIFIED"
+     },
+     "evidence": {
+      "files": [
+       "artifacts/running_training_check_w3.txt",
+       "artifacts/registry_suite_search.txt"
+      ],
+      "note": "torch not installed here; suite absent"
+     },
+     "last_metric": {
+      "value": "V9.2 held-out 0.0753 vs mean 0.0783",
+      "source": "$REPO/docs/evidence/v925_neural/README.md (REPORTED)"
+     },
+     "next_checkpoint_or_blocker": "labels are a formula of its inputs: needs measured labels (screens, validator, human review), PyTorch, the suite"
+    },
+    {
+     "lane": "ual_neural_autorigger",
+     "run_id": null,
+     "where": "V9.2.3 suite (absent here)",
+     "status": "NOT STARTED",
+     "labels": {
+      "status": "UNVERIFIED (REPORTED)"
+     },
+     "evidence": {
+      "files": []
+     },
+     "last_metric": null,
+     "next_checkpoint_or_blocker": "no checkpoint, no supervised dataset (rigged meshes with trusted weights)"
+    },
+    {
+     "lane": "ipman_sensei",
+     "run_id": null,
+     "where": "-",
+     "status": "NOT STARTED",
+     "labels": {
+      "status": "UNVERIFIED (REPORTED)"
+     },
+     "evidence": {
+      "files": []
+     },
+     "last_metric": null,
+     "next_checkpoint_or_blocker": "no authorized martial-arts corpus with performer/session/licence/split metadata"
+    },
+    {
+     "lane": "lidar_map_elements_v4",
+     "run_id": null,
+     "where": "$S/grade1219/lidar_x/.../data/lidar_map_elements_v4.npz (+3 byte-identical copies in wave workspaces)",
+     "status": "NOT STARTED",
+     "labels": {
+      "status": "VERIFIED"
+     },
+     "evidence": {
+      "data_sha256": "6904b6f78fefde80fd4093629bc359427106930be935c43c6ed790468d9ea672",
+      "files": [
+       "artifacts/cpu_ready_measure.json",
+       "artifacts/checkpoints_and_data_sha256.txt",
+       "artifacts/registry_suite_search.txt"
+      ]
+     },
+     "last_metric": null,
+     "next_checkpoint_or_blocker": "a source registry (TREES rows' type), licence proof, a frozen real-only manifest, Steven's go"
+    },
+    {
+     "lane": "data_v2_enmd_full",
+     "run_id": null,
+     "where": "$S/pack/intake_0204/rejoined/enmd_full.npz (zips 02-04)",
+     "status": "NOT STARTED",
+     "labels": {
+      "status": "VERIFIED"
+     },
+     "evidence": {
+      "data_sha256": "54c9a3c2aa5b82aaab2c35803913229c611ed25db1b3bf2a586efbf5d1d9e7e4",
+      "files": [
+       "artifacts/cpu_ready_measure.json",
+       "artifacts/checkpoints_and_data_sha256.txt",
+       "artifacts/ps_snapshot_w3_resume.txt"
+      ]
+     },
+     "last_metric": null,
+     "next_checkpoint_or_blocker": "no local training run (CPU baselines only, random rows); no registry, no frozen manifest"
+    },
+    {
+     "lane": "data_v2_enmd_bodies76",
+     "run_id": null,
+     "where": "$S/pack/intake_0204/rejoined/enmd_bodies76.npz (zips 02-04)",
+     "status": "NOT STARTED",
+     "labels": {
+      "status": "VERIFIED"
+     },
+     "evidence": {
+      "data_sha256": "e422cf6d1e071b5a0b60c7f2dcd58e209aba19534ddf4e171721fd7b86a04870",
+      "files": [
+       "artifacts/cpu_ready_measure.json",
+       "artifacts/checkpoints_and_data_sha256.txt",
+       "artifacts/ps_snapshot_w3_resume.txt"
+      ]
+     },
+     "last_metric": null,
+     "next_checkpoint_or_blocker": "no local training run (CPU baselines only, random rows); no registry, no frozen manifest"
+    },
+    {
+     "lane": "data_v2_weightnet",
+     "run_id": null,
+     "where": "$S/pack/intake_0204/rejoined/weightnet.npz (zips 02-04)",
+     "status": "NOT STARTED",
+     "labels": {
+      "status": "VERIFIED"
+     },
+     "evidence": {
+      "data_sha256": "11f90a20982f5c2f8324f56d0565f1b717e2d215e9deaddd72cf6cf9aadacccc",
+      "files": [
+       "artifacts/cpu_ready_measure.json",
+       "artifacts/checkpoints_and_data_sha256.txt",
+       "artifacts/ps_snapshot_w3_resume.txt"
+      ]
+     },
+     "last_metric": null,
+     "next_checkpoint_or_blocker": "no local training run (CPU baselines only, random rows); no registry, no frozen manifest"
+    },
+    {
+     "lane": "data_v2_garment_verts",
+     "run_id": null,
+     "where": "$S/pack/intake_0204/rejoined/garment_verts.npz (zips 02-04)",
+     "status": "NOT STARTED",
+     "labels": {
+      "status": "VERIFIED"
+     },
+     "evidence": {
+      "data_sha256": "2ecb4861fa86ea84fc6f54c888e5fde95370c5bed2a077820fb36337269c24da",
+      "files": [
+       "artifacts/cpu_ready_measure.json",
+       "artifacts/checkpoints_and_data_sha256.txt",
+       "artifacts/ps_snapshot_w3_resume.txt"
+      ]
+     },
+     "last_metric": null,
+     "next_checkpoint_or_blocker": "no local training run (CPU baselines only, random rows); no registry, no frozen manifest"
+    },
+    {
+     "lane": "data_v2_map_elements",
+     "run_id": null,
+     "where": "$S/pack/intake_0204/rejoined/map_elements.npz (zips 02-04)",
+     "status": "NOT STARTED",
+     "labels": {
+      "status": "VERIFIED"
+     },
+     "evidence": {
+      "data_sha256": "1cf644bbacd67350392cb7eabacb7f05281700597dd2f2da6b2bf73c2ca2699a",
+      "files": [
+       "artifacts/cpu_ready_measure.json",
+       "artifacts/checkpoints_and_data_sha256.txt",
+       "artifacts/ps_snapshot_w3_resume.txt"
+      ]
+     },
+     "last_metric": null,
+     "next_checkpoint_or_blocker": "no local training run (CPU baselines only, random rows); no registry, no frozen manifest"
+    },
+    {
+     "lane": "data_v2_anim_screener_v2",
+     "run_id": null,
+     "where": "$S/pack/intake_0204/rejoined/anim_screener_v2.npz (zips 02-04)",
+     "status": "NOT STARTED",
+     "labels": {
+      "status": "VERIFIED"
+     },
+     "evidence": {
+      "data_sha256": "69b3cad91f837368c94135e599c6f6aaec2394c011234ae3c4dd44d0285e0587",
+      "files": [
+       "artifacts/cpu_ready_measure.json",
+       "artifacts/checkpoints_and_data_sha256.txt",
+       "artifacts/ps_snapshot_w3_resume.txt"
+      ]
+     },
+     "last_metric": null,
+     "next_checkpoint_or_blocker": "no local training run (CPU baselines only, random rows); no registry, no frozen manifest"
+    },
+    {
+     "lane": "kaggle_v1_to_v9",
+     "run_id": "Kaggle notebook versions V1..V9 (V9 = 8 merged-best nets, 262,543,798 params)",
+     "where": "Kaggle (not reachable)",
+     "status": "UNKNOWN",
+     "labels": {
+      "status": "UNVERIFIED (REPORTED)",
+      "last_metric": "UNVERIFIED (REPORTED)"
+     },
+     "evidence": {
+      "files": [
+       "artifacts/v15_bytes_search.txt"
+      ],
+      "note": "no metrics_v8_merged.json, no out_v8*/v6b/v7b checkpoint, no safetensors/pt on this machine (file search)"
+     },
+     "last_metric": {
+      "value": "anim 0.961806, map_collision 0.985153, map_tag 0.642745, chaos 0.173957, garment 0.888293, bodies76 0.001528, enmd_full 0.035488, weightnet top4_mass 0.990041",
+      "source": "$REPO/docs/evidence/v910_map_training/README.md section 7 (Sigma's V9 report)"
+     },
+     "next_checkpoint_or_blocker": "eval-only Kaggle run (V9.10.1 AUDIT.md section 5); bytes never arrived here"
+    },
+    {
+     "lane": "kaggle_v13_weightnet_best",
+     "run_id": "V13",
+     "where": "Kaggle",
+     "status": "UNKNOWN",
+     "labels": {
+      "status": "UNVERIFIED (REPORTED)"
+     },
+     "evidence": {
+      "files": [
+       "artifacts/v15_bytes_search.txt"
+      ]
+     },
+     "last_metric": {
+      "value": {
+       "top4": 0.9436735082400246
+      },
+      "source": "Steven via AgentGPT, relayed by Ezra to this instance 2026-12-20 (no bytes)"
+     },
+     "next_checkpoint_or_blocker": "stands as WeightNet best (reported)"
+    },
+    {
+     "lane": "kaggle_v14_map_tag_best",
+     "run_id": "V14",
+     "where": "Kaggle",
+     "status": "UNKNOWN",
+     "labels": {
+      "status": "UNVERIFIED (REPORTED)"
+     },
+     "evidence": {
+      "files": [
+       "artifacts/v15_bytes_search.txt"
+      ]
+     },
+     "last_metric": {
+      "value": "not relayed ('V14 ahead' of V15's 0.6941969862478837)",
+      "source": "Steven via AgentGPT, relayed by Ezra to this instance 2026-12-20 (no bytes)"
+     },
+     "next_checkpoint_or_blocker": "value + val hash needed"
+    },
+    {
+     "lane": "kaggle_v15_weightnet_v3",
+     "run_id": "20261219T202010Z",
+     "where": "Kaggle",
+     "status": "UNKNOWN",
+     "labels": {
+      "status": "UNVERIFIED (REPORTED)"
+     },
+     "evidence": {
+      "files": [
+       "artifacts/v15_bytes_search.txt"
+      ]
+     },
+     "last_metric": {
+      "value": {
+       "params": 329584193,
+       "top4": 0.940599964149623,
+       "promoted": false
+      },
+      "source": "Steven via AgentGPT, relayed by Ezra to this instance 2026-12-20 (no bytes)"
+     },
+     "next_checkpoint_or_blocker": "reported done, not promoted (V13 stands)"
+    },
+    {
+     "lane": "kaggle_v15_map_kind",
+     "run_id": "20261219T202010Z",
+     "where": "Kaggle",
+     "status": "UNKNOWN",
+     "labels": {
+      "status": "UNVERIFIED (REPORTED)"
+     },
+     "evidence": {
+      "files": [
+       "artifacts/v15_bytes_search.txt"
+      ]
+     },
+     "last_metric": {
+      "value": {
+       "params": 329535755,
+       "acc": 0.9956785307004381,
+       "promoted": "unconfirmed"
+      },
+      "source": "Steven via AgentGPT, relayed by Ezra to this instance 2026-12-20 (no bytes)"
+     },
+     "next_checkpoint_or_blocker": "promotion unconfirmed: needs the prior best, metric and val manifest hash"
+    },
+    {
+     "lane": "kaggle_v15_map_tag",
+     "run_id": "20261219T202010Z",
+     "where": "Kaggle",
+     "status": "UNKNOWN",
+     "labels": {
+      "status": "UNVERIFIED (REPORTED)"
+     },
+     "evidence": {
+      "files": [
+       "artifacts/v15_bytes_search.txt"
+      ]
+     },
+     "last_metric": {
+      "value": {
+       "params": 329730404,
+       "balanced_acc": 0.6941969862478837,
+       "promoted": false
+      },
+      "source": "Steven via AgentGPT, relayed by Ezra to this instance 2026-12-20 (no bytes)"
+     },
+     "next_checkpoint_or_blocker": "reported done, not promoted (V14 ahead)"
+    },
+    {
+     "lane": "kaggle_v15_mesh_family",
+     "run_id": "20261219T202010Z",
+     "where": "Kaggle",
+     "status": "UNKNOWN",
+     "labels": {
+      "status": "UNVERIFIED (REPORTED)"
+     },
+     "evidence": {
+      "files": [
+       "artifacts/v15_bytes_search.txt"
+      ]
+     },
+     "last_metric": {
+      "value": {
+       "params": 329645435,
+       "state": "training reported"
+      },
+      "source": "Steven via AgentGPT, relayed by Ezra to this instance 2026-12-20 (no bytes)"
+     },
+     "next_checkpoint_or_blocker": "metric not relayed"
+    },
+    {
+     "lane": "kaggle_v15_mocap",
+     "run_id": "20261219T202010Z",
+     "where": "Kaggle",
+     "status": "UNKNOWN",
+     "labels": {
+      "status": "UNVERIFIED (REPORTED)"
+     },
+     "evidence": {
+      "files": [
+       "artifacts/v15_bytes_search.txt"
+      ]
+     },
+     "last_metric": {
+      "value": "queued",
+      "source": "Steven via AgentGPT, relayed by Ezra to this instance 2026-12-20 (no bytes)"
+     },
+     "next_checkpoint_or_blocker": "queued (reported)"
+    },
+    {
+     "lane": "kaggle_snapshots_v15_v16_v17",
+     "run_id": "v15, v16, v17",
+     "where": "Kaggle",
+     "status": "UNKNOWN",
+     "labels": {
+      "status": "UNVERIFIED (REPORTED)"
+     },
+     "evidence": {
+      "files": [
+       "artifacts/v15_bytes_search.txt"
+      ]
+     },
+     "last_metric": {
+      "value": "snapshots reported successful; about 23-24 h usage estimated; quota unknown; V16 policy fields data_sources_labeled, promoted_only_if_improvement",
+      "source": "Steven via AgentGPT, relayed by Ezra to this instance 2026-12-20 (no bytes)"
+     },
+     "next_checkpoint_or_blocker": "receipts (the V15 receipt validator's final receipt) outstanding"
+    }
+   ],
+   "label": "VERIFIED",
+   "from": [
+    "TRN-21.w3.cdcdcc"
+   ]
+  },
+  "training.policy.registries_and_manifests_on_machine": {
+   "value": {
+    "production": 0,
+    "pytest_fixtures": 16
+   },
+   "label": "VERIFIED",
+   "from": [
+    "TRN-21.w3.cdcdcc"
+   ]
+  },
+  "training.running_here": {
+   "value": [],
+   "label": "VERIFIED",
+   "from": [
+    "TRN-21.w3.cdcdcc"
+   ]
+  },
+  "training.v15.status": {
+   "value": "unknown",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-1219"
+   ]
+  },
+  "yp.claims.external_figures_in_archives": {
+   "value": {
+    "0.15%": {},
+    "1.30": {},
+    "0.002": {},
+    "penetration": {},
+    "metre/meter unit": {
+     "data_v2/youngpharaohos_v2_2026-12-19/REPORT.md": {
+      "count": 2,
+      "first": [
+       [
+        16,
+        "hambers), command-center snapshots,   token/quota meter, honest training panel, cloth IPC panel, searchab"
+       ],
+       [
+        67,
+        "-center interface, not a running OS kernel. Quota meter shows last receipt (11:58/30), recheck live. Next"
+       ]
+      ]
+     },
+     "data_v2/youngpharaohos_v2_2026-12-19/build_interface_v2.py": {
+      "count": 4,
+      "first": [
+       [
+        18,
+        "argin:0 0 8px;font-size:18px;letter-spacing:1px} .meter{height:14px;background:#000;border:1px solid var("
+       ],
+       [
+        19,
+        "d var(--gold);border-radius:7px;overflow:hidden} .meter i{display:block;height:100%;background:linear-gra"
+       ],
+       [
+        59,
+        "></div> <h2 style=\"margin-top:14px\">Token / quota meter</h2> <small>Kaggle S_Dot_00 last receipt 11:58 / "
+       ]
+      ]
+     },
+     "data_v2/youngpharaohos_v2_2026-12-19/youngpharaohos_v2.html": {
+      "count": 4,
+      "first": [
+       [
+        12,
+        "argin:0 0 8px;font-size:18px;letter-spacing:1px} .meter{height:14px;background:#000;border:1px solid var("
+       ],
+       [
+        13,
+        "d var(--gold);border-radius:7px;overflow:hidden} .meter i{display:block;height:100%;background:linear-gra"
+       ],
+       [
+        53,
+        "></div> <h2 style=\"margin-top:14px\">Token / quota meter</h2> <small>Kaggle S_Dot_00 last receipt 11:58 / "
+       ]
+      ]
+     }
+    }
+   },
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.dc5332"
+   ]
+  },
+  "yp.egyptian_assets": {
+   "value": {
+    "khufu_cross_sections": {
+     "v1": false,
+     "v2": false
+    },
+    "giza_plateau_renders_or_dem": {
+     "v1": false,
+     "v2": false
+    },
+    "sphinx": {
+     "v1": false,
+     "v2": false
+    },
+    "orion_renders": {
+     "v1": false,
+     "v2": false
+    },
+    "present_images": {
+     "v1": [],
+     "v2": [
+      {
+       "name": "youngpharaohos_v2_2026-12-19/renders/pyramid_brain_diagram.png",
+       "sha256": "e7bb538a36bc0f05fb543d9ed1ac44d3807f2a2ded53117a828191724d740adb",
+       "bytes": 70900
+      },
+      {
+       "name": "youngpharaohos_v2_2026-12-19/renders/command_center.png",
+       "sha256": "4e48278a8896c3f21c7b107edf20859888fc3f60c10b463a011f8d43d3ad9330",
+       "bytes": 67014
+      }
+     ]
+    },
+    "present_images_are": "original PIL schematics (pyramid_brain_diagram.png: triangle, passage lines and text labels; command_center.png: 6 text panels), 1600x1000, byte-identical when rebuilt from build_interface_v2.py primitives",
+    "mentions_only": {
+     "Khufu": [
+      "data_v2/youngpharaohos_v2_2026-12-19/REPORT.md"
+     ],
+     "Giza": [
+      "data_v2/youngpharaohos_v2_2026-12-19/REPORT.md"
+     ],
+     "Sphinx": [
+      "data_v2/youngpharaohos_v2_2026-12-19/REPORT.md"
+     ],
+     "Orion": [
+      "data_v2/youngpharaohos_v2_2026-12-19/REPORT.md"
+     ]
+    }
+   },
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.dc5332"
+   ]
+  },
+  "yp.grade": {
+   "value": {
+    "checks": 29,
+    "pass": 17,
+    "fail": 11,
+    "other": 1,
+    "table": "artifacts/YP_GRADE.md",
+    "perfect": 0,
+    "tablet": "NOT RUN"
+   },
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.dc5332"
+   ]
+  },
+  "yp.registry.byte_count_selfcheck": {
+   "value": {
+    "v1_registry": "none",
+    "v2_registry": "none (build_v2.py imports hashlib but never uses it)",
+    "registry_selfcheck_tokens": {
+     "v1": {
+      "\"bytes\"": 0,
+      "sha256": 0,
+      "\"size\"": 0,
+      "checksum": 0,
+      "byte": 0
+     },
+     "v2": {
+      "\"bytes\"": 0,
+      "sha256": 0,
+      "\"size\"": 0,
+      "checksum": 0,
+      "byte": 0
+     }
+    },
+    "registry_bytes_measured": {
+     "v1": 2202648,
+     "v2": 2186804
+    },
+    "html_bytes_prints": [
+     {
+      "file": "v1/youngpharaohos.html",
+      "builder_prints_as_bytes": 20595,
+      "utf8_bytes_on_disk": 20654,
+      "chars": 20595,
+      "printed_equals_chars": true,
+      "printed_equals_bytes": false
+     },
+     {
+      "file": "v2/youngpharaohos_v2.html",
+      "builder_prints_as_bytes": 29894,
+      "utf8_bytes_on_disk": 29965,
+      "chars": 29894,
+      "printed_equals_chars": true,
+      "printed_equals_bytes": false
+     }
+    ],
+    "unused_imports": {
+     "cloth_ipc.py": [],
+     "build_registry.py": [],
+     "build_interface.py": [],
+     "build_v2.py": [
+      "hashlib"
+     ],
+     "build_interface_v2.py": [
+      "math"
+     ]
+    }
+   },
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.dc5332"
+   ]
+  },
+  "yp.training_status": {
+   "value": {
+    "claims": [
+     "merged best 262,543,798 params / 703,191 rows",
+     "V13 572,967,662 params top4 0.94367",
+     "V14 1,208,825,198 params top4 0.94352 (regressed)",
+     "V11 top4 0.93458 5,604,417 params",
+     "4,487,410 rows"
+    ],
+    "evidence_in_archives": "none (no checkpoints, logs or receipts)"
+   },
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "QAG-09.w2.dc5332"
+   ]
+  },
+  "yp.v1.claims": {
+   "value": [
+    {
+     "claim": "1,346-param MLP",
+     "verdict": "VERIFIED",
+     "measured": "1346"
+    },
+    {
+     "claim": "unrolled 8 steps",
+     "verdict": "VERIFIED",
+     "measured": "K=8"
+    },
+    {
+     "claim": "gradcheck err 2.1e-9",
+     "verdict": "VERIFIED",
+     "measured": "exact; single coord, no active barrier; full check 4.5e-9 at contact"
+    },
+    {
+     "claim": "held-out 24 (seed 1234)",
+     "verdict": "VERIFIED",
+     "measured": "24"
+    },
+    {
+     "claim": "classical 8 steps 46.11",
+     "verdict": "VERIFIED",
+     "measured": "46.1110 exact"
+    },
+    {
+     "claim": "neural 8 steps 22.88 (2.0x lower)",
+     "verdict": "VERIFIED",
+     "measured": "rerun 22.7925 (-0.40%), ratio 2.02x"
+    },
+    {
+     "claim": "classical ~79 steps 19.77",
+     "verdict": "VERIFIED",
+     "measured": "19.7670 exact, 79.4 steps"
+    },
+    {
+     "claim": "neural 0 edge crossings",
+     "verdict": "VERIFIED",
+     "measured": "0"
+    },
+    {
+     "claim": "worst body clearance +0.0038",
+     "verdict": "CONTRADICTED",
+     "measured": "rerun +0.01451"
+    },
+    {
+     "claim": "training loss 106.1 -> 17.7 over 260 epochs",
+     "verdict": "VERIFIED",
+     "measured": "106.15 -> 17.72; non-monotonic; 1 scenario/epoch"
+    },
+    {
+     "claim": "step accepted only if E decreases and clearance > 0 and 0 crossings",
+     "verdict": "VERIFIED",
+     "measured": "line 216-218; vertex-only body test"
+    },
+    {
+     "claim": "registry 201 agents / 60,300 sub-agents / 4,020 studios",
+     "verdict": "VERIFIED",
+     "measured": "recount"
+    },
+    {
+     "claim": "graph 6,653 nodes / 6,832 edges",
+     "verdict": "VERIFIED",
+     "measured": "recount; 0 dangling"
+    },
+    {
+     "claim": "html self-contained",
+     "verdict": "VERIFIED",
+     "measured": "0 external refs, 0 fetch"
+    },
+    {
+     "claim": "html \"pyramid knowledge-graph canvas\"",
+     "verdict": "CONTRADICTED",
+     "measured": "decorative: draws domain dots and agent squares, no graph edges; counts hard-coded"
+    },
+    {
+     "claim": "not yet: 3D cloth, segment-triangle barrier, friction, garments, Godot, tablet",
+     "verdict": "VERIFIED",
+     "measured": "none present"
+    },
+    {
+     "claim": "SCALING_PLAN 10T: 20 TB fp16, 160 TB Adam, 200T tokens, 1.2e28 FLOPs, ~9.8M yr T4x2, ~95 yr 10k H100",
+     "verdict": "ARITHMETIC ONLY",
+     "measured": "all recomputed consistent"
+    },
+    {
+     "claim": "merged best 262,543,798 params; V13 0.94367; V14 1.21B regressed; 4,487,410 rows",
+     "verdict": "UNVERIFIED (REPORTED)",
+     "measured": "no receipts in archive"
+    }
+   ],
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.dc5332"
+   ]
+  },
+  "yp.v1.cloth.collision_3d": {
+   "value": {
+    "value": false,
+    "coord_dim": 2,
+    "code_lines": {
+     "3": "Prototype (2D cross-section of a cloth sheet draping over a circular body):",
+     "79": "X = np.array([[x, y] for y in ys for x in xs])",
+     "110-112": "dc = sub(sqrt(maximum(tsum(mul(sub(Xt, scen[\"center\"]), sub(Xt, scen[\"center\"])), axis=1), 1e-12)), scen[\"radius\"])                                   # body clearance",
+     "125": "body = np.linalg.norm(X - scen[\"center\"], axis=1) - scen[\"radius\"]",
+     "130": "\"\"\"Count proper segment-segment intersections among cloth edges (2D).\"\"\"",
+     "170": "X[:, 1] / 1.5 (y used as a net feature)",
+     "216": "if bc > 1e-4 and sc > 1e-4 and seg_crossings(Xn) == 0:"
+    },
+    "uses_y": true,
+    "uses_z": false,
+    "z_axis_refs": [],
+    "hard_coded_1_30_threshold": false,
+    "literal_1_3_refs": [],
+    "thresholds_present": {
+     "DHAT": 0.06,
+     "KAPPA": 120.0,
+     "safeguard_clearance": 0.0001,
+     "barrier_floor": 1e-07
+    },
+    "edge_body_test_present": false
+   },
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.dc5332"
+   ]
+  },
+  "yp.v1.cloth.gradcheck": {
+   "value": {
+    "shipped_claim": 2.1e-09,
+    "rerun_single_coord": 2.1016606233104085e-09,
+    "shipped_check_point_active_barrier_terms": {
+     "body": 0,
+     "self": 0
+    },
+    "full_172_coords_at_shipped_point": {
+     "coords": 172,
+     "max_abs_err": 2.1016606233104085e-09,
+     "max_rel_err": 1.6653345369377348e-07,
+     "median_abs_err": 1.0508311443224727e-09
+    },
+    "full_172_coords_at_contact_state": {
+     "coords": 172,
+     "max_abs_err": 4.481478799167604e-09,
+     "max_rel_err": 1.3692243323352261e-06,
+     "median_abs_err": 1.0301096087239614e-09
+    },
+    "contact_state_active_body_barriers": 5,
+    "contact_state_active_self_barriers": 0
+   },
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.dc5332"
+   ]
+  },
+  "yp.v1.cloth.max_gap_m": {
+   "value": {
+    "claimed": "0.002 m (appears nowhere in either archive)",
+    "units_in_solver": "none (dimensionless; grid spans x in [-1, 1], disk radius 0.38-0.52)",
+    "max_penetration_depth": 0.0,
+    "worst_min_vertex_clearance_shipped": {
+     "classical_8": 0.035308261973092614,
+     "neural_8": 0.003820396654858338,
+     "classical_300": 0.030994063146124073
+    },
+    "worst_min_vertex_clearance_rerun": {
+     "classical_8": 0.035308261973092614,
+     "neural_8": 0.014512949638491868,
+     "classical_300": 0.030994063146124073
+    },
+    "largest_per_scenario_min_clearance_rerun": {
+     "classical_8": 0.3633814265248575,
+     "neural_8": 0.10639219691783752,
+     "classical_300": 0.046543862758633536
+    },
+    "mean_min_clearance_rerun": {
+     "classical_8": 0.19620674534011262,
+     "neural_8": 0.04162895695490888,
+     "classical_300": 0.040447276039598266
+    }
+   },
+   "label": "CONTRADICTED",
+   "from": [
+    "QAG-09.w2.dc5332"
+   ]
+  },
+  "yp.v1.cloth.penetration": {
+   "value": {
+    "measured_pct_vertices_inside_body": {
+     "classical_8": 0.0,
+     "neural_8": 0.0,
+     "classical_300": 0.0
+    },
+    "vertices_inside_body": {
+     "classical_8": "0/2112",
+     "neural_8": "0/2112",
+     "classical_300": "0/2112"
+    },
+    "measured_pct_edges_through_body": {
+     "classical_8": 0.0,
+     "neural_8": 0.0,
+     "classical_300": 0.0
+    },
+    "edges_through_body": {
+     "classical_8": "0/3768",
+     "neural_8": "0/3768",
+     "classical_300": "0/3768"
+    },
+    "proper_edge_crossings_total": {
+     "classical_8": 0,
+     "neural_8": 0,
+     "classical_300": 0
+    },
+    "solver_own_outputs_shipped": {
+     "classical_8": {
+      "total_crossings": 0,
+      "worst_body_clearance": 0.035308261973092614
+     },
+     "neural_8": {
+      "total_crossings": 0,
+      "worst_body_clearance": 0.003820396654858338
+     },
+     "classical_300": {
+      "total_crossings": 0,
+      "worst_body_clearance": 0.030994063146124073
+     }
+    },
+    "claimed": "0.15% (this figure appears nowhere in either archive; the only \"0.15\" in the bytes is cloth_ipc.py line 147, the body-centre y sampling bound rng.uniform(-0.15, 0.1))",
+    "measured": 0.0
+   },
+   "label": "CONTRADICTED",
+   "from": [
+    "QAG-09.w2.dc5332"
+   ]
+  },
+  "yp.v1.files": {
+   "value": [
+    {
+     "name": "youngpharaoh_edon_2026-12-19/cloth_results.json",
+     "bytes": 1456,
+     "sha256": "38529458fd4a0258242b2011373c6306f802f570b9e56696c1f650b815b207be",
+     "kind": "json",
+     "crc32": "064a2047",
+     "crc_ok": true,
+     "what": "output of cloth_ipc.py: gradcheck, net params, train history, held-out 24 summary",
+     "claims_verdict": "classical numbers reproduce exactly; neural_8 energy 22.8837 and worst clearance 0.00382 do not (rerun 22.7925 / 0.01451)"
+    },
+    {
+     "name": "youngpharaoh_edon_2026-12-19/cloth_ipc.py",
+     "bytes": 12493,
+     "sha256": "b8391de61e3d13e9454b819a430ec8969a4d690998dd41a89ccc5be1d1c337f3",
+     "kind": "python",
+     "crc32": "59c8ebd4",
+     "crc_ok": true,
+     "what": "2D cloth-lattice vs disk IPC energy, tiny numpy autodiff, 1,346-param MLP step proposer, safeguarded solver",
+     "claims_verdict": "\"zero-intersection\" holds at vertex level by construction (line 216); measured 0 penetration; 2D only, no z, no 1.30 literal"
+    },
+    {
+     "name": "youngpharaoh_edon_2026-12-19/build_registry.py",
+     "bytes": 4030,
+     "sha256": "2042351cb06c5a7e2e6304e421821c34c59bf44f56de99663bba0bf5495855eb",
+     "kind": "python",
+     "crc32": "d4e244be",
+     "crc_ok": true,
+     "what": "builder for registry.json + knowledge_graph.json (no asserts)",
+     "claims_verdict": "byte-identical rebuild"
+    },
+    {
+     "name": "youngpharaoh_edon_2026-12-19/registry.json",
+     "bytes": 2202648,
+     "sha256": "937da63c50979ca3aa79eac0095c54283a93772f6a86618c3961084798a4e80a",
+     "kind": "json",
+     "crc32": "fe549189",
+     "crc_ok": true,
+     "what": "Edon + 200 agents, 300 sub-agents and 20 studios each",
+     "claims_verdict": "201 / 60,300 / 4,020 unique, VERIFIED"
+    },
+    {
+     "name": "youngpharaoh_edon_2026-12-19/knowledge_graph.json",
+     "bytes": 895064,
+     "sha256": "a00ba4c3667cb6465cd724ccf3140cee6000b05d87b46273c80f0994296f72d2",
+     "kind": "json",
+     "crc32": "9e78a4a8",
+     "crc_ok": true,
+     "what": "graph of domains, agents, studios, squads",
+     "claims_verdict": "6,653 nodes / 6,832 edges / 0 dangling, VERIFIED"
+    },
+    {
+     "name": "youngpharaoh_edon_2026-12-19/build_interface.py",
+     "bytes": 4555,
+     "sha256": "3138b703f287b817051f2facf7943bab29355660db37c423e09d362c8e5e549a",
+     "kind": "python",
+     "crc32": "b674443a",
+     "crc_ok": true,
+     "what": "builder for youngpharaohos.html",
+     "claims_verdict": "byte-identical rebuild; prints a character count (20595) as \"html bytes\" (file is 20654 bytes)"
+    },
+    {
+     "name": "youngpharaoh_edon_2026-12-19/youngpharaohos.html",
+     "bytes": 20654,
+     "sha256": "4ad4ba9ed259df1ee6c092062b95031ed00bde918efa81b334bd238fbf4e4782",
+     "kind": "html",
+     "crc32": "05b14047",
+     "crc_ok": true,
+     "what": "self-contained interface: registry counts, decorative pyramid canvas, cloth panel, agent search",
+     "claims_verdict": "self-contained VERIFIED; \"pyramid knowledge-graph canvas\" draws no graph edges (CONTRADICTED)"
+    },
+    {
+     "name": "youngpharaoh_edon_2026-12-19/REPORT.md",
+     "bytes": 2796,
+     "sha256": "30da3a66814f35341ef5568b57760e020a22c4e0e58702dfd3b3b4441327b7fe",
+     "kind": "markdown",
+     "crc32": "d184fe55",
+     "crc_ok": true,
+     "what": "v1 report (claims)",
+     "claims_verdict": "see yp.v1.claims"
+    },
+    {
+     "name": "youngpharaoh_edon_2026-12-19/SCALING_PLAN.md",
+     "bytes": 2465,
+     "sha256": "21612b1f76a6bc9ca51e6af134e32d4267aef3796622813f3718fa751a6a8425",
+     "kind": "markdown",
+     "crc32": "1be9efe9",
+     "crc_ok": true,
+     "what": "10T-parameter scaling arithmetic + gated route",
+     "claims_verdict": "arithmetic consistent (ARITHMETIC ONLY); training receipts UNVERIFIED (REPORTED)"
+    }
+   ],
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.dc5332"
+   ]
+  },
+  "yp.v1.graph": {
+   "value": {
+    "nodes": 6653,
+    "node_ids_unique": 6653,
+    "edges": 6832,
+    "dangling_edges": 0,
+    "duplicate_node_ids": 0,
+    "duplicate_edges": 0,
+    "self_loops": 0,
+    "isolated_nodes": 0,
+    "node_kinds": {
+     "domain": 20,
+     "agent": 201,
+     "studio": 4020,
+     "squad": 2412
+    },
+    "edge_rels": {
+     "operates": 4020,
+     "spawns": 2412,
+     "commands": 200,
+     "specializes": 200
+    },
+    "counts_field": {
+     "nodes": 6653,
+     "edges": 6832
+    },
+    "claim_nodes": 6653,
+    "claim_edges": 6832,
+    "nodes_match_claim": true,
+    "edges_match_claim": true,
+    "agents_without_domain_edge": [
+     "EDON"
+    ],
+    "studio_nodes_match_registry": true,
+    "agent_nodes_match_registry": true
+   },
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.dc5332"
+   ]
+  },
+  "yp.v1.neural.bit_reproducible": {
+   "value": {
+    "value": false,
+    "shipped_sha256": "38529458fd4a0258242b2011373c6306f802f570b9e56696c1f650b815b207be",
+    "rerun_sha256": "8d632c47846b2725a746367efd045d9f8729dfc66cbd763166ba51fde9dc1e29",
+    "thread_setting_matters": false
+   },
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.dc5332"
+   ]
+  },
+  "yp.v1.neural.energies": {
+   "value": {
+    "shipped": {
+     "classical_8": 46.111038621200834,
+     "neural_8": 22.883732555177613,
+     "classical_300": 19.766987886149938
+    },
+    "rerun": {
+     "classical_8": 46.111038621200834,
+     "neural_8": 22.79250562161441,
+     "classical_300": 19.766987886149938
+    },
+    "rel_diff": {
+     "classical_8": 0.0,
+     "neural_8": -0.003986540803307972,
+     "classical_300": 0.0
+    },
+    "ratio_classical8_over_neural8": {
+     "shipped": 2.015013875468837,
+     "rerun": 2.0230789623003615
+    },
+    "classical_300_mean_accepted_steps": 79.41666666666667,
+    "train_loss_first_last": {
+     "shipped": [
+      106.14630105767672,
+      17.718574665377357
+     ],
+     "rerun": [
+      106.14630105767672,
+      17.721505060709568
+     ]
+    },
+    "train_loss_history_rerun": [
+     [
+      0,
+      106.14630105767672
+     ],
+     [
+      52,
+      22.473852260830075
+     ],
+     [
+      104,
+      35.92480515911411
+     ],
+     [
+      156,
+      27.46983567244338
+     ],
+     [
+      208,
+      22.72880419599897
+     ],
+     [
+      259,
+      17.721505060709568
+     ]
+    ]
+   },
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.dc5332"
+   ]
+  },
+  "yp.v1.neural.epochs": {
+   "value": {
+    "value": 260,
+    "unroll_steps_K": 8,
+    "scenarios_per_epoch": 1,
+    "adam_updates": 260,
+    "lr": "3e-3 * 0.5**(ep//90)",
+    "history_points": [
+     0,
+     52,
+     104,
+     156,
+     208,
+     259
+    ]
+   },
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.dc5332"
+   ]
+  },
+  "yp.v1.neural.heldout_scenarios": {
+   "value": {
+    "value": 24,
+    "seed": 1234,
+    "train_seed": 42,
+    "same_generator": true
+   },
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.dc5332"
+   ]
+  },
+  "yp.v1.neural.params": {
+   "value": {
+    "value": 1346,
+    "claimed": 1346,
+    "layers": [
+     [
+      6,
+      32
+     ],
+     [
+      32,
+      32
+     ],
+     [
+      32,
+      2
+     ],
+     [
+      32
+     ],
+     [
+      32
+     ],
+     [
+      2
+     ]
+    ]
+   },
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.dc5332"
+   ]
+  },
+  "yp.v1.neural.worst_body_clearance": {
+   "value": {
+    "claimed": 0.0038,
+    "shipped_file": 0.003820396654858338,
+    "rerun": 0.014512949638491868,
+    "positive": true
+   },
+   "label": "CONTRADICTED",
+   "from": [
+    "QAG-09.w2.dc5332"
+   ]
+  },
+  "yp.v1.rebuild": {
+   "value": [
+    {
+     "version": "v1",
+     "file": "registry.json",
+     "shipped_sha256": "937da63c50979ca3aa79eac0095c54283a93772f6a86618c3961084798a4e80a",
+     "rebuilt_sha256": "937da63c50979ca3aa79eac0095c54283a93772f6a86618c3961084798a4e80a",
+     "identical": true,
+     "shipped_bytes": 2202648,
+     "rebuilt_bytes": 2202648
+    },
+    {
+     "version": "v1",
+     "file": "knowledge_graph.json",
+     "shipped_sha256": "a00ba4c3667cb6465cd724ccf3140cee6000b05d87b46273c80f0994296f72d2",
+     "rebuilt_sha256": "a00ba4c3667cb6465cd724ccf3140cee6000b05d87b46273c80f0994296f72d2",
+     "identical": true,
+     "shipped_bytes": 895064,
+     "rebuilt_bytes": 895064
+    },
+    {
+     "version": "v1",
+     "file": "youngpharaohos.html",
+     "shipped_sha256": "4ad4ba9ed259df1ee6c092062b95031ed00bde918efa81b334bd238fbf4e4782",
+     "rebuilt_sha256": "4ad4ba9ed259df1ee6c092062b95031ed00bde918efa81b334bd238fbf4e4782",
+     "identical": true,
+     "shipped_bytes": 20654,
+     "rebuilt_bytes": 20654
+    }
+   ],
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.dc5332"
+   ]
+  },
+  "yp.v1.registry": {
+   "value": {
+    "agents": 201,
+    "agent_ids_unique": 201,
+    "ia_ids": 200,
+    "sub_agents_total": 60300,
+    "sub_agent_ids_unique": 60300,
+    "squad_slots_per_agent_ok": true,
+    "studios_total": 4020,
+    "studio_ids_unique": 4020,
+    "neural_nets_unique": 201,
+    "ranks": {
+     "Vizier": 20,
+     "Scribe": 20,
+     "Architect": 20,
+     "Priest-Engineer": 20,
+     "Overseer": 20,
+     "Artisan": 20,
+     "Sentinel": 20,
+     "Oracle": 20,
+     "Builder": 20,
+     "Keeper": 20
+    },
+    "rank_domain_pairs_unique": 200,
+    "counts_field": {
+     "intelligence_agents_incl_edon": 201,
+     "beneath_edon": 200,
+     "sub_agents_per_agent": 300,
+     "sub_agents_total": 60300,
+     "studios_per_agent": 20,
+     "studios_total": 4020,
+     "neural_nets_registered": 201
+    },
+    "counts_field_matches_recount": {
+     "intelligence_agents_incl_edon": true,
+     "sub_agents_total": true,
+     "studios_total": true,
+     "neural_nets_registered": true
+    },
+    "registry_file_bytes": 2202648,
+    "registry_sha256": "937da63c50979ca3aa79eac0095c54283a93772f6a86618c3961084798a4e80a",
+    "registry_selfcheck_tokens": {
+     "\"bytes\"": 0,
+     "sha256": 0,
+     "\"size\"": 0,
+     "checksum": 0,
+     "byte": 0
+    },
+    "domains_excluding_edon": {
+     "Coding": 10,
+     "Rigging": 10,
+     "Animation": 10,
+     "Sculpting": 10,
+     "Cloth-IPC": 10,
+     "Map-Maker": 10,
+     "Characters": 10,
+     "Garments": 10,
+     "Hair": 10,
+     "Buildings": 10,
+     "Vehicles": 10,
+     "Animals": 10,
+     "Neural-Training": 10,
+     "Data-Corpus": 10,
+     "QA-Testing": 10,
+     "Rendering": 10,
+     "Audio": 10,
+     "Story": 10,
+     "Security": 10,
+     "Knowledge-Graph": 10
+    },
+    "studio_kinds_first_agent": [
+     "Audit-All",
+     "Automate-All",
+     "Benchmark-All",
+     "Build-All",
+     "Design-All",
+     "Document-All",
+     "Integrate-All",
+     "Optimize-All",
+     "Package-All",
+     "Prototype-All",
+     "Refine-All",
+     "Render-All",
+     "Repair-All",
+     "Research-All",
+     "Review-All",
+     "Ship-All",
+     "Simulate-All",
+     "Test-All",
+     "Train-All",
+     "Visualize-All"
+    ],
+    "rebuild_byte_identical": true
+   },
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.dc5332"
+   ]
+  },
+  "yp.v1.registry.bytes": {
+   "value": "4,032,800 vs 4,032,799",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-1219"
+   ]
+  },
+  "yp.v1.scaling_plan.arithmetic": {
+   "value": {
+    "10T_fp16_weights_TB": 20.0,
+    "10T_adam_16B_per_param_TB": 160.0,
+    "chinchilla_20_tokens_per_param_T": 200.0,
+    "train_flops_6ND": 1.2000000000000001e+28,
+    "t4x2_39TFLOPS_years": 9750180.865855064,
+    "h100x10000_4e18_years": 95.06426344208687,
+    "quota_11h58_of_30h_pct": 39.88888888888889,
+    "neural_vs_classical_8_ratio_shipped": 2.015013875468837,
+    "sub_agents_201x300": 60300,
+    "studios_201x20": 4020,
+    "v1_graph_nodes_formula_20+201+4020+2412": 6653,
+    "v1_graph_edges_formula_200+200+4020+2412": 6832,
+    "v2_graph_nodes_formula_+10_chambers": 6663,
+    "v2_graph_edges_formula_+201_housed_in+11_pathways": 7044
+   },
+   "label": "ARITHMETIC ONLY",
+   "from": [
+    "QAG-09.w2.dc5332"
+   ]
+  },
+  "yp.v1.zip": {
+   "value": {
+    "sha256": "ab334da2ae908da6f102af2dd67c8b7142bcc59fed500338ff0b88afaa63fd6d",
+    "members": 10,
+    "files": 9,
+    "dirs": 1,
+    "bytes": 305933,
+    "uncompressed": 3146161,
+    "crc_failures": 0,
+    "name_escapes": 0,
+    "symlinks": 0,
+    "duplicate_names": 0
+   },
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.dc5332"
+   ]
+  },
+  "yp.v2.claims": {
+   "value": [
+    {
+     "claim": "perfect 0; tablet NOT RUN",
+     "verdict": "VERIFIED",
+     "measured": "stated, REPORT line 3"
+    },
+    {
+     "claim": "HTML self-contained, no external assets",
+     "verdict": "VERIFIED",
+     "measured": "0 external refs"
+    },
+    {
+     "claim": "searchable list of all 201 agents",
+     "verdict": "VERIFIED",
+     "measured": "201 embedded, unique"
+    },
+    {
+     "claim": "verified unique 201 / 60,300 / 4,020",
+     "verdict": "VERIFIED",
+     "measured": "recount + builder asserts pass"
+    },
+    {
+     "claim": "20 studio kinds as listed",
+     "verdict": "VERIFIED",
+     "measured": "list equal"
+    },
+    {
+     "claim": "graph 6,663 nodes / 7,044 edges",
+     "verdict": "VERIFIED",
+     "measured": "recount; 0 dangling"
+    },
+    {
+     "claim": "renders are original PIL diagrams",
+     "verdict": "VERIFIED",
+     "measured": "byte-identical rebuild"
+    },
+    {
+     "claim": "reproducible builders",
+     "verdict": "VERIFIED",
+     "measured": "6/6 outputs byte-identical"
+    },
+    {
+     "claim": "portcullis = security gate",
+     "verdict": "CONTRADICTED",
+     "measured": "bypassable; no code; not drawn"
+    },
+    {
+     "claim": "reference images/zips inspected, not shipped",
+     "verdict": "VERIFIED",
+     "measured": "not shipped: absent from archive; that they were inspected is UNVERIFIED"
+    },
+    {
+     "claim": "Orion 22 renders, khufu 6,224 tris, Sphinx 15.9 MB GLB, JAXA DEM tile",
+     "verdict": "UNVERIFIED (REPORTED)",
+     "measured": "not in archive"
+    },
+    {
+     "claim": "training status V11/V13/V14, 262,543,798 merged",
+     "verdict": "UNVERIFIED (REPORTED)",
+     "measured": "no receipts"
+    },
+    {
+     "claim": "quota meter 11:58/30",
+     "verdict": "ARITHMETIC ONLY",
+     "measured": "39.9% = width in HTML; static snapshot"
+    },
+    {
+     "claim": "cloth IPC 22.88 vs 46.11, 0 crossings, +0.0038",
+     "verdict": "CONTRADICTED",
+     "measured": "restated v1; 22.88 and +0.0038 do not reproduce (22.79, +0.0145)"
+    }
+   ],
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.dc5332"
+   ]
+  },
+  "yp.v2.executable_authorization": {
+   "value": {
+    "value": false,
+    "python_defs": {
+     "v2/build_interface_v2.py": [
+      "font"
+     ],
+     "v2/build_v2.py": [
+      "rec"
+     ]
+    },
+    "js_functions": [
+     "draw"
+    ],
+    "js_handlers": [
+     "oninput",
+     "onclick"
+    ],
+    "auth_tokens_in_js_code": [],
+    "portcullis_record": [
+     {
+      "id": "portcullis",
+      "name": "Portcullis",
+      "role": "Security gate / permission checks",
+      "glyph": "\ud80c\udef9"
+     }
+    ]
+   },
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.dc5332"
+   ]
+  },
+  "yp.v2.files": {
+   "value": [
+    {
+     "name": "youngpharaohos_v2_2026-12-19/renders/pyramid_brain_diagram.png",
+     "bytes": 70900,
+     "sha256": "e7bb538a36bc0f05fb543d9ed1ac44d3807f2a2ded53117a828191724d740adb",
+     "kind": "png",
+     "crc32": "a933a4f6",
+     "crc_ok": true,
+     "what": "original PIL schematic 1600x1000: pyramid outline, passage lines, chamber labels (no Portcullis label)",
+     "claims_verdict": "byte-identical rebuild from builder primitives: no reference art"
+    },
+    {
+     "name": "youngpharaohos_v2_2026-12-19/renders/command_center.png",
+     "bytes": 67014,
+     "sha256": "4e48278a8896c3f21c7b107edf20859888fc3f60c10b463a011f8d43d3ad9330",
+     "kind": "png",
+     "crc32": "be452b84",
+     "crc_ok": true,
+     "what": "original PIL 1600x1000: 6 text panels (Map Maker, Characters, Training, Cloth IPC, Quota, Studios)",
+     "claims_verdict": "byte-identical rebuild; panel statuses UNVERIFIED (REPORTED)"
+    },
+    {
+     "name": "youngpharaohos_v2_2026-12-19/build_v2.py",
+     "bytes": 6039,
+     "sha256": "de7f49fb78d0b9c114f13c05b326927984b47ead96db593553c5d23f4eefaf1b",
+     "kind": "python",
+     "crc32": "94ed2f0b",
+     "crc_ok": true,
+     "what": "builder for registry_v2.json + knowledge_graph_v2.json with 4 asserts",
+     "claims_verdict": "byte-identical rebuild; asserts pass; hashlib imported, unused; contains the Portcullis bypass edge"
+    },
+    {
+     "name": "youngpharaohos_v2_2026-12-19/build_interface_v2.py",
+     "bytes": 10742,
+     "sha256": "c1f776af7416c7af550ac1ecc5c3cf477b1c5c1601e94d90986e8179ce0b3e0e",
+     "kind": "python",
+     "crc32": "6e2d41ea",
+     "crc_ok": true,
+     "what": "builder for youngpharaohos_v2.html + the 2 PNGs",
+     "claims_verdict": "byte-identical rebuild; prints a character count (29894) as \"html bytes\" (file is 29965 bytes); math imported, unused"
+    },
+    {
+     "name": "youngpharaohos_v2_2026-12-19/registry_v2.json",
+     "bytes": 2186804,
+     "sha256": "a7abe3da747500975d7a78715a59b1ca5213c9f89c814f26d12ce61e447c1e29",
+     "kind": "json",
+     "crc32": "709bec1e",
+     "crc_ok": true,
+     "what": "v2 registry: 201 agents with chamber housing, 20 studio kinds, training_status text",
+     "claims_verdict": "201 / 60,300 / 4,020 unique VERIFIED; housing is modular (Security at Entrance); training_status UNVERIFIED (REPORTED)"
+    },
+    {
+     "name": "youngpharaohos_v2_2026-12-19/knowledge_graph_v2.json",
+     "bytes": 874914,
+     "sha256": "1c66de835591a6aeae6b1ac2be30b5eb5e1a5361b440a94969f4d957b13d98b3",
+     "kind": "json",
+     "crc32": "0923535b",
+     "crc_ok": true,
+     "what": "v2 graph: +10 chamber nodes, 201 housed_in edges, 11 neural_pathway edges",
+     "claims_verdict": "6,663 / 7,044 / 0 dangling VERIFIED; Portcullis bypassable"
+    },
+    {
+     "name": "youngpharaohos_v2_2026-12-19/youngpharaohos_v2.html",
+     "bytes": 29965,
+     "sha256": "28612a0c69ce022e75880e9d249e2a0098dab8b14d1eb1ad687d49323f436c2c",
+     "kind": "html",
+     "crc32": "fae5cea2",
+     "crc_ok": true,
+     "what": "self-contained pyramid-brain interface: SVG, snapshots, static quota meter, cloth panel, 201-agent search",
+     "claims_verdict": "self-contained VERIFIED; 201 agents VERIFIED; 7 clickable chambers, no Portcullis; snapshot statuses (gates 6/26, walk/run pass, 279 Meshy credits) UNVERIFIED (REPORTED); cloth panel repeats v1 figures"
+    },
+    {
+     "name": "youngpharaohos_v2_2026-12-19/REPORT.md",
+     "bytes": 4104,
+     "sha256": "1ee4f6a361b94764a607a9c1a9ad0d514b3176f506e2e6f48c237453ea73c0c6",
+     "kind": "markdown",
+     "crc32": "615b24df",
+     "crc_ok": true,
+     "what": "v2 report (claims)",
+     "claims_verdict": "see yp.v2.claims"
+    }
+   ],
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.dc5332"
+   ]
+  },
+  "yp.v2.fixes": {
+   "value": [
+    {
+     "v1_defect": "Cloth collision is 2D only (x,y disk); no 3D, no segment-triangle barrier, no garments",
+     "v2": "not included",
+     "why": "v2 has no solver file; REPORT/HTML say \"2D prototype; 3D next\""
+    },
+    {
+     "v1_defect": "Body contact is checked at vertices only (no edge/segment-vs-body test); 0 edge-through-body measured here, but not guaranteed",
+     "v2": "not included",
+     "why": "no solver in v2"
+    },
+    {
+     "v1_defect": "Neural result not bit-reproducible (22.7925 vs 22.8837; worst clearance 0.0145 vs 0.0038)",
+     "v2": "not fixed",
+     "why": "v2 restates 22.88 and +0.0038 without a rerun or environment pin"
+    },
+    {
+     "v1_defect": "Shipped gradcheck covers 1 coordinate at a state with 0 active barrier terms",
+     "v2": "not included",
+     "why": "no solver/test in v2 (gradient itself measured correct here: 4.5e-9 full check at contact)"
+    },
+    {
+     "v1_defect": "\"Epoch\" = 1 sampled scenario; loss curve has 6 single-sample points, non-monotonic",
+     "v2": "not included",
+     "why": "no training code in v2"
+    },
+    {
+     "v1_defect": "No units in the solver (any metre figure is unsupported)",
+     "v2": "not included",
+     "why": "no solver in v2"
+    },
+    {
+     "v1_defect": "Registry builder has no self-checks",
+     "v2": "partially fixed",
+     "why": "build_v2.py adds 4 asserts (IDs unique, 60,300 subs, 4,020 studios, 20 kinds) that pass on rebuild; still no byte-count or hash check (hashlib imported, unused)"
+    },
+    {
+     "v1_defect": "Builder prints \"html bytes\" as a character count (20595 vs 20654 bytes)",
+     "v2": "not fixed",
+     "why": "v2 builder prints 29894 for a 29965-byte file"
+    },
+    {
+     "v1_defect": "HTML \"pyramid knowledge-graph canvas\" is decorative (no graph edges drawn; counts hard-coded)",
+     "v2": "partially fixed",
+     "why": "v2 injects graph counts from the JSON and adds a hand-drawn SVG pyramid with clickable chambers, but still draws no graph edges from data"
+    },
+    {
+     "v1_defect": "No security/authorization model at all (Security is only a domain label)",
+     "v2": "not fixed",
+     "why": "Portcullis added as a data record only; no executable authorization; bypass edge grand-gallery->kings-chamber; not drawn in SVG/PNG"
+    },
+    {
+     "v1_defect": "Neural worst-clearance figure +0.0038 reported without reproducibility check",
+     "v2": "not fixed",
+     "why": "same figure repeated in v2 HTML"
+    }
+   ],
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.dc5332"
+   ]
+  },
+  "yp.v2.graph": {
+   "value": {
+    "nodes": 6663,
+    "node_ids_unique": 6663,
+    "edges": 7044,
+    "dangling_edges": 0,
+    "duplicate_node_ids": 0,
+    "duplicate_edges": 0,
+    "self_loops": 0,
+    "isolated_nodes": 0,
+    "node_kinds": {
+     "chamber": 10,
+     "domain": 20,
+     "agent": 201,
+     "studio": 4020,
+     "squad": 2412
+    },
+    "edge_rels": {
+     "housed_in": 201,
+     "operates": 4020,
+     "spawns": 2412,
+     "commands": 200,
+     "specializes": 200,
+     "neural_pathway": 11
+    },
+    "counts_field": {
+     "nodes": 6663,
+     "edges": 7044
+    },
+    "claim_nodes": 6663,
+    "claim_edges": 7044,
+    "nodes_match_claim": true,
+    "edges_match_claim": true,
+    "agents_without_domain_edge": [
+     "EDON"
+    ],
+    "studio_nodes_match_registry": true,
+    "agent_nodes_match_registry": true
+   },
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.dc5332"
+   ]
+  },
+  "yp.v2.portcullis_bypass": {
+   "value": "Grand Gallery -> King's Chamber bypasses the Portcullis",
+   "label": "UNVERIFIED (REPORTED)",
+   "from": [
+    "AgentGPT.agentgpt-relay-1219"
+   ]
+  },
+  "yp.v2.proposal.portcullis_gate": {
+   "value": {
+    "patch": "artifacts/proposals/build_v2_portcullis_gate.patch",
+    "test": "artifacts/proposals/test_youngpharaoh_pyramid_gate.py",
+    "check": {
+     "orig": {
+      "builder_exit": 0,
+      "builder_stderr_tail": "",
+      "test_exit": 1,
+      "test_stdout": "FAIL 2 path(s) reach the King's Chamber without the Portcullis: [['chamber:entrance', 'chamber:descending-passage', 'chamber:ascending-passage', 'chamber:grand-gallery', 'chamber:kings-chamber'], ['chamber:entrance', 'chamber:descending-passage', 'chamber:ascending-passage', 'chamber:grand-gallery', 'chamber:queens-chamber', 'chamber:air-shafts', 'chamber:kings-chamber']]",
+      "graph_counts": {
+       "nodes": 6663,
+       "edges": 7044
+      },
+      "neural_pathway_edges": 11
+     },
+     "patched": {
+      "builder_exit": 0,
+      "builder_stderr_tail": "",
+      "test_exit": 0,
+      "test_stdout": "PASS",
+      "graph_counts": {
+       "nodes": 6663,
+       "edges": 7042
+      },
+      "neural_pathway_edges": 9
+     },
+     "shipped_graph_test": {
+      "exit": 1,
+      "stdout": "FAIL 2 path(s) reach the King's Chamber without the Portcullis: [['chamber:entrance', 'chamber:descending-passage', 'chamber:ascending-passage', 'chamber:grand-gallery', 'chamber:kings-chamber'], ['chamber:entrance', 'chamber:descending-passage', 'chamber:ascending-passage', 'chamber:grand-gallery', 'chamber:queens-chamber', 'chamber:air-shafts', 'chamber:kings-chamber']]"
+     }
+    },
+    "change": "drop neural_pathway edges grand-gallery->kings-chamber and queens-chamber->air-shafts; add builder asserts (Portcullis is a cut vertex, no dangling edges); graph becomes 6,663 nodes / 7,042 edges"
+   },
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.dc5332"
+   ]
+  },
+  "yp.v2.pyramid": {
+   "value": {
+    "named_nodes": [
+     {
+      "id": "kings-chamber",
+      "name": "King's Chamber",
+      "role": "Edon main brain / sarcophagus core"
+     },
+     {
+      "id": "grand-gallery",
+      "name": "Grand Gallery",
+      "role": "Main neural pathway \u2014 thoughts ascend"
+     },
+     {
+      "id": "queens-chamber",
+      "name": "Queen's Chamber",
+      "role": "Memory / knowledge-graph heart"
+     },
+     {
+      "id": "relieving-chambers",
+      "name": "Relieving Chambers (x5)",
+      "role": "Load-balancing / audit layers above the brain"
+     },
+     {
+      "id": "air-shafts",
+      "name": "Air Shafts",
+      "role": "I/O channels to council, tools, Steven"
+     },
+     {
+      "id": "ascending-passage",
+      "name": "Ascending Passage",
+      "role": "Training / hill-climb loop pathway"
+     },
+     {
+      "id": "descending-passage",
+      "name": "Descending Passage",
+      "role": "Inference / deployment pathway"
+     },
+     {
+      "id": "subterranean-chamber",
+      "name": "Subterranean Chamber",
+      "role": "Deep archive / checkpoints / raw corpus"
+     },
+     {
+      "id": "portcullis",
+      "name": "Portcullis",
+      "role": "Security gate / permission checks"
+     },
+     {
+      "id": "entrance",
+      "name": "Entrance",
+      "role": "Steven's command entry"
+     }
+    ],
+    "named_node_count": 10,
+    "neural_pathway_edges": [
+     [
+      "chamber:entrance",
+      "chamber:descending-passage"
+     ],
+     [
+      "chamber:descending-passage",
+      "chamber:subterranean-chamber"
+     ],
+     [
+      "chamber:descending-passage",
+      "chamber:ascending-passage"
+     ],
+     [
+      "chamber:ascending-passage",
+      "chamber:grand-gallery"
+     ],
+     [
+      "chamber:grand-gallery",
+      "chamber:kings-chamber"
+     ],
+     [
+      "chamber:grand-gallery",
+      "chamber:queens-chamber"
+     ],
+     [
+      "chamber:kings-chamber",
+      "chamber:relieving-chambers"
+     ],
+     [
+      "chamber:kings-chamber",
+      "chamber:air-shafts"
+     ],
+     [
+      "chamber:queens-chamber",
+      "chamber:air-shafts"
+     ],
+     [
+      "chamber:grand-gallery",
+      "chamber:portcullis"
+     ],
+     [
+      "chamber:portcullis",
+      "chamber:kings-chamber"
+     ]
+    ],
+    "edge_count": 11,
+    "directed_paths_entrance_to_kings": [
+     [
+      "chamber:entrance",
+      "chamber:descending-passage",
+      "chamber:ascending-passage",
+      "chamber:grand-gallery",
+      "chamber:kings-chamber"
+     ],
+     [
+      "chamber:entrance",
+      "chamber:descending-passage",
+      "chamber:ascending-passage",
+      "chamber:grand-gallery",
+      "chamber:portcullis",
+      "chamber:kings-chamber"
+     ]
+    ],
+    "directed_bypass_paths": [
+     [
+      "chamber:entrance",
+      "chamber:descending-passage",
+      "chamber:ascending-passage",
+      "chamber:grand-gallery",
+      "chamber:kings-chamber"
+     ]
+    ],
+    "undirected_paths_entrance_to_kings": [
+     [
+      "chamber:entrance",
+      "chamber:descending-passage",
+      "chamber:ascending-passage",
+      "chamber:grand-gallery",
+      "chamber:kings-chamber"
+     ],
+     [
+      "chamber:entrance",
+      "chamber:descending-passage",
+      "chamber:ascending-passage",
+      "chamber:grand-gallery",
+      "chamber:queens-chamber",
+      "chamber:air-shafts",
+      "chamber:kings-chamber"
+     ],
+     [
+      "chamber:entrance",
+      "chamber:descending-passage",
+      "chamber:ascending-passage",
+      "chamber:grand-gallery",
+      "chamber:portcullis",
+      "chamber:kings-chamber"
+     ]
+    ],
+    "undirected_bypass_paths": [
+     [
+      "chamber:entrance",
+      "chamber:descending-passage",
+      "chamber:ascending-passage",
+      "chamber:grand-gallery",
+      "chamber:kings-chamber"
+     ],
+     [
+      "chamber:entrance",
+      "chamber:descending-passage",
+      "chamber:ascending-passage",
+      "chamber:grand-gallery",
+      "chamber:queens-chamber",
+      "chamber:air-shafts",
+      "chamber:kings-chamber"
+     ]
+    ],
+    "portcullis_is_cut_vertex": false,
+    "kings_chamber_direct_predecessors": [
+     "chamber:grand-gallery",
+     "chamber:portcullis"
+    ],
+    "full_graph_nodes_reaching_kings_without_portcullis": 105,
+    "full_graph_agent_nodes_reaching_kings_without_portcullis": 101,
+    "housed_in_edges_into_kings": 21,
+    "svg_clickable_chambers": [
+     "kings-chamber",
+     "relieving-chambers",
+     "grand-gallery",
+     "queens-chamber",
+     "subterranean-chamber",
+     "entrance",
+     "air-shafts"
+    ],
+    "portcullis_in_svg_or_png": false
+   },
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.dc5332"
+   ]
+  },
+  "yp.v2.rebuild": {
+   "value": [
+    {
+     "version": "v2",
+     "file": "registry_v2.json",
+     "shipped_sha256": "a7abe3da747500975d7a78715a59b1ca5213c9f89c814f26d12ce61e447c1e29",
+     "rebuilt_sha256": "a7abe3da747500975d7a78715a59b1ca5213c9f89c814f26d12ce61e447c1e29",
+     "identical": true,
+     "shipped_bytes": 2186804,
+     "rebuilt_bytes": 2186804
+    },
+    {
+     "version": "v2",
+     "file": "knowledge_graph_v2.json",
+     "shipped_sha256": "1c66de835591a6aeae6b1ac2be30b5eb5e1a5361b440a94969f4d957b13d98b3",
+     "rebuilt_sha256": "1c66de835591a6aeae6b1ac2be30b5eb5e1a5361b440a94969f4d957b13d98b3",
+     "identical": true,
+     "shipped_bytes": 874914,
+     "rebuilt_bytes": 874914
+    },
+    {
+     "version": "v2",
+     "file": "youngpharaohos_v2.html",
+     "shipped_sha256": "28612a0c69ce022e75880e9d249e2a0098dab8b14d1eb1ad687d49323f436c2c",
+     "rebuilt_sha256": "28612a0c69ce022e75880e9d249e2a0098dab8b14d1eb1ad687d49323f436c2c",
+     "identical": true,
+     "shipped_bytes": 29965,
+     "rebuilt_bytes": 29965
+    },
+    {
+     "version": "v2",
+     "file": "renders/pyramid_brain_diagram.png",
+     "shipped_sha256": "e7bb538a36bc0f05fb543d9ed1ac44d3807f2a2ded53117a828191724d740adb",
+     "rebuilt_sha256": "e7bb538a36bc0f05fb543d9ed1ac44d3807f2a2ded53117a828191724d740adb",
+     "identical": true,
+     "shipped_bytes": 70900,
+     "rebuilt_bytes": 70900,
+     "shipped_png_size": [
+      1600,
+      1000
+     ],
+     "shipped_png_mode": "RGB"
+    },
+    {
+     "version": "v2",
+     "file": "renders/command_center.png",
+     "shipped_sha256": "4e48278a8896c3f21c7b107edf20859888fc3f60c10b463a011f8d43d3ad9330",
+     "rebuilt_sha256": "4e48278a8896c3f21c7b107edf20859888fc3f60c10b463a011f8d43d3ad9330",
+     "identical": true,
+     "shipped_bytes": 67014,
+     "rebuilt_bytes": 67014,
+     "shipped_png_size": [
+      1600,
+      1000
+     ],
+     "shipped_png_mode": "RGB"
+    }
+   ],
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.dc5332"
+   ]
+  },
+  "yp.v2.registry": {
+   "value": {
+    "agents": 201,
+    "agent_ids_unique": 201,
+    "ia_ids": 200,
+    "sub_agents_total": 60300,
+    "sub_agent_ids_unique": 60300,
+    "squad_slots_per_agent_ok": true,
+    "studios_total": 4020,
+    "studio_ids_unique": 4020,
+    "neural_nets_unique": 201,
+    "ranks": {
+     "Vizier": 20,
+     "Scribe": 20,
+     "Architect": 20,
+     "Priest-Engineer": 20,
+     "Overseer": 20,
+     "Artisan": 20,
+     "Sentinel": 20,
+     "Oracle": 20,
+     "Builder": 20,
+     "Keeper": 20
+    },
+    "rank_domain_pairs_unique": 200,
+    "counts_field": {
+     "intelligence_agents_incl_edon": 201,
+     "beneath_edon": 200,
+     "sub_agents_per_agent": 300,
+     "sub_agents_total": 60300,
+     "studios_per_agent": 20,
+     "studios_total": 4020,
+     "neural_nets_registered": 201,
+     "pyramid_chambers": 10
+    },
+    "counts_field_matches_recount": {
+     "intelligence_agents_incl_edon": true,
+     "sub_agents_total": true,
+     "studios_total": true,
+     "neural_nets_registered": true
+    },
+    "registry_file_bytes": 2186804,
+    "registry_sha256": "a7abe3da747500975d7a78715a59b1ca5213c9f89c814f26d12ce61e447c1e29",
+    "registry_selfcheck_tokens": {
+     "\"bytes\"": 0,
+     "sha256": 0,
+     "\"size\"": 0,
+     "checksum": 0,
+     "byte": 0
+    },
+    "domains_excluding_edon": {
+     "Coding": 10,
+     "Rigging": 10,
+     "Animation": 10,
+     "Sculpting": 10,
+     "Cloth-IPC": 10,
+     "Map-Maker": 10,
+     "Characters": 10,
+     "Garments": 10,
+     "Hair": 10,
+     "Buildings": 10,
+     "Vehicles": 10,
+     "Animals": 10,
+     "Neural-Training": 10,
+     "Data-Corpus": 10,
+     "QA-Testing": 10,
+     "Rendering": 10,
+     "Audio": 10,
+     "Story": 10,
+     "Security": 10,
+     "Knowledge-Graph": 10
+    },
+    "studio_kinds_first_agent": [
+     "Audit",
+     "Build",
+     "Cutscenes",
+     "Design",
+     "Image",
+     "Integrate",
+     "Music-Beats",
+     "Optimize",
+     "Physics",
+     "Props",
+     "Render",
+     "Scenes",
+     "Ship",
+     "Simulate",
+     "Sound-Effects",
+     "Test",
+     "Train",
+     "Video",
+     "Voice-Acting",
+     "Voice-Dialogue"
+    ],
+    "agents_per_chamber": {
+     "kings-chamber": 21,
+     "grand-gallery": 20,
+     "queens-chamber": 20,
+     "relieving-chambers": 20,
+     "air-shafts": 20,
+     "ascending-passage": 20,
+     "descending-passage": 20,
+     "subterranean-chamber": 20,
+     "portcullis": 20,
+     "entrance": 20
+    },
+    "security_domain_chambers": {
+     "entrance": 10
+    },
+    "knowledge_graph_domain_chambers": {
+     "kings-chamber": 10
+    },
+    "portcullis_domains": {
+     "Garments": 10,
+     "Story": 10
+    },
+    "kings_chamber_domains": {
+     "All": 1,
+     "Buildings": 10,
+     "Knowledge-Graph": 10
+    },
+    "entrance_domains": {
+     "Hair": 10,
+     "Security": 10
+    },
+    "queens_chamber_domains": {
+     "Rigging": 10,
+     "Animals": 10
+    },
+    "builder_asserts": [
+     "assert len(STUDIO_KINDS)==20",
+     "assert len({a[\"id\"] for a in agents})==201",
+     "assert len({s[0] for a in agents for s in a[\"sub_agents\"]})==60300",
+     "assert len({s.split(\":\")[0] for a in agents for s in a[\"studios\"]})==4020"
+    ],
+    "rebuild_byte_identical": true
+   },
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.dc5332"
+   ]
+  },
+  "yp.v2.updated_cloth_solver": {
+   "value": {
+    "value": false,
+    "cloth_files_in_v2": [],
+    "v2_cloth_text": "HTML/REPORT repeat v1 numbers: neural 22.88 vs classical 46.11, 0 crossings, worst clearance +0.0038, \"2D prototype; 3D next\"",
+    "collision_3d_in_v2": false
+   },
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.dc5332"
+   ]
+  },
+  "yp.v2.zip": {
+   "value": {
+    "sha256": "15a93cc04ba7ff6adcb02793818b46f253f173608d20560cb461b5167f5e1a26",
+    "members": 10,
+    "files": 8,
+    "dirs": 2,
+    "bytes": 427044,
+    "uncompressed": 3250482,
+    "crc_failures": 0,
+    "name_escapes": 0,
+    "symlinks": 0,
+    "duplicate_names": 0
+   },
+   "label": "VERIFIED",
+   "from": [
+    "QAG-09.w2.dc5332"
+   ]
+  }
+ }
+}

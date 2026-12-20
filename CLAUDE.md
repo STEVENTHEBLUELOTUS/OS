@@ -1,6 +1,12 @@
 # Edon 3-D Labs & Studios — notes for Claude Code (and Ezra / Mifrenzi)
 
-Start with `docs/evidence/v9103_mom_slice/README.md` (V9.10.3, newest, local commit, not pushed: Round 1 of the
+Start with `docs/evidence/v9104_round2/README.md` (V9.10.4, newest, local commit, not pushed: Round 2 of the
+council loop: the foot lock and touch controls in the Mom slice (bot play-test 22/23, touch 16/16), the El Roble
+outfits (intake 7, verified 0, production 0: the hero is a dressed body with inner layers), the NeDo search (MISSING),
+the cloth check with ipctk, 126 CMU clips retargeted (178 of 4,000), the lidar_v4 lane, the door ground;
+`docs/rounds/ROUNDS.md` holds the scoreboard (per prototype from Round 2) and Round 3's prompt: Steven's 12-20
+mega-merge of three prototypes, the Mom prototype due 12-21 11:59 PM ET, the loop on to 12-22 11:59 PM ET).
+Then `docs/evidence/v9103_mom_slice/README.md` (V9.10.3, local commit, not pushed: Round 1 of the
 council loop toward the Mom prototype (deadline 12-21 11:59 PM ET): the playable Mom slice and its play-test checks,
 the animation census toward 4,000, Steven's 12-19 training rule in code, the 300-role swarm and its waves, the
 YoungPharaoh / dataset / lidar / outfit grades; `docs/rounds/ROUNDS.md` holds the scoreboard and the next round's
@@ -185,6 +191,21 @@ node tools/node/fbx_probe.mjs out.fbx # three.js FBXLoader: meshes/triangles/bon
   vs run). Garment Studio: `edon_garment.orient_outward` / `push_out` (CLI default on; the Python `fit` keeps
   V9.10.2 with `orient=False, push=False`) and `acceptance/outfit_prep.py` (a dressed static GLB split into garments
   in the rig's bind frame; vertex colours to materials; shoes centred on the feet; cylinder UVs).
+- V9.10.4 (12-20, Round 2): `map_maker/godot/mom/foot_lock.gd` (a SkeletonModifier3D: two-bone IK holds each
+  planted point; the knee moves <= 4.5 cm a tick; `lock_enabled`; the slide check reads the drawn foot) and
+  `mom_touch.gd` (on-screen stick, Correr / Saltar / Usar, camera drag; `mom_slice.py run --touch-test` injects touch
+  events under xvfb; the HUD wraps at phone width). `acceptance/garment_grow.py grow BODY OUT` (garments grown from
+  the body by its skin weights, offset, hems cut, PS2 samplers, labelled synthetic; `--wrap N` Laplacian wrap,
+  default 0: on the dressed hero it made the crossings worse) + `acceptance/godot/garment_preview.gd` (front / back /
+  side shots at run time). `acceptance/cloth_ipc_check.py FITTED.glb --garment NAME` (ipctk 1.6.2 in a venv: garment
+  vs body and self edge-triangle crossings at rest and in every sampled clip frame; a discrete check, not a cloth
+  simulation; exit 0/3/2/4; use `make_vertex_patches_filter` + `set_num_threads(1)`: a Python filter deadlocks;
+  `compute_minimum_distance` is squared). Garment Studio: `correspond(body_N=...)` (covered only where the body faces
+  the way the cloth faces), `small_shells` by shared edges (`_edge_shells`); `fit(cover_normals=False,
+  cull_shells=False)` keeps V9.10.3, the CLI defaults both on (`--no-cover-normals`, `--no-cull-shells`).
+  `fight_lab/retarget_mixamo.py` reads BVH in numpy (bpy optional; the CMU joint map). `exterior_v2.gd` door aprons;
+  `interior_test.gd` keeps the island's sun outside the hidden island. A dressed body (inner layers, several shells)
+  cannot carry grown garments: El Roble needs a single-surface base body.
 - `edon_studio/edon_region_alloc.py` + `acceptance/blender_region_decimate.py` — Fix #11 (Sigma's design): regions
   (face core / hair / body), weld, density normalization, planner (face priority, 35% body floor, waterfill,
   honest INFEASIBLE), per-region collapse with locked seams and small islands, floor re-plan, then the gates:

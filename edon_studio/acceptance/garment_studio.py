@@ -2,7 +2,7 @@
 
   python3 -I acceptance/garment_studio.py fit BODY_RIG.glb GARMENT.glb OUT.glb [--json REPORT.json] [--name Garment]
           [--cull] [--smooth 3] [--clips A,B] [--pose-fps 5] [--source SOURCE_GARMENT.glb] [--write-failed]
-          [--no-orient] [--no-push-out]
+          [--no-orient] [--no-push-out] [--no-cover-normals] [--no-cull-shells]
   python3 -I acceptance/garment_studio.py variant RIG_WITH_GARMENT.glb OUT.glb --mesh Garment --texture SWATCH.png
   python3 -I acceptance/garment_studio.py swatch OUT.png R,G,B
 
@@ -14,6 +14,10 @@ the body with the garment as a second mesh node on the same skin. See edon_garme
 V9.10.3 (CLI defaults on; the Python fit() keeps both off): each garment component's winding is turned to face away
 from the body and written so (--no-orient keeps it), and the cloth is pushed out where the body pokes through at rest
 (--no-push-out keeps the geometry). AgentGPT's 12-19 outfits were wound inward and the body broke through at the back.
+V9.10.4 (Round 2; CLI defaults on, the Python fit() keeps both off): a body vertex is under the cloth only when it faces
+the way the cloth faces (--no-cover-normals: V9.10.3; the A-pose arms beside a shirt's sides counted as pokes), and
+with --cull a small body shell (under 4% of its faces) at least half under the cloth's interior is culled whole
+(--no-cull-shells keeps it; the playtest hero's pendant poked through every shirt).
 variant: the same file with the garment's base colour from another PNG (topology and weights byte for byte kept).
 Exit codes: 0 PASS / written, 2 usage, 3 a gate failed (nothing written unless --write-failed) or unreadable input.
 """
@@ -55,7 +59,8 @@ def main(argv=None):
                                smooth=int(_opt(a, "--smooth", 3)), cull="--cull" in a,
                                clips=clips.split(",") if clips else None, pose_fps=float(_opt(a, "--pose-fps", 5)),
                                source_raw=Path(src).read_bytes() if src else None, out_name=out.name,
-                               orient="--no-orient" not in a, push="--no-push-out" not in a)
+                               orient="--no-orient" not in a, push="--no-push-out" not in a,
+                               cover_normals="--no-cover-normals" not in a, cull_shells="--no-cull-shells" not in a)
             rep["files"] = {"body": body.name, "garment": garment.name, "output": out.name}
             write = rep["result"] == "PASS" or "--write-failed" in a
             if write:

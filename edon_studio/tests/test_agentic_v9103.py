@@ -101,6 +101,25 @@ def test_packet_validation_catches_what_a_merge_must_not_trust(tmp_path):
     assert any("instance" in e for e in errs)
 
 
+def test_list_items_of_the_wrong_shape_are_refused_at_validation_not_crashed_on_at_merge(tmp_path):
+    """Round 2: a relayed packet with plain-string questions passed validation and then crashed the integrate step
+    (AttributeError: 'str' object has no attribute 'get'). Each list must hold the objects the packet format names."""
+    o = orch(tmp_path)
+    o.add(tasks(1)[0])
+    _, (b,), _ = o.plan_wave()
+    ws = Path(b["workspace"])
+    good = finish(b, [("a", 1, "VERIFIED")])
+    for field, item in (("open_questions", "who has the zip?"), ("decisions", "kept v4"),
+                        ("failures", "timeout"), ("proposed_tasks", "measure more"), ("lessons", {"x": 1})):
+        bad = json.loads(json.dumps(good))
+        bad[field] = [item]
+        errs = core.validate_packet(bad, ws)
+        assert any(field in e for e in errs), (field, errs)
+        with pytest.raises(ValueError):
+            o.ingest("AgentGPT", bad, ws)
+    assert o.ingest("AgentGPT", good, ws)["source"] == "AgentGPT"
+
+
 def test_merge_dedupes_supersedes_reports_and_opens_a_conflict_for_equal_standing(tmp_path):
     o = orch(tmp_path)
     ag = tmp_path / "agentgpt"

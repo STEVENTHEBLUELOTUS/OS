@@ -1,0 +1,413 @@
+{
+ "tool": "garment_grow",
+ "version": "9.10.4",
+ "set": "el_roble",
+ "source_type": "synthetic",
+ "body_sha256": "b16822f959c560be5a1fc3e07945a877b1dd209ac92a24311ea862b5b584f820",
+ "body_height_m": 1.802,
+ "body_joints": 65,
+ "garments": [
+  {
+   "name": "tee",
+   "source_type": "synthetic",
+   "generator": "garment_grow 9.10.4",
+   "body_vertices_in_region": 327,
+   "faces": 634,
+   "vertices": 360,
+   "offset_m": 0.018,
+   "hem_loops": 4,
+   "hem_sizes": [
+    32,
+    27,
+    21,
+    20
+   ],
+   "holes_capped": 0,
+   "wrap_iters": 0,
+   "small_shell_faces_dropped": 49,
+   "lone_faces_dropped": 0,
+   "islands": 6,
+   "islands_dropped": 2,
+   "island_faces_dropped": 22,
+   "pieces_after_cut": 5,
+   "pieces_dropped": 4,
+   "piece_faces_dropped": 145,
+   "vertices_closed": 4,
+   "faces_clipped": 145,
+   "cut_points": 145,
+   "slivers_dropped": 0,
+   "file": "el_roble_tee.glb",
+   "sha256": "963c1dd40d5f1d04cd610de5a0d344b1956a07fbbac8adf3ccc12c3c9c417d9d",
+   "bytes": 22816,
+   "triangles": 634,
+   "glb_vertices": 387,
+   "seam_faces_split": 44,
+   "colour": "orange",
+   "print": "EL ROBLE",
+   "chest": "0347",
+   "zip": false,
+   "texture_px": [
+    128,
+    256
+   ],
+   "samplers": "NEAREST 9728/9984"
+  },
+  {
+   "name": "tank",
+   "source_type": "synthetic",
+   "generator": "garment_grow 9.10.4",
+   "body_vertices_in_region": 239,
+   "faces": 477,
+   "vertices": 286,
+   "offset_m": 0.0162,
+   "hem_loops": 2,
+   "hem_sizes": [
+    73,
+    32
+   ],
+   "holes_capped": 0,
+   "wrap_iters": 0,
+   "small_shell_faces_dropped": 49,
+   "lone_faces_dropped": 0,
+   "islands": 7,
+   "islands_dropped": 2,
+   "island_faces_dropped": 15,
+   "pieces_after_cut": 5,
+   "pieces_dropped": 4,
+   "piece_faces_dropped": 123,
+   "vertices_closed": 0,
+   "faces_clipped": 152,
+   "cut_points": 151,
+   "slivers_dropped": 0,
+   "file": "el_roble_tank.glb",
+   "sha256": "0925e05f21997085de434f0f4b1ce09dd6297173a6746f0471138fce70b2376b",
+   "bytes": 17696,
+   "triangles": 477,
+   "glb_vertices": 311,
+   "seam_faces_split": 43,
+   "colour": "white",
+   "print": null,
+   "chest": null,
+   "zip": false,
+   "texture_px": [
+    128,
+    256
+   ],
+   "samplers": "NEAREST 9728/9984"
+  },
+  {
+   "name": "shirt_long",
+   "source_type": "synthetic",
+   "generator": "garment_grow 9.10.4",
+   "body_vertices_in_region": 443,
+   "faces": 855,
+   "vertices": 469,
+   "offset_m": 0.0198,
+   "hem_loops": 4,
+   "hem_sizes": [
+    32,
+    27,
+    19,
+    19
+   ],
+   "holes_capped": 0,
+   "wrap_iters": 0,
+   "small_shell_faces_dropped": 49,
+   "lone_faces_dropped": 0,
+   "islands": 6,
+   "islands_dropped": 3,
+   "island_faces_dropped": 37,
+   "pieces_after_cut": 4,
+   "pieces_dropped": 3,
+   "piece_faces_dropped": 125,
+   "vertices_closed": 0,
+   "faces_clipped": 130,
+   "cut_points": 130,
+   "slivers_dropped": 0,
+   "file": "el_roble_shirt_long.glb",
+   "sha256": "20499e0cee238673343f5f64a39d83ffc8b13eb5bdf52506e4daf16ba2db55ec",
+   "bytes": 28108,
+   "triangles": 855,
+   "glb_vertices": 494,
+   "seam_faces_split": 43,
+   "colour": "denim",
+   "print": null,
+   "chest": null,
+   "zip": false,
+   "texture_px": [
+    128,
+    256
+   ],
+   "samplers": "NEAREST 9728/9984"
+  },
+  {
+   "name": "pants",
+   "source_type": "synthetic",
+   "generator": "garment_grow 9.10.4",
+   "body_vertices_in_region": 354,
+   "faces": 846,
+   "vertices": 487,
+   "offset_m": 0.0126,
+   "hem_loops": 7,
+   "hem_sizes": [
+    64,
+    40,
+    28,
+    12,
+    2,
+    2,
+    1
+   ],
+   "holes_capped": 0,
+   "wrap_iters": 0,
+   "small_shell_faces_dropped": 0,
+   "lone_faces_dropped": 0,
+   "islands": 1,
+   "islands_dropped": 0,
+   "island_faces_dropped": 0,
+   "pieces_after_cut": 2,
+   "pieces_dropped": 1,
+   "piece_faces_dropped": 55,
+   "vertices_closed": 1,
+   "faces_clipped": 177,
+   "cut_points": 175,
+   "slivers_dropped": 0,
+   "file": "el_roble_pants.glb",
+   "sha256": "4f284a61b3e003b9198c60e717447a6fef74943b894201d1831ec1a48fc458cb",
+   "bytes": 28436,
+   "triangles": 846,
+   "glb_vertices": 508,
+   "seam_faces_split": 36,
+   "colour": "orange",
+   "print": null,
+   "chest": null,
+   "zip": false,
+   "texture_px": [
+    128,
+    256
+   ],
+   "samplers": "NEAREST 9728/9984"
+  },
+  {
+   "name": "shorts",
+   "source_type": "synthetic",
+   "generator": "garment_grow 9.10.4",
+   "body_vertices_in_region": 125,
+   "faces": 327,
+   "vertices": 192,
+   "offset_m": 0.0126,
+   "hem_loops": 2,
+   "hem_sizes": [
+    39,
+    28
+   ],
+   "holes_capped": 0,
+   "wrap_iters": 0,
+   "small_shell_faces_dropped": 0,
+   "lone_faces_dropped": 0,
+   "islands": 1,
+   "islands_dropped": 0,
+   "island_faces_dropped": 0,
+   "pieces_after_cut": 1,
+   "pieces_dropped": 0,
+   "piece_faces_dropped": 0,
+   "vertices_closed": 0,
+   "faces_clipped": 67,
+   "cut_points": 67,
+   "slivers_dropped": 0,
+   "file": "el_roble_shorts.glb",
+   "sha256": "b205b96a073c6ba18a737ff75ebe818bc2ddd1fb58314877db556c1471c5d66b",
+   "bytes": 12668,
+   "triangles": 327,
+   "glb_vertices": 210,
+   "seam_faces_split": 29,
+   "colour": "grey",
+   "print": null,
+   "chest": null,
+   "zip": false,
+   "texture_px": [
+    128,
+    256
+   ],
+   "samplers": "NEAREST 9728/9984"
+  },
+  {
+   "name": "jumpsuit",
+   "source_type": "synthetic",
+   "generator": "garment_grow 9.10.4",
+   "body_vertices_in_region": 597,
+   "faces": 1242,
+   "vertices": 703,
+   "offset_m": 0.0198,
+   "hem_loops": 9,
+   "hem_sizes": [
+    64,
+    40,
+    27,
+    21,
+    20,
+    12,
+    2,
+    2,
+    1
+   ],
+   "holes_capped": 0,
+   "wrap_iters": 0,
+   "small_shell_faces_dropped": 49,
+   "lone_faces_dropped": 0,
+   "islands": 6,
+   "islands_dropped": 3,
+   "island_faces_dropped": 37,
+   "pieces_after_cut": 5,
+   "pieces_dropped": 4,
+   "piece_faces_dropped": 180,
+   "vertices_closed": 5,
+   "faces_clipped": 250,
+   "cut_points": 248,
+   "slivers_dropped": 0,
+   "file": "el_roble_jumpsuit.glb",
+   "sha256": "d92a589cb8c73296bf6959e8ce2c6097d0f44833ebb01ec1932eabf13cb24cba",
+   "bytes": 41388,
+   "triangles": 1242,
+   "glb_vertices": 738,
+   "seam_faces_split": 58,
+   "colour": "orange",
+   "print": "EL ROBLE",
+   "chest": "0347",
+   "zip": true,
+   "texture_px": [
+    128,
+    256
+   ],
+   "samplers": "NEAREST 9728/9984"
+  },
+  {
+   "name": "shoes",
+   "source_type": "synthetic",
+   "generator": "garment_grow 9.10.4",
+   "body_vertices_in_region": 253,
+   "faces": 646,
+   "vertices": 372,
+   "offset_m": 0.0108,
+   "hem_loops": 4,
+   "hem_sizes": [
+    35,
+    32,
+    27,
+    24
+   ],
+   "holes_capped": 0,
+   "wrap_iters": 0,
+   "small_shell_faces_dropped": 0,
+   "lone_faces_dropped": 0,
+   "islands": 2,
+   "islands_dropped": 0,
+   "island_faces_dropped": 0,
+   "pieces_after_cut": 2,
+   "pieces_dropped": 0,
+   "piece_faces_dropped": 0,
+   "vertices_closed": 1,
+   "faces_clipped": 118,
+   "cut_points": 118,
+   "slivers_dropped": 0,
+   "file": "el_roble_shoes.glb",
+   "sha256": "e8c80735b509df653c61cadd61f7a354950534874407157fc999843bea253e74",
+   "bytes": 21680,
+   "triangles": 646,
+   "glb_vertices": 372,
+   "seam_faces_split": 0,
+   "colour": "white",
+   "print": null,
+   "chest": null,
+   "zip": false,
+   "texture_px": [
+    128,
+    256
+   ],
+   "samplers": "NEAREST 9728/9984"
+  }
+ ],
+ "looks": {
+  "intake_orange": [
+   [
+    "tee",
+    "orange"
+   ],
+   [
+    "pants",
+    "orange"
+   ],
+   [
+    "shoes",
+    "white"
+   ]
+  ],
+  "jumpsuit_orange": [
+   [
+    "jumpsuit",
+    "orange"
+   ],
+   [
+    "shoes",
+    "white"
+   ]
+  ],
+  "grey_tee": [
+   [
+    "tee",
+    "grey"
+   ],
+   [
+    "pants",
+    "khaki"
+   ],
+   [
+    "shoes",
+    "white"
+   ]
+  ],
+  "tank_shorts": [
+   [
+    "tank",
+    "white"
+   ],
+   [
+    "shorts",
+    "grey"
+   ],
+   [
+    "shoes",
+    "black"
+   ]
+  ],
+  "tank_orange_pants": [
+   [
+    "tank",
+    "white"
+   ],
+   [
+    "pants",
+    "orange"
+   ],
+   [
+    "shoes",
+    "white"
+   ]
+  ],
+  "denim_elder": [
+   [
+    "shirt_long",
+    "denim"
+   ],
+   [
+    "pants",
+    "denim"
+   ],
+   [
+    "shoes",
+    "black"
+   ]
+  ]
+ },
+ "note": "SYNTHETIC: garments grown by rule from the body's surface; no NeDo network was run (NeDo: no code, weights or docs on this machine)"
+}

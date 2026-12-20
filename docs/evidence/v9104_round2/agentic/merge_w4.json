@@ -1,0 +1,42 @@
+{
+ "wave": 4,
+ "merged": [
+  "ANM-03.w4.31a157",
+  "BLD-19.w4.939780",
+  "TRN-02.w4.bf6fe4"
+ ],
+ "failed": [],
+ "new_results": 56,
+ "confirmed": 0,
+ "superseded": 0,
+ "weaker": 0,
+ "conflicts": 0,
+ "resolved": 0,
+ "lessons_added": 36,
+ "questions_added": 13,
+ "proposals_queued": [
+  "w3-anim-4000-plan.next1.next1",
+  "w3-anim-4000-plan.next1.next2",
+  "w3-anim-4000-plan.next1.next3",
+  "w3-anim-4000-plan.next1.next4",
+  "w3-anim-4000-plan.next1.next5",
+  "w1-door-ground.next1",
+  "w1-door-ground.next2",
+  "w1-door-ground.next3",
+  "w1-door-ground.next4",
+  "w1-training-inventory.next1.next1",
+  "w1-training-inventory.next1.next2",
+  "w1-training-inventory.next1.next3",
+  "w1-training-inventory.next1.next4"
+ ],
+ "proposals_refused": [],
+ "requeued": [],
+ "quarantined": [],
+ "dispelled": [
+  "ANM-03.w4.31a157",
+  "BLD-19.w4.939780",
+  "TRN-02.w4.bf6fe4"
+ ],
+ "ledger_results": 259,
+ "open_conflicts": 0
+}

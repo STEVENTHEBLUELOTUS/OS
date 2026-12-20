@@ -1,7 +1,8 @@
 """The Mom prototype slice (V9.10.3): Sigma's Mom map made playable, as a copy.
 
   python3 -I map_maker/mom_slice.py build MOM_GODOT_PROJECT HERO.glb OUT_DIR [--npc mami=GLB] [--npc tio=GLB]
-  python3 -I map_maker/mom_slice.py run OUT_DIR --godot GODOT [--resolution 1280x720] [--tag desktop]
+  python3 -I map_maker/mom_slice.py run OUT_DIR --godot GODOT [--resolution 1280x720] [--tag desktop] [--touch]
+                                       [--touch-test]
   python3 -I map_maker/mom_slice.py verify REPORT.json
 
 build copies Sigma's Mom Godot project (never edited in place) into OUT_DIR/project, adds the slice scripts
@@ -9,6 +10,8 @@ build copies Sigma's Mom Godot project (never edited in place) into OUT_DIR/proj
 project whose texture imports do not generate mipmaps (Sigma's default-false trap; use Ezra's fixed copy) and writes
 PROVENANCE.json (SHA-256 of every source). run imports the copy, then plays it with the playthrough bot under xvfb
 (--fixed-fps 60) and writes OUT_DIR/runs/<tag>/REPORT.json + shots. verify exits 0 only if every gate passed.
+--touch shows the on-screen controls in the play test (the bot still drives); --touch-test runs the touch test
+instead: the hero driven only by injected touch events (Round 2). Tablets and phones themselves are NOT RUN here.
 Exit codes: 0 ok, 2 usage, 3 refused or a gate failed.
 """
 from __future__ import annotations
@@ -26,7 +29,7 @@ sys.path.insert(0, str(HERE))
 import mipmap_audit  # noqa: E402
 
 VERSION = "9.10.3"
-SCRIPTS = ("mom_player.gd", "mom_slice.gd")
+SCRIPTS = ("mom_player.gd", "mom_slice.gd", "mom_touch.gd", "foot_lock.gd")
 SCENE = """[gd_scene load_steps=2 format=3]
 
 [ext_resource type="Script" path="res://slice/mom_slice.gd" id="1"]
@@ -98,7 +101,8 @@ def build(mom: Path, hero: Path, out: Path, npcs: dict) -> dict:
     return prov
 
 
-def run(out: Path, godot: str, resolution="1280x720", tag="desktop", timeout=1500) -> dict:
+def run(out: Path, godot: str, resolution="1280x720", tag="desktop", timeout=1500, touch=False,
+        touch_test=False) -> dict:
     out = Path(out)
     proj = out / "project"
     rd = out / "runs" / tag
@@ -108,7 +112,8 @@ def run(out: Path, godot: str, resolution="1280x720", tag="desktop", timeout=150
                          timeout=900, env=env)
     (rd / "import.log").write_text(imp.stdout + imp.stderr)
     cmd = ["xvfb-run", "-a", "-s", "-screen 0 1920x1920x24", godot, "--path", str(proj), "--fixed-fps", "60",
-           "--resolution", resolution, "--rendering-driver", "opengl3", "--", "--mom-play-test", f"--out={rd}"]
+           "--resolution", resolution, "--rendering-driver", "opengl3", "--",
+           "--mom-touch-test" if touch_test else "--mom-play-test", f"--out={rd}"] + (["--touch"] if touch else [])
     with open(rd / "godot.log", "w") as log:   # streamed, so a long run can be watched
         r = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT, text=True, timeout=timeout, env=env)
     rep_p = rd / "REPORT.json"
@@ -147,7 +152,7 @@ def main(argv=None) -> int:
                 return 2
             res = a[a.index("--resolution") + 1] if "--resolution" in a else "1280x720"
             tag = a[a.index("--tag") + 1] if "--tag" in a else "desktop"
-            rep = run(Path(a[1]), g, res, tag)
+            rep = run(Path(a[1]), g, res, tag, touch="--touch" in a, touch_test="--touch-test" in a)
             print(json.dumps({k: rep.get(k) for k in ("pass", "fails", "sim_s", "shots", "exit_code", "error")}))
             return 0 if rep.get("pass") else 3
         if len(a) >= 2 and a[0] == "verify":

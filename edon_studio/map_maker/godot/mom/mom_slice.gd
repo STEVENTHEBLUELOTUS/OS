@@ -3,9 +3,14 @@
 # (trolley -> colmado -> lifeguard -> buoy), the moving trolley with a ride socket, a chase camera and a HUD.
 # --mom-play-test: a bot plays the slice through the same controller, checks every gate, takes shots and writes
 # REPORT.json to --out=DIR. Rendering needs a display (xvfb-run); run with --fixed-fps 60 for a deterministic run.
+# Round 2: on-screen touch controls (mom_touch.gd) when the device has a touch screen or with --touch; the HUD wraps
+# to the screen's width (run 3's phone shots cut the errand lines at 390 px) and a probe checks it fits
+# (hud_fits / prompt_fits). --mom-touch-test drives the hero through injected touch events only and checks the stick,
+# a jump with a second finger, walk / jog / sprint, release, the camera drag and the Usar button.
 extends Node3D
 
 const PlayerScript := preload("res://slice/mom_player.gd")
+const TouchScript := preload("res://slice/mom_touch.gd")
 const PARADA_X := 14.0
 const RIDE_TO_X := -30.0
 const RAIL_Z := 192.0
@@ -39,6 +44,17 @@ var mami: Node3D
 var tio: Node3D
 var hud: Label
 var prompt: Label
+var touch: Control                    # mom_touch.gd, or null without touch
+var touch_on := false                 # --touch, --mom-touch-test or a touch screen
+var touch_test := false               # --mom-touch-test
+var use_key := "E"
+var jump_buf := 0.0                   # a tapped jump waits up to 0.15 s for the ground
+var probe_state := 0                  # 0 not yet, 1 longest HUD text set, 2 checked
+var tt := 0.0
+var tsteps: Array = []
+var tstep := 0
+var tmark := {}
+var tjump := {"y0": 0.0, "peak": 0.0, "yaw0": 0.0, "yaw1": 0.0, "stick_held": false}
 var errands := [
 	{"id": "trolley", "text": "Toma el trolley en la parada (ride the trolley)", "done": false},
 	{"id": "pan", "text": "Compra el pan en el colmado (get bread at the colmado)", "done": false},
@@ -82,7 +98,15 @@ func _ready() -> void:
 			out_dir = a.trim_prefix("--out=")
 		elif a.begins_with("--wall-limit-s="):
 			wall_limit_s = float(a.trim_prefix("--wall-limit-s="))
-	print("MOM_SLICE start test=%s out=%s" % [test_mode, out_dir])
+		elif a == "--touch":
+			touch_on = true
+		elif a == "--mom-touch-test":
+			touch_test = true
+			touch_on = true
+	if DisplayServer.is_touchscreen_available():
+		touch_on = true
+	use_key = "Usar" if touch_on else "E"
+	print("MOM_SLICE start test=%s touch=%s touch_test=%s out=%s" % [test_mode, touch_on, touch_test, out_dir])
 	loader = Node3D.new()
 	loader.set_script(load("res://scripts/map_loader.gd"))
 	add_child(loader)                                   # Sigma's loader builds the city in its _ready
@@ -99,6 +123,8 @@ func _ready() -> void:
 	_make_hud()
 	if test_mode:
 		_bot_plan()
+	elif touch_test:
+		_touch_plan()
 	frame_t0 = Time.get_ticks_usec()
 	# a script error inside a helper returns from that helper only, so check what _ready had to make
 	ready_ok = player != null and player.visual != null and player.anim != null and player.skel != null \
@@ -353,32 +379,85 @@ func _make_camera() -> void:
 	arm.add_excluded_object(player.get_rid())
 
 
+static func hud_layout(vs: Vector2, controls_top: float) -> Dictionary:
+	# Where the errand list and the prompt go at this screen size: both wrap at the screen's width (a phone is
+	# narrower than the longest errand line), the prompt sits above the touch controls when they are shown.
+	var narrow := vs.x < 600.0
+	var m := 12.0
+	var base := controls_top if controls_top > 0.0 else vs.y
+	return {"hud_pos": Vector2(m, 10.0), "hud_w": (vs.x - 2.0 * m) if narrow else minf(vs.x - 2.0 * m, 720.0),
+		"hud_font": 15 if narrow else 18, "prompt_pos": Vector2(m, base - 62.0), "prompt_w": vs.x - 2.0 * m,
+		"prompt_font": 17 if narrow else 20}
+
+
+func _label(font: int) -> Label:
+	var l := Label.new()
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.add_theme_font_size_override("font_size", font)
+	l.add_theme_color_override("font_outline_color", Color(0, 0, 0))
+	l.add_theme_constant_override("outline_size", 6)
+	return l
+
+
 func _make_hud() -> void:
 	var layer := CanvasLayer.new()
 	add_child(layer)
-	hud = Label.new()
-	hud.position = Vector2(14, 10)
-	hud.add_theme_font_size_override("font_size", 18)
-	hud.add_theme_color_override("font_outline_color", Color(0, 0, 0))
-	hud.add_theme_constant_override("outline_size", 6)
+	var vs := get_viewport().get_visible_rect().size
+	if touch_on:
+		touch = TouchScript.new()
+		layer.add_child(touch)
+		touch.layout(vs)
+	var lay := hud_layout(vs, touch.top() if touch != null else 0.0)
+	hud = _label(lay["hud_font"])
+	hud.position = lay["hud_pos"]
+	hud.size = Vector2(lay["hud_w"], 0)
 	layer.add_child(hud)
-	prompt = Label.new()
-	prompt.add_theme_font_size_override("font_size", 20)
-	prompt.add_theme_color_override("font_outline_color", Color(0, 0, 0))
-	prompt.add_theme_constant_override("outline_size", 6)
+	prompt = _label(lay["prompt_font"])
+	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	prompt.position = lay["prompt_pos"]
+	prompt.size = Vector2(lay["prompt_w"], 0)
 	layer.add_child(prompt)
 	_hud()
 
 
-func _hud() -> void:
+func _hud(longest := false) -> void:
 	var s := "LOS MANDADOS DE MAMI\n"
 	for e in errands:
 		s += ("[x] " if e["done"] else "[ ] ") + e["text"] + "\n"
-	if inventory.has("pan"):
+	if inventory.has("pan") or longest:
 		s += "Llevas: pan"
 	hud.text = s
-	var vs := get_viewport().get_visible_rect().size
-	prompt.position = Vector2(vs.x * 0.5 - 170, vs.y - 60)
+
+
+func _layout_probe() -> void:
+	# t >= 0.2 s: the longest HUD and prompt texts; t >= 0.4 s: measured as Godot laid them out, then restored
+	if probe_state == 0 and t >= 0.2:
+		_hud(true)
+		prompt.text = "Gracias, mijo! Mandados completos."
+		probe_state = 1
+	elif probe_state == 1 and t >= 0.4:
+		var vr := get_viewport().get_visible_rect()
+		var hr := hud.get_global_rect()
+		var pr := prompt.get_global_rect()
+		_check("hud_fits", vr.encloses(hr) and hud.get_visible_line_count() >= hud.get_line_count(),
+			{"hud": [snappedf(hr.position.x, 0.1), snappedf(hr.position.y, 0.1), snappedf(hr.size.x, 0.1), snappedf(hr.size.y, 0.1)],
+			"viewport": [vr.size.x, vr.size.y], "lines": hud.get_line_count(), "visible_lines": hud.get_visible_line_count()},
+			"the errand list, at its longest, fits the screen: no line cut at this width")
+		var ok := vr.encloses(pr) and prompt.get_visible_line_count() >= prompt.get_line_count() and not pr.intersects(hr)
+		var over := []
+		if touch != null:
+			var rs: Dictionary = touch.rects()
+			for k in rs:
+				var r: Rect2 = rs[k]
+				if not vr.encloses(r) or r.intersects(hr) or r.intersects(pr):
+					over.append(k)
+		_check("prompt_fits", ok and over.is_empty(),
+			{"prompt": [snappedf(pr.position.x, 0.1), snappedf(pr.position.y, 0.1), snappedf(pr.size.x, 0.1), snappedf(pr.size.y, 0.1)],
+			"lines": prompt.get_line_count(), "touch": touch != null, "controls_off_screen_or_overlapping": over},
+			"the prompt fits, clear of the errand list and of every touch control; the controls are on the screen")
+		probe_state = 2
+		_hud()
+		_update_prompt()
 
 
 # ---------------------------------------------------------------- play
@@ -436,7 +515,7 @@ func _physics_process(dt: float) -> void:
 			_check("ready", false, null, "the slice set itself up (a script error stopped _ready)")
 			_finish()
 		return
-	if test_mode and Time.get_ticks_msec() > wall_limit_s * 1000.0:
+	if (test_mode or touch_test) and Time.get_ticks_msec() > wall_limit_s * 1000.0:
 		_check("wall_time", false, {"limit_s": wall_limit_s, "sim_s": snappedf(t, 0.01), "step": bot_i}, "the run ends within the wall-time limit")
 		_finish()
 		return
@@ -453,16 +532,21 @@ func _physics_process(dt: float) -> void:
 		print("MOM t=%.1f step=%d %s pos=(%.2f, %.2f, %.2f) mode=%s trolley=%s x=%.2f wall_ms=%d" % [t, bot_i,
 			str(bot_steps[bot_i][0]) if bot_i < bot_steps.size() else "-", p.x, p.y, p.z, player.mode, trolley_state,
 			trolley_x, Time.get_ticks_msec()])
+	if probe_state < 2:
+		_layout_probe()
 	_trolley(dt)
 	if _errand() == "boya" and player.mode == "swim" and Vector2(player.global_position.x - BUOY_POS.x, player.global_position.z - BUOY_POS.z).length() < 2.0:
 		_done("boya")
 	if test_mode:
 		_bot(dt)
 	else:
+		if touch_test:
+			_touch_test(dt)
 		_keys()
 	_follow(dt)
 	_measure_slide()
-	_update_prompt()
+	if probe_state == 2:
+		_update_prompt()
 
 
 func _trolley(dt: float) -> void:
@@ -506,10 +590,31 @@ func _keys() -> void:
 		v += r
 	if Input.is_physical_key_pressed(KEY_A) or Input.is_physical_key_pressed(KEY_LEFT):
 		v -= r
+	var g := "sprint" if Input.is_physical_key_pressed(KEY_SHIFT) else ("walk" if Input.is_physical_key_pressed(KEY_CTRL) else "jog")
+	if player.mode == "air" and player.velocity.y > 1.0:
+		jump_buf = 0.0                                  # the buffered jump happened
+	if touch != null and touch.visible:
+		# the stick picks the gait from its deflection (walk up to WALK_MAX, then jog; Correr held: sprint), so the
+		# hero always moves at a clip's own speed and the feet stay planted
+		var st: Vector2 = touch.stick()
+		var m := st.length()
+		if v.length() == 0.0 and m > touch.DEAD:
+			v = f * st.y + r * st.x
+			g = "walk" if m <= touch.WALK_MAX else "jog"
+		if touch.held("sprint"):
+			g = "sprint"
+		if touch.take("jump"):
+			jump_buf = 0.15
+		if touch.take("use"):
+			interact()
+		var cd: Vector2 = touch.take_cam()
+		cam_yaw -= cd.x * 0.005
+		cam_pitch = clamp(cam_pitch - cd.y * 0.004, -1.2, 0.3)
 	player.move_input = v.normalized() if v.length() > 0 else Vector3.ZERO
-	player.gait = "sprint" if Input.is_physical_key_pressed(KEY_SHIFT) else ("walk" if Input.is_physical_key_pressed(KEY_CTRL) else "jog")
-	if Input.is_physical_key_pressed(KEY_SPACE):
+	player.gait = g
+	if Input.is_physical_key_pressed(KEY_SPACE) or jump_buf > 0.0:
 		player.want_jump = true
+	jump_buf = maxf(0.0, jump_buf - get_physics_process_delta_time())
 	if Input.is_physical_key_pressed(KEY_Q):
 		cam_yaw += 0.03
 	if Input.is_physical_key_pressed(KEY_E) and not get_meta("e_down", false):
@@ -540,13 +645,13 @@ func _update_prompt() -> void:
 	match _errand():
 		"trolley":
 			if trolley_state == "wait" and Vector2(p.x - trolley_x, p.z - RAIL_Z).length() < 7.5 and player.mode != "ride":
-				s = "E - Subir al trolley"
+				s = use_key + " - Subir al trolley"
 		"pan":
 			if Vector2(p.x - PAN_POS.x, p.z - PAN_POS.z).length() < 1.4:
-				s = "E - Comprar pan"
+				s = use_key + " - Comprar pan"
 		"tio":
 			if p.distance_to(TIO_POS) < 2.2:
-				s = "E - Darle el pan a tio"
+				s = use_key + " - Darle el pan a tio"
 		"":
 			s = "Gracias, mijo! Mandados completos."
 	prompt.text = s
@@ -565,8 +670,13 @@ func _measure_slide() -> void:
 	if bv < 0.5:
 		slide_prev = {}
 		return
-	var cp: Dictionary = player.contact_points()
-	var k := PlayerScript.pick_contact(cp, player.global_position.y, player.clip_ymin.get(player.cur_clip, {}), player.CONTACT_H)
+	# With the foot lock the drawn pose can only be read from the modifier: Godot 4.4.1 restores the clip's pose after
+	# each skeleton update, so contact_points() would measure the clip, not what is drawn. The modifier keeps the rule's
+	# planted point and the drawn contact points of its last update (the previous tick, like contact_points() here).
+	var fl = player.foot_lock
+	var drawn: bool = fl != null and fl.shown.size() == 4
+	var cp: Dictionary = fl.shown if drawn else player.contact_points()
+	var k: String = fl.planted if drawn else PlayerScript.pick_contact(cp, player.global_position.y, player.clip_ymin.get(player.cur_clip, {}), player.CONTACT_H)
 	var yaw := player.visual.global_rotation.y
 	if k == "":
 		slide_air += 1
@@ -588,6 +698,185 @@ func _process(_dt: float) -> void:
 	var now := Time.get_ticks_usec()
 	frame_ms.append((now - frame_t0) / 1000.0)
 	frame_t0 = now
+
+
+# ---------------------------------------------------------------- the touch test (--mom-touch-test)
+# The hero is driven only by touch events injected with Input.parse_input_event, through mom_touch.gd and _keys(), the
+# same path a phone's fingers take. Fingers: 0 the stick, 1 Saltar, 2 Correr, 3 the camera, 4 Usar.
+func _tp(i: int, p: Vector2, down: bool) -> void:
+	var e := InputEventScreenTouch.new()
+	e.index = i
+	e.position = p
+	e.pressed = down
+	Input.parse_input_event(e)
+
+
+func _td(i: int, p: Vector2) -> void:
+	var e := InputEventScreenDrag.new()
+	e.index = i
+	e.position = p
+	Input.parse_input_event(e)
+
+
+func _mark(k: String) -> void:
+	var p := player.global_position
+	tmark[k] = {"t": snappedf(tt, 0.001), "p": [p.x, p.y, p.z], "yaw": cam_yaw, "gait": player.gait,
+		"v": Vector2(player.velocity.x, player.velocity.z).length(), "mode": player.mode}
+
+
+func _count_events(kind: String) -> int:
+	var n := 0
+	for e in player.events:
+		if e[1] == kind:
+			n += 1
+	return n
+
+
+func _touch_plan() -> void:
+	tsteps = [[0.5, "start"], [0.6, "stick_down"], [0.65, "stick_full"], [1.4, "jump_down"], [1.5, "jump_up"],
+		[2.4, "jump_after"], [2.65, "jog_end"], [3.4, "walk_mid"], [4.15, "walk_end"], [4.9, "sprint_mid"],
+		[5.4, "sprint_end"], [6.0, "cam_down"], [6.05, "cam_drag"], [6.1, "cam_drag"], [6.15, "cam_drag"],
+		[6.2, "cam_drag"], [6.25, "cam_drag"], [6.3, "cam_up"], [6.4, "cam_end"], [6.5, "to_counter"],
+		[7.0, "at_counter"], [7.1, "use_down"], [7.2, "use_up"], [7.6, "used"], [7.7, "end"]]
+
+
+func _touch_test(dt: float) -> void:
+	if finished:
+		return
+	tt += dt
+	if tt >= 1.4 and tt <= 2.4:
+		tjump["peak"] = maxf(tjump["peak"], player.global_position.y)
+	while tstep < tsteps.size() and tt >= tsteps[tstep][0]:
+		_touch_do(tsteps[tstep][1])
+		tstep += 1
+		if finished:
+			return
+
+
+func _touch_do(k: String) -> void:
+	var sb: Vector2 = touch.stick_base
+	var rad: float = touch.radius
+	var vs := get_viewport().get_visible_rect().size
+	var cp := Vector2(vs.x * 0.75, vs.y * 0.35)
+	match k:
+		"start":
+			cam_yaw = PI * 0.5                           # the camera looks west, down the open street to the parada
+			_mark("start")
+		"stick_down":
+			_tp(0, sb, true)
+		"stick_full":
+			_td(0, sb + Vector2(0, -rad))
+			_mark("jog0")
+		"jump_down":
+			tjump["y0"] = player.global_position.y
+			tjump["peak"] = tjump["y0"]
+			tjump["yaw0"] = cam_yaw
+			tjump["jumps0"] = _count_events("jump")
+			_tp(1, touch.buttons["jump"]["center"], true)
+		"jump_up":
+			tjump["stick_held"] = touch.stick_finger == 0
+			_tp(1, touch.buttons["jump"]["center"], false)
+		"jump_after":
+			tjump["yaw1"] = cam_yaw
+			tjump["jumps1"] = _count_events("jump")
+		"jog_end":
+			_mark("jog1")
+			_shot("t1_touch_jog")
+			_td(0, sb + Vector2(0, -rad * 0.5))
+		"walk_mid":
+			_mark("walk0")
+		"walk_end":
+			_mark("walk1")
+			_td(0, sb + Vector2(0, -rad))
+			_tp(2, touch.buttons["sprint"]["center"], true)
+		"sprint_mid":
+			_mark("sprint0")
+		"sprint_end":
+			_mark("sprint1")
+			_shot("t2_touch_sprint")
+			_tp(0, sb + Vector2(0, -rad), false)
+			_tp(2, touch.buttons["sprint"]["center"], false)
+		"cam_down":
+			_mark("released")
+			tmark["cam_x"] = cp.x
+			_tp(3, cp, true)
+		"cam_drag":
+			tmark["cam_x"] = float(tmark["cam_x"]) - 20.0
+			_td(3, Vector2(tmark["cam_x"], cp.y))
+		"cam_up":
+			_tp(3, Vector2(tmark["cam_x"], cp.y), false)
+		"cam_end":
+			_mark("cam1")
+		"to_counter":
+			_done("trolley")
+			player.velocity = Vector3.ZERO
+			player.global_position = Vector3(-33.0, 0.6, 184.25)
+		"at_counter":
+			_mark("at_counter")
+			tmark["prompt_at_counter"] = prompt.text
+		"use_down":
+			_tp(4, touch.buttons["use"]["center"], true)
+		"use_up":
+			_tp(4, touch.buttons["use"]["center"], false)
+		"used":
+			_mark("used")
+			_shot("t3_touch_use")
+		"end":
+			_finish_touch()
+
+
+func _hd(a: String, b: String) -> Vector2:
+	var pa: Array = tmark[a]["p"]
+	var pb: Array = tmark[b]["p"]
+	return Vector2(pb[0] - pa[0], pb[2] - pa[2])
+
+
+func _finish_touch() -> void:
+	finished = true
+	var sp: Dictionary = player.speeds
+	var jog := _hd("jog0", "jog1")                         # the camera looks west: forward is -x, sideways is z
+	var jog_dt: float = tmark["jog1"]["t"] - tmark["jog0"]["t"]
+	_check("touch_stick_jog", -jog.x >= 0.6 * sp["jog"] * jog_dt and absf(jog.y) <= 0.15 * -jog.x and tmark["jog1"]["gait"] == "jog",
+		{"forward_m": snappedf(-jog.x, 0.01), "side_m": snappedf(jog.y, 0.01), "s": jog_dt, "gait": tmark["jog1"]["gait"], "jog_mps": sp["jog"]},
+		"stick full forward: the hero jogs straight ahead of the camera (>= 60% of the jog speed over 2 s, the jump included)")
+	var rise: float = tjump["peak"] - tjump["y0"]
+	var jumps: int = int(tjump.get("jumps1", 0)) - int(tjump.get("jumps0", 0))
+	_check("touch_jump_second_finger", jumps >= 1 and rise >= 0.3 and tjump["stick_held"] and absf(tjump["yaw1"] - tjump["yaw0"]) < 1e-6,
+		{"rise_m": snappedf(rise, 0.001), "jumps": jumps, "stick_still_held": tjump["stick_held"], "yaw_change": tjump["yaw1"] - tjump["yaw0"]},
+		"a second finger taps Saltar while the first holds the stick: the hero jumps and runs on, the camera does not turn")
+	var w := _hd("walk0", "walk1")
+	var w_v: float = w.length() / (tmark["walk1"]["t"] - tmark["walk0"]["t"])
+	_check("touch_stick_walk", tmark["walk1"]["gait"] == "walk" and w_v >= 0.75 * sp["walk"] and w_v <= 1.25 * sp["walk"],
+		{"mps": snappedf(w_v, 0.001), "walk_mps": sp["walk"], "gait": tmark["walk1"]["gait"]},
+		"stick half way: the hero walks at the walk clip's speed (within 25%)")
+	var s := _hd("sprint0", "sprint1")
+	var s_v: float = s.length() / (tmark["sprint1"]["t"] - tmark["sprint0"]["t"])
+	_check("touch_sprint", tmark["sprint1"]["gait"] == "sprint" and s_v >= 0.9 * sp["sprint"],
+		{"mps": snappedf(s_v, 0.001), "sprint_mps": sp["sprint"], "gait": tmark["sprint1"]["gait"]},
+		"stick full and Correr held by another finger: the hero sprints (>= 90% of the sprint speed)")
+	_check("touch_release_stops", tmark["released"]["v"] < 0.3 and touch.stick_finger == -1 and not touch.held("sprint"),
+		{"mps": snappedf(tmark["released"]["v"], 0.001)}, "fingers up: the hero stops within 0.6 s and the controls let go")
+	var dyaw: float = tmark["cam1"]["yaw"] - tmark["released"]["yaw"]
+	var cmove := _hd("released", "cam1").length()
+	_check("touch_camera", absf(dyaw - 0.5) < 0.05 and cmove < 0.2,
+		{"yaw_change": snappedf(dyaw, 0.0001), "moved_m": snappedf(cmove, 0.001)},
+		"a 100 px drag on the right half turns the camera 0.5 rad and does not move the hero")
+	_check("touch_use_interacts", inventory.has("pan") and str(tmark.get("prompt_at_counter", "")).begins_with("Usar"),
+		{"inventory": inventory.keys(), "prompt": tmark.get("prompt_at_counter", "")},
+		"at the colmado counter the prompt says Usar, and a tap on Usar buys the bread")
+	_check("touch_events_delivered", touch.touches == 10 and touch.drags == 8,
+		{"touches": touch.touches, "drags": touch.drags}, "every injected touch (10) and drag (8) reached the controls")
+	var fails := checks.filter(func(c): return not c["pass"]).size()
+	var vs := get_viewport().get_visible_rect().size
+	_write_report({"format": "edon-mom-slice-touch/1", "pass": fails == 0, "checks": checks, "fails": fails,
+		"sim_s": snappedf(t, 0.01), "shots": shots, "marks": tmark, "viewport": [int(vs.x), int(vs.y)],
+		"speeds": player.speeds, "touch": {"touches": touch.touches, "drags": touch.drags, "radius": touch.radius},
+		"note": "touch events injected with Input.parse_input_event under xvfb; no device was touched (tablet NOT RUN)"})
+	print("MOM_TOUCH %s checks=%d fails=%d sim=%.1fs" % ["PASS" if fails == 0 else "FAIL", checks.size(), fails, t])
+	for c in checks:
+		if not c["pass"]:
+			print("  FAIL ", c["name"], " ", JSON.stringify(c["value"]))
+	get_tree().quit(0 if fails == 0 else 3)
 
 
 # ---------------------------------------------------------------- the playthrough bot
@@ -678,6 +967,8 @@ func _bot(dt: float) -> void:
 			var d := Vector3(target.x - player.global_position.x, 0, target.z - player.global_position.z)
 			if s[0] == "control":
 				player.speed_match = false
+				if player.foot_lock != null:
+					player.foot_lock.lock_enabled = false      # the control measures the foot when nothing holds it
 				player.gait = "walk"
 				player.speeds["walk_saved"] = player.speeds.get("walk_saved", player.speeds["walk"])
 				player.speeds["walk"] = player.speeds["walk_saved"] * float(s[2])
@@ -687,6 +978,8 @@ func _bot(dt: float) -> void:
 				if s[0] == "control":
 					player.speed_match = true
 					player.speeds["walk"] = player.speeds["walk_saved"]
+					if player.foot_lock != null:
+						player.foot_lock.lock_enabled = true
 				bot_i += 1
 				stuck_t = 0.0
 				return
@@ -763,9 +1056,22 @@ func _finish() -> void:
 	sl["bounds"] = bounds
 	sl["ticks_no_planted_point"] = slide_air
 	_check("foot_slide", matched_ok, sl, "walking straight, speed-matched: the planted point slides <= max(15%, the clip's own floor + 10 points) of the body")
+	var fl = player.foot_lock
+	var lock_ok: bool = fl != null and fl.lock_enabled
+	var lk := {"module": fl != null}
+	for c in ["Walk_Loop", "Jog_Fwd_Loop", "Sprint_Loop"]:
+		if sl.has(c):
+			lk[c] = sl[c]
+			lock_ok = lock_ok and sl[c]["ratio"] <= 0.15 and sl[c]["samples"] >= 30
+		else:
+			lock_ok = false
+	if fl != null:
+		lk["anchors_set"] = fl.starts
+		lk["max_knee_step_m"] = fl.max_knee_step_m
+	_check("foot_lock", lock_ok, lk, "with the foot lock (two-bone IK holding the planted point; ANM-07 wave 3), walking, jogging and sprinting straight: the drawn planted point slides <= 15% of the body")
 	var ctl: Dictionary = sl.get("Walk_Loop|unmatched", {})
 	_check("foot_slide_control", not ctl.is_empty() and ctl["samples"] >= 30 and sl.has("Walk_Loop") and ctl["ratio"] > sl["Walk_Loop"]["ratio"] * 2.0,
-		ctl, "the same walk at 1.45x without speed matching slides more (the fix is what keeps the foot planted)")
+		ctl, "the same walk at 1.45x without speed matching and with the lock off slides more (the measure sees slide when nothing holds the foot)")
 	var floors := {}
 	var plantable := true
 	for c in ["Walk_Loop", "Jog_Fwd_Loop", "Sprint_Loop"]:

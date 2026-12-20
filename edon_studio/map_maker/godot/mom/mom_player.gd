@@ -50,6 +50,7 @@ var jump_peak := 0.0
 var swim_settle := 0.0
 var swim_err_max := 0.0
 var swim_ticks := 0
+var foot_lock: Node = null       # foot_lock.gd (ANM-07 w3 proposal): holds the planted point with two-bone IK; null = off
 
 
 func setup(hero: Node3D) -> void:
@@ -205,6 +206,12 @@ func calibrate(clips: Array) -> Dictionary:
 	fwd_yaw = atan2(fwd.x, fwd.y) if back_sum.length() > 0.0 else 0.0
 	visual.rotation.y = saved_yaw
 	clip_speed = out
+	# the foot lock needs clip_ymin, so it is added once the clips are calibrated
+	if skel != null and foot_lock == null and ResourceLoader.exists("res://slice/foot_lock.gd"):
+		foot_lock = load("res://slice/foot_lock.gd").new()
+		foot_lock.name = "FootLock"
+		foot_lock.player = self
+		skel.add_child(foot_lock)
 	if out.get("Walk_Loop", 0.0) > 0.3:
 		speeds["walk"] = out["Walk_Loop"]
 	if out.get("Jog_Fwd_Loop", 0.0) > 0.8:

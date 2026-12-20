@@ -226,7 +226,11 @@ def transfer_weights(Pg, Fg, rig, smooth=3):
 
 
 # ---------------------------------------------------------------- poke-through
-def correspond(body_P, gP, gF, H):
+def correspond(body_P, gP, gF, H, body_N=None):
+    """Body vertex -> nearest cloth point. covered: within COVER_FRAC x height and along the cloth's normal.
+    body_N (V9.10.4, Round 2; None = V9.7): a body vertex is under the cloth only when it also faces the way the cloth
+    faces. A limb beside the cloth faces it: the hero's A-pose arms hang 3-5 cm from the shirt's sides, and without
+    this their inner faces counted as pokes through the shirt."""
     tri, bary, dist = closest_points(body_P, gP, gF)
     q = np.einsum("vc,vcd->vd", bary, gP[gF[tri]])
     n = tri_normals(gP, gF)[tri]
@@ -237,7 +241,40 @@ def correspond(body_P, gP, gF, H):
     flipped = False
     if covered.any() and np.median(s[covered]) > 0:                # garment wound inward: measure with -n
         s, flipped = -s, True
+    if body_N is not None:
+        covered &= (body_N * n).sum(1) * (-1.0 if flipped else 1.0) > 0.0
     return {"tri": tri, "bary": bary, "s": s, "covered": covered, "flipped": flipped}
+
+
+SHELL_FRAC = 0.04            # V9.10.4: a body shell with under 4% of the body's faces is an accessory (pendant, chain)
+SHELL_UNDER_FRAC = 0.5       # ... culled whole with the cloth when at least half its vertices are under the interior
+
+
+def small_shells(P, F, frac=SHELL_FRAC):
+    """Per face: the label of its shell (faces joined over shared edges, welded; an edge used by 3+ faces joins them
+    all) and whether that shell has fewer than frac of all faces. A shell that touches another at a vertex only stays
+    its own: the playtest hero's pendant meets its chest at a vertex and joined the body when shells were joined over
+    vertices."""
+    lab, k = _edge_shells(P, F)
+    size = np.bincount(lab, minlength=k)
+    return lab, size[lab] < frac * len(F)
+
+
+def _edge_shells(P, F):
+    """Faces joined over shared welded edges: (per-face label, count)."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    inv, n = ea.weld(P)
+    Fw = inv[F]
+    e = np.sort(np.vstack([Fw[:, [0, 1]], Fw[:, [1, 2]], Fw[:, [2, 0]]]), 1)
+    fid = np.tile(np.arange(len(F)), 3)
+    key = e[:, 0].astype(np.int64) * max(n, 1) + e[:, 1]
+    order = np.argsort(key, kind="stable")
+    ks, fs = key[order], fid[order]
+    same = ks[1:] == ks[:-1]
+    r, c = fs[1:][same], fs[:-1][same]
+    k, lab = connected_components(coo_matrix((np.ones(len(r)), (r, c)), shape=(len(F), len(F))), directed=False)
+    return lab, int(k)
 
 
 def _components(P, F):
@@ -305,7 +342,7 @@ PUSH_ITERS = 8
 
 
 def push_out(gP, gF, body_P, H, keep_v=None, margin_frac=PUSH_MARGIN_FRAC, radius_frac=PUSH_RADIUS_FRAC,
-             max_frac=PUSH_MAX_FRAC, iters=PUSH_ITERS):
+             max_frac=PUSH_MAX_FRAC, iters=PUSH_ITERS, body_N=None):
     """V9.10.3: where body vertices poke through the garment at rest, move the cloth out along its vertex normals and
     repeat until no covered body vertex is outside it or the iterations run out.
 
@@ -331,7 +368,7 @@ def push_out(gP, gF, body_P, H, keep_v=None, margin_frac=PUSH_MARGIN_FRAC, radiu
     hist, total = [], np.zeros(len(P))
     best = (None, None, None)                                 # (pokes, positions, total move) of the best pass
     for _ in range(iters + 1):
-        corr = correspond(body_P, P, gF, H)
+        corr = correspond(body_P, P, gF, H, body_N)
         poke = corr["covered"] & (corr["s"] > eps) & movable[gF[corr["tri"]]].any(1)
         if keep_v is not None:
             poke &= keep_v
@@ -594,11 +631,15 @@ def _apply_geometry(gar, P, F, vflip, moved):
 
 
 def fit(body_raw, garment_raw, name="Garment", smooth=3, cull=False, clips=None, pose_fps=5.0, source_raw=None,
-        out_name=None, orient=False, push=False):
+        out_name=None, orient=False, push=False, cover_normals=False, cull_shells=False):
     """orient (V9.10.3): turn each garment component's winding to face away from the body (orient_outward) and write
-    it so; push (V9.10.3): move the cloth out where the body pokes through at rest (push_out). Both off = V9.7."""
+    it so; push (V9.10.3): move the cloth out where the body pokes through at rest (push_out). Both off = V9.7.
+    cover_normals (V9.10.4): a body vertex is under the cloth only when it faces the way the cloth does (correspond);
+    cull_shells (V9.10.4, with cull): a small body shell (SHELL_FRAC) with at least half its vertices under the cloth's
+    interior is culled whole (a pendant under a shirt). Both off = V9.10.3."""
     rig = ea.Rig(body_raw)
     H = rig.height
+    body_N = vertex_normals(rig.P, rig.F) if cover_normals else None
     gar = load_garment(garment_raw)
     gP, gF = gar["P"], gar["F"]
     fixes = {}
@@ -609,14 +650,23 @@ def fit(body_raw, garment_raw, name="Garment", smooth=3, cull=False, clips=None,
             newF, vflip, fixes["orient"] = orient_outward(gP, gF, rig.P, H)
         newP = gP
         if push:
-            newP, fixes["push_out"] = push_out(gP, newF, rig.P, H)
+            newP, fixes["push_out"] = push_out(gP, newF, rig.P, H, body_N=body_N)
         _apply_geometry(gar, newP, newF, vflip, np.linalg.norm(newP - gP, axis=1) > 0)
         gP, gF = gar["P"], gar["F"]
     J, W, tdist = transfer_weights(gP, gF, rig, smooth)
-    corr = correspond(rig.P, gP, gF, H)
+    corr = correspond(rig.P, gP, gF, H, body_N)
     zone = hem_zone(gP, gF)
     interior = corr["covered"] & ~zone[corr["tri"]]
     cull_faces = interior[rig.F].all(1) if cull else np.zeros(len(rig.F), bool)
+    shells_culled = 0
+    if cull and cull_shells:
+        lab, small = small_shells(rig.P, rig.F)
+        for c in np.unique(lab[small]):
+            fm = lab == c
+            vs = np.unique(rig.F[fm])
+            if interior[vs].mean() >= SHELL_UNDER_FRAC:
+                cull_faces |= fm
+                shells_culled += 1
     keep_v = np.zeros(len(rig.P), bool)
     keep_v[rig.F[~cull_faces].ravel()] = True
     eps = POKE_EPS_FRAC * H
@@ -639,7 +689,8 @@ def fit(body_raw, garment_raw, name="Garment", smooth=3, cull=False, clips=None,
                        "transfer_distance_p50_frac": round(float(np.median(tdist)) / H, 5),
                        "transfer_distance_max_frac": round(float(tdist.max()) / H, 5)},
            "body_under_garment": {"vertices": int(corr["covered"].sum()), "interior_vertices": int(interior.sum()),
-                                  "faces_culled": int(cull_faces.sum())},
+                                  "faces_culled": int(cull_faces.sum()), "small_shells_culled": shells_culled,
+                                  "cover_normals": bool(cover_normals)},
            "poke_through": {"eps_m": round(eps, 5), "rest_vertices": int(rest_poke.sum()),
                             "rest_max_outside_m": round(float(max(corr["s"][corr["covered"] & keep_v].max(initial=0.0),
                                                                   0.0)), 5),

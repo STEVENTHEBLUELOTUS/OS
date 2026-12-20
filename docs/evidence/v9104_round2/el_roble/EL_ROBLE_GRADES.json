@@ -1,0 +1,878 @@
+{
+ "set": "el_roble",
+ "round": 2,
+ "source_type": "synthetic",
+ "generator": "acceptance/garment_grow.py",
+ "nedo_runs": 0,
+ "nedo_run_ids": [],
+ "nedo": "MISSING (docs/evidence/v9104_round2/NEDO_SEARCH.json)",
+ "body": "the playtest hero (hero.glb b16822f959c5: 4,075 triangles, 65 joints, 43 clips)",
+ "runs": {
+  "w12": {
+   "dir": "scratchpad elroble/r2w12 (garment GLBs and fitted GLBs not committed; SHA-256 above)",
+   "garments": [
+    {
+     "garment": "tee",
+     "run_id": "R2-ELROBLE-W12-TEE-20261220",
+     "glb_sha256": "460c083e0047b15b1cc3dbd6ba8fcaabbbbfbe84b5ff4aa07da70b4b5cc946be",
+     "triangles": 634,
+     "hem_loops": 4,
+     "wrap_iters": 12,
+     "intake": true,
+     "garment_studio": {
+      "result": "FAIL",
+      "failed_gates": [
+       "poke_rest",
+       "poke_poses"
+      ],
+      "rest_pokes": 2,
+      "pose_pokes": 60,
+      "body_faces_culled": 283,
+      "small_shells_culled": 3,
+      "hems": [
+       [
+        21,
+        true
+       ],
+       [
+        32,
+        true
+       ],
+       [
+        27,
+        true
+       ],
+       [
+        20,
+        true
+       ]
+      ]
+     },
+     "cloth_ipc": {
+      "result": "FAIL",
+      "rest_crossings": 106,
+      "rest_self_crossings": 56,
+      "frames": 368,
+      "frames_crossing": 368,
+      "frames_self_crossing": 368,
+      "clips_crossing": 43,
+      "max_crossings_in_a_pose": 426,
+      "has_intersections_agrees": true,
+      "rest_crossings_by_body_joint": {
+       "pelvis": 63,
+       "thigh_r": 36,
+       "thigh_l": 7
+      }
+     },
+     "verified": false,
+     "production": false
+    },
+    {
+     "garment": "tank",
+     "run_id": "R2-ELROBLE-W12-TANK-20261220",
+     "glb_sha256": "95e10242848981749ba21a0324418e0fa3511a76533cfd10a927a0a9f16404de",
+     "triangles": 477,
+     "hem_loops": 2,
+     "wrap_iters": 12,
+     "intake": true,
+     "garment_studio": {
+      "result": "FAIL",
+      "failed_gates": [
+       "poke_rest",
+       "poke_poses"
+      ],
+      "rest_pokes": 4,
+      "pose_pokes": 65,
+      "body_faces_culled": 168,
+      "small_shells_culled": 1,
+      "hems": [
+       [
+        32,
+        true
+       ],
+       [
+        73,
+        true
+       ]
+      ]
+     },
+     "cloth_ipc": {
+      "result": "FAIL",
+      "rest_crossings": 96,
+      "rest_self_crossings": 62,
+      "frames": 368,
+      "frames_crossing": 368,
+      "frames_self_crossing": 368,
+      "clips_crossing": 43,
+      "max_crossings_in_a_pose": 421,
+      "has_intersections_agrees": true,
+      "rest_crossings_by_body_joint": {
+       "pelvis": 60,
+       "thigh_r": 29,
+       "thigh_l": 7
+      }
+     },
+     "verified": false,
+     "production": false
+    },
+    {
+     "garment": "shirt_long",
+     "run_id": "R2-ELROBLE-W12-SHIRT_LONG-20261220",
+     "glb_sha256": "7de59ac6f9badbdeac4da9441d7d90d0d34bb661ca8c8a17049024ff1ae8f23e",
+     "triangles": 855,
+     "hem_loops": 4,
+     "wrap_iters": 12,
+     "intake": true,
+     "garment_studio": {
+      "result": "FAIL",
+      "failed_gates": [
+       "poke_poses"
+      ],
+      "rest_pokes": 0,
+      "pose_pokes": 59,
+      "body_faces_culled": 553,
+      "small_shells_culled": 3,
+      "hems": [
+       [
+        19,
+        true
+       ],
+       [
+        32,
+        true
+       ],
+       [
+        27,
+        true
+       ],
+       [
+        19,
+        true
+       ]
+      ]
+     },
+     "cloth_ipc": {
+      "result": "FAIL",
+      "rest_crossings": 108,
+      "rest_self_crossings": 61,
+      "frames": 368,
+      "frames_crossing": 368,
+      "frames_self_crossing": 368,
+      "clips_crossing": 43,
+      "max_crossings_in_a_pose": 402,
+      "has_intersections_agrees": true,
+      "rest_crossings_by_body_joint": {
+       "pelvis": 62,
+       "thigh_r": 37,
+       "thigh_l": 9
+      }
+     },
+     "verified": false,
+     "production": false
+    },
+    {
+     "garment": "pants",
+     "run_id": "R2-ELROBLE-W12-PANTS-20261220",
+     "glb_sha256": "553d68210b947c57e0a7e5eecc10217656649354f4fd412e54f22090115c7408",
+     "triangles": 846,
+     "hem_loops": 7,
+     "wrap_iters": 12,
+     "intake": true,
+     "garment_studio": {
+      "result": "FAIL",
+      "failed_gates": [
+       "poke_rest",
+       "poke_poses",
+       "hems_closed",
+       "knees"
+      ],
+      "rest_pokes": 3,
+      "pose_pokes": 84,
+      "body_faces_culled": 347,
+      "small_shells_culled": 0,
+      "hems": [
+       [
+        40,
+        true
+       ],
+       [
+        28,
+        true
+       ],
+       [
+        3,
+        false
+       ],
+       [
+        31,
+        false
+       ],
+       [
+        22,
+        false
+       ],
+       [
+        6,
+        false
+       ],
+       [
+        19,
+        false
+       ]
+      ]
+     },
+     "cloth_ipc": {
+      "result": "FAIL",
+      "rest_crossings": 190,
+      "rest_self_crossings": 136,
+      "frames": 368,
+      "frames_crossing": 368,
+      "frames_self_crossing": 368,
+      "clips_crossing": 43,
+      "max_crossings_in_a_pose": 705,
+      "has_intersections_agrees": true,
+      "rest_crossings_by_body_joint": {
+       "pelvis": 99,
+       "calf_l": 42,
+       "thigh_r": 33,
+       "foot_l": 13,
+       "thigh_l": 3
+      }
+     },
+     "verified": false,
+     "production": false
+    },
+    {
+     "garment": "shorts",
+     "run_id": "R2-ELROBLE-W12-SHORTS-20261220",
+     "glb_sha256": "cab61d98527a72f1d5ab800674f9e6af2e202d69599aa9e703f3969c4c4f708a",
+     "triangles": 327,
+     "hem_loops": 2,
+     "wrap_iters": 12,
+     "intake": true,
+     "garment_studio": {
+      "result": "FAIL",
+      "failed_gates": [
+       "poke_rest",
+       "poke_poses"
+      ],
+      "rest_pokes": 2,
+      "pose_pokes": 49,
+      "body_faces_culled": 113,
+      "small_shells_culled": 0,
+      "hems": [
+       [
+        39,
+        true
+       ],
+       [
+        28,
+        true
+       ]
+      ]
+     },
+     "cloth_ipc": {
+      "result": "FAIL",
+      "rest_crossings": 120,
+      "rest_self_crossings": 63,
+      "frames": 368,
+      "frames_crossing": 368,
+      "frames_self_crossing": 368,
+      "clips_crossing": 43,
+      "max_crossings_in_a_pose": 412,
+      "has_intersections_agrees": true,
+      "rest_crossings_by_body_joint": {
+       "pelvis": 101,
+       "thigh_r": 10,
+       "thigh_l": 9
+      }
+     },
+     "verified": false,
+     "production": false
+    },
+    {
+     "garment": "jumpsuit",
+     "run_id": "R2-ELROBLE-W12-JUMPSUIT-20261220",
+     "glb_sha256": "5c9e255d9627cb504cc9c79cf9688edb0c03e11a2c6f72eea5e7394ba3cd2c93",
+     "triangles": 1242,
+     "hem_loops": 9,
+     "wrap_iters": 12,
+     "intake": true,
+     "garment_studio": {
+      "result": "FAIL",
+      "failed_gates": [
+       "poke_rest",
+       "poke_poses",
+       "hems_closed",
+       "knees"
+      ],
+      "rest_pokes": 10,
+      "pose_pokes": 116,
+      "body_faces_culled": 595,
+      "small_shells_culled": 3,
+      "hems": [
+       [
+        40,
+        true
+       ],
+       [
+        21,
+        true
+       ],
+       [
+        27,
+        true
+       ],
+       [
+        3,
+        false
+       ],
+       [
+        26,
+        false
+       ],
+       [
+        16,
+        false
+       ],
+       [
+        24,
+        false
+       ],
+       [
+        12,
+        false
+       ],
+       [
+        20,
+        true
+       ]
+      ]
+     },
+     "cloth_ipc": {
+      "result": "FAIL",
+      "rest_crossings": 229,
+      "rest_self_crossings": 183,
+      "frames": 368,
+      "frames_crossing": 368,
+      "frames_self_crossing": 368,
+      "clips_crossing": 43,
+      "max_crossings_in_a_pose": 768,
+      "has_intersections_agrees": true,
+      "rest_crossings_by_body_joint": {
+       "calf_l": 84,
+       "thigh_r": 63,
+       "pelvis": 39,
+       "foot_l": 36,
+       "calf_r": 4,
+       "thigh_l": 3
+      }
+     },
+     "verified": false,
+     "production": false
+    },
+    {
+     "garment": "shoes",
+     "run_id": "R2-ELROBLE-W12-SHOES-20261220",
+     "glb_sha256": "a5b39cd7d8d29c8c3787ce7d24dc139c78f6dd39c678338ed1f189a38fc233bf",
+     "triangles": 646,
+     "hem_loops": 4,
+     "wrap_iters": 12,
+     "intake": true,
+     "garment_studio": {
+      "result": "FAIL",
+      "failed_gates": [
+       "poke_rest",
+       "poke_poses"
+      ],
+      "rest_pokes": 17,
+      "pose_pokes": 52,
+      "body_faces_culled": 175,
+      "small_shells_culled": 0,
+      "hems": [
+       [
+        35,
+        true
+       ],
+       [
+        24,
+        true
+       ],
+       [
+        32,
+        true
+       ],
+       [
+        27,
+        true
+       ]
+      ]
+     },
+     "cloth_ipc": {
+      "result": "FAIL",
+      "rest_crossings": 296,
+      "rest_self_crossings": 139,
+      "frames": 368,
+      "frames_crossing": 368,
+      "frames_self_crossing": 368,
+      "clips_crossing": 43,
+      "max_crossings_in_a_pose": 573,
+      "has_intersections_agrees": true,
+      "rest_crossings_by_body_joint": {
+       "calf_l": 116,
+       "calf_r": 76,
+       "foot_r": 61,
+       "foot_l": 43
+      }
+     },
+     "verified": false,
+     "production": false
+    }
+   ],
+   "counts": {
+    "intake": 7,
+    "verified": 0,
+    "production": 0
+   }
+  },
+  "w0": {
+   "dir": "scratchpad elroble/r2w0 (garment GLBs and fitted GLBs not committed; SHA-256 above)",
+   "garments": [
+    {
+     "garment": "tee",
+     "run_id": "R2-ELROBLE-W0-TEE-20261220",
+     "glb_sha256": "963c1dd40d5f1d04cd610de5a0d344b1956a07fbbac8adf3ccc12c3c9c417d9d",
+     "triangles": 634,
+     "hem_loops": 4,
+     "wrap_iters": 0,
+     "intake": true,
+     "garment_studio": {
+      "result": "FAIL",
+      "failed_gates": [
+       "poke_rest",
+       "poke_poses"
+      ],
+      "rest_pokes": 1,
+      "pose_pokes": 43,
+      "body_faces_culled": 333,
+      "small_shells_culled": 2,
+      "hems": [
+       [
+        21,
+        true
+       ],
+       [
+        32,
+        true
+       ],
+       [
+        27,
+        true
+       ],
+       [
+        20,
+        true
+       ]
+      ]
+     },
+     "cloth_ipc": {
+      "result": "FAIL",
+      "rest_crossings": 110,
+      "rest_self_crossings": 69,
+      "frames": 368,
+      "frames_crossing": 368,
+      "frames_self_crossing": 368,
+      "clips_crossing": 43,
+      "max_crossings_in_a_pose": 402,
+      "has_intersections_agrees": true,
+      "rest_crossings_by_body_joint": {
+       "pelvis": 32,
+       "upperarm_r": 20,
+       "thigh_r": 20,
+       "spine_03": 15,
+       "upperarm_l": 14,
+       "thigh_l": 6,
+       "spine_01": 2,
+       "spine_02": 1
+      }
+     },
+     "verified": false,
+     "production": false
+    },
+    {
+     "garment": "tank",
+     "run_id": "R2-ELROBLE-W0-TANK-20261220",
+     "glb_sha256": "0925e05f21997085de434f0f4b1ce09dd6297173a6746f0471138fce70b2376b",
+     "triangles": 477,
+     "hem_loops": 2,
+     "wrap_iters": 0,
+     "intake": true,
+     "garment_studio": {
+      "result": "FAIL",
+      "failed_gates": [
+       "poke_rest",
+       "poke_poses"
+      ],
+      "rest_pokes": 1,
+      "pose_pokes": 55,
+      "body_faces_culled": 225,
+      "small_shells_culled": 1,
+      "hems": [
+       [
+        73,
+        true
+       ],
+       [
+        32,
+        true
+       ]
+      ]
+     },
+     "cloth_ipc": {
+      "result": "FAIL",
+      "rest_crossings": 107,
+      "rest_self_crossings": 57,
+      "frames": 368,
+      "frames_crossing": 368,
+      "frames_self_crossing": 368,
+      "clips_crossing": 43,
+      "max_crossings_in_a_pose": 385,
+      "has_intersections_agrees": true,
+      "rest_crossings_by_body_joint": {
+       "pelvis": 38,
+       "spine_03": 24,
+       "thigh_r": 20,
+       "upperarm_l": 10,
+       "upperarm_r": 9,
+       "thigh_l": 6
+      }
+     },
+     "verified": false,
+     "production": false
+    },
+    {
+     "garment": "shirt_long",
+     "run_id": "R2-ELROBLE-W0-SHIRT_LONG-20261220",
+     "glb_sha256": "20499e0cee238673343f5f64a39d83ffc8b13eb5bdf52506e4daf16ba2db55ec",
+     "triangles": 855,
+     "hem_loops": 4,
+     "wrap_iters": 0,
+     "intake": true,
+     "garment_studio": {
+      "result": "FAIL",
+      "failed_gates": [
+       "poke_rest",
+       "poke_poses"
+      ],
+      "rest_pokes": 3,
+      "pose_pokes": 71,
+      "body_faces_culled": 485,
+      "small_shells_culled": 2,
+      "hems": [
+       [
+        19,
+        true
+       ],
+       [
+        32,
+        true
+       ],
+       [
+        27,
+        true
+       ],
+       [
+        19,
+        true
+       ]
+      ]
+     },
+     "cloth_ipc": {
+      "result": "FAIL",
+      "rest_crossings": 89,
+      "rest_self_crossings": 84,
+      "frames": 368,
+      "frames_crossing": 368,
+      "frames_self_crossing": 368,
+      "clips_crossing": 43,
+      "max_crossings_in_a_pose": 440,
+      "has_intersections_agrees": true,
+      "rest_crossings_by_body_joint": {
+       "pelvis": 29,
+       "thigh_r": 20,
+       "upperarm_r": 18,
+       "upperarm_l": 15,
+       "thigh_l": 7
+      }
+     },
+     "verified": false,
+     "production": false
+    },
+    {
+     "garment": "pants",
+     "run_id": "R2-ELROBLE-W0-PANTS-20261220",
+     "glb_sha256": "4f284a61b3e003b9198c60e717447a6fef74943b894201d1831ec1a48fc458cb",
+     "triangles": 846,
+     "hem_loops": 7,
+     "wrap_iters": 0,
+     "intake": true,
+     "garment_studio": {
+      "result": "FAIL",
+      "failed_gates": [
+       "poke_rest",
+       "poke_poses",
+       "hems_closed",
+       "knees"
+      ],
+      "rest_pokes": 6,
+      "pose_pokes": 87,
+      "body_faces_culled": 350,
+      "small_shells_culled": 0,
+      "hems": [
+       [
+        40,
+        true
+       ],
+       [
+        28,
+        true
+       ],
+       [
+        3,
+        false
+       ],
+       [
+        44,
+        false
+       ],
+       [
+        21,
+        false
+       ],
+       [
+        4,
+        false
+       ],
+       [
+        9,
+        false
+       ]
+      ]
+     },
+     "cloth_ipc": {
+      "result": "FAIL",
+      "rest_crossings": 141,
+      "rest_self_crossings": 109,
+      "frames": 368,
+      "frames_crossing": 368,
+      "frames_self_crossing": 368,
+      "clips_crossing": 43,
+      "max_crossings_in_a_pose": 783,
+      "has_intersections_agrees": true,
+      "rest_crossings_by_body_joint": {
+       "pelvis": 51,
+       "thigh_r": 41,
+       "calf_l": 34,
+       "foot_l": 15
+      }
+     },
+     "verified": false,
+     "production": false
+    },
+    {
+     "garment": "shorts",
+     "run_id": "R2-ELROBLE-W0-SHORTS-20261220",
+     "glb_sha256": "b205b96a073c6ba18a737ff75ebe818bc2ddd1fb58314877db556c1471c5d66b",
+     "triangles": 327,
+     "hem_loops": 2,
+     "wrap_iters": 0,
+     "intake": true,
+     "garment_studio": {
+      "result": "FAIL",
+      "failed_gates": [
+       "poke_poses"
+      ],
+      "rest_pokes": 0,
+      "pose_pokes": 41,
+      "body_faces_culled": 134,
+      "small_shells_culled": 0,
+      "hems": [
+       [
+        39,
+        true
+       ],
+       [
+        28,
+        true
+       ]
+      ]
+     },
+     "cloth_ipc": {
+      "result": "FAIL",
+      "rest_crossings": 57,
+      "rest_self_crossings": 47,
+      "frames": 368,
+      "frames_crossing": 368,
+      "frames_self_crossing": 368,
+      "clips_crossing": 43,
+      "max_crossings_in_a_pose": 354,
+      "has_intersections_agrees": true,
+      "rest_crossings_by_body_joint": {
+       "pelvis": 55,
+       "thigh_r": 2
+      }
+     },
+     "verified": false,
+     "production": false
+    },
+    {
+     "garment": "jumpsuit",
+     "run_id": "R2-ELROBLE-W0-JUMPSUIT-20261220",
+     "glb_sha256": "d92a589cb8c73296bf6959e8ce2c6097d0f44833ebb01ec1932eabf13cb24cba",
+     "triangles": 1242,
+     "hem_loops": 9,
+     "wrap_iters": 0,
+     "intake": true,
+     "garment_studio": {
+      "result": "FAIL",
+      "failed_gates": [
+       "poke_rest",
+       "poke_poses",
+       "hems_closed",
+       "knees"
+      ],
+      "rest_pokes": 3,
+      "pose_pokes": 96,
+      "body_faces_culled": 562,
+      "small_shells_culled": 2,
+      "hems": [
+       [
+        40,
+        true
+       ],
+       [
+        21,
+        true
+       ],
+       [
+        27,
+        true
+       ],
+       [
+        3,
+        false
+       ],
+       [
+        44,
+        false
+       ],
+       [
+        21,
+        false
+       ],
+       [
+        5,
+        false
+       ],
+       [
+        8,
+        false
+       ],
+       [
+        20,
+        true
+       ]
+      ]
+     },
+     "cloth_ipc": {
+      "result": "FAIL",
+      "rest_crossings": 165,
+      "rest_self_crossings": 169,
+      "frames": 368,
+      "frames_crossing": 368,
+      "frames_self_crossing": 368,
+      "clips_crossing": 43,
+      "max_crossings_in_a_pose": 835,
+      "has_intersections_agrees": true,
+      "rest_crossings_by_body_joint": {
+       "thigh_r": 47,
+       "calf_l": 39,
+       "foot_l": 23,
+       "upperarm_r": 22,
+       "upperarm_l": 16,
+       "pelvis": 14,
+       "spine_01": 2,
+       "thigh_l": 1,
+       "spine_02": 1
+      }
+     },
+     "verified": false,
+     "production": false
+    },
+    {
+     "garment": "shoes",
+     "run_id": "R2-ELROBLE-W0-SHOES-20261220",
+     "glb_sha256": "e8c80735b509df653c61cadd61f7a354950534874407157fc999843bea253e74",
+     "triangles": 646,
+     "hem_loops": 4,
+     "wrap_iters": 0,
+     "intake": true,
+     "garment_studio": {
+      "result": "FAIL",
+      "failed_gates": [
+       "poke_rest",
+       "poke_poses"
+      ],
+      "rest_pokes": 10,
+      "pose_pokes": 33,
+      "body_faces_culled": 213,
+      "small_shells_culled": 0,
+      "hems": [
+       [
+        35,
+        true
+       ],
+       [
+        24,
+        true
+       ],
+       [
+        32,
+        true
+       ],
+       [
+        27,
+        true
+       ]
+      ]
+     },
+     "cloth_ipc": {
+      "result": "FAIL",
+      "rest_crossings": 241,
+      "rest_self_crossings": 67,
+      "frames": 368,
+      "frames_crossing": 368,
+      "frames_self_crossing": 368,
+      "clips_crossing": 43,
+      "max_crossings_in_a_pose": 561,
+      "has_intersections_agrees": true,
+      "rest_crossings_by_body_joint": {
+       "foot_r": 68,
+       "calf_l": 65,
+       "calf_r": 58,
+       "foot_l": 50
+      }
+     },
+     "verified": false,
+     "production": false
+    }
+   ],
+   "counts": {
+    "intake": 7,
+    "verified": 0,
+    "production": 0
+   }
+  }
+ },
+ "committed_reports": "el_roble/wrap0/<garment>_fit.json and <garment>_ipc.json (the wrap-0 set, the CLI default)"
+}

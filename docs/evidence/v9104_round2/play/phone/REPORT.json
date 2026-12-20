@@ -1,0 +1,450 @@
+{
+ "checks": [
+  {
+   "name": "map_built",
+   "pass": true,
+   "rule": ">= 12773 / 1692 (Sigma's counts)",
+   "value": {
+    "colliders": 1692,
+    "elements": 12773
+   }
+  },
+  {
+   "name": "element_index",
+   "pass": true,
+   "rule": "every element's node found in Sigma's build order",
+   "value": 0
+  },
+  {
+   "name": "trolley_parts",
+   "pass": true,
+   "rule": "moving trolley parts regrouped",
+   "value": 41
+  },
+  {
+   "name": "hero_loaded",
+   "pass": true,
+   "rule": "the hero GLB loads",
+   "value": null
+  },
+  {
+   "name": "hero_clips",
+   "pass": true,
+   "rule": "65 bones and every clip the slice plays",
+   "value": {
+    "all_clips": 43,
+    "bones": 65,
+    "clips": 11
+   }
+  },
+  {
+   "name": "clip_speeds",
+   "pass": true,
+   "rule": "stance-foot speed measured per clip (m/s)",
+   "value": {
+    "Jog_Fwd_Loop": 5.77731957038244,
+    "Sprint_Loop": 4.93251294925295,
+    "Walk_Loop": 0.981069907065361
+   }
+  },
+  {
+   "name": "hud_fits",
+   "pass": true,
+   "rule": "the errand list, at its longest, fits the screen: no line cut at this width",
+   "value": {
+    "hud": [
+     12.0,
+     10.0,
+     366.0,
+     197.0
+    ],
+    "lines": 8,
+    "viewport": [
+     390.0,
+     844.0
+    ],
+    "visible_lines": 8
+   }
+  },
+  {
+   "name": "prompt_fits",
+   "pass": true,
+   "rule": "the prompt fits, clear of the errand list and of every touch control; the controls are on the screen",
+   "value": {
+    "controls_off_screen_or_overlapping": [],
+    "lines": 1,
+    "prompt": [
+     12.0,
+     612.1,
+     366.0,
+     24.0
+    ],
+    "touch": true
+   }
+  },
+  {
+   "name": "interact_board",
+   "pass": true,
+   "rule": "the interaction happens where the errand says",
+   "value": "board"
+  },
+  {
+   "name": "interact_pickup",
+   "pass": true,
+   "rule": "the interaction happens where the errand says",
+   "value": "pickup"
+  },
+  {
+   "name": "interact_deliver",
+   "pass": true,
+   "rule": "the interaction happens where the errand says",
+   "value": "deliver"
+  },
+  {
+   "name": "jump",
+   "pass": true,
+   "rule": "apex >= 0.45 m, back down within 1.6 s",
+   "value": {
+    "air_s": 0.883,
+    "apex_m": 0.952
+   }
+  },
+  {
+   "name": "trolley_at_parada",
+   "pass": true,
+   "rule": "the trolley pulls in and stops at the parada",
+   "value": null
+  },
+  {
+   "name": "ride",
+   "pass": true,
+   "rule": "the hero rides the socket the whole way (>= 40 m)",
+   "value": {
+    "max_socket_err_m": 0.0,
+    "moved_m": 44.0,
+    "ticks": 678
+   }
+  },
+  {
+   "name": "counter_blocks",
+   "pass": true,
+   "rule": "walking into the counter: through it by <= 3 cm",
+   "value": 0.0
+  },
+  {
+   "name": "no_stuck",
+   "pass": true,
+   "rule": "the bot never stalls on a route step",
+   "value": []
+  },
+  {
+   "name": "step_ups",
+   "pass": true,
+   "rule": "curbs and shop steps climbed",
+   "value": 3
+  },
+  {
+   "name": "swim",
+   "pass": true,
+   "rule": "swims at the waterline within 3 cm",
+   "value": {
+    "ticks": 646,
+    "waterline_err_max_m": 0.0014
+   }
+  },
+  {
+   "name": "errands_complete",
+   "pass": true,
+   "rule": "all four errands",
+   "value": [
+    [
+     "trolley",
+     true
+    ],
+    [
+     "pan",
+     true
+    ],
+    [
+     "tio",
+     true
+    ],
+    [
+     "boya",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "foot_slide",
+   "pass": true,
+   "rule": "walking straight, speed-matched: the planted point slides <= max(15%, the clip's own floor + 10 points) of the body",
+   "value": {
+    "Jog_Fwd_Loop": {
+     "ratio": 0.0157,
+     "samples": 121
+    },
+    "Jog_Fwd_Loop|turning": {
+     "ratio": 0.1806,
+     "samples": 43
+    },
+    "Jog_Fwd_Loop|unmatched": {
+     "ratio": 0.0,
+     "samples": 1
+    },
+    "Sprint_Loop": {
+     "ratio": 0.0458,
+     "samples": 88
+    },
+    "Walk_Loop": {
+     "ratio": 0.0214,
+     "samples": 1273
+    },
+    "Walk_Loop|turning": {
+     "ratio": 0.1784,
+     "samples": 106
+    },
+    "Walk_Loop|unmatched": {
+     "ratio": 0.3098,
+     "samples": 391
+    },
+    "Walk_Loop|unmatched|turning": {
+     "ratio": 0.8598,
+     "samples": 23
+    },
+    "bounds": {
+     "Jog_Fwd_Loop": {
+      "bound": 0.15,
+      "clip_floor": 0.0476
+     },
+     "Sprint_Loop": {
+      "bound": 0.6706,
+      "clip_floor": 0.5706
+     },
+     "Walk_Loop": {
+      "bound": 0.15,
+      "clip_floor": 0.0409
+     }
+    },
+    "ticks_no_planted_point": 465
+   }
+  },
+  {
+   "name": "foot_lock",
+   "pass": true,
+   "rule": "with the foot lock (two-bone IK holding the planted point; ANM-07 wave 3), walking, jogging and sprinting straight: the drawn planted point slides <= 15% of the body",
+   "value": {
+    "Jog_Fwd_Loop": {
+     "ratio": 0.0157,
+     "samples": 121
+    },
+    "Sprint_Loop": {
+     "ratio": 0.0458,
+     "samples": 88
+    },
+    "Walk_Loop": {
+     "ratio": 0.0214,
+     "samples": 1273
+    },
+    "anchors_set": 203,
+    "max_knee_step_m": 0.045,
+    "module": true
+   }
+  },
+  {
+   "name": "foot_slide_control",
+   "pass": true,
+   "rule": "the same walk at 1.45x without speed matching and with the lock off slides more (the measure sees slide when nothing holds the foot)",
+   "value": {
+    "ratio": 0.3098,
+    "samples": 391
+   }
+  },
+  {
+   "name": "clip_floors",
+   "pass": false,
+   "rule": "each locomotion clip can be planted by speed alone: its own slide at the matched speed <= 15% (else the clip needs foot-lock IK or a better clip)",
+   "value": {
+    "Jog_Fwd_Loop": 0.0476,
+    "Sprint_Loop": 0.5706,
+    "Walk_Loop": 0.0409
+   }
+  }
+ ],
+ "clip_contact": {
+  "Jog_Fwd_Loop": {
+   "contacts_s": 0.3,
+   "frames": 36,
+   "travel_m": 1.733
+  },
+  "Sprint_Loop": {
+   "contacts_s": 0.242,
+   "frames": 32,
+   "travel_m": 1.192
+  },
+  "Walk_Loop": {
+   "contacts_s": 1.292,
+   "frames": 156,
+   "travel_m": 1.267
+  }
+ },
+ "clip_floor": {
+  "Jog_Fwd_Loop": 0.0476,
+  "Sprint_Loop": 0.5706,
+  "Walk_Loop": 0.0409
+ },
+ "clip_speed": {
+  "Jog_Fwd_Loop": 5.77731957038244,
+  "Sprint_Loop": 4.93251294925295,
+  "Walk_Loop": 0.981069907065361
+ },
+ "clips_played": {
+  "Idle_Loop": 8,
+  "Interact": 1,
+  "Jog_Fwd_Loop": 7,
+  "Jump_Land": 4,
+  "Jump_Loop": 4,
+  "Jump_Start": 1,
+  "PickUp_Table": 1,
+  "Sprint_Loop": 1,
+  "Swim_Fwd_Loop": 1,
+  "Swim_Idle_Loop": 2,
+  "Walk_Loop": 13
+ },
+ "events": [
+  [
+   0.233,
+   "land",
+   {
+    "air_s": 0.117,
+    "apex_m": 0.0
+   }
+  ],
+  [
+   0.633,
+   "jump",
+   null
+  ],
+  [
+   1.5,
+   "land",
+   {
+    "air_s": 0.883,
+    "apex_m": 0.952
+   }
+  ],
+  [
+   5.75,
+   "trolley_at_parada",
+   14.0
+  ],
+  [
+   7.05,
+   "ride_start",
+   null
+  ],
+  [
+   18.35,
+   "trolley_arrived",
+   -30.0
+  ],
+  [
+   18.35,
+   "ride_end",
+   null
+  ],
+  [
+   18.35,
+   "errand_done",
+   "trolley"
+  ],
+  [
+   24.917,
+   "step_up",
+   0.08
+  ],
+  [
+   24.95,
+   "step_up",
+   0.076
+  ],
+  [
+   30.533,
+   "errand_done",
+   "pan"
+  ],
+  [
+   47.417,
+   "step_up",
+   0.195
+  ],
+  [
+   47.483,
+   "land",
+   {
+    "air_s": 0.117,
+    "apex_m": 0.205
+   }
+  ],
+  [
+   55.3,
+   "errand_done",
+   "tio"
+  ],
+  [
+   64.5,
+   "land",
+   {
+    "air_s": 0.117,
+    "apex_m": 0.0
+   }
+  ],
+  [
+   65.983,
+   "swim_start",
+   1.02
+  ],
+  [
+   75.683,
+   "errand_done",
+   "boya"
+  ]
+ ],
+ "fails": 1,
+ "format": "edon-mom-slice/1",
+ "frame_ms": {
+  "n": 4639,
+  "note": "wall time per frame under xvfb software GL: not a device measurement",
+  "p50": 45.419,
+  "p95": 125.165
+ },
+ "fwd_yaw_deg": -0.13,
+ "notes": [
+  "seabed: ground cut at z=220, slope to -1.5 m over 6 m (slice only)",
+  "water top y=0.080 rect=[P: (-62.0, 220.0), S: (124.0, 24.0)]; Mom locations 13",
+  "mami.glb: 1 surface(s) with no material in the GLB (Godot's white default) painted skin 9e6e4f (slice only; the mannequin body has none)",
+  "tio.glb: 1 surface(s) with no material in the GLB (Godot's white default) painted skin 8c6145 (slice only; the mannequin body has none)"
+ ],
+ "pass": false,
+ "shots": [
+  "01_start_mami_390x844.png",
+  "02_parada_trolley_390x844.png",
+  "03_trolley_ride_390x844.png",
+  "04_colmado_pan_390x844.png",
+  "05_tio_delivery_390x844.png",
+  "06_swim_buoy_390x844.png"
+ ],
+ "sim_s": 77.33,
+ "speeds": {
+  "jog": 5.77731957038244,
+  "sprint": 6.6439175059398,
+  "swim": 1.1,
+  "walk": 0.981069907065361,
+  "walk_saved": 0.981069907065361
+ },
+ "step_ups": 3,
+ "viewport": [
+  390,
+  844
+ ]
+}

@@ -1,0 +1,131 @@
+{
+ "npz": "lidar_map_elements_v4.npz",
+ "npz_sha256": "6904b6f78fefde80fd4093629bc359427106930be935c43c6ed790468d9ea672",
+ "npz_arrays": {
+  "x": [
+   [
+    19519,
+    7
+   ],
+   "float32"
+  ],
+  "y_class": [
+   [
+    19519
+   ],
+   "int64"
+  ],
+  "tile": [
+   [
+    19519
+   ],
+   "int64"
+  ],
+  "group_id": [
+   [
+    19519
+   ],
+   "<U7"
+  ],
+  "split": [
+   [
+    19519
+   ],
+   "int64"
+  ],
+  "feature_names": [
+   [
+    7
+   ],
+   "<U7"
+  ],
+  "class_names": [
+   [
+    13
+   ],
+   "<U21"
+  ]
+ },
+ "manifest_rows": 1472,
+ "manifest_groups": 117,
+ "runs": {
+  "lidarv4-hgb-realonly-20261220-trn02w4-6cfc9a06": {
+   "val_rows_equal_manifest": true,
+   "y_equals_data_labels": true,
+   "classes_in_val": 11,
+   "balanced_accuracy": 0.550751149766364,
+   "accuracy": 0.8254076086956522,
+   "reported_balanced_accuracy": 0.550751149766364,
+   "reported_accuracy": 0.8254076086956522,
+   "agree": true,
+   "checkpoint_sha256": "a6197557286f9835bbfc117678a86aaabce9c7b3d0cabb89849d264dd5ec0020",
+   "checkpoint_matches_report": true,
+   "verdict_reported": "PROMOTED"
+  },
+  "lidarv4-hgb-realsyn-20261220-trn02w4-8bf6626c": {
+   "val_rows_equal_manifest": true,
+   "y_equals_data_labels": true,
+   "classes_in_val": 11,
+   "balanced_accuracy": 0.5496466080750602,
+   "accuracy": 0.8158967391304348,
+   "reported_balanced_accuracy": 0.5496466080750602,
+   "reported_accuracy": 0.8158967391304348,
+   "agree": true,
+   "checkpoint_sha256": "31b78959fb33ccdf7b0787cb5eb33b1a820690a9deed813f5365de8ad8918524",
+   "checkpoint_matches_report": true,
+   "verdict_reported": "PROMOTED"
+  },
+  "lidarv4-logreg-realonly-20261220-trn02w4-a7f0e2d2": {
+   "val_rows_equal_manifest": true,
+   "y_equals_data_labels": true,
+   "classes_in_val": 11,
+   "balanced_accuracy": 0.450692715680862,
+   "accuracy": 0.42934782608695654,
+   "reported_balanced_accuracy": 0.450692715680862,
+   "reported_accuracy": 0.42934782608695654,
+   "agree": true,
+   "checkpoint_sha256": "e048022e79c8173037e113ea6c47712eaad331713797ff062ae2a612ed1f8662",
+   "checkpoint_matches_report": true,
+   "verdict_reported": "PROMOTED"
+  },
+  "lidarv4-logreg-realsyn-20261220-trn02w4-0d5297ec": {
+   "val_rows_equal_manifest": true,
+   "y_equals_data_labels": true,
+   "classes_in_val": 11,
+   "balanced_accuracy": 0.41486199740478863,
+   "accuracy": 0.405570652173913,
+   "reported_balanced_accuracy": 0.41486199740478863,
+   "reported_accuracy": 0.405570652173913,
+   "agree": true,
+   "checkpoint_sha256": "ea80fd5b28c0e20e6e4945e8d76779350875bf1dbff78c8634850710158ffc3b",
+   "checkpoint_matches_report": true,
+   "verdict_reported": "PROMOTED"
+  },
+  "lidarv4-majority-realonly-20261220-trn02w4-d46a9fb0": {
+   "val_rows_equal_manifest": true,
+   "y_equals_data_labels": true,
+   "classes_in_val": 11,
+   "balanced_accuracy": 0.09090909090909091,
+   "accuracy": 0.546875,
+   "reported_balanced_accuracy": 0.09090909090909091,
+   "reported_accuracy": 0.546875,
+   "agree": true,
+   "checkpoint_sha256": "38a04d664b77fa84c4b09a70f5bbb60169e52b1bab198954f5f9ce55857f0426",
+   "checkpoint_matches_report": true,
+   "verdict_reported": "PROMOTED"
+  },
+  "lidarv4-majority-realsyn-20261220-trn02w4-5539dce4": {
+   "val_rows_equal_manifest": true,
+   "y_equals_data_labels": true,
+   "classes_in_val": 11,
+   "balanced_accuracy": 0.0,
+   "accuracy": 0.0,
+   "reported_balanced_accuracy": 0.0,
+   "reported_accuracy": 0.0,
+   "agree": true,
+   "checkpoint_sha256": "ba995750492fdcf24da8faefa12b9f5d5ee53870cd5bd13b10d23154fcdef481",
+   "checkpoint_matches_report": true,
+   "verdict_reported": "PROMOTED_BASELINE"
+  }
+ }
+}

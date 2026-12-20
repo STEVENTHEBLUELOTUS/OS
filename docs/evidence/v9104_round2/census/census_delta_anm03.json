@@ -1,0 +1,77 @@
+{
+ "format": "edon.census_delta/1",
+ "tool": "acceptance/anim_census.py (repo, unchanged), python3 -I -B",
+ "baseline_inputs": "the 49 census_r1 paths of ANM-02.w3.75aa64 artifacts/census_paths.txt (all 49 present)",
+ "added": "artifacts/cmu126_ual65.glb",
+ "labels_baseline": "ANM-02.w3.75aa64 labels_r1_plus_new.json",
+ "labels_plus": "artifacts/labels_plus_cmu126.json (+126 clip labels 'retargeted')",
+ "gap_rule": "counted against moving motions by name (an edited copy of a motion under the same name is a variant, not a new animation); distinct curve sets are reported beside it",
+ "rules": "instances = every clip in every distinct file; distinct_motion = rotation curves quantised (1 ms, 1e-3), joints by name; library size = moving motions by name",
+ "baseline": {
+  "files_with_clips": 126,
+  "instances": 2939,
+  "distinct_bytes": 1620,
+  "distinct_motion": 151,
+  "distinct_moving_motion": 138,
+  "pose_holds": 13,
+  "distinct_names": 58,
+  "moving_names": 53,
+  "edited_variants": 85,
+  "gap": 3947
+ },
+ "plus_cmu126": {
+  "files_with_clips": 127,
+  "instances": 3108,
+  "distinct_bytes": 1745,
+  "distinct_motion": 276,
+  "distinct_moving_motion": 263,
+  "pose_holds": 13,
+  "distinct_names": 184,
+  "moving_names": 178,
+  "edited_variants": 85,
+  "gap": 3822
+ },
+ "delta": {
+  "files_with_clips": 1,
+  "instances": 169,
+  "distinct_bytes": 125,
+  "distinct_motion": 125,
+  "distinct_moving_motion": 125,
+  "pose_holds": 0,
+  "distinct_names": 126,
+  "moving_names": 125,
+  "edited_variants": 0,
+  "gap": -125
+ },
+ "by_source_baseline": {
+  "UNLABELLED": {
+   "instances": 2494,
+   "distinct_motion": 129
+  },
+  "synthetic": {
+   "instances": 445,
+   "distinct_motion": 22
+  }
+ },
+ "by_source_plus": {
+  "UNLABELLED": {
+   "instances": 2537,
+   "distinct_motion": 129
+  },
+  "retargeted": {
+   "instances": 126,
+   "distinct_motion": 125
+  },
+  "synthetic": {
+   "instances": 445,
+   "distinct_motion": 22
+  }
+ },
+ "errors": {
+  "baseline": [],
+  "plus": []
+ },
+ "duplicate_motion_in_new": [
+  "CMU_14_31 = CMU_14_36"
+ ]
+}

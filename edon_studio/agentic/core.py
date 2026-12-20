@@ -197,6 +197,15 @@ def validate_packet(pk: dict, workspace: Path, expect: dict | None = None) -> li
         p = (workspace / str(f.get("path", ""))).resolve()
         if root not in p.parents:
             err.append(f"changed a file outside its workspace: {f.get('path')}")
+    for field, need in (("open_questions", "question"), ("decisions", "what"), ("failures", "what"),
+                        ("proposed_tasks", "goal")):
+        items = pk.get(field, []) or []
+        if not isinstance(items, list) or not all(isinstance(x, dict) and need in x for x in items):
+            err.append(f"{field}: every item must be an object with {need!r}")
+    for field in ("lessons", "memories"):
+        items = pk.get(field, []) or []
+        if not isinstance(items, list) or not all(isinstance(x, str) for x in items):
+            err.append(f"{field}: every item must be a string")
     u = pk.get("usage", {})
     if not isinstance(u, dict) or not all(isinstance(u.get(k, 0), (int, float)) for k in ("minutes", "cost_usd")):
         err.append("usage minutes/cost_usd not numbers")

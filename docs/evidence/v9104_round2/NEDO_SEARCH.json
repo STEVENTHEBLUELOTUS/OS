@@ -1,0 +1,1182 @@
+{
+ "request": "Steven 12-20 (queued): search every Sigma disk/workspace reachable for NeDo / Ip-Man_Sensei checkpoints, configs, weights, code and data; inventory exact paths, sizes, hashes from bytes; if not found, list every location searched.",
+ "searched_utc": [
+  "2026-12-20T14:23:51Z",
+  "2026-12-20T14:24:28Z"
+ ],
+ "result": {
+  "NeDo": "MISSING: 0 files, 0 zip members, 0 connector hits (name or content); no NeDo code, weights, config, data or doc anywhere this session can reach",
+  "Ip-Man_Sensei": "code + one grade report only (Sigma's PINO simulator, 12-16); 0 checkpoints, 0 weights, 0 corpus"
+ },
+ "filesystem": {
+  "root": "/",
+  "skipped": [
+   "/dev",
+   "/proc",
+   "/sys"
+  ],
+  "files_walked": 232099,
+  "dirs_walked": 31617,
+  "unreadable_dirs": [],
+  "zips_listed": [
+   {
+    "archive": "/mnt/user-data/uploads/12ccf2a5-9820-446a-bb02-fb29948a71f7/Zip 08.zip",
+    "members": 6
+   },
+   {
+    "archive": "/mnt/user-data/uploads/5198e702-b46e-464c-8396-e02343059e16/Zip 10.zip::reports/COUNCIL_HANDOFF_V2.zip",
+    "members": 29
+   },
+   {
+    "archive": "/mnt/user-data/uploads/5198e702-b46e-464c-8396-e02343059e16/Zip 10.zip::lady/LADY_ANATOMY.zip",
+    "members": 68
+   },
+   {
+    "archive": "/mnt/user-data/uploads/5198e702-b46e-464c-8396-e02343059e16/Zip 10.zip::lady/LADY_ORION_PACK.zip",
+    "members": 35
+   },
+   {
+    "archive": "/mnt/user-data/uploads/5198e702-b46e-464c-8396-e02343059e16/Zip 10.zip::maps/MAP_MAKER_MOM_GRADE.zip",
+    "members": 145
+   },
+   {
+    "archive": "/mnt/user-data/uploads/5198e702-b46e-464c-8396-e02343059e16/Zip 10.zip",
+    "members": 11
+   },
+   {
+    "archive": "/mnt/user-data/uploads/4018965f-af91-4b68-adea-b8f8e4043064/COUNCIL_FULL_PACK_03of10_2026-12-16.zip",
+    "members": 5
+   },
+   {
+    "archive": "/mnt/user-data/uploads/cf8a6664-27a8-4e82-92d6-f5f60be62158/Zip 09.zip::vehicles/VEHICLES_GRADE.zip",
+    "members": 359
+   },
+   {
+    "archive": "/mnt/user-data/uploads/cf8a6664-27a8-4e82-92d6-f5f60be62158/Zip 09.zip::animals/ANIMALS_BORIKEN_WILDLIFE_GRADE.zip",
+    "members": 302
+   },
+   {
+    "archive": "/mnt/user-data/uploads/cf8a6664-27a8-4e82-92d6-f5f60be62158/Zip 09.zip",
+    "members": 6
+   },
+   {
+    "archive": "/mnt/user-data/uploads/5d92ec29-ac21-484f-8562-dbf0e975075b/COUNCIL_FULL_PACK_04of10_2026-12-16.zip",
+    "members": 7
+   },
+   {
+    "archive": "/mnt/user-data/uploads/b8f8329a-2f82-447b-87c1-8a1ba9d1ae97/Zip 07.zip::maps/MAP_MAKER_BORIKEN_GRADE.zip",
+    "members": 15
+   },
+   {
+    "archive": "/mnt/user-data/uploads/b8f8329a-2f82-447b-87c1-8a1ba9d1ae97/Zip 07.zip",
+    "members": 7
+   },
+   {
+    "archive": "/mnt/user-data/uploads/a2ce85df-2b2d-4414-b2f9-a03b7486aa6f/Zip 06.zip::characters76/EDON_V9_5_GAME_BUILDS_4300_part4of6_92_5ovm.zip",
+    "members": 17
+   },
+   {
+    "archive": "/mnt/user-data/uploads/a2ce85df-2b2d-4414-b2f9-a03b7486aa6f/Zip 06.zip::characters76/EDON_V9_5_GAME_BUILDS_4300_part5of6_88_qd5x.zip",
+    "members": 15
+   },
+   {
+    "archive": "/mnt/user-data/uploads/a2ce85df-2b2d-4414-b2f9-a03b7486aa6f/Zip 06.zip::characters76/EDON_V9_5_GAME_BUILDS_4300_part6of6_86_vm5z.zip",
+    "members": 3
+   },
+   {
+    "archive": "/mnt/user-data/uploads/a2ce85df-2b2d-4414-b2f9-a03b7486aa6f/Zip 06.zip::characters76/EZRA76_FINGER_SAMPLE.zip",
+    "members": 124
+   },
+   {
+    "archive": "/mnt/user-data/uploads/a2ce85df-2b2d-4414-b2f9-a03b7486aa6f/Zip 06.zip::characters76/IDENTITY_FIX_GRADE.zip",
+    "members": 25
+   },
+   {
+    "archive": "/mnt/user-data/uploads/a2ce85df-2b2d-4414-b2f9-a03b7486aa6f/Zip 06.zip",
+    "members": 7
+   },
+   {
+    "archive": "/root/.claude/uploads/0c7b4027-013e-5861-8e2b-8c53c1fca102/036338ae-Council_handoff_zip.zip",
+    "members": 28
+   },
+   {
+    "archive": "/root/.claude/uploads/0c7b4027-013e-5861-8e2b-8c53c1fca102/2ddaa8d6-LIDAR_URBAN_2026-12-19_GRADE.zip",
+    "members": 23
+   },
+   {
+    "archive": "/root/.claude/uploads/0c7b4027-013e-5861-8e2b-8c53c1fca102/436de3f7-ORION_GDD_CONCEPTS_2026-12-20.zip",
+    "members": 10
+   },
+   {
+    "archive": "/root/.claude/uploads/0c7b4027-013e-5861-8e2b-8c53c1fca102/4c6fe9a6-YOUNGPHARAOH_EDON_2026-12-19_GRADE.zip",
+    "members": 10
+   },
+   {
+    "archive": "/root/.claude/uploads/0c7b4027-013e-5861-8e2b-8c53c1fca102/5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip::pino/IPMAN_PINO_2026-12-16_GRADE.zip",
+    "members": 7
+   },
+   {
+    "archive": "/root/.claude/uploads/0c7b4027-013e-5861-8e2b-8c53c1fca102/5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip::pino/VIEWSKIT_PINO_2026-12-16_GRADE.zip",
+    "members": 20
+   },
+   {
+    "archive": "/root/.claude/uploads/0c7b4027-013e-5861-8e2b-8c53c1fca102/5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip::training_code/ORION_ARCH_2026-12-15_GRADE.zip",
+    "members": 8
+   },
+   {
+    "archive": "/root/.claude/uploads/0c7b4027-013e-5861-8e2b-8c53c1fca102/5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip",
+    "members": 24
+   },
+   {
+    "archive": "/root/.claude/uploads/0c7b4027-013e-5861-8e2b-8c53c1fca102/7c2b0f33-BASE_OUTFITS_FIXED_BORIKEN_2026-12-19_GRADE.zip",
+    "members": 21
+   },
+   {
+    "archive": "/root/.claude/uploads/0c7b4027-013e-5861-8e2b-8c53c1fca102/9d121186-EDON_DATASET_INGESTION_V2_2026-12-19.zip",
+    "members": 4
+   },
+   {
+    "archive": "/root/.claude/uploads/0c7b4027-013e-5861-8e2b-8c53c1fca102/a314c16a-Council_handoff_v2.zip",
+    "members": 29
+   },
+   {
+    "archive": "/root/.claude/uploads/0c7b4027-013e-5861-8e2b-8c53c1fca102/c18adc31-EDON_DATASET_INGESTION_2026-12-19.zip",
+    "members": 5
+   },
+   {
+    "archive": "/root/.claude/uploads/0c7b4027-013e-5861-8e2b-8c53c1fca102/d190c196-YOUNGPHARAOHOS_V2_2026-12-19_GRADE.zip",
+    "members": 10
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/godot/Godot_v4.4.1-stable_linux.x86_64.zip",
+    "members": 1
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/agentic/run1219/waves/3/ANM-02.w3.75aa64/x/5d0f73a4/pino/VIEWSKIT_PINO_2026-12-16_GRADE.zip",
+    "members": 20
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/agentic/run1219/waves/3/ANM-02.w3.75aa64/x/5d0f73a4/pino/IPMAN_PINO_2026-12-16_GRADE.zip",
+    "members": 7
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/agentic/run1219/waves/3/ANM-02.w3.75aa64/x/5d0f73a4/training_code/ORION_ARCH_2026-12-15_GRADE.zip",
+    "members": 8
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/v98/backup/v98_files_at_ff5fc51.zip",
+    "members": 61
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/v98/backup/EDON_V9_8_KIT.zip",
+    "members": 26
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/cmdcheck/EDON_V9_9_1_KIT.zip",
+    "members": 28
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/kit910/EDON_V9_10_KIT.zip",
+    "members": 34
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/deliver/EDON_V9_8_SOFIA_SHOULDERS_EZRA.zip::EDON_V9_8_KIT.zip",
+    "members": 26
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/deliver/EDON_V9_8_SOFIA_SHOULDERS_EZRA.zip::v98_files_at_ff5fc51.zip",
+    "members": 61
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/deliver/EDON_V9_8_SOFIA_SHOULDERS_EZRA.zip",
+    "members": 4
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/deliver/EDON_V9_7_OVERNIGHT_EZRA.zip",
+    "members": 34
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/deliver/EDON_V9_7_KIT.zip",
+    "members": 19
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/deliver/EDON_V9_6_COUNCIL_EZRA.zip",
+    "members": 48
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/deliver/EDON_V9_8_KIT.zip",
+    "members": 26
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/deliver9/EDON_V9_9_2_COUNCIL_HANDOFF_EZRA.zip::v99_files_at_c2b31be.zip",
+    "members": 46
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/deliver9/EDON_V9_9_2_COUNCIL_HANDOFF_EZRA.zip::EDON_V9_9_1_KIT.zip",
+    "members": 28
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/deliver9/EDON_V9_9_2_COUNCIL_HANDOFF_EZRA.zip",
+    "members": 5
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/deliver9/v99_files_at_c2b31be.zip",
+    "members": 46
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/deliver9/EDON_V9_9_1_KIT.zip",
+    "members": 28
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/maps/MOM_GRADE.zip",
+    "members": 145
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/maps/VC_SA_GRAPHICS5_GRADE.zip",
+    "members": 227
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/maps/MACRO_GRADE.zip",
+    "members": 15
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/maps/ROUND2_GRADE.zip",
+    "members": 66
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/maps/PLAYTEST_GRADE.zip",
+    "members": 176
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/maps/REAL_GRADE.zip",
+    "members": 27
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/backup/edon_v9101_evidence.zip",
+    "members": 68
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/backup/edon_v9102_evidence.zip",
+    "members": 140
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/backup/edon_v9103_evidence.zip",
+    "members": 36
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/pack/z06/characters76/EDON_V9_5_GAME_BUILDS_4300_part4of6_92_5ovm.zip",
+    "members": 17
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/pack/z06/characters76/IDENTITY_FIX_GRADE.zip",
+    "members": 25
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/pack/z06/characters76/EZRA76_FINGER_SAMPLE.zip",
+    "members": 124
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/pack/z06/characters76/EDON_V9_5_GAME_BUILDS_4300_part5of6_88_qd5x.zip",
+    "members": 15
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/pack/z06/characters76/EDON_V9_5_GAME_BUILDS_4300_part6of6_86_vm5z.zip",
+    "members": 3
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/pack/x02/pino/VIEWSKIT_PINO_2026-12-16_GRADE.zip",
+    "members": 20
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/pack/x02/pino/IPMAN_PINO_2026-12-16_GRADE.zip",
+    "members": 7
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/pack/x02/training_code/ORION_ARCH_2026-12-15_GRADE.zip",
+    "members": 8
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/pack/intake_0610/rejoined/MAP_MAKER_BORIKEN_ROUND2_GRADE.zip",
+    "members": 66
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/pack/intake_0610/rejoined/BORIKEN_PLAYTEST_GRADE.zip",
+    "members": 176
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/pack/intake_0610/rejoined/MAP_MAKER_BORIKEN_GRADE.zip",
+    "members": 15
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/pack/intake_0610/rejoined/EDON_V9_5_GAME_BUILDS_4300_part4of6_92_5ovm.zip",
+    "members": 17
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/pack/intake_0610/rejoined/VC_SA_GRAPHICS5_GRADE.zip",
+    "members": 227
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/pack/intake_0610/rejoined/VEHICLES_GRADE.zip",
+    "members": 359
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/pack/intake_0610/rejoined/ANIMALS_BORIKEN_WILDLIFE_GRADE.zip",
+    "members": 302
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/pack/intake_0610/rejoined/MAP_MAKER_BORIKEN_REAL_GRADE.zip",
+    "members": 27
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/pack/intake_0610/rejoined/LADY_ANATOMY.zip",
+    "members": 68
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/pack/intake_0610/rejoined/LADY_ORION_PACK.zip",
+    "members": 35
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/pack/intake_0610/rejoined/VC_SA_GRAPHICS2_GRADE.zip",
+    "members": 181
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/pack/intake_0610/rejoined/IDENTITY_FIX_GRADE.zip",
+    "members": 25
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/pack/intake_0610/rejoined/EZRA76_FINGER_SAMPLE.zip",
+    "members": 124
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/pack/intake_0610/rejoined/EDON_V9_5_GAME_BUILDS_4300_part5of6_88_qd5x.zip",
+    "members": 15
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/pack/intake_0610/rejoined/COUNCIL_HANDOFF_V2.zip",
+    "members": 29
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/pack/intake_0610/rejoined/MAP_MAKER_MOM_GRADE.zip",
+    "members": 145
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/pack/intake_0610/rejoined/EDON_V9_5_GAME_BUILDS_4300_part6of6_86_vm5z.zip",
+    "members": 3
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/pack/intake_0204/rejoined/VIEWSKIT_PINO_2026-12-16_GRADE.zip",
+    "members": 20
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/pack/intake_0204/rejoined/ORION_ARCH_2026-12-15_GRADE.zip",
+    "members": 8
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/pack/intake_0204/rejoined/IPMAN_PINO_2026-12-16_GRADE.zip",
+    "members": 7
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/fullscale/EDON_V9_5_GAME_BUILDS_4300.zip",
+    "members": 76
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/fullscale/parts/EDON_V9_5_GAME_BUILDS_4300_part1of6.zip",
+    "members": 17
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/fullscale/parts/EDON_V9_5_GAME_BUILDS_4300_part6of6.zip",
+    "members": 4
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/fullscale/parts/EDON_V9_5_GAME_BUILDS_4300_part5of6.zip",
+    "members": 15
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/fullscale/parts/EDON_V9_5_GAME_BUILDS_4300_part4of6.zip",
+    "members": 16
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/fullscale/parts/EDON_V9_5_GAME_BUILDS_4300_part2of6.zip",
+    "members": 15
+   },
+   {
+    "archive": "/tmp/claude-0/s/416001900130/scratchpad/fullscale/parts/EDON_V9_5_GAME_BUILDS_4300_part3of6.zip",
+    "members": 15
+   }
+  ],
+  "zip_errors": [],
+  "zip_nesting_depth": 3,
+  "model_like_files_seen": [
+   {
+    "where": "/mnt/user-data/uploads/cf8a6664-27a8-4e82-92d6-f5f60be62158/Zip 09.zip::vehicles/VEHICLES_GRADE.zip::godot_project/data/vehicles.bin",
+    "size": 27839616,
+    "crc32": "c094d2cb",
+    "in_archive": true
+   },
+   {
+    "where": "/mnt/user-data/uploads/5d92ec29-ac21-484f-8562-dbf0e975075b/COUNCIL_FULL_PACK_04of10_2026-12-16.zip::data_v2/map_elements.npz",
+    "size": 205688,
+    "crc32": "e686dc8b",
+    "in_archive": true
+   },
+   {
+    "where": "/mnt/user-data/uploads/5d92ec29-ac21-484f-8562-dbf0e975075b/COUNCIL_FULL_PACK_04of10_2026-12-16.zip::data_v2/anim_screener_v2.npz",
+    "size": 24769,
+    "crc32": "96a8cdcf",
+    "in_archive": true
+   },
+   {
+    "where": "/root/.local/share/uv/tools/flake8/lib/python3.13/site-packages/_virtualenv.pth",
+    "size": 18,
+    "in_archive": false
+   },
+   {
+    "where": "/root/.local/share/uv/tools/pyright/lib/python3.13/site-packages/_virtualenv.pth",
+    "size": 18,
+    "in_archive": false
+   },
+   {
+    "where": "/root/.local/share/uv/tools/ruff/lib/python3.13/site-packages/_virtualenv.pth",
+    "size": 18,
+    "in_archive": false
+   },
+   {
+    "where": "/root/.local/share/uv/tools/black/lib/python3.13/site-packages/_virtualenv.pth",
+    "size": 18,
+    "in_archive": false
+   },
+   {
+    "where": "/root/.local/share/uv/tools/poetry/lib/python3.13/site-packages/_virtualenv.pth",
+    "size": 18,
+    "in_archive": false
+   },
+   {
+    "where": "/root/.claude/uploads/0c7b4027-013e-5861-8e2b-8c53c1fca102/2ddaa8d6-LIDAR_URBAN_2026-12-19_GRADE.zip::lidar_urban_2026-12-19/data/lidar_map_elements_v4.npz",
+    "size": 339320,
+    "crc32": "45ef9023",
+    "in_archive": true
+   },
+   {
+    "where": "/root/.claude/uploads/0c7b4027-013e-5861-8e2b-8c53c1fca102/5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip::data_v2/chaos_control_v2.npz",
+    "size": 63961,
+    "crc32": "ff130e16",
+    "in_archive": true
+   },
+   {
+    "where": "/root/.claude/uploads/0c7b4027-013e-5861-8e2b-8c53c1fca102/5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip::data_v2/weightnet.npz",
+    "size": 12586863,
+    "crc32": "6e617b62",
+    "in_archive": true
+   },
+   {
+    "where": "/root/.claude/uploads/0c7b4027-013e-5861-8e2b-8c53c1fca102/5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip::data_v2/garment_verts.npz",
+    "size": 594085,
+    "crc32": "8bfac4e3",
+    "in_archive": true
+   },
+   {
+    "where": "/root/.claude/uploads/0c7b4027-013e-5861-8e2b-8c53c1fca102/5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip::samples64/sample64_weightnet.npz",
+    "size": 34272,
+    "crc32": "5919fb7c",
+    "in_archive": true
+   },
+   {
+    "where": "/root/.claude/uploads/0c7b4027-013e-5861-8e2b-8c53c1fca102/5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip::samples64/sample64_garment_verts.npz",
+    "size": 10978,
+    "crc32": "83fdc36e",
+    "in_archive": true
+   },
+   {
+    "where": "/root/.claude/uploads/0c7b4027-013e-5861-8e2b-8c53c1fca102/5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip::samples64/sample64_chaos_control_v2.npz",
+    "size": 14246,
+    "crc32": "fed7afe6",
+    "in_archive": true
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/venv_pino/lib/python3.13/site-packages/distutils-precedence.pth",
+    "size": 151,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/venv_pino/lib/python3.13/site-packages/numpy/_core/tests/data/astype_copy.pkl",
+    "size": 716,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/venv_pino/lib/python3.13/site-packages/numpy/lib/tests/data/py3-objarr.npz",
+    "size": 453,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/venv_pino/lib/python3.13/site-packages/numpy/lib/tests/data/python3.npy",
+    "size": 96,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/venv_pino/lib/python3.13/site-packages/numpy/lib/tests/data/py3-objarr.npy",
+    "size": 325,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/venv_pino/lib/python3.13/site-packages/numpy/lib/tests/data/py2-objarr.npy",
+    "size": 258,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/venv_pino/lib/python3.13/site-packages/numpy/lib/tests/data/win64python2.npy",
+    "size": 96,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/venv_pino/lib/python3.13/site-packages/numpy/lib/tests/data/py2-np0-objarr.npy",
+    "size": 258,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/venv_pino/lib/python3.13/site-packages/numpy/lib/tests/data/py2-objarr.npz",
+    "size": 366,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/venv_pino/lib/python3.13/site-packages/scipy/interpolate/tests/data/bug-1310.npz",
+    "size": 2648,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/venv_pino/lib/python3.13/site-packages/scipy/interpolate/tests/data/estimate_gradients_hang.npy",
+    "size": 35680,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/venv_pino/lib/python3.13/site-packages/scipy/interpolate/tests/data/gcvspl.npz",
+    "size": 3138,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/venv_pino/lib/python3.13/site-packages/scipy/stats/_sobol_direction_numbers.npz",
+    "size": 589334,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/venv_pino/lib/python3.13/site-packages/scipy/stats/tests/data/jf_skew_t_gamlss_pdf_data.npy",
+    "size": 4064,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/venv_pino/lib/python3.13/site-packages/scipy/stats/tests/data/rel_breitwigner_pdf_sample_data_ROOT.npy",
+    "size": 38624,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/venv_pino/lib/python3.13/site-packages/scipy/stats/tests/data/levy_stable/stable-loc-scale-sample-data.npy",
+    "size": 9328,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/venv_pino/lib/python3.13/site-packages/scipy/stats/tests/data/levy_stable/stable-Z1-pdf-sample-data.npy",
+    "size": 183688,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/venv_pino/lib/python3.13/site-packages/scipy/stats/tests/data/levy_stable/stable-Z1-cdf-sample-data.npy",
+    "size": 183728,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/venv_pino/lib/python3.13/site-packages/scipy/sparse/linalg/tests/propack_test_data.npz",
+    "size": 600259,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/venv_pino/lib/python3.13/site-packages/scipy/special/tests/data/gsl.npz",
+    "size": 51433,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/venv_pino/lib/python3.13/site-packages/scipy/special/tests/data/boost.npz",
+    "size": 1270643,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/venv_pino/lib/python3.13/site-packages/scipy/special/tests/data/local.npz",
+    "size": 203438,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/venv_pino/lib/python3.13/site-packages/scipy/linalg/tests/data/carex_20_data.npz",
+    "size": 31231,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/venv_pino/lib/python3.13/site-packages/scipy/linalg/tests/data/carex_6_data.npz",
+    "size": 15878,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/venv_pino/lib/python3.13/site-packages/scipy/linalg/tests/data/carex_18_data.npz",
+    "size": 161487,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/venv_pino/lib/python3.13/site-packages/scipy/linalg/tests/data/carex_15_data.npz",
+    "size": 34462,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/venv_pino/lib/python3.13/site-packages/scipy/linalg/tests/data/carex_19_data.npz",
+    "size": 34050,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/venv_pino/lib/python3.13/site-packages/scipy/linalg/tests/data/gendare_20170120_data.npz",
+    "size": 2164,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/venv_pino/lib/python3.13/site-packages/scipy/fftpack/tests/fftw_longdouble_ref.npz",
+    "size": 296072,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/venv_pino/lib/python3.13/site-packages/scipy/fftpack/tests/fftw_double_ref.npz",
+    "size": 162120,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/venv_pino/lib/python3.13/site-packages/scipy/fftpack/tests/fftw_single_ref.npz",
+    "size": 95144,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/venv_pino/lib/python3.13/site-packages/scipy/fftpack/tests/test.npz",
+    "size": 11968,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/venv_pino/lib/python3.13/site-packages/scipy/spatial/tests/data/degenerate_pointset.npz",
+    "size": 22548,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/world_v9102c/project/.godot/uid_cache.bin",
+    "size": 3951,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/agentic/run1219/waves/3/ANM-02.w3.75aa64/x/2ddaa8d6/lidar_urban_2026-12-19/data/lidar_map_elements_v4.npz",
+    "size": 339320,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/agentic/run1219/waves/3/ANM-02.w3.75aa64/x/5d0f73a4/samples64/sample64_weightnet.npz",
+    "size": 34272,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/agentic/run1219/waves/3/ANM-02.w3.75aa64/x/5d0f73a4/samples64/sample64_chaos_control_v2.npz",
+    "size": 14246,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/agentic/run1219/waves/3/ANM-02.w3.75aa64/x/5d0f73a4/samples64/sample64_garment_verts.npz",
+    "size": 10978,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/agentic/run1219/waves/3/ANM-02.w3.75aa64/x/5d0f73a4/data_v2/weightnet.npz",
+    "size": 12586863,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/agentic/run1219/waves/3/ANM-02.w3.75aa64/x/5d0f73a4/data_v2/chaos_control_v2.npz",
+    "size": 63961,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/agentic/run1219/waves/3/ANM-02.w3.75aa64/x/5d0f73a4/data_v2/garment_verts.npz",
+    "size": 594085,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/agentic/run1219/waves/2/TRN-02.w2.61fec4/data_lidar/lidar_urban_2026-12-19/data/lidar_map_elements_v4.npz",
+    "size": 339320,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/agentic/run1219/waves/2/QAG-09.w2.7bcec9/data/lidar_zip/lidar_urban_2026-12-19/data/lidar_map_elements_v4.npz",
+    "size": 339320,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/agentic/run1219/waves/4/TRN-02.w4.bf6fe4/artifacts/lidar_v4/checkpoint_registry/checkpoints/ea80fd5b28c0e20e6e4945e8d76779350875bf1dbff78c8634850710158ffc3b.npz",
+    "size": 2576,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/agentic/run1219/waves/4/TRN-02.w4.bf6fe4/artifacts/lidar_v4/checkpoint_registry/checkpoints/e048022e79c8173037e113ea6c47712eaad331713797ff062ae2a612ed1f8662.npz",
+    "size": 2503,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/agentic/run1219/waves/4/TRN-02.w4.bf6fe4/artifacts/lidar_v4/checkpoint_registry/checkpoints/31b78959fb33ccdf7b0787cb5eb33b1a820690a9deed813f5365de8ad8918524.npz",
+    "size": 2619203,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/agentic/run1219/waves/4/TRN-02.w4.bf6fe4/artifacts/lidar_v4/checkpoint_registry/checkpoints/a6197557286f9835bbfc117678a86aaabce9c7b3d0cabb89849d264dd5ec0020.npz",
+    "size": 2405653,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/agentic/run1219/waves/4/TRN-02.w4.bf6fe4/artifacts/lidar_v4/runs/lidarv4-hgb-realsyn-20261220-trn02w4-8bf6626c/val_preds.npz",
+    "size": 3456,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/agentic/run1219/waves/4/TRN-02.w4.bf6fe4/artifacts/lidar_v4/runs/lidarv4-hgb-realsyn-20261220-trn02w4-8bf6626c/model.npz",
+    "size": 2619203,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/agentic/run1219/waves/4/TRN-02.w4.bf6fe4/artifacts/lidar_v4/runs/lidarv4-majority-realonly-20261220-trn02w4-d46a9fb0/val_preds.npz",
+    "size": 3121,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/agentic/run1219/waves/4/TRN-02.w4.bf6fe4/artifacts/lidar_v4/runs/lidarv4-logreg-realonly-20261220-trn02w4-a7f0e2d2/val_preds.npz",
+    "size": 3910,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/agentic/run1219/waves/4/TRN-02.w4.bf6fe4/artifacts/lidar_v4/runs/lidarv4-logreg-realonly-20261220-trn02w4-a7f0e2d2/model.npz",
+    "size": 2503,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/agentic/run1219/waves/4/TRN-02.w4.bf6fe4/artifacts/lidar_v4/runs/lidarv4-hgb-realonly-20261220-trn02w4-6cfc9a06/val_preds.npz",
+    "size": 3435,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/agentic/run1219/waves/4/TRN-02.w4.bf6fe4/artifacts/lidar_v4/runs/lidarv4-hgb-realonly-20261220-trn02w4-6cfc9a06/model.npz",
+    "size": 2405653,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/agentic/run1219/waves/4/TRN-02.w4.bf6fe4/artifacts/lidar_v4/runs/lidarv4-logreg-realsyn-20261220-trn02w4-0d5297ec/val_preds.npz",
+    "size": 3937,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/agentic/run1219/waves/4/TRN-02.w4.bf6fe4/artifacts/lidar_v4/runs/lidarv4-logreg-realsyn-20261220-trn02w4-0d5297ec/model.npz",
+    "size": 2576,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/agentic/run1219/waves/4/TRN-02.w4.bf6fe4/artifacts/lidar_v4/runs/lidarv4-majority-realsyn-20261220-trn02w4-5539dce4/val_preds.npz",
+    "size": 3120,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/agentic/run1219/waves/1/QAG-09.w1.240586/data/lidar_zip/lidar_urban_2026-12-19/data/lidar_map_elements_v4.npz",
+    "size": 339320,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/v98/blender/heat_v98.npz",
+    "size": 194249,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/v98/blender/heat_reaim.npz",
+    "size": 198137,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/v98/blender/heat.npz",
+    "size": 204680,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/mom_slice/r1b/project/.godot/uid_cache.bin",
+    "size": 2426,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/mom_slice/r1/project/.godot/uid_cache.bin",
+    "size": 2426,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/mom_slice/r2/project/.godot/uid_cache.bin",
+    "size": 2462,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/mom_slice/r3/project/.godot/uid_cache.bin",
+    "size": 2498,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/grade1219/meas/lidar_tile2_hatorey_lidar_buildings.npy",
+    "size": 185728,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/grade1219/meas/lidar_tile0_vsj_lidar_buildings.npy",
+    "size": 61248,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/grade1219/meas/lidar_tile1_santurce_lidar_buildings.npy",
+    "size": 47088,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/grade1219/lidar_x/lidar_urban_2026-12-19/data/lidar_map_elements_v4.npz",
+    "size": 339320,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/lod/project/.godot/uid_cache.bin",
+    "size": 118,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/clip/world_dev/project/.godot/uid_cache.bin",
+    "size": 3951,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/maps/world_final/project/.godot/uid_cache.bin",
+    "size": 3827,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/maps/world_trim/project/.godot/uid_cache.bin",
+    "size": 3827,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/maps/world/project/.godot/uid_cache.bin",
+    "size": 3827,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/maps/world_v9101/project/.godot/uid_cache.bin",
+    "size": 3827,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/maps/mom_fixed/godot_project/.godot/uid_cache.bin",
+    "size": 2196,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/maps/mom_run/godot_project/.godot/uid_cache.bin",
+    "size": 2196,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/maps/run5/.godot/uid_cache.bin",
+    "size": 4311,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/maps/dev9102/project/.godot/uid_cache.bin",
+    "size": 3827,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/maps/world_v9102/project/.godot/uid_cache.bin",
+    "size": 3951,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/ext/world_dev/project/.godot/uid_cache.bin",
+    "size": 3951,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/pino_run/gpu_training_2026-12-14/data_v2/chaos_control_v2.npz",
+    "size": 63961,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/pack/x02/samples64/sample64_weightnet.npz",
+    "size": 34272,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/pack/x02/samples64/sample64_chaos_control_v2.npz",
+    "size": 14246,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/pack/x02/samples64/sample64_garment_verts.npz",
+    "size": 10978,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/pack/x02/data_v2/weightnet.npz",
+    "size": 12586863,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/pack/x02/data_v2/chaos_control_v2.npz",
+    "size": 63961,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/pack/x02/data_v2/garment_verts.npz",
+    "size": 594085,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/pack/intake_0610/rejoined/VEHICLES_GRADE.zip::godot_project/data/vehicles.bin",
+    "size": 27839616,
+    "crc32": "c094d2cb",
+    "in_archive": true
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/pack/intake_0204/rejoined/sample64_weightnet.npz",
+    "size": 34272,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/pack/intake_0204/rejoined/enmd_bodies76.npz",
+    "size": 90143505,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/pack/intake_0204/rejoined/weightnet.npz",
+    "size": 12586863,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/pack/intake_0204/rejoined/chaos_control_v2.npz",
+    "size": 63961,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/pack/intake_0204/rejoined/sample64_chaos_control_v2.npz",
+    "size": 14246,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/pack/intake_0204/rejoined/enmd_full.npz",
+    "size": 52150208,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/pack/intake_0204/rejoined/anim_screener_v2.npz",
+    "size": 24769,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/pack/intake_0204/rejoined/sample64_garment_verts.npz",
+    "size": 10978,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/pack/intake_0204/rejoined/map_elements.npz",
+    "size": 205688,
+    "in_archive": false
+   },
+   {
+    "where": "/tmp/claude-0/s/416001900130/scratchpad/pack/intake_0204/rejoined/garment_verts.npz",
+    "size": 594085,
+    "in_archive": false
+   },
+   {
+    "where": "/home/user/steventhebluelotus/os/docs/evidence/v926/neural/runs/D_s926002/enmd_v926_D_s926002_best.npz",
+    "size": 31955,
+    "in_archive": false
+   },
+   {
+    "where": "/home/user/steventhebluelotus/os/docs/evidence/v926/neural/runs/D_s926001/enmd_v926_D_s926001_best.npz",
+    "size": 31957,
+    "in_archive": false
+   },
+   {
+    "where": "/home/user/steventhebluelotus/os/docs/evidence/v925_neural/checkpoints/enmd_v925_E2_s924001.npz",
+    "size": 31828,
+    "in_archive": false
+   },
+   {
+    "where": "/home/user/steventhebluelotus/os/docs/evidence/v925_neural/checkpoints/enmd_v925_E2_s876001.npz",
+    "size": 31827,
+    "in_archive": false
+   },
+   {
+    "where": "/home/user/steventhebluelotus/os/docs/evidence/v925_neural/checkpoints/enmd_v925_E1_s876001.npz",
+    "size": 31833,
+    "in_archive": false
+   },
+   {
+    "where": "/home/user/steventhebluelotus/os/docs/evidence/v925_neural/checkpoints/enmd_v925_repro_v4.npz",
+    "size": 31692,
+    "in_archive": false
+   },
+   {
+    "where": "/home/user/steventhebluelotus/os/docs/evidence/v925_neural/checkpoints/enmd_v925_E1_s924001.npz",
+    "size": 31839,
+    "in_archive": false
+   }
+  ],
+  "name_pattern": "nedo | ne-do | ne_do | sensei | ip-man | ipman (case-insensitive), on every path and zip member name",
+  "name_hits": 23,
+  "zip_member_hits": 18,
+  "hits_that_are_NeDo": 0,
+  "note": "23 name hits: 21 are the Ip-Man PINO files, folders and their extracted copies (unique files under inventory_from_bytes); 1 is this search's own folder (scratchpad/nedo_search); 1 is a false positive: /opt/google-cloud-sdk/.../appengine_domains_api_client.py, where 'appengi-ne_do-mains' matches the 'ne_do' alternative of the pattern. None is NeDo."
+ },
+ "inventory_from_bytes": [
+  {
+   "kind": "ip_man_sensei_code",
+   "file": "IPMAN_PINO_2026-12-16_GRADE.zip",
+   "bytes": 17750,
+   "sha256": "d977dfd4831bcb03c26c46b66f256db3a10456b201d8bc5c80d4f46318f8d073",
+   "primary_location": "/root/.claude/uploads/0c7b4027-013e-5861-8e2b-8c53c1fca102/5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip :: pino/IPMAN_PINO_2026-12-16_GRADE.zip"
+  },
+  {
+   "kind": "ip_man_sensei_code",
+   "file": "ipman_pino.py",
+   "bytes": 16286,
+   "sha256": "7bf2afebd849ba0bd3ed5bd175a539ac0e30dc1c9e225bf73704c86b2eeaafc6",
+   "primary_location": "/root/.claude/uploads/0c7b4027-013e-5861-8e2b-8c53c1fca102/5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip :: pino/ipman/ipman_pino.py (and inside the GRADE zip)"
+  },
+  {
+   "kind": "ip_man_sensei_code",
+   "file": "test_ipman_pino.py",
+   "bytes": 8057,
+   "sha256": "45ac4d5c8a0a3c1c754e0e2c6ac026a86f0c1c2c20d3378522bf44e024b35adf",
+   "primary_location": "/root/.claude/uploads/0c7b4027-013e-5861-8e2b-8c53c1fca102/5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip :: pino/IPMAN_PINO_2026-12-16_GRADE.zip :: test_ipman_pino.py"
+  },
+  {
+   "kind": "ip_man_sensei_code",
+   "file": "torch_pennylane_kaggle.py",
+   "bytes": 7012,
+   "sha256": "62cd7d9782cfb7719bd8d1433aa9e1631b0772dbb89e0099c28c22aa33f7ba52",
+   "primary_location": "/root/.claude/uploads/0c7b4027-013e-5861-8e2b-8c53c1fca102/5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip :: pino/ipman/torch_pennylane_kaggle.py"
+  },
+  {
+   "kind": "ip_man_sensei_code",
+   "file": "run_real_audit.py",
+   "bytes": 3029,
+   "sha256": "eb92f35b729968bb237bfd4a3178d23c08f7f7846a39c36827bc50f65f979cf1",
+   "primary_location": "/root/.claude/uploads/0c7b4027-013e-5861-8e2b-8c53c1fca102/5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip :: pino/ipman/run_real_audit.py"
+  },
+  {
+   "kind": "ip_man_sensei_report",
+   "file": "REPORT.md",
+   "bytes": 5116,
+   "sha256": "dfd37f30ad0228091e8ae0d7495b923166abf5c4e5df707267bb6b9ed5f24bc2",
+   "primary_location": "/root/.claude/uploads/0c7b4027-013e-5861-8e2b-8c53c1fca102/5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip :: pino/ipman/REPORT.md (same bytes as reports/ipman_pino_2026-12-16_REPORT.md in both council handoff zips and Zip 10)"
+  },
+  {
+   "kind": "ip_man_sensei_metrics",
+   "file": "metrics.json",
+   "bytes": 2807,
+   "sha256": "939073b85cc9483be320c8b824e1568ac41c91be0b6514476f3428db641eec2c",
+   "primary_location": "/root/.claude/uploads/0c7b4027-013e-5861-8e2b-8c53c1fca102/5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip :: pino/ipman/metrics.json"
+  },
+  {
+   "kind": "sigma_garment_data",
+   "file": "garment_verts.npz",
+   "bytes": 594085,
+   "sha256": "2ecb4861fa86ea84fc6f54c888e5fde95370c5bed2a077820fb36337269c24da",
+   "arrays": [
+    {
+     "name": "x.npy",
+     "bytes": 1575524
+    },
+    {
+     "name": "y.npy",
+     "bytes": 175172
+    },
+    {
+     "name": "garments.npy",
+     "bytes": 7808
+    }
+   ],
+   "primary_location": "see search_fs hits"
+  },
+  {
+   "kind": "sigma_weightnet_data",
+   "file": "weightnet.npz",
+   "bytes": 12586863,
+   "sha256": "11f90a20982f5c2f8324f56d0565f1b717e2d215e9deaddd72cf6cf9aadacccc",
+   "arrays": [
+    {
+     "name": "x.npy",
+     "bytes": 22970672
+    },
+    {
+     "name": "y_joints.npy",
+     "bytes": 3828552
+    },
+    {
+     "name": "y_weights.npy",
+     "bytes": 7656976
+    },
+    {
+     "name": "source_id.npy",
+     "bytes": 1914340
+    },
+    {
+     "name": "sources.npy",
+     "bytes": 36956
+    },
+    {
+     "name": "joint_names.npy",
+     "bytes": 4288
+    }
+   ],
+   "primary_location": "see search_fs hits"
+  },
+  {
+   "kind": "sigma_pack_zip",
+   "file": "5d0f73a4-COUNCIL_FULL_PACK_02of10_2026-12-16.zip",
+   "bytes": 17476807,
+   "sha256": "61780f8eb1baaeaaa86eeeb228bc93c9b398e63b0018bc249d7274b12e268c9c",
+   "primary_location": "see search_fs hits"
+  },
+  {
+   "kind": "ledger_note",
+   "file": "b2ab09d3-edon-neural-evolution-2026-12-16.md",
+   "bytes": 3616,
+   "sha256": "7a31fc99deaf8eb1eaaa47ad942b9a4d532c1eb2e477f60dca92ac5150c10f14",
+   "primary_location": "see search_fs hits"
+  }
+ ],
+ "inventory_kinds": {
+  "ip_man_sensei_code / report / metrics": "Sigma's IPMAN_PINO grade (12-16): a PINO simulator and its tests, Kaggle script, audit runner, report and metrics. No trained network file.",
+  "sigma_garment_data": "garment_verts.npz: per-vertex garment classifier data (x (43761, 9) float32, y int32, 64 garment names); not NeDo, no model",
+  "sigma_weightnet_data": "weightnet.npz: WeightNet training data (skin weights); not NeDo, no model",
+  "sigma_pack_zip": "the pack 02 zip that holds the PINO grade",
+  "ledger_note": "Sigma's 12-16 neural-evolution note: lists CSNN, ENMD, AnimScreener, WeightNet, map_tag, Chaos, Ip-Man-Sensei PINO; no NeDo"
+ },
+ "locations_searched": [
+  "/ (whole container filesystem except /proc, /sys, /dev): the repo, the scratchpad, /mnt/user-data/uploads (Zips 06-10, packs 03/04), /root/.claude/uploads/<this session> (11 files), /var/lib/claude-uploads, /mnt/attach (empty)",
+  "every zip found on that filesystem (96), members listed from the central directory, nested zips to depth 3; nothing extracted or executed",
+  "Google Drive (connector): full-text 'NeDo' 0 hits; 'Sensei' / 'Ip-Man' 2 hits (EDON_V9_1_3_SKELETON_PROFILES_2026-12-07.zip, 33,606 bytes; EDON_V9_1_4_DECIMATION_2026-12-07.zip, 27,981,774 bytes: titles not NeDo, not downloaded, Drive gives no checksum); titles with checkpoint/weights: 0",
+  "Notion (connector): 'NeDo' 0, 'Ip-Man_Sensei' 0",
+  "Claude artifacts (connector): 'NeDo' 0, 'Sensei' 0",
+  "GitHub: STEVENTHEBLUELOTUS/OS (NeDo only in Ezra's own Round 1-2 notes); Steventhebluelotus2188/My-stuff (cloned read-only: an empty repository, no commits)",
+  "Remote Control computer folders: none offered to this session (0), so Steven's and Sigma's own computers and Sigma's external disk are NOT reachable from here"
+ ],
+ "not_reachable": [
+  "Sigma's own disk(s) and workspace",
+  "Steven's computer",
+  "AgentGPT's workspace (AgentGPT reports 0 NeDo artifacts there too: relay rev 22, UNVERIFIED (REPORTED))",
+  "Kaggle (no credential here)"
+ ],
+ "needed_to_run_NeDo": [
+  "NeDo's code (the network definition and its training/inference script)",
+  "its weights/checkpoint (safetensors or a pickle-free format) with SHA-256",
+  "its config (input/output spec: what goes in, what comes out for a garment)",
+  "its training data manifest (source types for Steven's 12-19 rule)",
+  "or: a Remote Control folder on the computer that holds them (Claude desktop app: Settings, Claude Code, Remote Control)"
+ ],
+ "consequence": "El Roble garments this round are SYNTHETIC (garment_grow, rule-based from the body's surface); 0 NeDo runs; NeDo run IDs: none (NOT RUN)"
+}

@@ -1,0 +1,488 @@
+{
+ "tool": "garment_studio",
+ "version": "9.7",
+ "name": "ElRoble_tee",
+ "height_m": 1.802,
+ "body": {
+  "vertices": 1793,
+  "triangles": 4075,
+  "joints": 65,
+  "clips": 43
+ },
+ "garment": {
+  "vertices": 387,
+  "triangles": 634,
+  "primitives": 1,
+  "materials": 1,
+  "winding_flipped_for_measuring": false
+ },
+ "weights": {
+  "smooth_iterations": 3,
+  "top4": "continuous",
+  "transfer_distance_p50_frac": 0.01,
+  "transfer_distance_max_frac": 0.0358
+ },
+ "body_under_garment": {
+  "vertices": 289,
+  "interior_vertices": 202,
+  "faces_culled": 333,
+  "small_shells_culled": 2,
+  "cover_normals": true
+ },
+ "poke_through": {
+  "eps_m": 0.00054,
+  "rest_vertices": 1,
+  "rest_max_outside_m": 0.0151,
+  "pose_vertices": 43,
+  "clips_audited": 43,
+  "per_clip": [
+   {
+    "name": "A_TPose",
+    "frames": 13,
+    "body_vertices_poking": 9,
+    "max_outside_m": 0.0225,
+    "garment_strain_p99": 2.1481,
+    "garment_strain_max": 4.1302
+   },
+   {
+    "name": "Crouch_Fwd_Loop",
+    "frames": 11,
+    "body_vertices_poking": 21,
+    "max_outside_m": 0.05582,
+    "garment_strain_p99": 1.4003,
+    "garment_strain_max": 2.8494
+   },
+   {
+    "name": "Crouch_Idle_Loop",
+    "frames": 16,
+    "body_vertices_poking": 14,
+    "max_outside_m": 0.04201,
+    "garment_strain_p99": 1.3615,
+    "garment_strain_max": 2.0011
+   },
+   {
+    "name": "Dance_Loop",
+    "frames": 6,
+    "body_vertices_poking": 11,
+    "max_outside_m": 0.03129,
+    "garment_strain_p99": 1.2088,
+    "garment_strain_max": 2.3594
+   },
+   {
+    "name": "Death01",
+    "frames": 13,
+    "body_vertices_poking": 17,
+    "max_outside_m": 0.0381,
+    "garment_strain_p99": 2.1916,
+    "garment_strain_max": 6.0819
+   },
+   {
+    "name": "Driving_Loop",
+    "frames": 9,
+    "body_vertices_poking": 15,
+    "max_outside_m": 0.041,
+    "garment_strain_p99": 1.3689,
+    "garment_strain_max": 2.4189
+   },
+   {
+    "name": "Fixing_Kneeling",
+    "frames": 24,
+    "body_vertices_poking": 27,
+    "max_outside_m": 0.03094,
+    "garment_strain_p99": 1.6239,
+    "garment_strain_max": 4.0653
+   },
+   {
+    "name": "Hit_Chest",
+    "frames": 3,
+    "body_vertices_poking": 9,
+    "max_outside_m": 0.02116,
+    "garment_strain_p99": 1.2846,
+    "garment_strain_max": 1.9184
+   },
+   {
+    "name": "Hit_Head",
+    "frames": 3,
+    "body_vertices_poking": 9,
+    "max_outside_m": 0.02173,
+    "garment_strain_p99": 1.2578,
+    "garment_strain_max": 1.8778
+   },
+   {
+    "name": "Idle_Loop",
+    "frames": 13,
+    "body_vertices_poking": 10,
+    "max_outside_m": 0.02206,
+    "garment_strain_p99": 1.2573,
+    "garment_strain_max": 1.8899
+   },
+   {
+    "name": "Idle_Talking_Loop",
+    "frames": 16,
+    "body_vertices_poking": 11,
+    "max_outside_m": 0.0219,
+    "garment_strain_p99": 1.2573,
+    "garment_strain_max": 2.2187
+   },
+   {
+    "name": "Idle_Torch_Loop",
+    "frames": 7,
+    "body_vertices_poking": 14,
+    "max_outside_m": 0.02207,
+    "garment_strain_p99": 1.5011,
+    "garment_strain_max": 2.8654
+   },
+   {
+    "name": "Interact",
+    "frames": 11,
+    "body_vertices_poking": 14,
+    "max_outside_m": 0.02202,
+    "garment_strain_p99": 1.2607,
+    "garment_strain_max": 3.0849
+   },
+   {
+    "name": "Jog_Fwd_Loop",
+    "frames": 6,
+    "body_vertices_poking": 20,
+    "max_outside_m": 0.04385,
+    "garment_strain_p99": 1.6703,
+    "garment_strain_max": 3.7576
+   },
+   {
+    "name": "Jump_Land",
+    "frames": 7,
+    "body_vertices_poking": 21,
+    "max_outside_m": 0.03971,
+    "garment_strain_p99": 1.597,
+    "garment_strain_max": 3.3213
+   },
+   {
+    "name": "Jump_Loop",
+    "frames": 13,
+    "body_vertices_poking": 9,
+    "max_outside_m": 0.02446,
+    "garment_strain_p99": 1.9813,
+    "garment_strain_max": 3.4694
+   },
+   {
+    "name": "Jump_Start",
+    "frames": 8,
+    "body_vertices_poking": 18,
+    "max_outside_m": 0.0347,
+    "garment_strain_p99": 2.003,
+    "garment_strain_max": 4.6514
+   },
+   {
+    "name": "PickUp_Table",
+    "frames": 5,
+    "body_vertices_poking": 14,
+    "max_outside_m": 0.02474,
+    "garment_strain_p99": 1.4595,
+    "garment_strain_max": 3.3394
+   },
+   {
+    "name": "Pistol_Aim_Down",
+    "frames": 2,
+    "body_vertices_poking": 16,
+    "max_outside_m": 0.02618,
+    "garment_strain_p99": 1.4435,
+    "garment_strain_max": 3.2493
+   },
+   {
+    "name": "Pistol_Aim_Neutral",
+    "frames": 2,
+    "body_vertices_poking": 14,
+    "max_outside_m": 0.02158,
+    "garment_strain_p99": 1.7287,
+    "garment_strain_max": 3.5953
+   },
+   {
+    "name": "Pistol_Aim_Up",
+    "frames": 2,
+    "body_vertices_poking": 15,
+    "max_outside_m": 0.02109,
+    "garment_strain_p99": 2.1017,
+    "garment_strain_max": 4.3928
+   },
+   {
+    "name": "Pistol_Idle_Loop",
+    "frames": 9,
+    "body_vertices_poking": 15,
+    "max_outside_m": 0.02168,
+    "garment_strain_p99": 1.7287,
+    "garment_strain_max": 3.6034
+   },
+   {
+    "name": "Pistol_Reload",
+    "frames": 9,
+    "body_vertices_poking": 16,
+    "max_outside_m": 0.02158,
+    "garment_strain_p99": 1.7133,
+    "garment_strain_max": 3.5953
+   },
+   {
+    "name": "Pistol_Shoot",
+    "frames": 4,
+    "body_vertices_poking": 14,
+    "max_outside_m": 0.02247,
+    "garment_strain_p99": 1.7287,
+    "garment_strain_max": 3.5954
+   },
+   {
+    "name": "Punch_Cross",
+    "frames": 6,
+    "body_vertices_poking": 14,
+    "max_outside_m": 0.02001,
+    "garment_strain_p99": 1.8344,
+    "garment_strain_max": 5.6571
+   },
+   {
+    "name": "Punch_Jab",
+    "frames": 5,
+    "body_vertices_poking": 13,
+    "max_outside_m": 0.01907,
+    "garment_strain_p99": 1.9661,
+    "garment_strain_max": 5.9086
+   },
+   {
+    "name": "Push_Loop",
+    "frames": 14,
+    "body_vertices_poking": 20,
+    "max_outside_m": 0.04719,
+    "garment_strain_p99": 2.4959,
+    "garment_strain_max": 5.6824
+   },
+   {
+    "name": "Roll",
+    "frames": 8,
+    "body_vertices_poking": 25,
+    "max_outside_m": 0.05117,
+    "garment_strain_p99": 1.552,
+    "garment_strain_max": 4.6784
+   },
+   {
+    "name": "Sitting_Enter",
+    "frames": 7,
+    "body_vertices_poking": 15,
+    "max_outside_m": 0.04719,
+    "garment_strain_p99": 1.1629,
+    "garment_strain_max": 1.9879
+   },
+   {
+    "name": "Sitting_Exit",
+    "frames": 6,
+    "body_vertices_poking": 20,
+    "max_outside_m": 0.04984,
+    "garment_strain_p99": 1.2767,
+    "garment_strain_max": 2.2465
+   },
+   {
+    "name": "Sitting_Idle_Loop",
+    "frames": 9,
+    "body_vertices_poking": 12,
+    "max_outside_m": 0.04597,
+    "garment_strain_p99": 1.1382,
+    "garment_strain_max": 1.8906
+   },
+   {
+    "name": "Sitting_Talking_Loop",
+    "frames": 16,
+    "body_vertices_poking": 16,
+    "max_outside_m": 0.04628,
+    "garment_strain_p99": 1.498,
+    "garment_strain_max": 3.035
+   },
+   {
+    "name": "Spell_Simple_Enter",
+    "frames": 3,
+    "body_vertices_poking": 10,
+    "max_outside_m": 0.02264,
+    "garment_strain_p99": 1.7298,
+    "garment_strain_max": 4.3032
+   },
+   {
+    "name": "Spell_Simple_Exit",
+    "frames": 3,
+    "body_vertices_poking": 10,
+    "max_outside_m": 0.02264,
+    "garment_strain_p99": 1.7311,
+    "garment_strain_max": 4.3039
+   },
+   {
+    "name": "Spell_Simple_Idle_Loop",
+    "frames": 11,
+    "body_vertices_poking": 9,
+    "max_outside_m": 0.02307,
+    "garment_strain_p99": 1.9554,
+    "garment_strain_max": 4.4654
+   },
+   {
+    "name": "Spell_Simple_Shoot",
+    "frames": 3,
+    "body_vertices_poking": 11,
+    "max_outside_m": 0.02315,
+    "garment_strain_p99": 1.8802,
+    "garment_strain_max": 4.4504
+   },
+   {
+    "name": "Sprint_Loop",
+    "frames": 4,
+    "body_vertices_poking": 15,
+    "max_outside_m": 0.04473,
+    "garment_strain_p99": 1.5466,
+    "garment_strain_max": 3.5948
+   },
+   {
+    "name": "Swim_Fwd_Loop",
+    "frames": 8,
+    "body_vertices_poking": 23,
+    "max_outside_m": 0.04031,
+    "garment_strain_p99": 2.1707,
+    "garment_strain_max": 6.8071
+   },
+   {
+    "name": "Swim_Idle_Loop",
+    "frames": 18,
+    "body_vertices_poking": 9,
+    "max_outside_m": 0.0308,
+    "garment_strain_p99": 1.8264,
+    "garment_strain_max": 3.9989
+   },
+   {
+    "name": "Sword_Attack",
+    "frames": 9,
+    "body_vertices_poking": 19,
+    "max_outside_m": 0.04059,
+    "garment_strain_p99": 1.9861,
+    "garment_strain_max": 5.8395
+   },
+   {
+    "name": "Sword_Idle",
+    "frames": 9,
+    "body_vertices_poking": 10,
+    "max_outside_m": 0.02546,
+    "garment_strain_p99": 1.7611,
+    "garment_strain_max": 2.6594
+   },
+   {
+    "name": "Walk_Formal_Loop",
+    "frames": 8,
+    "body_vertices_poking": 12,
+    "max_outside_m": 0.03264,
+    "garment_strain_p99": 1.2222,
+    "garment_strain_max": 1.7855
+   },
+   {
+    "name": "Walk_Loop",
+    "frames": 8,
+    "body_vertices_poking": 13,
+    "max_outside_m": 0.03218,
+    "garment_strain_p99": 1.2264,
+    "garment_strain_max": 2.1073
+   }
+  ]
+ },
+ "hems": [
+  {
+   "vertices": 21,
+   "closed": true,
+   "centroid": [
+    -0.2243,
+    1.2478,
+    -0.0206
+   ],
+   "perimeter_m": 0.5056
+  },
+  {
+   "vertices": 32,
+   "closed": true,
+   "centroid": [
+    0.0007,
+    0.8564,
+    0.0077
+   ],
+   "perimeter_m": 1.1431
+  },
+  {
+   "vertices": 27,
+   "closed": true,
+   "centroid": [
+    -0.0004,
+    1.4162,
+    0.0113
+   ],
+   "perimeter_m": 0.5786
+  },
+  {
+   "vertices": 20,
+   "closed": true,
+   "centroid": [
+    0.2221,
+    1.2446,
+    -0.0248
+   ],
+   "perimeter_m": 0.5054
+  }
+ ],
+ "knees": {
+  "l": {
+   "covered": false
+  },
+  "r": {
+   "covered": false
+  }
+ },
+ "fixes": {
+  "orient": {
+   "components": 1,
+   "flipped_components": 0,
+   "flipped_faces": 0,
+   "per_component": [
+    {
+     "faces": 634,
+     "covered_body_vertices": 330,
+     "flipped": false,
+     "basis": "covered body vertices"
+    }
+   ]
+  },
+  "push_out": {
+   "open_components_moved": 1,
+   "closed_components_kept": 0,
+   "pokes_per_pass": [
+    20,
+    6,
+    4,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "kept_pass": 3,
+   "vertices_moved": 85,
+   "max_move_m": 0.04815,
+   "cap_m": 0.05406,
+   "vertices_at_cap": 0,
+   "margin_m": 0.00541,
+   "radius_m": 0.05406
+  }
+ },
+ "name_gate_hits": [],
+ "gates": {
+  "poke_rest": false,
+  "poke_poses": false,
+  "hems_closed": true,
+  "knees": true,
+  "weights_near_body": true,
+  "names": true
+ },
+ "result": "FAIL",
+ "files": {
+  "body": "hero.glb",
+  "garment": "el_roble_tee.glb",
+  "output": "tee.glb"
+ },
+ "written": true
+}
