@@ -1,0 +1,2 @@
+Full pytest suite with Godot 4.4.1 (EDON_GODOT set), in 4 parallel parts, 66 s:
+SUITE passed 688 failed 0 errors 0 skipped 3 of 691

@@ -1,0 +1,17 @@
+Loop 1's scene (island_play.tscn) with the scripts loop 2 edited, rebuilt copy, same 480 walks:
+PASS  solids_as_drawn        {"agree": 5113, "max_off": 0.001, "off": 0, "off_the_ground": 0, "rays": 6000, "tested": 1500}
+PASS  ground_everywhere      "43510 rays, 0 missing, 0 off by more than 0.05 m (max 0.000)"
+PASS  ground_round_cities    "6048 rays, 0 missing, 0 off (max 0.000)"
+PASS  walk_no_falls          {"fell": 0, "no_floor": 0, "swam_on_land": 0}
+PASS  walk_no_stuck          {"stuck": 0, "samples": 480}
+PASS  edges_crossed          {"in": {"ok": 378, "blocked": 0, "fell": 0, "stuck": 0}, "out": {"ok": 408, "blocked": 0, "fell": 0, "stuck": 0}, "skipped": 347, "at_sea": 125, "not_shown": []}
+PASS  swim_and_back          {"points": 74, "ok": 74, "waded": 0, "no_swim": 0, "not_back": 0, "fell": 0, "skipped": 6, "shore_crossings": 908}
+PASS  no_rescues             0
+ISLAND_PLAY PASS gates=8 failed=[] script_errors=0
+
+The streamer's own tests on loop 1's assembled world:
+INTERIOR_TEST PASS checks=13
+SLICE_CHECK PASS checks=10 us=1
+STREAM_TEST PASS checks=141 frames=1105
+
+The Mom slice with the new step-up: touch test PASS; play-test 22 of 23, the failure is clip_floors (Sprint_Loop 0.5706), as before the change (V9.10.4).

@@ -32,6 +32,12 @@ with the numbers it measured, not with claims.
    - `python3 map_maker/island_play.py build WORLD HERO OUT --island seated.json --anchors anchors.json`;
    - `python3 map_maker/island_play.py run OUT --godot GODOT --qa all --samples 480 --jobs 3 --tag qa` (the traversal QA, about
      10 minutes, parts side by side), `verify OUT/runs/qa/REPORT.json`, `shots OUT --godot GODOT`.
+   The new world (loop 2 on), from the same inputs:
+   - `python3 map_maker/island_terrain.py fetch GEO` (77 MB) and `build GEO TER --island boriken_real.json --anchors
+     anchors.json --photo naip_island.png` (needs rasterio), `island_tiles.py TER`, `island_plants.py kinds TER`,
+     `island_plants.py scatter TER`;
+   - `python3 map_maker/island_world.py build WORLD HERO OUT --terrain TER --island seated.json --anchors anchors.json`, then
+     `run OUT --qa all --samples 480 --jobs 4` (97 s) and `shots OUT --tag NAME`; `refresh OUT --terrain TER` after a change.
    QA needs a screen (xvfb): Godot's `--headless` keeps no instance data, so nothing would be solid.
 
 ## Plan (loops in order; each may split)
@@ -51,6 +57,7 @@ with the numbers it measured, not with claims.
 |---|---|---|---|---|---|---|---|---|
 | baseline (12-23) | | no collision on the terrain: not playable | 31.1 / 78.0 | 50 of 77 | 6.6% | 99.1% / 98.5% | 608 passed, 5 skipped | V9.10.5 |
 | L1 | 12-23 | 43,510 ground rays 0 missing; 480 walks 0 fell 0 stuck; city edges 786 crossed, 0 fell; swim 74 of 74 | 31.1 / 78.0 (L3) | 50 of 77 (L3) | 6.6% | 98.0% / 98.5% | 655 passed, 3 skipped | 40ce22d + close-out |
+| L2 | 12-23 | 4,508,452 ground rays (every triangle) 0 missing 0 off; 480 walks 0 fell 0 stuck; city edges 1,255 crossed, 0 stuck; swim 74 + 5 waded of 79 | none yet (L3) | none yet (L3) | plants everywhere; buildings only in 4 cities (L4) | 100% / 97.99% on foot, 100% with swimming | 688 passed, 3 skipped | 044e756 + close-out |
 
 Baseline from `map_maker/island_audit.py` on Sigma's round-2 island data (30.99 km² of land at 0.06 scale, heights
 x3.2, a 230 x 96 terrain grid of ~50 m cells): the drawn island has no collision; the 116 km of highways are drawn under
@@ -72,4 +79,14 @@ highway; many trees and buildings float or sink. The four scan-tile cities cover
 - `island_terrain.py`: 4 m grid of Puerto Rico, Vieques and Culebra from USGS 3DEP and ESA WorldCover (77 MB, free): coast,
   beaches, 83 lakes, 79 rivers traced from the elevation, level pads for the cities and 54 towns, a surface per cell;
   99.5% of the land under 46 degrees. Builds in 13 s from cached sources.
-- Next: draw it (terrain, water, plants) and make it solid in Godot (`godot/island/`), then the same QA on it.
+- Closed 12-23: 8 of 8 gates in one run on the new ground (`docs/evidence/island_l2/README.md`). 13 ground tiles, 21 plants,
+  sea, 125 rivers, 92 lakes, sky; the hero's step-up rebuilt; loop 1's scene and the streamer's tests still pass.
+
+### L3 (started 12-23 23:10 UTC): roads and a car
+- Source fetched: every road segment of Puerto Rico (295,439) from Overture Maps 2026-12-16 (OpenStreetMap, ODbL), 43 MB by
+  range requests. At 0.06 scale the motorway-to-tertiary lines are 596 km with both carriageways: parallel lines merge.
+- Plan: `island_roads.py` turns the lines into one network at game scale (merged carriageways, junctions, every town
+  joined), lays it on the terrain clear of rivers and lakes, grades the ground to it, bridges the rivers, and paints it in
+  the ground shader so the road is the ground that is solid; then lane markings, guard rails and route signs; a car with
+  its own physics, enter and exit; the map and fast travel. Also from loop 2: rivers seen from the air, plate rims.
+- QA: every town reached by road; a car crosses the island end to end; the ground gates again.

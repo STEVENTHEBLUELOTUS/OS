@@ -1,0 +1,31 @@
+What failed before loop 2's fixes, on the same tests that pass now.
+
+1. The hero on kerbs (7 heights, 4 angles, jog and walk, 6 starting points: 336 tries each). The old step-up lifted him one tick's motion
+   and slid him back: held for good against kerbs of 0.10 to 0.34 m when he came at an angle or at a walk.
+before, box kerbs: STEPS 336 tries, stuck 68, held over 0.1 s 8, longest hold 4.1 s { "box h0.100 a0 walk": 1, "box h0.100 a25 walk": 6, "box h0.100 a38 walk": 6, "box h0.123 a25 walk": 6, "box h0.123 a38 walk": 6, "box h0.140 a25 walk": 5, "box h0.140 a38 walk": 6, "box h0.200 a12 walk": 2, "box h0.200 a25 walk": 6, "box h0.200 a38 walk": 6, "box h0.280 a38 walk": 6, "box h0.340 a25 walk": 6, "box h0.340 a38 walk": 
+before, mesh kerbs: STEPS 336 tries, stuck 51, held over 0.1 s 5, longest hold 0.15 s { "mesh h0.100 a38 walk": 6, "mesh h0.123 a38 walk": 6, "mesh h0.140 a38 walk": 6, "mesh h0.200 a12 walk": 1, "mesh h0.200 a25 walk": 5, "mesh h0.200 a38 walk": 6, "mesh h0.280 a25 walk": 3, "mesh h0.280 a38 walk": 6, "mesh h0.340 a25 walk": 6, "mesh h0.340 a38 walk": 6 }
+after, box kerbs: STEPS 336 tries, stuck 0, held over 0.1 s 0, longest hold 0.02 s {  }
+after, mesh kerbs: STEPS 336 tries, stuck 0, held over 0.1 s 0, longest hold 0.02 s {  }
+
+2. 15 real reservoirs were taken for rivers: raising the land tilted their surfaces by up to 7.6 m (game height)
+   although their real elevations lie within 0.6 to 4.1 m.
+99 waters of 12 cells or more, 15 dropped, 2777 of 11803 cells
+cells, spread of the game height (m), spread of the real height (m), lat, lon
+   (438, 4.34, 1.8, 18.261, -66.654, 'DROPPED')
+   (397, 3.97, 2.5, 18.332, -66.231, 'DROPPED')
+   (344, 5.58, 0.6, 18.102, -66.478, 'DROPPED')
+   (279, 1.83, 1.7, 18.326, -66.662, 'DROPPED')
+   (253, 2.64, 2.5, 18.074, -66.1, 'DROPPED')
+   (225, 7.61, 2.5, 18.087, -66.578, 'DROPPED')
+   (197, 3.63, 2.8, 18.023, -66.022, 'DROPPED')
+   (183, 4.75, 2.3, 18.201, -66.834, 'DROPPED')
+   (177, 4.19, 2.5, 18.096, -66.867, 'DROPPED')
+   (112, 3.37, 1.6, 18.223, -65.778, 'DROPPED')
+   (40, 2.45, 3.0, 18.066, -66.634, 'DROPPED')
+   (38, 2.09, 1.3, 18.137, -66.744, 'DROPPED')
+   (37, 3.46, 1.7, 18.207, -66.48, 'DROPPED')
+   (30, 2.1, 4.1, 18.311, -66.206, 'DROPPED')
+   (27, 1.93, 1.0, 18.158, -66.529, 'DROPPED')
+
+3. The ground (TERRAIN_BEFORE_AFTER.txt): triangles up to 51.9 degrees, 9,626 cells over the 46 the hero climbs;
+   rivers' sheets ending in the air at 11,962 of 39,188 edges; 234 points too deep.

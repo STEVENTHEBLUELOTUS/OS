@@ -1,0 +1,13 @@
+The ground before (V9.11.1's island_terrain.py, commit f56cae3) and after (this commit), measured the same way from the two builds:
+
+before:
+ter_l1: 79 rivers, 19594 points, rising steps 0, too deep 234, dry 504, sides ending in the air 11962 of 39188, by more than 0.6 m 655, water again behind the bank 106
+   Counter({'': 11711, 'end': 251}) [(-11.46, 48, 0, 152, -1102, 1154, '', -1), (-11.46, 48, 0, 152, -1102, 1154, '', 1), (-11.35, 48, 1, 152, -1101, 1157, '', -1), (-11.35, 48, 1, 152, -1101, 1157, '', 1), (-11.23, 48, 2, 152, -1099, 1160, '', -1)]
+   steep cells 9626 of 2000908 max 51.86
+
+after:
+ter2: 125 rivers, 18544 points, rising steps 0, too deep 0, dry 13, sides ending in the air 64 of 37088, by more than 0.6 m 32, water again behind the bank 12
+   Counter({'': 53, 'end': 11}) [(-0.98, 22, 166, 959, 452, -485, '', -1), (-0.88, 26, 263, 863, 1701, 507, '', 1), (-0.82, 22, 790, 959, -475, -1381, '', 1), (-0.82, 45, 365, 436, 370, -1662, '', -1), (-0.82, 45, 367, 436, 374, -1665, '', -1)]
+   steep cells 0 of 2001149 max 45.0
+before : lakes 83 of 9006 cells; land walkable 99.52%, on foot 97.51%, with swimming 99.52%; highest 221.72 m
+after  : lakes 92 of 10829 cells; land walkable 100.00%, on foot 97.99%, with swimming 100.00%; highest 221.72 m

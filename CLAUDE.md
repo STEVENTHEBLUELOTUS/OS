@@ -1,8 +1,9 @@
 # Edon 3-D Labs & Studios — notes for Claude Code (and Ezra / Mifrenzi)
 
 Start with `docs/island/ISLAND_LOOP.md` (Steven's 12-23 directive, until January 6, 2027: one seamless, playable
-island; the plan, the scoreboard, the log and the next step), then `docs/evidence/island_l1/README.md` (V9.11.1, local
-commits, not pushed: loop 1, the whole island on foot, 8 of 8 traversal gates). Then `docs/evidence/v9105_round3/README.md` (V9.10.5,
+island; the plan, the scoreboard, the log and the next step), then `docs/evidence/island_l2/README.md` (V9.12, local
+commits, not pushed: loop 2, Puerto Rico's real ground, water and plants, 8 of 8 gates), then
+`docs/evidence/island_l1/README.md` (V9.11.1, local commits, not pushed: loop 1, the whole island on foot). Then `docs/evidence/v9105_round3/README.md` (V9.10.5,
 local commit, not pushed: Round 3 closed as a checkpoint: El Roble's base body `acceptance/body_hull.py`, the outfits
 grown from it (rest-clean 5 of 7, verified 0), the cloth check's body pick and the swarm's window accounting fixed,
 wave 5 saved but unreviewed). Then `docs/evidence/v9104_round2/README.md` (V9.10.4, local commit, not pushed: Round 2 of the
@@ -222,7 +223,13 @@ node tools/node/fbx_probe.mjs out.fbx # three.js FBXLoader: meshes/triangles/bon
   water), `island_audit.py` (whole-island measurements), `boriken_anchors.py --offset NAME=DX,DZ`, `tile_streamer.gd`
   `dist_mode` ("anchor" default, "plate" = distance to the city's edge) and cities solid only while shown. Godot 4.4.1:
   add every shape before `body_set_space`; after switching a shape call `body_set_state(TRANSFORM)`, or it stays
-  walk-through. `island_terrain.py` (loop 2): the 4 m ground from USGS 3DEP + ESA WorldCover.
+  walk-through.
+- V9.12 (12-23, island loop 2): `map_maker/island_terrain.py` (the 4 m ground of the whole island from USGS 3DEP + ESA
+  WorldCover: coast, lakes, rivers, pads, surfaces; `HeightField` = Godot's own triangles), `island_tiles.py`,
+  `island_plants.py kinds|scatter`, `island_world.py build|refresh|run|shots` + `map_maker/godot/isla/` (terrain.gd: 1,026
+  height-map shapes for the whole island, near triangles = physics triangles; plants placed by one byte per cell and a hash
+  that Python and GDScript share; needs xvfb). Heights come in raw files (`isla/ter/`): an export filter must name them.
+  Godot 4.4.1 Compatibility: one texture has one filter, so nearest and linear reads need two textures.
 - `edon_studio/edon_region_alloc.py` + `acceptance/blender_region_decimate.py` — Fix #11 (Sigma's design): regions
   (face core / hair / body), weld, density normalization, planner (face priority, 35% body floor, waterfill,
   honest INFEASIBLE), per-region collapse with locked seams and small islands, floor re-plan, then the gates:
