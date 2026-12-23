@@ -43,7 +43,9 @@ LIFT = 0.35                                        # land at elevation 0 stands 
 BEACH_SLOPE, BEACH_WIDE, BEACH_BLEND = 0.10, 12.0, 10.0
 SEA_FLOOR = -14.0
 PAD_UNDER = 0.12                                   # a city's pad lies this far under its plate's top
-PAD_MARGIN, PAD_BANK = 10.0, math.tan(math.radians(27.0))
+PAD_MARGIN, PAD_BANK = 13.0, math.tan(math.radians(27.0))      # level this far round a city: its ring road lies there
+CITY_CLOSE = 75.0                                  # a bay in a city's outline narrower than twice this is its ground too
+CITY_OVER = {"vsj": 5.0}                           # metres a city stands over the sea at least (2 if not named)
 TOWN_R, TOWN_BANK = 60.0, math.tan(math.radians(16.0))
 STEEPEST = 42.0                                    # degrees, between neighbours: the hero climbs 46
 STEEPEST_FACE = 45.0                               # and of any triangle
@@ -562,34 +564,74 @@ def shore(y, d, land):
     return np.where(d > 0, on, np.maximum(out, SEA_FLOOR))
 
 
-def plate_distance(plate, x, z):
-    """Metres from each (x, z) to a city's plate (0 on it), from its give-way grid; inf past the grid."""
-    from scipy import ndimage as ndi
-    g = plate["give_way"]
-    v = np.asarray(g["values"], float).reshape(int(g["nz"]), int(g["nx"]))
-    c = float(g["cell"])
-    cx, cz = (np.asarray(x) - g["origin"][0]) / c, (np.asarray(z) - g["origin"][1]) / c
-    zz, xx = np.meshgrid(cz, cx, indexing="ij")
-    return ndi.map_coordinates(v, [zz, xx], order=1, mode="constant", cval=np.inf)
+class CityShape:
+    """The ground a streamed city stands on: its plate, the bays and gaps in its outline closed. Called with the columns
+    x and rows z of a grid it gives the metres from each point to that outline, negative inside; inf far off."""
+
+    def __init__(self, a, close=CITY_CLOSE, px=1.0, reach=200.0):
+        from scipy import ndimage as ndi
+        p = a["plate"]
+        if "f" in p:                                        # the outline Godot builds (plate_trim.Plate), scan units
+            k = float(a["tile_scale"]) / 0.1
+            f = np.asarray(p["f"], float).reshape(int(p["nz"]), int(p["nx"]))
+            c = np.array(p["cell"], float) * k
+            o = np.array(a["anchor"], float) + (-0.5 * np.array(p["ground"], float) * k - np.array(p["m"], float) * c)
+        else:                                               # the give-way grid: metres to the plate at cells' centres
+            g = p["give_way"]
+            f = 1e-3 - np.asarray(g["values"], float).reshape(int(g["nz"]), int(g["nx"]))
+            c = np.array([g["cell"], g["cell"]], float)
+            o = np.array(g["origin"], float) + 0.5 * c
+        size = c * [f.shape[1] - 1, f.shape[0] - 1]
+        self.px, self.o = px, np.floor(o - reach)
+        n = np.ceil((o + size + reach - self.o) / px).astype(int) + 1
+        x, z = self.o[0] + px * np.arange(n[0]), self.o[1] + px * np.arange(n[1])
+        zz, xx = np.meshgrid((z - o[1]) / c[1], (x - o[0]) / c[0], indexing="ij")
+        on = ndi.map_coordinates(f, [zz, xx], order=1, mode="constant", cval=-1.0) >= 0
+        self.plate = on
+        wide = ndi.distance_transform_edt(~on) * px <= close
+        shut = ndi.binary_fill_holes(ndi.distance_transform_edt(wide) * px > close + 0.5 * px) | on
+        self.d = ndi.distance_transform_edt(~shut) * px - ndi.distance_transform_edt(shut) * px
+        self.d -= np.sign(self.d) * 0.5 * px
+        self.reach = reach
+
+    def __call__(self, x, z):
+        from scipy import ndimage as ndi
+        zz, xx = np.meshgrid((np.asarray(z) - self.o[1]) / self.px, (np.asarray(x) - self.o[0]) / self.px, indexing="ij")
+        return ndi.map_coordinates(self.d, [zz, xx], order=1, mode="constant", cval=np.inf)
 
 
-def city_pads(y, anchors, land, cell, x0, z0):
-    """Each streamed city's ground: level under its plate and 10 m round it, banked into the land and the sea. Returns
-    where the city now stands (its plate's top) and the cells of the pads."""
+def city_shapes(anchors) -> dict:
+    return {n: CityShape(a) for n, a in (anchors or {"tiles": {}})["tiles"].items()}
+
+
+def city_distance(shapes, x, z):
+    """Metres from each point of the grid x by z to the nearest city's outline, negative inside; inf far from all."""
+    out = np.full((len(z), len(x)), np.inf)
+    x, z = np.asarray(x, float), np.asarray(z, float)
+    for s in shapes.values():
+        hi = s.o + s.px * (np.array(s.d.shape[::-1]) - 1)
+        i, j = np.flatnonzero((x >= s.o[0]) & (x <= hi[0])), np.flatnonzero((z >= s.o[1]) & (z <= hi[1]))
+        if len(i) and len(j):
+            w = np.ix_(j, i)
+            out[w] = np.minimum(out[w], s(x[i], z[j]))
+    return out
+
+
+def city_pads(y, shapes, land, cell, x0, z0):
+    """Each streamed city's ground: level under it and PAD_MARGIN round it, banked into the land and the sea. Returns
+    where the city now stands (its plate's top), the cells of the pads and how far every cell is from a city."""
     nz, nx = y.shape
     out, on = {}, np.zeros(y.shape, bool)
     near = np.full(y.shape, np.inf)
-    for name, a in anchors["tiles"].items():
-        g = a["plate"]["give_way"]
-        i0 = max(int((g["origin"][0] - x0) / cell) + 1, 0)
-        i1 = min(int((g["origin"][0] + (g["nx"] - 1) * g["cell"] - x0) / cell), nx)
-        j0 = max(int((g["origin"][1] - z0) / cell) + 1, 0)
-        j1 = min(int((g["origin"][1] + (g["nz"] - 1) * g["cell"] - z0) / cell), nz)
-        d = plate_distance(a["plate"], x0 + cell * np.arange(i0, i1), z0 + cell * np.arange(j0, j1))
+    for name, s in shapes.items():
+        hi = s.o + s.px * (np.array(s.d.shape[::-1]) - 1)
+        i0, i1 = max(int(math.ceil((s.o[0] - x0) / cell)), 0), min(int((hi[0] - x0) / cell) + 1, nx)
+        j0, j1 = max(int(math.ceil((s.o[1] - z0) / cell)), 0), min(int((hi[1] - z0) / cell) + 1, nz)
+        d = s(x0 + cell * np.arange(i0, i1), z0 + cell * np.arange(j0, j1))
         v, l = y[j0:j1, i0:i1], land[j0:j1, i0:i1]
         under = (d <= 0) & l
-        top = max(float(np.median(v[under])) if under.any() else SEA_Y, SEA_Y + 2.0)
-        y[j0:j1, i0:i1] = np.where(np.isfinite(d), valley(v, top - PAD_UNDER, np.minimum(d, 1e4), PAD_MARGIN, PAD_BANK,
+        top = max(float(np.median(v[under])) if under.any() else SEA_Y, SEA_Y + CITY_OVER.get(name, 2.0))
+        y[j0:j1, i0:i1] = np.where(np.isfinite(d), valley(v, top - PAD_UNDER, np.clip(d, 0, 1e4), PAD_MARGIN, PAD_BANK,
                                                          cell), v)
         on[j0:j1, i0:i1] |= d <= PAD_MARGIN
         near[j0:j1, i0:i1] = np.minimum(near[j0:j1, i0:i1], d)
@@ -710,8 +752,10 @@ def ripple(shape, cell, seed=20261223):
 
 
 def compose(H, cover, island=None, anchors=None, cell=CELL, x0=X0, z0=Z0, lon=None, lat=None, min_km2=RIVER_KM2,
-            log=lambda *a: None):
-    """The whole ground from elevations and cover: a dict with h, surface, dry, rivers, lakes, towns, cities, d."""
+            roads=None, log=lambda *a: None):
+    """The whole ground from elevations and cover: a dict with h, surface, dry, rivers, lakes, towns, cities, d. roads:
+    the road lines of island_roads.lines(), laid into the ground last (then also net, the roads as they lie, and road:
+    metres from every point to a pavement's edge)."""
     island = island or {}
     land, sea, lakes = split_water(cover, H)
     d = coast_distance(sea, cell)
@@ -735,28 +779,36 @@ def compose(H, cover, island=None, anchors=None, cell=CELL, x0=X0, z0=Z0, lon=No
     shape, order, par, acc = flow(np.where(wet, H + 1.5 * noise(H.shape, 24.0 / cell, 9), 0), wet)
     lines = river_lines(shape, order, par, acc, 2, cell, min_km2)
     log("river lines", len(lines))
-    pad_near = np.zeros(H.shape, bool)
-    if anchors:
-        for a in anchors["tiles"].values():
-            pd = plate_distance(a["plate"], x0 + cell * np.arange(H.shape[1]), z0 + cell * np.arange(H.shape[0]))
-            pad_near |= pd < PAD_MARGIN + 6
+    shapes = city_shapes(anchors)
+    pad_near = city_distance(shapes, x0 + cell * np.arange(H.shape[1]), z0 + cell * np.arange(H.shape[0])) < PAD_MARGIN + 6
     # the beach and the cities' pads before the rivers: a river falls with the beach it ends on, and a pad's bank does not
     # cut through a river's
     y = shore(y, d, land).astype(np.float32)
     cities, pads, near = ({}, np.zeros(H.shape, bool), None)
     if anchors:
-        cities, pads, near = city_pads(y, anchors, land, cell, x0, z0)
+        cities, pads, near = city_pads(y, shapes, land, cell, x0, z0)
     rivers, river_bed = cut_rivers(y, lines, pad_near | lake_bed, d, cell, x0, z0)
     log("rivers", len(rivers))
     lake_list = lake_surfaces(lake_list, lake_id, pads)
     lake_bed = lake_id > 0
     y, passes = ease(y, cell)
+    net = None
+    if roads is not None:
+        import island_roads
+        net = island_roads.lay(roads, y, cell, x0, z0, d=d, rivers=rivers, river_bed=river_bed, lakes=lake_list, lake_id=lake_id,
+                               shapes=shapes, cities=cities, log=log)
+        y, more = ease(y, cell)
+        passes += more
     y, faces = ease_faces(y, cell)
     log("eased in", passes, "and", faces, "passes")
+    if net is not None:
+        log("ground cut from under the roads in", island_roads.clear(y, net, cell, x0, z0), "passes")
+        island_roads.settle(net, HeightField(y, x0, z0, cell), log=log)
     river_sides(HeightField(y, x0, z0, cell), rivers)
     s = surfaces(y, cover, land, d, lake_bed, river_bed & (d > 0), pads, dry, cell, sea, noise(H.shape, 1.2, 11))
     return {"h": y, "surface": s, "dry": dry, "d": d, "rivers": rivers, "lakes": lake_list, "towns": town_list,
-            "cities": cities, "land": (y > SEA_Y), "was_land": land, "cover": cover, "lake_bed": lake_bed, "river_bed": river_bed, "pads": pads}
+            "cities": cities, "land": (y > SEA_Y), "was_land": land, "cover": cover, "lake_bed": lake_bed, "river_bed": river_bed, "pads": pads,
+            **({"net": net, "road": island_roads.paint(net, y.shape, cell, x0, z0)} if net is not None else {})}
 
 
 # ---------------------------------------------------------------------------------------------- measuring
@@ -863,13 +915,14 @@ def save(res, out, meta):
     return m
 
 
-def build(src, out, island_json, anchors_json=None, photo=None, log=print):
+def build(src, out, island_json, anchors_json=None, photo=None, log=print, roads=None):
     lon, lat = lonlat_grid()
     H, cover = read_dem(src), read_cover(src)
     log("read", "highest", round(float(H.max()), 1), "m")
     island = json.loads(Path(island_json).read_text())
     anchors = json.loads(Path(anchors_json).read_text()) if anchors_json else None
-    res = compose(H, cover, island, anchors, lon=lon, lat=lat, log=log)
+    lines = dict(np.load(roads)) if roads else None
+    res = compose(H, cover, island, anchors, lon=lon, lat=lat, roads=lines, log=log)
     own = res["was_land"] & (res["d"] > 6) & ~res["pads"]
     res["tint"] = tint(photo, lon, lat, own, res["surface"]) if photo else None
     f = HeightField(res["h"])
@@ -881,6 +934,7 @@ def build(src, out, island_json, anchors_json=None, photo=None, log=print):
     return save(res, out, {"x0": X0, "z0": Z0, "cell": CELL, "scale": SCALE, "broad": BROAD, "detail": DETAIL,
                            "inputs_sha256": {**src_f, "island": sha(island_json),
                                              **({"anchors": sha(anchors_json)} if anchors_json else {}),
+                                             **({"roads": sha(roads)} if roads else {}),
                                              **({"photo": sha(photo)} if photo else {})}, "stats": stats})
 
 
@@ -895,6 +949,7 @@ def main(argv=None) -> int:
     p.add_argument("--island", required=True)
     p.add_argument("--anchors")
     p.add_argument("--photo")
+    p.add_argument("--roads", help="island_roads.py lines' roads.npz: the roads laid into the ground")
     p = sub.add_parser("report")
     p.add_argument("out")
     a = ap.parse_args(argv)
@@ -903,7 +958,7 @@ def main(argv=None) -> int:
             print(n, r["bytes"], r["sha256"][:16])
         return 0
     if a.cmd == "build":
-        m = build(a.dir, a.out, a.island, a.anchors, a.photo)
+        m = build(a.dir, a.out, a.island, a.anchors, a.photo, roads=a.roads)
     else:
         m = json.loads((Path(a.out) / "terrain.json").read_text())
     print(json.dumps({"stats": m["stats"], "cities": m["cities"],

@@ -151,23 +151,40 @@ def test_ease_cuts_what_is_too_steep_and_fills_nothing():
 
 
 def anchors(tile="ponce", x=300.0, z=250.0, half=60.0, cell=4.0):
+    """One square city: its give-way grid holds, at its cells' centres, the metres to the plate (what plate_trim writes)."""
     g = np.arange(-160, 161, cell)
     zz, xx = np.meshgrid(g, g, indexing="ij")
     d = np.hypot(np.maximum(np.abs(xx) - half, 0), np.maximum(np.abs(zz) - half, 0))
-    return {"tiles": {tile: {"plate": {"give_way": {"origin": [x - 160, z - 160], "cell": cell, "nx": len(g), "nz": len(g),
-                                                    "values": d.ravel().tolist()}}}}}
+    return {"tiles": {tile: {"plate": {"give_way": {"origin": [x - 160 - cell / 2, z - 160 - cell / 2], "cell": cell, "nx": len(g),
+                                                    "nz": len(g), "values": d.ravel().tolist()}}}}}
 
 
 def test_a_citys_pad_is_level_just_under_its_plate_and_banks_into_the_land():
     z, x = np.mgrid[0:129, 0:161]
     y = (10 + 0.10 * CELL * x).astype(np.float32)
     was = y.copy()
-    cities, pads, near = T.city_pads(y, anchors(), np.ones(y.shape, bool), CELL, 0.0, 0.0)
+    shapes = T.city_shapes(anchors())
+    cities, pads, near = T.city_pads(y, shapes, np.ones(y.shape, bool), CELL, 0.0, 0.0)
     top = cities["ponce"]["top"]
     d = np.hypot(np.maximum(np.abs(x * CELL - 300) - 60, 0), np.maximum(np.abs(z * CELL - 250) - 60, 0))
     on = d <= T.PAD_MARGIN - 1
     assert np.allclose(y[on], top - T.PAD_UNDER, atol=1e-3) and pads[on].all()
-    assert (y[d > 170] == was[d > 170]).all()
+    assert (y[d > 190] == was[d > 190]).all()
+    jj, ii = np.nonzero(near <= 0)                          # and it lies under the city, not half a give-way cell beside it
+    assert abs(CELL * ii.mean() - 300) < 0.6 and abs(CELL * jj.mean() - 250) < 0.6
+
+
+def test_a_citys_outline_is_read_from_the_plate_godot_builds():
+    n, cell, ground = 41, 4.0, 160.0                        # scan units; drawn at 2.5 m each round the anchor
+    g = np.arange(n) * cell - 0.5 * ground
+    zz, xx = np.meshgrid(g, g, indexing="ij")
+    f = 30.0 - np.maximum(np.abs(xx - 10.0), np.abs(zz + 6.0))
+    a = {"tile_scale": 0.25, "anchor": [500.0, -200.0],
+         "plate": {"f": f.ravel().tolist(), "nx": n, "nz": n, "m": [0, 0], "cell": [cell, cell], "ground": [ground, ground]}}
+    s = T.CityShape(a)
+    assert abs(float(s([500 + 25.0], [-200 - 15.0])[0, 0]) + 75.0) < 1.6       # its middle: 30 units of 2.5 m inside
+    for x, z in ((500 + 100.0, -215.0), (500 - 50.0, -215.0), (525.0, -200 + 60.0), (525.0, -200 - 90.0)):
+        assert abs(float(s([x], [z])[0, 0])) < 1.6                              # its four edges
 
 
 # ------------------------------------------------------------------ waves, bounds, files

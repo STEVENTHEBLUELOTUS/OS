@@ -1,0 +1,2 @@
+loop 2 (b425e04) - the pad's middle 294.0 246.0 the city's 300.0 250.0
+now - the pad's middle 300.0 250.0 the city's 300.0 250.0

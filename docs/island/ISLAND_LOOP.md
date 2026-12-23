@@ -90,3 +90,11 @@ highway; many trees and buildings float or sink. The four scan-tile cities cover
   the ground shader so the road is the ground that is solid; then lane markings, guard rails and route signs; a car with
   its own physics, enter and exit; the map and fast travel. Also from loop 2: rivers seen from the air, plate rims.
 - QA: every town reached by road; a car crosses the island end to end; the ground gates again.
+- Checkpoint 1 (12-23, local commit): the network is in the ground (`island_terrain.py build ... --roads roads.npz`). 2,002
+  junctions, 2,840 roads, 363.2 km (motorway 37.4, primary 91.4, tertiary 234.5); a ring road round each scan city; roads
+  that would leave the ground by over 5 m climb in hairpins (205); 0 crossings without a junction; steepest 15.7 / 23.7 /
+  30.4%; ground over a pavement at 0 of 457,200 samples (1 m apart); 349 bridges, 10.2 km. Walkable 100%, on foot 97.99%.
+  A bug of loop 2 found on the way: the cities' pads lay 5 m off their plates (half a give-way cell); now read from the
+  plate's own outline (`docs/evidence/island_l3/pad_shift_failing_first.txt`). Old San Juan is moved 150 m north so San Juan
+  bay opens to the sea; the cities' long street tails are left off (`--strip-reach 12`): the island's roads run there now.
+- Next: road meshes (pavement, gravel, bridges, rails, junctions, markings), then the car, the map and fast travel.

@@ -43,9 +43,12 @@ projected place. The tiles are drawn 4.2 times larger than the island around the
 Juan's (an exclusive pair: only one shown, and swapping them moved the ground under a person there) and lay 39% over the
 sea; --offset santurce=60,180 puts it wholly on land, 56 units clear of Old San Juan. The projected place stays on record
 (anchor_projected, offset). Without --offset nothing changes.
+V9.13 (island loop 3): --strip-reach R (scan units, with --street): the plate does not grow for a street item that reaches
+farther than R past the V9.10.1 plate (a road's long tail out of the city): the island's own roads run there now. Left
+off and listed as the water clip's items are. The Python anchors() default is None: no limit.
 
     python3 -I edon_studio/map_maker/boriken_anchors.py ISLAND_JSON SCAN_DIR OUT.json [--tile-scale 0.25]
-                [--plate trim|rect] [--dilate 3.0] [--street DUMP_DIR [--water-clip past-quad|all|off]]
+                [--plate trim|rect] [--dilate 3.0] [--street DUMP_DIR [--water-clip past-quad|all|off] [--strip-reach R]]
                 [--offset NAME=DX,DZ ...]
 
 ISLAND_JSON: round 2's godot_project/data/boriken_real.json. SCAN_DIR: round 5's godot_project/data (the four
@@ -238,7 +241,31 @@ def water_clip_items(base, street: dict, water, to_world, ground, mode: str, ste
     return out
 
 
-def trimmed_plate(island, name, scan, t, a, k, dilate, street=None, water=None, clip_mode="off"):
+FAR = 16                              # beside island_water's reasons: the item reaches too far past the plate
+
+
+def far_items(base, street: dict, reach: float) -> dict:
+    """{kind: bool per item}: the street items with a vertex farther than `reach` scan units from the plate `base`."""
+    from scipy.spatial import cKDTree
+    seg = base.segments()
+    n = np.maximum(np.ceil(np.hypot(*(seg[:, 1] - seg[:, 0]).T) / CLIP_STEP).astype(int), 1)
+    i = np.repeat(np.arange(len(seg)), n)
+    u = (np.arange(len(i)) - np.repeat(np.cumsum(n) - n, n)) / np.repeat(n, n)
+    edge = cKDTree(seg[i, 0] + (seg[i, 1] - seg[i, 0]) * u[:, None])
+    out = {}
+    for kind in pt.STREET_KINDS:
+        arr = street["xz"].get(kind, np.zeros((0, 1, 2)))
+        p = arr.reshape(-1, 2)
+        far = np.zeros(len(p), bool)
+        if len(p):
+            d, _ = edge.query(p)
+            m = np.flatnonzero(d > reach)
+            far[m] = ~base.inside(p[m, 0], p[m, 1])
+        out[kind] = far.reshape(arr.shape[0], arr.shape[1]).any(1) if len(p) else np.zeros(0, bool)
+    return out
+
+
+def trimmed_plate(island, name, scan, t, a, k, dilate, street=None, water=None, clip_mode="off", reach=None):
     """The plate fields for tile `name` (a: its anchors entry so far, k: scan units -> world units; street: the tile's
     street life from plate_trim.load_street, V9.10.2, or None for V9.10.1's plate; water: island_water.IslandWater for
     clip_mode past-quad / all, the road-strip clip)."""
@@ -254,6 +281,19 @@ def trimmed_plate(island, name, scan, t, a, k, dilate, street=None, water=None, 
         if water is None:
             raise AnchorRefused(f"{name}: the water clip needs the island's water")
         clip = water_clip_items(pt.Plate(scan, t["ground"], dilate), street, water, to_world, t["ground"], clip_mode)
+    if street is not None and reach is not None:
+        base = pt.Plate(scan, t["ground"], dilate)
+        far = far_items(base, street, float(reach))
+        if clip is None:
+            clip = {}
+            for kind in pt.STREET_KINDS:
+                arr = street["xz"].get(kind, np.zeros((0, 1, 2)))
+                on = base.inside(arr[..., 0].ravel(), arr[..., 1].ravel()).reshape(arr.shape[0], arr.shape[1]) if len(arr) else np.zeros((0, 1), bool)
+                clip[kind] = {"grow": ~on.all(1), "clip": np.zeros(len(arr), bool), "bits": np.zeros(len(arr), np.uint8)}
+        for kind, c in clip.items():
+            c["bits"] = c["bits"] | (far[kind] * np.uint8(FAR))
+            c["clip"] = c["clip"] | far[kind]
+    if clip is not None:
         grown = pt.street_subset(street, {kind: ~c["clip"] for kind, c in clip.items()})
     pl = pt.Plate(scan, t["ground"], dilate, street=grown if clip is not None else street)
     give = pt.dist_grid(pl, to_world, to_scan)
@@ -302,10 +342,13 @@ def trimmed_plate(island, name, scan, t, a, k, dilate, street=None, water=None, 
             anyway[kind] = int((on & c).sum())
             b = clip[kind]["bits"]
             reasons[kind] = {iw.NAMES[r]: int(((b & r) > 0).sum()) for r in iw.NAMES}
+            if reach is not None:
+                reasons[kind]["far"] = int(((b & FAR) > 0).sum())
         plate["street"]["grown_for"] = dict(pl.street["items"])
         plate["street"]["items"] = dict(street["items"])               # what round 5 builds: Godot's "built"
         plate["street"]["water_clip"] = {
-            "mode": clip_mode, "sample_step_scan": CLIP_STEP, "water_y": water.water_y,
+            "mode": clip_mode, "sample_step_scan": CLIP_STEP, "water_y": water.water_y if water is not None else WATER_Y,
+            **({"strip_reach": float(reach)} if reach is not None else {}),
             "needs_growth": {kind: int(c["grow"].sum()) for kind, c in clip.items()},
             "clipped": {kind: int(c["clip"].sum()) for kind, c in clip.items()},
             "clipped_but_on_the_plate": anyway, "reasons": reasons, "kept": kept,
@@ -323,7 +366,7 @@ def _zero_cells(grid, xs, zs) -> np.ndarray:
 
 
 def anchors(island_path, scan_dir, tile_scale=0.25, plate="rect", dilate=pt.DILATE, street_dir=None, water_clip="off",
-            offsets=None):
+            offsets=None, strip_reach=None):
     offsets = offsets or {}
     if set(offsets) - set(TILES):
         raise AnchorRefused(f"--offset for unknown tile(s) {', '.join(sorted(set(offsets) - set(TILES)))}; the tiles are "
@@ -336,6 +379,8 @@ def anchors(island_path, scan_dir, tile_scale=0.25, plate="rect", dilate=pt.DILA
         raise AnchorRefused(f"--water-clip takes {' / '.join(WATER_CLIP)}, not {water_clip}")
     if water_clip != "off" and street_dir is None:
         raise AnchorRefused("--water-clip needs --street")
+    if strip_reach is not None and street_dir is None:
+        raise AnchorRefused("--strip-reach needs --street")
     island_path, scan_dir = Path(island_path), Path(scan_dir)
     island = json.loads(island_path.read_text(encoding="utf-8"))
     worst, ncities = check_projection(island)
@@ -401,7 +446,8 @@ def anchors(island_path, scan_dir, tile_scale=0.25, plate="rect", dilate=pt.DILA
                     street = pt.load_street(street_dir, name, ROUND5_TILE_SCALE)
                 except pt.StreetDumpRefused as e:
                     raise AnchorRefused(str(e))
-            pl, pd, bbox, to_scan = trimmed_plate(island, name, scan, t, tiles[name], k, dilate, street, water, water_clip)
+            pl, pd, bbox, to_scan = trimmed_plate(island, name, scan, t, tiles[name], k, dilate, street, water, water_clip,
+                                                  strip_reach)
             plates[name] = (pl, to_scan)
             grid = pd["give_way"]
             tiles[name]["round5_slab_rect"] = foot
@@ -482,7 +528,7 @@ def plate_overlap(pa, pb, fa, fb) -> float:
     return float(both.sum()) * PAIR_SAMPLE * PAIR_SAMPLE
 
 
-OPTS = ("--tile-scale", "--plate", "--dilate", "--street", "--water-clip", "--offset")
+OPTS = ("--tile-scale", "--plate", "--dilate", "--street", "--water-clip", "--strip-reach", "--offset")
 
 
 def main(argv=None) -> int:
@@ -497,6 +543,7 @@ def main(argv=None) -> int:
         dil = float(a[a.index("--dilate") + 1]) if "--dilate" in a else pt.DILATE
         street_dir = a[a.index("--street") + 1] if "--street" in a else None
         clip = a[a.index("--water-clip") + 1] if "--water-clip" in a else ("past-quad" if street_dir else "off")
+        reach = float(a[a.index("--strip-reach") + 1]) if "--strip-reach" in a else None
         offsets = {}
         for i, x in enumerate(a):
             if x == "--offset":
@@ -516,7 +563,7 @@ def main(argv=None) -> int:
         print(f"--water-clip takes {' / '.join(WATER_CLIP)}")
         return 2
     try:
-        rep = anchors(pos[0], pos[1], ts, mode, dil, street_dir, clip, offsets)
+        rep = anchors(pos[0], pos[1], ts, mode, dil, street_dir, clip, offsets, reach)
     except AnchorRefused as e:
         print(f"ANCHORS REFUSED: {e}")
         return 3
