@@ -79,6 +79,10 @@ var give := {}             # tile -> its give-way grid {x0, z0, cell, nx, nz, v:
 var terrain_l := -1        # index in lowerables of the island terrain (plate mode: the instances follow its band)
 var bands := {}            # tile -> {lowerable index: band} as _swap_lists() measured them
 var slice_ms := 0.0        # 0: a tile is built in one frame (V9.10); > 0: spread over frames, this much work per frame
+var dist_mode := "anchor"   # V9.11.1: "plate" measures to the city's edge (its give-way grid), not to its centre: a
+var plate_show := 200.0     # city shows before the hero reaches the ground it lowers (band + feather outside the plate)
+var plate_load := 600.0     # and stays while any of its streets is near; world.gd keeps V9.10's "anchor" radii
+var plate_unload := 800.0
 var exterior := "sigma"    # V9.10.2: "v2" adds exterior_v2.gd's pass to every tile build; "sigma" = round 5's (rollback)
 var slice_copy_ok := false # scan_tile_node.gd's scan_tile_sliced() is Sigma's scan_tile() plus yield lines (setup checks)
 var slice_note := ""       # why it is not
@@ -462,14 +466,44 @@ func _swap_lists(t: String, sl) -> Dictionary:
 
 func _dist(t: String) -> float:
 	var p: Vector3 = target.global_position
+	if dist_mode == "plate" and give.has(t):
+		var g := _gv(give[t], p.x, p.z)               # inside the grid: a lower bound of the distance to the plate
+		if g < INF:
+			return g
+		var f = anchors.tiles[t].footprint_tile         # past it: to the plate's box (the grid reaches 500 m past that)
+		var qx := maxf(maxf(float(f[0]) - p.x, p.x - float(f[2])), 0.0)
+		var qz := maxf(maxf(float(f[1]) - p.z, p.z - float(f[3])), 0.0)
+		return maxf(Vector2(qx, qz).length(), float(anchors.tiles[t].plate.give_way.get("margin", 500.0)))
 	var an = anchors.tiles[t].anchor
 	return Vector2(p.x, p.z).distance_to(Vector2(float(an[0]), float(an[1])))
+
+
+func _r_show(t: String) -> float:
+	return plate_show if dist_mode == "plate" and give.has(t) else float(anchors.tiles[t].r_show)
+
+
+func _r_load(t: String) -> float:
+	return plate_load if dist_mode == "plate" and give.has(t) else float(anchors.tiles[t].r_load)
+
+
+func _r_unload(t: String) -> float:
+	return plate_unload if dist_mode == "plate" and give.has(t) else float(anchors.tiles[t].r_unload)
+
+
+func _solid(t: String, on: bool) -> void:
+	# V9.11.1: a loaded city that is not shown must not be solid (its walls and floor were, 700 m out)
+	if not nodes.has(t):
+		return
+	for b in nodes[t].find_children("*", "StaticBody3D", true, false):
+		if not b.has_meta("layer"):
+			b.set_meta("layer", b.collision_layer)
+		b.collision_layer = int(b.get_meta("layer")) if on else 0
 
 
 func _gives_way(t: String, d: Dictionary) -> bool:
 	# an overlapping tile that is loaded, nearer, and within its own show radius takes the place
 	for o in exclusive[t]:
-		if (state[o] == LOADED or state[o] == SHOWN) and d[o] < d[t] and d[o] < float(anchors.tiles[o].r_show):
+		if (state[o] == LOADED or state[o] == SHOWN) and d[o] < d[t] and d[o] < _r_show(o):
 			return true
 	return false
 
@@ -483,10 +517,10 @@ func _process(_delta: float) -> void:
 	var order: Array = anchors.tiles.keys()
 	order.sort_custom(func(a, b): return d[a] < d[b])
 	for t in order:                                   # 1. hides first, so a swap happens within the frame
-		if state[t] == SHOWN and (not enabled or d[t] > float(anchors.tiles[t].r_show) * SHOW_HYSTERESIS or _gives_way(t, d)):
+		if state[t] == SHOWN and (not enabled or d[t] > _r_show(t) * SHOW_HYSTERESIS or _gives_way(t, d)):
 			_hide(t)
 	for t in order:                                   # 2. shows, nearest first
-		if enabled and state[t] == LOADED and d[t] < float(anchors.tiles[t].r_show) and not _gives_way(t, d):
+		if enabled and state[t] == LOADED and d[t] < _r_show(t) and not _gives_way(t, d):
 			var clear := true
 			for o in exclusive[t]:
 				if state[o] == SHOWN:
@@ -494,10 +528,10 @@ func _process(_delta: float) -> void:
 			if clear:
 				_show(t)
 	for t in order:                                   # 3. frees, then at most one build
-		if state[t] == LOADED and d[t] > float(anchors.tiles[t].r_unload):
+		if state[t] == LOADED and d[t] > _r_unload(t):
 			_free(t)
 	for t in order:
-		if enabled and building == "" and state[t] == UNLOADED and d[t] < float(anchors.tiles[t].r_load):
+		if enabled and building == "" and state[t] == UNLOADED and d[t] < _r_load(t):
 			_build(t)                 # sliced: runs its first slice now, then resumes on later frames
 			break
 	var shown_pairs := 0
@@ -559,6 +593,7 @@ func _build(t: String) -> void:
 		snappedf(longest / 1000.0, 0.01), named])
 	nodes[t] = n
 	state[t] = LOADED
+	_solid(t, false)
 	building = ""
 	events.append([frame, t, "load"])
 
@@ -589,6 +624,7 @@ func _place_node(n: Node3D) -> void:
 
 func _show(t: String) -> void:
 	nodes[t].visible = true
+	_solid(t, true)
 	var s = swap[t]
 	for e in s.inst:
 		var m: int = e[0]
@@ -620,6 +656,7 @@ func _show(t: String) -> void:
 
 func _hide(t: String) -> void:
 	nodes[t].visible = false
+	_solid(t, false)
 	var s = swap[t]
 	for e in s.inst:
 		var m: int = e[0]

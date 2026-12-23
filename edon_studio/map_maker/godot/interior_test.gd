@@ -66,6 +66,9 @@ func run(w, tname: String, do_shots: bool) -> void:
 	tile.exterior = "v2"
 	tile.visible = true
 	add_child(tile)                                 # Sigma's scan_tile(), the trim, exterior v2: one call
+	for b in tile.find_children("*", "StaticBody3D", true, false):
+		if b.has_meta("layer"):                    # V9.11.1: a city is solid only when shown; this one is shown here
+			b.collision_layer = int(b.get_meta("layer"))
 	probe.radius = R - 0.005
 	probe.height = HGT - 0.01
 	await get_tree().physics_frame

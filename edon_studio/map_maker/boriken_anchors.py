@@ -38,9 +38,15 @@ city's own photo, not the green past-quad ground); all tests every sample off th
 item (the V9.10.2 plates of 759382a). An item left out is not cut: Godot drops it whole, and the anchors list exactly
 which items Godot will drop (plate.street.water_clip.dropped) so the stream test can tell them from a loss. The
 Python anchors() default is off.
+V9.11.1 (Steven 12-23, one seamless island): --offset NAME=DX,DZ (repeatable) moves a tile by DX east, DZ south from its
+projected place. The tiles are drawn 4.2 times larger than the island around them, so Santurce's plate overlapped Old San
+Juan's (an exclusive pair: only one shown, and swapping them moved the ground under a person there) and lay 39% over the
+sea; --offset santurce=60,180 puts it wholly on land, 56 units clear of Old San Juan. The projected place stays on record
+(anchor_projected, offset). Without --offset nothing changes.
 
     python3 -I edon_studio/map_maker/boriken_anchors.py ISLAND_JSON SCAN_DIR OUT.json [--tile-scale 0.25]
                 [--plate trim|rect] [--dilate 3.0] [--street DUMP_DIR [--water-clip past-quad|all|off]]
+                [--offset NAME=DX,DZ ...]
 
 ISLAND_JSON: round 2's godot_project/data/boriken_real.json. SCAN_DIR: round 5's godot_project/data (the four
 *_scan.json). Exit 0 written, 2 usage, 3 refused (the projection does not reproduce the island's cities, a scan file
@@ -316,7 +322,12 @@ def _zero_cells(grid, xs, zs) -> np.ndarray:
     return pt.grid_lookup(grid, x, z) == 0.0 if len(x) else np.zeros(0, bool)
 
 
-def anchors(island_path, scan_dir, tile_scale=0.25, plate="rect", dilate=pt.DILATE, street_dir=None, water_clip="off"):
+def anchors(island_path, scan_dir, tile_scale=0.25, plate="rect", dilate=pt.DILATE, street_dir=None, water_clip="off",
+            offsets=None):
+    offsets = offsets or {}
+    if set(offsets) - set(TILES):
+        raise AnchorRefused(f"--offset for unknown tile(s) {', '.join(sorted(set(offsets) - set(TILES)))}; the tiles are "
+                            f"{', '.join(TILES)}")
     if plate not in ("rect", "trim"):
         raise AnchorRefused(f"plate must be rect or trim, not {plate}")
     if street_dir is not None and plate != "trim":
@@ -354,7 +365,9 @@ def anchors(island_path, scan_dir, tile_scale=0.25, plate="rect", dilate=pt.DILA
         xs = [q[0] for b in scan["buildings"] for q in b["poly"]]
         zs = [q[1] for b in scan["buildings"] for q in b["poly"]]
         lon, lat = (lon1 + lon2) / 2, (lat1 + lat2) / 2
-        ax, az = project(lon, lat)
+        px, pz = project(lon, lat)
+        ox, oz = offsets.get(name, (0.0, 0.0))
+        ax, az = px + ox, pz + oz
         gy = terrain_height(island, ax, az)
         sw, sd = (gw0 + SURROUND[0]) * k, (gh0 + SURROUND[1]) * k      # round 5's ground + surround slab
         foot = [round(x, 2) for x in _rect(ax, az, sw, sd)]        # the rect written out is the one used everywhere
@@ -378,6 +391,9 @@ def anchors(island_path, scan_dir, tile_scale=0.25, plate="rect", dilate=pt.DILA
             "r_show": round(r_show, 1), "r_load": round(r_show + LOAD_MARGIN, 1),
             "r_unload": round(r_show + LOAD_MARGIN + UNLOAD_MARGIN, 1),
         }
+        if ox or oz:
+            tiles[name]["offset"] = [float(ox), float(oz)]
+            tiles[name]["anchor_projected"] = [round(px, 2), round(pz, 2)]
         if plate == "trim":
             street = None
             if street_dir is not None:
@@ -466,7 +482,7 @@ def plate_overlap(pa, pb, fa, fb) -> float:
     return float(both.sum()) * PAIR_SAMPLE * PAIR_SAMPLE
 
 
-OPTS = ("--tile-scale", "--plate", "--dilate", "--street", "--water-clip")
+OPTS = ("--tile-scale", "--plate", "--dilate", "--street", "--water-clip", "--offset")
 
 
 def main(argv=None) -> int:
@@ -481,6 +497,12 @@ def main(argv=None) -> int:
         dil = float(a[a.index("--dilate") + 1]) if "--dilate" in a else pt.DILATE
         street_dir = a[a.index("--street") + 1] if "--street" in a else None
         clip = a[a.index("--water-clip") + 1] if "--water-clip" in a else ("past-quad" if street_dir else "off")
+        offsets = {}
+        for i, x in enumerate(a):
+            if x == "--offset":
+                n, _, v = a[i + 1].partition("=")
+                dx, dz = v.split(",")
+                offsets[n] = (float(dx), float(dz))
     except (IndexError, ValueError):
         print(__doc__)
         return 2
@@ -494,7 +516,7 @@ def main(argv=None) -> int:
         print(f"--water-clip takes {' / '.join(WATER_CLIP)}")
         return 2
     try:
-        rep = anchors(pos[0], pos[1], ts, mode, dil, street_dir, clip)
+        rep = anchors(pos[0], pos[1], ts, mode, dil, street_dir, clip, offsets)
     except AnchorRefused as e:
         print(f"ANCHORS REFUSED: {e}")
         return 3

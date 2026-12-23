@@ -24,6 +24,15 @@ with the numbers it measured, not with claims.
    recycled, unpushed work is only in a bundle if one was kept elsewhere: say so before rebuilding anything.
 3. Inputs: Sigma's projects (round 2 island, round 5 scan tiles, the Mom map) and the hero GLB live in the scratchpad
    (`maps/`, `mom_slice/`), not in the repo; Godot 4.4.1 in `godot/`.
+4. The playable island is built, not stored (from `edon_studio/`, WORLD = the assembled world project, HERO = the hero GLB):
+   - `python3 map_maker/island_seat.py WORLD/island/data/boriken_real.json seated.json --report seat_report.json`
+     (everything set on the ground, off the highways and out of the water);
+   - `python3 map_maker/boriken_anchors.py ... --offset santurce=60,180 --out anchors.json` made from `seated.json`
+     (both San Juan cities on land and clear of each other);
+   - `python3 map_maker/island_play.py build WORLD HERO OUT --island seated.json --anchors anchors.json`;
+   - `python3 map_maker/island_play.py run OUT --godot GODOT --qa all --samples 480 --jobs 3 --tag qa` (the traversal QA, about
+     10 minutes, parts side by side), `verify OUT/runs/qa/REPORT.json`, `shots OUT --godot GODOT`.
+   QA needs a screen (xvfb): Godot's `--headless` keeps no instance data, so nothing would be solid.
 
 ## Plan (loops in order; each may split)
 

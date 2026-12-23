@@ -420,6 +420,8 @@ func run(n) -> void:
 	_phase(n, "ext_collision")
 	var body := StaticBody3D.new()
 	body.name = "collision_v2"
+	body.set_meta("layer", 1)                          # V9.11.1: solid only while the city is shown (tile_streamer._solid)
+	body.collision_layer = 0
 	n.add_child(body)
 	var nf := 0
 	for f0 in range(0, faces.size(), CHUNK_FACES * 3):
