@@ -1,0 +1,6 @@
+shapes added after the body joined, no refresh: 10 of 22 checks fail, 0 script errors: terrain_solid_at_once, house_is_solid, house_wall_where_it_is_drawn, lamp_and_pier_are_solid, shown_house_gone, shown_lamp_lowered, shown_pier_gone, hidden_house_back, hidden_lamp_back, hidden_pier_back
+shapes switched back on, no refresh: 2 of 22 checks fail, 0 script errors: hidden_house_back, hidden_pier_back
+even spacing assumed: 3 of 22 checks fail, 0 script errors: terrain_solid_as_drawn, height_is_the_drawn_triangle, hidden_ground_back
+props typed as meshes: 4 of 22 checks fail, 4 script errors: shown_pier_gone, shown_ground_lowered, hidden_house_back, a_city_gone_again_is_skipped
+a freed city's lists read: 0 of 22 checks fail, 1 script errors: 
+loaded cities solid: 1 of 22 checks fail, 0 script errors: a_city_is_solid_only_while_shown

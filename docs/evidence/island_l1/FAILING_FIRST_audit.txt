@@ -1,0 +1,4 @@
+FAILED tests/test_island_audit_v9111.py::test_the_audit_finds_every_planted_defect
+FAILED tests/test_island_audit_v9111.py::test_a_building_with_a_colour_list_is_read
+FAILED tests/test_island_audit_v9111.py::test_the_map_is_drawn_north_up - Ass...
+3 failed, 3 passed in 0.30s

@@ -39,8 +39,8 @@ with the numbers it measured, not with claims.
 | loop | goal | done when |
 |---|---|---|
 | L1 | Ground under every step: a playable island whose collision is the drawn ground (terrain, plates under the streamed cities), the hero and camera on it, and a traversal QA bot over every land cell | QA covers 100% of land cells; 0 falls through the ground; every plate edge crossed on foot; defects listed by cell |
-| L2 | Roads you can use: ribbons laid on the terrain with collision, a drivable vehicle, the towns off the network joined, map + fast travel | roads floating/buried 0% within tolerance; every town reachable by road; a car crosses the island end to end in the QA |
-| L3 | Terrain detail and textures: free public elevation and land cover at higher resolution, terrain painted by surface with original tiling textures (mipmapped) | no untextured land; heights re-sampled with the source credited; frame budget held |
+| L2 | Terrain detail and textures (moved before the roads on 12-23): free public elevation and land cover at higher resolution, terrain painted by surface with original tiling textures (mipmapped) | no untextured land; heights re-sampled with the source credited; frame budget held |
+| L3 | Roads you can use: ribbons laid on the terrain with collision, a drivable vehicle, the towns off the network joined, map + fast travel | roads floating/buried 0% within tolerance; every town reachable by road; a car crosses the island end to end in the QA |
 | L4 | Landmarks and districts: forts, falls, lakes, rivers to swim, beaches; Mom's barrio and the El Roble yard on the island | each has collision and is reached by the QA |
 | L5 | Gameplay across the island: errands between towns, footstep sounds per surface, street life, parkour tiers, day cycle | a bot plays an errand that crosses two towns |
 | L6 | Characters and animation: the hero's cross-leg weights (proposal), sprint foot lock, more clips, NPC variety | measured fluidity and foot-slide gates; Steven's eye |
@@ -50,6 +50,7 @@ with the numbers it measured, not with claims.
 | loop | closed (UTC) | traversal QA (land cells tested / ok; falls; stuck; edges crossed) | roads floating / buried (% of samples) | towns on the road network | land empty of content (250 m cells) | walkable land / reachable (foot + swim) | full suite | commit |
 |---|---|---|---|---|---|---|---|---|
 | baseline (12-23) | | no collision on the terrain: not playable | 31.1 / 78.0 | 50 of 77 | 6.6% | 99.1% / 98.5% | 608 passed, 5 skipped | V9.10.5 |
+| L1 | 12-23 | 43,510 ground rays 0 missing; 480 walks 0 fell 0 stuck; city edges 786 crossed, 0 fell; swim 74 of 74 | 31.1 / 78.0 (L3) | 50 of 77 (L3) | 6.6% | 98.0% / 98.5% | 655 passed, 3 skipped | 40ce22d + close-out |
 
 Baseline from `map_maker/island_audit.py` on Sigma's round-2 island data (30.99 km² of land at 0.06 scale, heights
 x3.2, a 230 x 96 terrain grid of ~50 m cells): the drawn island has no collision; the 116 km of highways are drawn under
@@ -63,3 +64,12 @@ highway; many trees and buildings float or sink. The four scan-tile cities cover
 - Plan: collision built from the exact triangles the island draws, in chunks; the same "give way" under a shown city tile
   that the drawn island already does, applied to collision; plate collision for the tiles; the Mom slice's hero, camera
   and controls; the traversal bot (`--island-qa`).
+- Closed 12-23: 8 of 8 gates in one combined run (`docs/evidence/island_l1/README.md`). What it showed: the diorama can be
+  walked, but its ground, trees and props cannot be made good at walking height, and its heights are not the island's.
+- Change of plan: the terrain (was L3) comes before the roads (was L2), because roads, buildings and trees all stand on it.
+
+### L2 (started 12-23 22:40 UTC): the real ground
+- `island_terrain.py`: 4 m grid of Puerto Rico, Vieques and Culebra from USGS 3DEP and ESA WorldCover (77 MB, free): coast,
+  beaches, 83 lakes, 79 rivers traced from the elevation, level pads for the cities and 54 towns, a surface per cell;
+  99.5% of the land under 46 degrees. Builds in 13 s from cached sources.
+- Next: draw it (terrain, water, plants) and make it solid in Godot (`godot/island/`), then the same QA on it.

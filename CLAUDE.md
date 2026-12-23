@@ -1,7 +1,8 @@
 # Edon 3-D Labs & Studios — notes for Claude Code (and Ezra / Mifrenzi)
 
 Start with `docs/island/ISLAND_LOOP.md` (Steven's 12-23 directive, until January 6, 2027: one seamless, playable
-island; the plan, the scoreboard, the log and the next step). Then `docs/evidence/v9105_round3/README.md` (V9.10.5,
+island; the plan, the scoreboard, the log and the next step), then `docs/evidence/island_l1/README.md` (V9.11.1, local
+commits, not pushed: loop 1, the whole island on foot, 8 of 8 traversal gates). Then `docs/evidence/v9105_round3/README.md` (V9.10.5,
 local commit, not pushed: Round 3 closed as a checkpoint: El Roble's base body `acceptance/body_hull.py`, the outfits
 grown from it (rest-clean 5 of 7, verified 0), the cloth check's body pick and the swarm's window accounting fixed,
 wave 5 saved but unreviewed). Then `docs/evidence/v9104_round2/README.md` (V9.10.4, local commit, not pushed: Round 2 of the
@@ -215,6 +216,13 @@ node tools/node/fbx_probe.mjs out.fbx # three.js FBXLoader: meshes/triangles/bon
   body's own weights; needs scikit-image + fast-simplification, in the ipctk venv; exit 0/3/2), `edon_anim.Rig(raw,
   mesh=NAME|INDEX)` (default still the skinned mesh with the most vertices), `cloth_ipc_check.py` (a named garment is
   never taken for the body), `agentic/`: 400 roles, a merge charges the window its instances were spawned in.
+- V9.11.1 (12-23, island loop 1): `map_maker/island_play.py build|run|shots|verify` + `map_maker/godot/island/` (the whole
+  round-2 island solid as drawn, the scan cities streamed round the Mom slice's hero, the traversal bot; needs xvfb:
+  Godot's `--headless` keeps no MultiMesh data), `island_seat.py` (everything on the ground, off the roads, out of the
+  water), `island_audit.py` (whole-island measurements), `boriken_anchors.py --offset NAME=DX,DZ`, `tile_streamer.gd`
+  `dist_mode` ("anchor" default, "plate" = distance to the city's edge) and cities solid only while shown. Godot 4.4.1:
+  add every shape before `body_set_space`; after switching a shape call `body_set_state(TRANSFORM)`, or it stays
+  walk-through. `island_terrain.py` (loop 2): the 4 m ground from USGS 3DEP + ESA WorldCover.
 - `edon_studio/edon_region_alloc.py` + `acceptance/blender_region_decimate.py` — Fix #11 (Sigma's design): regions
   (face core / hair / body), weld, density normalization, planner (face priority, 35% body floor, waterfill,
   honest INFEASIBLE), per-region collapse with locked seams and small islands, floor re-plan, then the gates:

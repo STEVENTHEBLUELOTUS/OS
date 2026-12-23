@@ -1,0 +1,42 @@
+{
+ "format": "edon-island-seat/1",
+ "version": "9.11.1",
+ "input_sha256": "3a1b8d13df903aa5bd767cce64cea8cf7a242a689abdb4eb03e6814b964b53a6",
+ "output_sha256": "2e10c4b05ace8d3beae3c718a2d6d4fc04a6897ae13c334a61bfdc320b2237f0",
+ "buildings": {
+  "count": 7917,
+  "kept": 6604,
+  "floating_before": 837,
+  "sunk_before": 405,
+  "cleared_from_roads": 1303,
+  "cleared_from_water": 10,
+  "tallest_foundation_m": 18.45
+ },
+ "trees": {
+  "count": 4595,
+  "kept": 4369,
+  "floating_before": 1438,
+  "sunk_before": 2309,
+  "cleared_from_roads": 211,
+  "cleared_from_water": 15
+ },
+ "extra_trees": {
+  "count": 4211,
+  "kept": 4149,
+  "floating_before": 1273,
+  "sunk_before": 677,
+  "cleared_from_roads": 62,
+  "cleared_from_water": 0
+ },
+ "rocks": {
+  "count": 213,
+  "kept": 213
+ },
+ "lamps": {
+  "count": 4134,
+  "kept": 3992,
+  "moved_off_roads": 2817,
+  "cleared_at_junctions": 87,
+  "cleared_from_water": 55
+ }
+}

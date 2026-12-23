@@ -1,0 +1,4 @@
+# the solids gate on the build before seating and squaring (p2): it must fail
+FAIL  solids_as_drawn        {"agree": 3932, "max_off": 1000.0, "off": 1295, "off_the_ground": 236, "rays": 6000, "tested": 1500}
+PASS  no_rescues             0
+ISLAND_PLAY FAIL gates=2 failed=['solids_as_drawn'] script_errors=0
