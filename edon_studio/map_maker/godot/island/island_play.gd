@@ -38,6 +38,51 @@ var floors := {}                       # city -> its floor height
 
 func _ready() -> void:
 	args = OS.get_cmdline_user_args()
+	_make_world()
+	if ground.error != "":
+		push_error("ISLAND_PLAY ground: " + ground.error)
+	bounds = _bounds()
+	print("ISLAND_PLAY ground ", ground.stats)
+	_make_camera()
+	_make_hud()
+	var i := args.find("--spawn")
+	var at := SPAWN
+	if i >= 0 and i + 1 < args.size():
+		var p: PackedStringArray = args[i + 1].split(",")
+		at = Vector2(float(p[0]), float(p[1]))
+	if "--probe" in args:                          # X,Z,DEG: what stands there and a jog from it (qa_bot.gd probe)
+		driving = true
+		RenderingServer.render_loop_enabled = false
+		var pr: PackedStringArray = args[args.find("--probe") + 1].split(",")
+		var b = load(_qa_script()).new()
+		add_child(b)
+		await b.probe(self, float(pr[0]), float(pr[1]), float(pr[2]) if pr.size() > 2 else 0.0)
+		return
+	if "--qa" in args:
+		driving = true
+		RenderingServer.render_loop_enabled = false
+		var q = load(_qa_script()).new()
+		q.name = "qa"
+		add_child(q)
+		var a := args.find("--qa")
+		var modes: PackedStringArray = args[a + 1].split(",") if a + 1 < args.size() else PackedStringArray(["ground"])
+		var n := args.find("--samples")
+		var o := args.find("--out")
+		var h := args.find("--shard")
+		var kn: PackedStringArray = args[h + 1].split("/") if h >= 0 and h + 1 < args.size() else PackedStringArray(["0", "1"])
+		await q.run(self, modes, int(args[n + 1]) if n >= 0 and n + 1 < args.size() else 400,
+			args[o + 1] if o >= 0 and o + 1 < args.size() else "", int(kn[0]), int(kn[1]))
+		return
+	if "--shots" in args:
+		RenderingServer.render_loop_enabled = false            # software rendering: only the saved frames are drawn
+	await place(at.x, at.y)
+	if "--shots" in args:
+		var o2 := args.find("--out")
+		await load(_shots_script()).new().run(self, args[o2 + 1] if o2 >= 0 and o2 + 1 < args.size() else "")
+
+
+func _make_world() -> void:
+	# round 2's island and what is solid of it; isla/isla.gd (V9.12) makes the new one here
 	data = JSON.parse_string(FileAccess.get_file_as_string("res://island/data/boriken_real.json"))
 	anchors = JSON.parse_string(FileAccess.get_file_as_string("res://data/anchors.json"))
 	island = load("res://island/boriken_island.gd").new()
@@ -60,44 +105,6 @@ func _ready() -> void:
 	ground.name = "ground"
 	add_child(ground)
 	ground.setup(get_world_3d(), streamer, _skip_prop)
-	if ground.error != "":
-		push_error("ISLAND_PLAY ground: " + ground.error)
-	bounds = Rect2(ground.x0, ground.z0, ground.dx * (ground.nx - 1), ground.dz * (ground.nz - 1))
-	print("ISLAND_PLAY ground ", ground.stats)
-	_make_camera()
-	_make_hud()
-	var i := args.find("--spawn")
-	var at := SPAWN
-	if i >= 0 and i + 1 < args.size():
-		var p: PackedStringArray = args[i + 1].split(",")
-		at = Vector2(float(p[0]), float(p[1]))
-	if "--probe" in args:                          # X,Z,DEG: what stands there and a jog from it (qa_bot.gd probe)
-		driving = true
-		RenderingServer.render_loop_enabled = false
-		var pr: PackedStringArray = args[args.find("--probe") + 1].split(",")
-		var b = load("res://play/qa_bot.gd").new()
-		add_child(b)
-		await b.probe(self, float(pr[0]), float(pr[1]), float(pr[2]) if pr.size() > 2 else 0.0)
-		return
-	if "--qa" in args:
-		driving = true
-		RenderingServer.render_loop_enabled = false
-		var q = load("res://play/qa_bot.gd").new()
-		q.name = "qa"
-		add_child(q)
-		var a := args.find("--qa")
-		var modes: PackedStringArray = args[a + 1].split(",") if a + 1 < args.size() else PackedStringArray(["ground"])
-		var n := args.find("--samples")
-		var o := args.find("--out")
-		var h := args.find("--shard")
-		var kn: PackedStringArray = args[h + 1].split("/") if h >= 0 and h + 1 < args.size() else PackedStringArray(["0", "1"])
-		await q.run(self, modes, int(args[n + 1]) if n >= 0 and n + 1 < args.size() else 400,
-			args[o + 1] if o >= 0 and o + 1 < args.size() else "", int(kn[0]), int(kn[1]))
-		return
-	await place(at.x, at.y)
-	if "--shots" in args:
-		var o2 := args.find("--out")
-		await load("res://play/shots.gd").new().run(self, args[o2 + 1] if o2 >= 0 and o2 + 1 < args.size() else "")
 
 
 static func square_buildings(isl: Node3D) -> int:
@@ -120,6 +127,10 @@ static func square_buildings(isl: Node3D) -> int:
 	return n
 
 
+func _bounds() -> Rect2:
+	return Rect2(ground.x0, ground.z0, ground.dx * (ground.nx - 1), ground.dz * (ground.nz - 1))
+
+
 func _skip_prop(n: Node3D) -> bool:
 	# water drawn as boxes and discs: walked through (lakes get their depth in loop 4)
 	for lk in data.lakes:
@@ -139,6 +150,18 @@ func _load_glb(path: String) -> Node3D:
 	if doc.append_from_file(ProjectSettings.globalize_path(path), st) != OK:
 		return null
 	return doc.generate_scene(st)
+
+
+func _qa_script() -> String:
+	return "res://play/qa_bot.gd"
+
+
+func water_level(_x: float, _z: float) -> float:
+	return WATER_Y
+
+
+func _shots_script() -> String:
+	return "res://play/shots.gd"
 
 
 func _make_player() -> void:
@@ -257,12 +280,32 @@ func free_spot(x: float, z: float, tries := 9) -> Dictionary:
 	return {"ok": false}
 
 
+func rim(t: String) -> Array:
+	# the shown city's rim edges [a, b, outward] (the QA walks across them)
+	var n: Node3D = streamer.nodes.get(t)
+	var out := []
+	if n == null:
+		return out
+	for c in n.get_children():
+		if c is MeshInstance3D and c.name == "plate":
+			for s in c.mesh.get_surface_count():
+				var arr: Array = c.mesh.surface_get_arrays(s)
+				var nn: PackedVector3Array = arr[Mesh.ARRAY_NORMAL]
+				if nn.is_empty() or absf(nn[0].y) > 0.5:
+					continue
+				var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+				for q in range(0, v.size(), 6):
+					out.append([n.global_transform * v[q], n.global_transform * v[q + 2],
+						(n.global_transform.basis * nn[q]).normalized()])
+	return out
+
+
 func on_street(x: float, z: float, y: float) -> bool:
 	# y is a shown city's floor there
 	for t in streamer.shown_tiles():
 		if streamer._over(t, x, z):
 			if not floors.has(t):
-				var r: Array = ground.rim(t)
+				var r: Array = rim(t)
 				floors[t] = r[0][0].y if r.size() else INF
 			return absf(y - floors[t]) < 0.05
 	return false
@@ -279,7 +322,7 @@ func _physics_process(dt: float) -> void:
 	if not driving:
 		_keys()
 	_keep_on_island()
-	arm.global_position = player.global_position + Vector3(0, 1.55, 0)
+	arm.global_position = player.drawn_position() + Vector3(0, 1.55, 0)
 	arm.rotation = Vector3(cam_pitch, cam_yaw, 0)
 	place_t -= dt
 	if place_t <= 0.0 and hud != null:

@@ -46,7 +46,11 @@ PAD_UNDER = 0.12                                   # a city's pad lies this far 
 PAD_MARGIN, PAD_BANK = 10.0, math.tan(math.radians(27.0))
 TOWN_R, TOWN_BANK = 60.0, math.tan(math.radians(16.0))
 STEEPEST = 42.0                                    # degrees, between neighbours: the hero climbs 46
+STEEPEST_FACE = 45.0                               # and of any triangle
 RIVER_KM2 = 30.0                                   # rivers drain at least this much real land
+LAKE_CELLS, LAKE_SPREAD, LAKE_EASE = 12, 5.0, 100.0 # smallest lake; metres its real elevations lie within; metres
+                                                   # over which the raised land levels out towards one
+RIVER_SIDE = 6.0                                   # metres a river's sheet of water reaches past its width, into the bank
 KM2_PER_M2 = 1e-6 / SCALE ** 2                     # a game square metre in real square kilometres
 
 GRASS, DRYGRASS, FOREST, SCRUB, CROP, URBAN, DIRT, SAND, ROCK, MUD, SEABED, RIVERBED = range(12)
@@ -225,30 +229,43 @@ def coast_distance(sea, cell):
     return np.where(np.abs(d) < 12, _smooth(np.clip(d, -20, 20), 1.0), d) * cell
 
 
-def raise_land(H, land, cell=CELL, broad=BROAD, detail=DETAIL, sigma=BROAD_SIGMA):
-    """Game heights of the land: its broad shape x broad, the rest x detail."""
+def raise_land(H, land, cell=CELL, broad=BROAD, detail=DETAIL, sigma=BROAD_SIGMA, lakes=None):
+    """Game heights of the land: its broad shape x broad, the rest x detail. lakes: the broad shape is level across each
+    (raising it tilted the mountain reservoirs by up to 7.6 m) and runs back into the land's own over 100 m."""
+    from scipy import ndimage as ndi
     w = land.astype(np.float32)
     H = np.maximum(H, 0) * w
     L = _smooth(H, sigma / cell) / np.maximum(_smooth(w, sigma / cell), 1e-3)
+    r = int(math.ceil(LAKE_EASE / cell))
+    for k, sl in enumerate(ndi.find_objects(lakes) if lakes is not None else [], 1):
+        if sl is None:
+            continue
+        box = tuple(slice(max(a.start - r, 0), a.stop + r) for a in sl)
+        m = lakes[box] == k
+        if m.sum() < LAKE_CELLS or np.ptp(np.percentile(H[box][m], [5, 95])) > LAKE_SPREAD:
+            continue
+        t = 1 - _step(0.0, LAKE_EASE, ndi.distance_transform_edt(~m) * cell)
+        L[box] += t * (float(L[box][m].mean()) - L[box])
     return SEA_Y + LIFT + SCALE * (detail * H + (broad - detail) * L * w)
 
 
-def set_lakes(y, lakes, cell, min_cells=12):
-    """Level water, a bed under it and a rim over it. Long steep strips are rivers, not lakes: left to the rivers."""
+def set_lakes(y, lakes, cell, H=None):
+    """Level water, a bed under it and a rim over it. Long steep strips are rivers, not lakes: left to the rivers. H: the
+    real elevations, which tell the two apart (a lake's lie within 5 m)."""
     from scipy import ndimage as ndi
-    out, n = [], int(lakes.max())
-    bed = np.zeros(lakes.shape, bool)
+    out = []
+    kept = np.zeros(lakes.shape, np.int16)
     for k, sl in enumerate(ndi.find_objects(lakes), 1):
         if sl is None:
             continue
         a, b = sl
         box = (slice(max(a.start - 4, 0), a.stop + 4), slice(max(b.start - 4, 0), b.stop + 4))
         m = lakes[box] == k
-        if m.sum() < min_cells:
+        if m.sum() < LAKE_CELLS:
             continue
         v = y[box]
-        lo, hi = np.percentile(v[m], [5, 95])
-        if hi - lo > 1.5:
+        lo, hi = np.percentile((v if H is None else H[box])[m], [5, 95])
+        if hi - lo > (1.5 if H is None else LAKE_SPREAD):
             continue
         level = float(np.percentile(v[m], 20))
         inside = ndi.distance_transform_edt(m) * cell
@@ -257,11 +274,63 @@ def set_lakes(y, lakes, cell, min_cells=12):
         v[m] = level - depth[m]
         rim = (ring > 0) & (ring <= 2.5 * cell)
         v[rim] = np.maximum(v[rim], level + 0.3)
-        bed[box] |= m
-        jj, ii = np.nonzero(m)
-        out.append({"level": round(level, 3), "cells": int(m.sum()), "box": [int(box[1].start + ii.min()),
-                    int(box[0].start + jj.min()), int(box[1].start + ii.max()), int(box[0].start + jj.max())]})
-    return out, bed
+        out.append({"level": round(level, 3), "cells": int(m.sum())})
+        kept[box][m] = len(out)
+    return out, kept
+
+
+def rects(on):
+    """The True cells of a mask as few rectangles: [i0, j0, i1, j1], upper ends past the last cell."""
+    on = on.copy()
+    out = []
+    for j in range(on.shape[0]):
+        i = 0
+        while i < on.shape[1]:
+            if not on[j, i]:
+                i += 1
+                continue
+            e = i
+            while e < on.shape[1] and on[j, e]:
+                e += 1
+            b = j + 1
+            while b < on.shape[0] and on[b, i:e].all():
+                b += 1
+            on[j:b, i:e] = False
+            out.append([i, j, e, b])
+            i = e
+    return out
+
+
+def lake_surfaces(lakes, ids, pads):
+    """Each lake's water as rectangles of cells, every cell with a corner on its bed (the rim round it stands over the
+    water and hides the rest); a lake a city's pad has covered is gone."""
+    from scipy import ndimage as ndi
+    out = []
+    boxes = ndi.find_objects(ids)
+    for k, lk in enumerate(lakes, 1):
+        a, b = boxes[k - 1]
+        m = (ids[a, b] == k) & ~pads[a, b]
+        if m.sum() < max(12, 0.5 * lk["cells"]):
+            ids[a, b][ids[a, b] == k] = 0
+            continue
+        m = np.pad(m, 1)
+        c = m[:-1, :-1] | m[1:, :-1] | m[:-1, 1:] | m[1:, 1:]            # cell (j, i) has corners (j..j+1, i..i+1)
+        r = [[i0 + b.start - 1, j0 + a.start - 1, i1 + b.start - 1, j1 + a.start - 1] for i0, j0, i1, j1 in rects(c)]
+        out.append({"level": lk["level"], "cells": int(m.sum()), "rects": r})
+    return out
+
+
+def patch_bounds(h, patch=16):
+    """Lowest and highest point of every patch x patch cells (their edge points included), for the drawing's culling."""
+    nz, nx = (h.shape[0] - 1) // patch, (h.shape[1] - 1) // patch
+    lo, hi = np.empty((nz, nx), np.float32), np.empty((nz, nx), np.float32)
+    for j in range(nz):
+        row = h[j * patch:(j + 1) * patch + 1]
+        a, b = row.min(0), row.max(0)
+        i = np.arange(nx) * patch
+        lo[j] = np.minimum(np.minimum.reduceat(a[:-1], i), a[i + patch])
+        hi[j] = np.maximum(np.maximum.reduceat(b[:-1], i), b[i + patch])
+    return np.stack([lo, hi], -1)
 
 
 def flow(H, land, step=2):
@@ -347,11 +416,14 @@ def river_width(km2):
 
 
 def cut_rivers(y, lines, keep_off, sea_d, cell, x0=0.0, z0=0.0):
-    """Cuts each river into the ground: its water always falls, its bed under it, banks no steeper than 32 degrees.
-    keep_off: cells no river touches (city pads, lakes' beds). Returns the rivers as drawn: x, z, water level, width."""
+    """Lays each river into the ground: its water always falls and ends at the level of the river or the sea it joins, its
+    bed follows under it (cut, or filled where a smoothed fall would hang over a ledge), its banks stand over the water
+    for RIVER_SIDE metres past its width, no steeper than 32 degrees. keep_off: cells no river touches (city pads, lakes'
+    beds). Returns the rivers as drawn: x, z, water level, width."""
     from scipy.spatial import cKDTree
     nz, nx = y.shape
     out, bed = [], np.zeros(y.shape, bool)
+    laid = []
     for ln in sorted(lines, key=lambda l: -l[-1, 2]):       # the big ones first: a feeder ends at its receiver's level
         p = smooth_line(ln)
         seg = np.hypot(np.diff(p[:, 0]), np.diff(p[:, 1])) * cell
@@ -361,19 +433,39 @@ def cut_rivers(y, lines, keep_off, sea_d, cell, x0=0.0, z0=0.0):
         t = np.linspace(0, s[-1], max(int(s[-1] / (0.75 * cell)), 8))
         q = np.stack([np.interp(t, s, p[:, k]) for k in range(3)], 1)
         w = river_width(q[:, 2])
+        into = None                                         # the level it falls to: a bigger river's
+        if laid:                                            # where their channels first touch it turns into that river
+            P = np.concatenate(laid)                        # x cell, z cell, level, half width, which river
+            dd, m = cKDTree(P[:, :2]).query(q[:, :2])
+            hit = np.flatnonzero(dd * cell < P[m, 3] + w / 2 + 2.0)
+            if len(hit):
+                e = int(hit[0])
+                if e < 8:
+                    continue
+                g = m[e] + 3 if m[e] + 3 < len(P) and P[m[e] + 3, 4] == P[m[e], 4] else m[e]      # a little way down it
+                a, b = q[e], P[g]
+                k = max(2, int(math.ceil(math.hypot(b[0] - a[0], b[1] - a[1]) / 0.75)))
+                u = np.linspace(0, 1, k + 1)[1:, None]
+                q = np.concatenate([q[:e + 1], np.concatenate([a[:2] + (b[:2] - a[:2]) * u, np.full((k, 1), a[2])], 1)])
+                into = float(b[2])
+                t = np.concatenate([[0], np.cumsum(np.hypot(np.diff(q[:, 0]), np.diff(q[:, 1])) * cell)])
+                w = river_width(q[:, 2])
         j = np.clip(np.rint(q[:, 1]).astype(int), 1, nz - 2)
         i = np.clip(np.rint(q[:, 0]).astype(int), 1, nx - 2)
         ground = np.min([y[j + a, i + b] for a in (-1, 0, 1) for b in (-1, 0, 1)], axis=0)
         level = np.minimum.accumulate(ground - 0.25)
         level = np.maximum(_running_mean(level, 9), SEA_Y - 0.05)
+        if into is not None:                                # down to it in rapids, its last metre just under that water
+            level = np.maximum(np.minimum(level, into - 0.06 + 0.30 * np.maximum(t[-1] - 6.0 - t, 0)), into - 0.06)
         level = np.minimum.accumulate(level)
+        laid.append(np.stack([q[:, 0], q[:, 1], level, w / 2, np.full(len(q), float(len(laid)))], 1))
         depth = 0.7 + 0.07 * w
         tree = cKDTree(q[:, :2])
         reach = int(math.ceil((w.max() / 2 + 40.0) / cell))
         near = np.zeros(y.shape, bool)
         for a, b in {(int(a) // 4, int(b) // 4) for a, b in zip(j, i)}:
             near[max(a * 4 - reach, 0):a * 4 + reach + 4, max(b * 4 - reach, 0):b * 4 + reach + 4] = True
-        near &= ~keep_off & (sea_d > -20)
+        near &= ~keep_off & ~bed & (sea_d > -20)
         jj, ii = np.nonzero(near)
         d, k = tree.query(np.stack([ii, jj], 1), workers=1)
         d = d * cell
@@ -382,14 +474,37 @@ def cut_rivers(y, lines, keep_off, sea_d, cell, x0=0.0, z0=0.0):
         inside = d <= half + 0.35 * cell
         cut = np.where(inside, lv - dp * np.clip(1.25 - d / (half + 0.35 * cell), 0.45, 1.0),
                        lv + 0.35 + 0.62 * (d - half - 0.35 * cell))
-        new = np.minimum(v, cut)
-        lip = (~inside) & (d <= half + 1.6 * cell)
-        new = np.where(lip, np.maximum(new, lv + 0.3), new)
-        y[jj, ii] = np.where(inside, np.minimum(new, cut), new)
+        new = np.where(inside & (sea_d[jj, ii] > 0), cut, np.minimum(v, cut))
+        lip = (~inside) & (d <= half + RIVER_SIDE + 0.9 * cell) & (sea_d[jj, ii] > 0)
+        y[jj, ii] = np.where(lip, np.maximum(new, lv + 0.3), new)
         bed[jj[inside], ii[inside]] = True
-        out.append({"x": x0 + q[:, 0] * cell, "z": z0 + q[:, 1] * cell, "y": level, "w": w, "km2": float(q[-1, 2]),
-                    "cut": float((ground - level).max())})
+        shown = ~keep_off[j, i] & (sea_d[j, i] > -8)
+        for a, b in _runs(shown):                             # not drawn through a city, a lake or the open sea
+            if b - a >= 3:
+                out.append({"x": x0 + q[a:b, 0] * cell, "z": z0 + q[a:b, 1] * cell, "y": level[a:b], "w": w[a:b],
+                            "km2": float(q[b - 1, 2]), "cut": float((ground - level)[a:b].max())})
     return out, bed
+
+
+def river_sides(field, rivers):
+    """How far each river's sheet of water reaches to its left and right at every point: just into the bank, where the
+    ground first stands over the water; only as far as the bed where a lower channel lies beside it."""
+    for r in rivers:
+        x, z, y, w = (np.asarray(r[k], float) for k in ("x", "z", "y", "w"))
+        t = np.stack([np.gradient(x), np.gradient(z)], 1)
+        t /= np.maximum(np.hypot(t[:, 0], t[:, 1]), 1e-6)[:, None]
+        off = np.arange(0.0, w.max() / 2 + RIVER_SIDE + 0.25, 0.5)
+        for name, sg in (("l", 1.0), ("r", -1.0)):          # left: water.gd's a = p - side, side = (-dir.z, dir.x)
+            g = field.height(x[:, None] + sg * t[:, 1:] * off, z[:, None] - sg * t[:, :1] * off)
+            up = (g > y[:, None] + 0.02) & (off[None] <= (w / 2 + RIVER_SIDE)[:, None])
+            r[name] = np.where(up.any(1), off[up.argmax(1)] + 0.8, w / 2 + 0.5)
+    return rivers
+
+
+def _runs(on):
+    """[start, end) of each run of True."""
+    e = np.flatnonzero(np.diff(np.concatenate([[0], np.asarray(on, np.int8), [0]])))
+    return list(zip(e[::2].tolist(), e[1::2].tolist()))
 
 
 def _running_mean(a, n):
@@ -482,6 +597,30 @@ def city_pads(y, anchors, land, cell, x0, z0):
     return out, on, near
 
 
+def ease_faces(y, cell, limit=STEEPEST_FACE, passes=120):
+    """No triangle steeper than `limit` degrees: a steeper one is flattened towards its lowest corner. Two neighbours of a
+    point can each be within ease()'s limit and their triangle still be up to 52 degrees: a ledge nobody can climb."""
+    y = np.array(y, np.float32)
+    t = math.tan(math.radians(limit)) * cell
+    a, b, c, d = (slice(None, -1), slice(None, -1)), (slice(None, -1), slice(1, None)), (slice(1, None), slice(None, -1)), (slice(1, None), slice(1, None))
+    for done in range(1, passes + 1):
+        cut = y.copy()
+        for p, q, r in ((a, b, c), (d, c, b)):               # the corner with the right angle, then the other two
+            s = np.hypot(y[q] - y[p], y[r] - y[p])
+            on = s > t
+            if not on.any():
+                continue
+            lo = np.minimum(np.minimum(y[p], y[q]), y[r])[on]
+            f = (t * 0.999 / s[on]).astype(np.float32)
+            for k in (p, q, r):
+                v = cut[k]                                   # a view: written through
+                v[on] = np.minimum(v[on], lo + (y[k][on] - lo) * f)
+        if (cut == y).all():
+            break
+        y = cut
+    return y, done
+
+
 def ease(y, cell, limit=STEEPEST, passes=80):
     """The land with nothing steeper than `limit` degrees from one point to another: what stands over that is cut down,
     nothing is filled, so water stays contained and pads stay level."""
@@ -552,10 +691,14 @@ def surfaces(y, cover, land, d, lakes_bed, river_bed, pads, dry, cell, sea=None,
         s[beach & ~near & (s != URBAN)] = MUD
         beach &= near
     s[beach] = SAND
+    # a steep bank: green in the forest, bare clay in the wet hills, rock in the dry south and along the sea cliffs
+    bank = (steep >= 0.72) & ~np.isin(s, (FOREST, SAND, MUD))
+    s[bank] = np.where(dry[bank] > 0.4, ROCK, DIRT)
+    s[(steep >= 0.80) & (speckle > 2.3)] = ROCK            # and an outcrop here and there anywhere
     s[(d > -2) & (d < 26) & (steep >= 0.7)] = ROCK
-    s[pads] = URBAN
     s[lakes_bed] = MUD
     s[river_bed] = RIVERBED
+    s[pads] = URBAN
     s[(d <= -2) & ~pads] = SEABED
     return s
 
@@ -572,7 +715,7 @@ def compose(H, cover, island=None, anchors=None, cell=CELL, x0=X0, z0=Z0, lon=No
     island = island or {}
     land, sea, lakes = split_water(cover, H)
     d = coast_distance(sea, cell)
-    y = raise_land(H, land | (lakes > 0), cell)
+    y = raise_land(H, land | (lakes > 0), cell, lakes=lakes)
     y = np.where(sea, SEA_Y, y).astype(np.float32)
     if lon is None:
         lon, lat = np.full(H.shape[1], -66.45), np.full(H.shape[0], 18.4)
@@ -582,7 +725,8 @@ def compose(H, cover, island=None, anchors=None, cell=CELL, x0=X0, z0=Z0, lon=No
     calm = np.where(sea | (lakes > 0), 0, _step(10, 40, d)) * np.where(cover == 50, 0.4, 1.0)
     y += ripple(H.shape, cell) * calm
     log("heights")
-    lake_list, lake_bed = set_lakes(y, lakes, cell)
+    lake_list, lake_id = set_lakes(y, lakes, cell, H)
+    lake_bed = lake_id > 0
     log("lakes", len(lake_list))
     town_list = towns_level(y, [c for c in island.get("cities", [])], land, d, cell, x0, z0)
     log("towns", sum(t["levelled"] for t in town_list), "levelled of", len(town_list))
@@ -596,14 +740,20 @@ def compose(H, cover, island=None, anchors=None, cell=CELL, x0=X0, z0=Z0, lon=No
         for a in anchors["tiles"].values():
             pd = plate_distance(a["plate"], x0 + cell * np.arange(H.shape[1]), z0 + cell * np.arange(H.shape[0]))
             pad_near |= pd < PAD_MARGIN + 6
-    rivers, river_bed = cut_rivers(y, lines, pad_near | lake_bed, d, cell, x0, z0)
-    log("rivers", len(rivers))
+    # the beach and the cities' pads before the rivers: a river falls with the beach it ends on, and a pad's bank does not
+    # cut through a river's
     y = shore(y, d, land).astype(np.float32)
     cities, pads, near = ({}, np.zeros(H.shape, bool), None)
     if anchors:
         cities, pads, near = city_pads(y, anchors, land, cell, x0, z0)
+    rivers, river_bed = cut_rivers(y, lines, pad_near | lake_bed, d, cell, x0, z0)
+    log("rivers", len(rivers))
+    lake_list = lake_surfaces(lake_list, lake_id, pads)
+    lake_bed = lake_id > 0
     y, passes = ease(y, cell)
-    log("eased in", passes, "passes")
+    y, faces = ease_faces(y, cell)
+    log("eased in", passes, "and", faces, "passes")
+    river_sides(HeightField(y, x0, z0, cell), rivers)
     s = surfaces(y, cover, land, d, lake_bed, river_bed & (d > 0), pads, dry, cell, sea, noise(H.shape, 1.2, 11))
     return {"h": y, "surface": s, "dry": dry, "d": d, "rivers": rivers, "lakes": lake_list, "towns": town_list,
             "cities": cities, "land": (y > SEA_Y), "was_land": land, "cover": cover, "lake_bed": lake_bed, "river_bed": river_bed, "pads": pads}
@@ -658,6 +808,26 @@ def tint(photo, lon, lat, land, surface):
     return out
 
 
+def waves(h, sea_y=SEA_Y, cell=CELL, step=4, channel=70.0, reach=150.0):
+    """Where the sea's waves reach, one byte per step x step cells: 0 in a lagoon or up a channel, 255 on an open coast.
+    The open sea is the water a disc of `channel` metres can roll through from the map's edge; a coast is open when a
+    good part of the water within `reach` belongs to it (a straight shore has half)."""
+    from scipy import ndimage as nd
+    s = cell * step
+    n = int(math.ceil(channel / s)) + 2
+    wet = np.pad(h[::step, ::step] < sea_y, n, mode="edge")
+    core, _ = nd.label(nd.distance_transform_edt(wet) * s > channel)
+    rim = np.concatenate([core[0], core[-1], core[:, 0], core[:, -1]])
+    core = np.isin(core, np.unique(rim[rim > 0]))
+    sea = (wet & (nd.distance_transform_edt(~core) * s <= channel + s))[n:-n, n:-n] if core.any() else np.zeros(h[::step, ::step].shape, bool)
+    r = int(round(reach / s))
+    y, x = np.mgrid[-r:r + 1, -r:r + 1]
+    k = (x * x + y * y <= r * r).astype(np.float32)
+    from scipy.signal import fftconvolve
+    share = fftconvolve(np.pad(sea.astype(np.float32), r, mode="edge"), k / k.sum(), mode="valid")
+    return np.rint(255 * np.clip((share - 0.22) / 0.16, 0, 1)).astype(np.uint8)
+
+
 def normals(h, cell):
     gz, gx = np.gradient(h, cell)
     n = np.sqrt(gx * gx + gz * gz + 1)
@@ -675,14 +845,19 @@ def save(res, out, meta):
     h.tofile(out / "height.f32")
     res["surface"].astype(np.uint8).tofile(out / "surface.u8")
     normals(h, meta["cell"]).tofile(out / "normal.rg8")
+    patch_bounds(h).astype("<f4").tofile(out / "bounds.f32")
+    np.rint(res["dry"] * 255).astype(np.uint8).tofile(out / "dry.u8")
+    np.asarray(res["pads"], np.uint8).tofile(out / "keep.u8")            # where nothing may grow: 1 a city's pad
+    wv = waves(h, SEA_Y, meta["cell"])
+    wv.tofile(out / "waves.u8")
     if res.get("tint") is not None:
-        np.concatenate([res["tint"], np.rint(res["dry"] * 255).astype(np.uint8)[..., None]], -1).tofile(out / "tint.rgba8")
-    water = {"lakes": res["lakes"], "rivers": [{**{k: np.round(r[k], 2).tolist() for k in ("x", "z", "y", "w")},
+        res["tint"].tofile(out / "tint.rgb8")
+    water = {"lakes": res["lakes"], "rivers": [{**{k: np.round(r[k], 2).tolist() for k in ("x", "z", "y", "w", "l", "r")},
                                                 "km2": round(r["km2"], 1)} for r in res["rivers"]]}
     (out / "water.json").write_text(json.dumps(water, separators=(",", ":")))
     m = {"format": "edon-island-terrain/1", **meta, "nx": int(h.shape[1]), "nz": int(h.shape[0]), "sea_y": SEA_Y,
-         "surfaces": SURFACES, "cities": res["cities"], "towns": res["towns"], "credits": CREDITS,
-         "files": {f: sha(out / f) for f in ("height.f32", "surface.u8", "normal.rg8", "tint.rgba8", "water.json")
+         "waves": [int(wv.shape[1]), int(wv.shape[0])], "surfaces": SURFACES, "cities": res["cities"], "towns": res["towns"], "credits": CREDITS,
+         "files": {f: sha(out / f) for f in ("height.f32", "surface.u8", "normal.rg8", "bounds.f32", "dry.u8", "tint.rgb8", "waves.u8", "water.json")
                    if (out / f).is_file()}}
     (out / "terrain.json").write_text(json.dumps(m, indent=1))
     return m

@@ -94,8 +94,10 @@ func _space() -> PhysicsDirectSpaceState3D:
 func _ray_terrain(i: int, j: int, out: Dictionary, where: String) -> void:
 	var g: Node = m.ground
 	for c: Vector2 in [Vector2(1.0 / 3.0, 1.0 / 3.0), Vector2(2.0 / 3.0, 2.0 / 3.0)]:
-		var x: float = lerpf(g.xs[i], g.xs[i + 1], c.x)
-		var z: float = lerpf(g.zs[j], g.zs[j + 1], c.y)
+		var a: Vector3 = g.at(i, j)
+		var b: Vector3 = g.at(i + 1, j + 1)
+		var x: float = lerpf(a.x, b.x, c.x)
+		var z: float = lerpf(a.z, b.z, c.y)
 		var q := PhysicsRayQueryParameters3D.create(Vector3(x, 900.0, z), Vector3(x, -60.0, z), g.TERRAIN_BIT)
 		var hit := _space().intersect_ray(q)
 		var h: float = g.height(x, z)
@@ -235,6 +237,7 @@ func _drive(dir: Vector3, gait: String, seconds: float, until := Callable()) -> 
 	var a: Vector3 = p.global_position
 	var trail := []
 	var below := 0.0
+	var deepest := 0.0
 	var swam := 0
 	for k in int(seconds * 60.0):
 		p.move_input = dir
@@ -242,6 +245,7 @@ func _drive(dir: Vector3, gait: String, seconds: float, until := Callable()) -> 
 		var h: float = m.ground.height(p.global_position.x, p.global_position.z)
 		if not is_nan(h) and p.mode != "swim":
 			below = maxf(below, h - p.global_position.y)
+			deepest = maxf(deepest, m.water_level(p.global_position.x, p.global_position.z) - p.global_position.y)
 		swam += int(p.mode == "swim")
 		trail.append(p.global_position)
 		if until.is_valid() and until.call(p):
@@ -250,7 +254,7 @@ func _drive(dir: Vector3, gait: String, seconds: float, until := Callable()) -> 
 	var b: Vector3 = p.global_position
 	var c: Vector3 = trail[maxi(0, trail.size() - 61)] if trail.size() else b
 	return {"moved": Vector2(b.x - a.x, b.z - a.z).length(), "last_second": Vector2(b.x - c.x, b.z - c.z).length(),
-		"below": below, "swim_ticks": swam, "end": b}
+		"below": below, "swim_ticks": swam, "waded": deepest, "end": b}
 
 
 func _land(at: Vector3) -> Dictionary:
@@ -290,7 +294,7 @@ func _obstacle(from: Vector3, dir: Vector3, metres: float) -> bool:
 	# something other than the terrain in the way at knee, waist or chest height
 	for y in [0.45, 0.9, 1.4, 1.75]:
 		var a := from + Vector3(0, y, 0)
-		var q := PhysicsRayQueryParameters3D.create(a, a + dir * metres, 1)
+		var q := PhysicsRayQueryParameters3D.create(a, a + dir * metres, m.player.collision_mask)
 		q.exclude = [m.player.get_rid()]
 		var hit := _space().intersect_ray(q)
 		if hit and hit["normal"].y < 0.69 and not _on_terrain(hit["position"]):      # a walkable slope is no obstacle
@@ -307,7 +311,8 @@ func _start(x: float, z: float) -> Dictionary:
 	return m.free_spot(x, z)
 
 
-func _walk(samples: int) -> void:
+func _land_cells() -> Array:
+	# the cells of the island above water, in grid order
 	var g: Node = m.ground
 	var land := []
 	for j in g.nz - 1:
@@ -316,6 +321,11 @@ func _walk(samples: int) -> void:
 			var z: float = g.z0 + (j + 0.5) * g.dz
 			if g.height(x, z) > m.WATER_Y + 0.2:
 				land.append(Vector2(x, z))
+	return land
+
+
+func _walk(samples: int) -> void:
+	var land := _land_cells()
 	var n := mini(samples, land.size())
 	var out := {"land_cells": land.size(), "samples": 0, "ok": 0, "blocked": 0, "steep": 0, "covered": 0, "fell": 0,
 		"swam_on_land": 0, "stuck": 0, "no_floor": 0, "swam_in_water": 0, "defects": []}
@@ -387,7 +397,7 @@ func _edges() -> void:
 		var pt := {"in": {"ok": 0, "blocked": 0, "fell": 0, "stuck": 0}, "out": {"ok": 0, "blocked": 0, "fell": 0, "stuck": 0},
 			"skipped": 0, "at_sea": 0, "crossings": 0}
 		var acc := EDGE_STEP
-		for e in m.ground.rim(t):
+		for e in m.rim(t):
 			acc += (e[0] as Vector3).distance_to(e[1])
 			if acc < EDGE_STEP:
 				continue
@@ -398,7 +408,7 @@ func _edges() -> void:
 				pt.crossings += 1
 				var dir := -o if way == "in" else o
 				var from: Vector3 = mid + (o * EDGE_OUT if way == "in" else -o * 6.0)
-				if way == "in" and m.ground.height(from.x, from.z) < m.WATER_Y:
+				if way == "in" and m.ground.height(from.x, from.z) < m.water_level(from.x, from.z):
 					pt.at_sea += 1                              # a city's sea wall: the way in is over the land
 					continue
 				var y: float = m.top(from.x, from.z)
@@ -437,28 +447,33 @@ func _edges() -> void:
 
 
 # ---------------------------------------------------------------------------- the sea
-func _swim() -> void:
-	# the shoreline: where a grid line of the terrain crosses the water, with the way up the beach
+func _shore() -> Array:
+	# the shoreline: where a grid line of the terrain crosses the water, with the way up the beach and the water's level
 	var g: Node = m.ground
 	var shore := []
 	for j in range(1, g.nz - 1):
 		for i in range(1, g.nx - 1):
-			var k: int = j * g.nx + i
-			for o: int in [1, g.nx]:
-				var a: Vector3 = g.verts[k]
-				var b: Vector3 = g.verts[k + o]
+			for o: int in [1, 2]:
+				var a: Vector3 = g.at(i, j)
+				var b: Vector3 = g.at(i + 1, j) if o == 1 else g.at(i, j + 1)
 				if (a.y - m.WATER_Y) * (b.y - m.WATER_Y) >= 0.0:
 					continue
 				var p := a.lerp(b, (m.WATER_Y - a.y) / (b.y - a.y))
 				var up := Vector3(g.height(p.x + 1.0, p.z) - g.height(p.x - 1.0, p.z), 0, g.height(p.x, p.z + 1.0) - g.height(p.x, p.z - 1.0))
 				if up.length() > 0.02:
-					shore.append([p, up.normalized()])
+					shore.append([p, up.normalized(), m.WATER_Y])
+	return shore
+
+
+func _swim() -> void:
+	var shore := _shore()
 	var n := mini(SWIM_POINTS, shore.size())
-	var out := {"shore_crossings": shore.size(), "points": 0, "ok": 0, "no_swim": 0, "not_back": 0, "fell": 0, "skipped": 0,
+	var out := {"shore_crossings": shore.size(), "points": 0, "ok": 0, "waded": 0, "no_swim": 0, "not_back": 0, "fell": 0, "skipped": 0,
 		"defects": []}
 	for s in range(part, n, parts):
 		var c = shore[int(floor((s + 0.5) * shore.size() / n))]
 		var up: Vector3 = c[1]
+		var lv: float = c[2]
 		var from: Vector3 = c[0] + up * 10.0
 		await m.settle_at(from.x, from.z)
 		var st := _start(from.x, from.z)
@@ -469,22 +484,24 @@ func _swim() -> void:
 		await _land(st.at)
 		var a := await _drive(-up, "jog", 12.0, func(q): return q.mode == "swim" and (st.at - q.global_position).dot(up) > 18.0)
 		var swam: bool = a.swim_ticks > 0
-		var b := await _drive(up, "jog", 30.0, func(q): return q.mode != "swim" and q.is_on_floor() and q.global_position.y > m.WATER_Y + 0.2)
+		var b := await _drive(up, "jog", 30.0, func(q): return q.mode != "swim" and q.is_on_floor() and q.global_position.y > lv + 0.05)
 		var p: CharacterBody3D = m.player
 		if a.below > 0.8 or b.below > 0.8:
 			out.fell += 1
 			out.defects.append(["fell", st.at.snapped(Vector3(0.1, 0.1, 0.1)), snappedf(maxf(a.below, b.below), 0.01)])
+		elif not swam and a.waded < m.player.SWIM_IN_DEPTH + 0.05:
+			out.waded += 1                                  # a flat: no water there is deep enough to swim
 		elif not swam:
 			out.no_swim += 1
 			out.defects.append(["never swam", st.at.snapped(Vector3(0.1, 0.1, 0.1)), a.end.snapped(Vector3(0.1, 0.1, 0.1))])
-		elif p.mode == "swim" or p.global_position.y < m.WATER_Y - 1.0:
+		elif p.mode == "swim" or p.global_position.y < lv - 1.0:
 			out.not_back += 1
 			out.defects.append(["not back on land", st.at.snapped(Vector3(0.1, 0.1, 0.1)), p.global_position.snapped(Vector3(0.1, 0.1, 0.1)), p.mode])
 		else:
 			out.ok += 1
 	rep["swim"] = out
 	_gate("swim_and_back", out.fell == 0 and out.not_back == 0 and out.ok > 0,
-		{"points": out.points, "ok": out.ok, "never_swam": out.no_swim, "not_back": out.not_back, "fell": out.fell, "skipped": out.skipped})
+		{"points": out.points, "ok": out.ok, "waded": out.waded, "never_swam": out.no_swim, "not_back": out.not_back, "fell": out.fell, "skipped": out.skipped})
 	print("ISLAND_QA swim ", rep["gates"]["swim_and_back"])
 
 

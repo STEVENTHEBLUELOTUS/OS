@@ -132,6 +132,10 @@ static func _line(v: PackedFloat64Array, first: float, step: float, p: float) ->
 	return i
 
 
+func at(i: int, j: int) -> Vector3:
+	return verts[j * nx + i]
+
+
 func height(x: float, z: float, v: PackedVector3Array = PackedVector3Array()) -> float:
 	# the drawn terrain's height at (x, z) (NAN off the grid), on the triangle that is drawn there
 	var i := _line(xs, x0, dx, x)
@@ -506,23 +510,3 @@ func _bank(t: String) -> void:
 	n.add_child(bank)
 	banks[t] = bank
 	stats["bank_" + t] = {"edges": edges.size(), "triangles": v.size() / 3}
-
-
-func rim(t: String) -> Array:
-	# the shown city's rim edges [a, b, outward] (the QA walks across them)
-	var n: Node3D = streamer.nodes.get(t)
-	var out := []
-	if n == null:
-		return out
-	for c in n.get_children():
-		if c is MeshInstance3D and c.name == "plate":
-			for s in c.mesh.get_surface_count():
-				var arr: Array = c.mesh.surface_get_arrays(s)
-				var nn: PackedVector3Array = arr[Mesh.ARRAY_NORMAL]
-				if nn.is_empty() or absf(nn[0].y) > 0.5:
-					continue
-				var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
-				for q in range(0, v.size(), 6):
-					out.append([n.global_transform * v[q], n.global_transform * v[q + 2],
-						(n.global_transform.basis * nn[q]).normalized()])
-	return out

@@ -1,0 +1,147 @@
+# Edon island (V9.12): what a player sees, saved as PNG, at the same places after every change.
+# PLACES: name, x, z, camera yaw (degrees, 0 looks north, 90 west), pitch (degrees), arm length.
+# --only NAME,NAME: names holding one of these; --shard K/N: every Nth of them.
+extends RefCounted
+
+const PLACES := [
+	["01_ponce_calle", -1040.0, 1370.0, 200.0, -8.0, 4.4],
+	["02_ponce_orilla", -1190.0, 1130.0, 180.0, -8.0, 5.5],
+	["03_san_juan_entre_ciudades", 2362.0, -1430.0, 60.0, -8.0, 6.0],
+	["04_playa_fajardo", 5284.0, -1076.0, 320.0, -8.0, 5.5],
+	["05_el_yunque", 4190.0, -560.0, 200.0, -4.0, 6.0],
+	["06_cordillera", -300.0, 60.0, 0.0, -12.0, 6.5],
+	["07_costa_sur_seca", -3050.0, 1560.0, 300.0, -10.0, 6.0],
+	["08_pueblo", 2033.0, -790.0, 0.0, -8.0, 6.0],
+	["09_lago", 0.0, 0.0, 0.0, -12.0, 7.0],
+	["10_rio", 0.0, 0.0, 0.0, -14.0, 7.0],
+	["11_playa_boqueron", -4792.0, 1204.0, 40.0, -8.0, 5.5],
+	["12_vieques", 7012.0, 700.0, 130.0, -8.0, 5.5],
+]
+const AERIALS := [
+	["20_isla_entera", Vector3(190, 5200, 4600), Vector3(190, 0, 130)],
+	["21_san_juan_desde_el_mar", Vector3(2300, 260, -2050), Vector3(2300, 10, -1450)],
+	["22_ponce_desde_el_aire", Vector3(-1170, 330, 1900), Vector3(-1170, 10, 1200)],
+	["23_yunque_desde_el_aire", Vector3(4600, 420, 400), Vector3(4200, 90, -600)],
+	["24_cordillera_central", Vector3(-900, 420, 1000), Vector3(-900, 130, 0)],
+]
+
+
+static func pick(name: String, only: PackedStringArray) -> bool:
+	if only.is_empty():
+		return true
+	for o in only:
+		if name.contains(o):
+			return true
+	return false
+
+
+func run(m: Node3D, dir: String) -> void:
+	RenderingServer.render_loop_enabled = false            # software rendering: only the frames saved are drawn
+	if dir != "":
+		DirAccess.make_dir_recursive_absolute(dir)
+	var a: PackedStringArray = m.args
+	var i := a.find("--only")
+	var only: PackedStringArray = a[i + 1].split(",") if i >= 0 else PackedStringArray()
+	i = a.find("--shard")
+	var kn: PackedStringArray = a[i + 1].split("/") if i >= 0 else PackedStringArray(["0", "1"])
+	var todo := []
+	for p in PLACES + AERIALS:
+		if pick(p[0], only):
+			todo.append(p)
+	var air := Camera3D.new()
+	air.far = 20000.0
+	air.near = 1.0
+	air.fov = 55.0
+	m.add_child(air)
+	for k in range(int(kn[0]), todo.size(), int(kn[1])):
+		var p: Array = todo[k]
+		var t0 := Time.get_ticks_msec()
+		if p[1] is Vector3:
+			await _air(m, air, p)
+		else:
+			await _foot(m, p)
+		var t1 := Time.get_ticks_msec()
+		await draw(m)
+		m.get_viewport().get_texture().get_image().save_png(dir.path_join(p[0] + ".png"))
+		print("ISLA_SHOT %s at %s %s, set up %d ms, drawn %d ms, %d ground patches" % [p[0],
+			m.player.global_position.snapped(Vector3(0.1, 0.1, 0.1)), m.player.mode, t1 - t0, Time.get_ticks_msec() - t1, m.ground.count])
+		m.player.move_input = Vector3.ZERO
+	m.get_tree().quit()
+
+
+func _foot(m: Node3D, p: Array) -> void:
+	if m.env != null:
+		m.env.fog_density = m.FOG_DENSITY
+	m.hud.visible = true
+	m.hint.visible = true
+	m.cam.make_current()
+	var x: float = p[1]
+	var z: float = p[2]
+	var yaw: float = p[3]
+	if x == 0.0 and z == 0.0:                              # the widest lake or river, from its bank
+		var b: Array = water_view(m, p[0])
+		x = b[0]
+		z = b[1]
+		yaw = b[2]
+	await m.place(x, z)
+	m.driving = true
+	m.cam_yaw = deg_to_rad(yaw)
+	m.cam_pitch = deg_to_rad(p[4])
+	m.arm.spring_length = p[5]
+	var ahead := Vector3(-sin(m.cam_yaw), 0, -cos(m.cam_yaw))
+	m.player.gait = "jog"
+	for k in 50:                                           # a few steps away from the camera: mid-stride, facing ahead
+		m.player.move_input = ahead
+		await m.get_tree().physics_frame
+
+
+func water_view(m: Node3D, name: String) -> Array:
+	var g: Node = m.ground
+	if name.contains("rio"):
+		var best := [0.0, 0.0, 0.0, 0.0]
+		for r in g.rivers:
+			var k: int = r.x.size() * 2 / 3
+			if r.w[k] > best[3] and k > 4 and r.y[k] > g.sea_y + 4.0:
+				var d := Vector2(r.x[k] - r.x[k - 4], r.z[k] - r.z[k - 4]).normalized()      # looks upstream from the bank
+				var side: Vector2 = Vector2(-d.y, d.x) * (float(r.w[k]) * 0.5 + 5.0)
+				best = [r.x[k] + side.x, r.z[k] + side.y, rad_to_deg(atan2(d.x, d.y)), r.w[k]]
+		return best
+	var lake := {}
+	for lk in g.lakes:                                     # a reservoir in the hills, not a lagoon by the sea
+		if lk.level > g.sea_y + 6.0 and (lake.is_empty() or lk.cells > lake.cells):
+			lake = lk
+	var c := Vector2.ZERO
+	var n := 0.0
+	for q in lake.rects:
+		var area: float = (q[2] - q[0]) * (q[3] - q[1])
+		c += Vector2(g.x0 + (q[0] + q[2]) * 0.5 * g.cell, g.z0 + (q[1] + q[3]) * 0.5 * g.cell) * area
+		n += area
+	c /= n
+	for r in range(1, 200):                                # out from the middle to dry land
+		for a in 16:
+			var v := Vector2.from_angle(a * TAU / 16.0)
+			var s := c + v * r * 4.0
+			var h: float = g.height(s.x, s.y)
+			if h > float(lake.level) + 0.6 and h < float(lake.level) + 3.0:
+				return [s.x + v.x * 3.0, s.y + v.y * 3.0, rad_to_deg(atan2(v.x, v.y))]
+	return [c.x, c.y, 0.0]
+
+
+func _air(m: Node3D, air: Camera3D, a: Array) -> void:
+	m.hud.visible = false
+	m.hint.visible = false
+	await m.settle_at(a[2].x, a[2].z)
+	air.global_position = a[1]
+	air.look_at(a[2])
+	air.make_current()
+	m.plants.show_round(a[1], true)
+	if m.env != null:                                      # the haze a map has none of, from kilometres up
+		m.env.fog_density = m.FOG_DENSITY * clampf(700.0 / a[1].y, 0.0, 1.0) * (0.15 if a[1].y > 2000.0 else 1.0)
+	await m.get_tree().process_frame
+
+
+static func draw(m: Node3D) -> void:
+	RenderingServer.render_loop_enabled = true
+	for k in 3:
+		await RenderingServer.frame_post_draw
+	RenderingServer.render_loop_enabled = false

@@ -1,0 +1,88 @@
+"""V9.12, island loop 2: the world's builder (map_maker/island_world.py) and the QA report's sharded gates."""
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "map_maker"))
+import island_play as ip  # noqa: E402
+import island_world as iw  # noqa: E402
+from mom_slice import sha256  # noqa: E402
+
+
+def terrain(d: Path) -> Path:
+    d.mkdir()
+    for n in iw.TERRAIN:
+        (d / n).write_bytes(n.encode())
+    (d / "isla_plants.u8").write_bytes(b"plants")
+    (d / "terrain.json").write_text(json.dumps({"files": {n: sha256(d / n) for n in ("height.f32", "waves.u8", "water.json")}}))
+    return d
+
+
+def test_the_builder_copies_every_terrain_file_and_drops_stale_ones(tmp_path):
+    t = terrain(tmp_path / "t")
+    proj = tmp_path / "project"
+    (proj / "isla" / "ter").mkdir(parents=True)
+    (proj / "isla" / "ter" / "isla_old.u8").write_bytes(b"x")
+    got = iw._isla(proj, t)
+    here = {p.name for p in (proj / "isla" / "ter").iterdir()}
+    assert here == set(iw.TERRAIN) | {"isla_plants.u8"} and got["terrain"] == sha256(t / "terrain.json")
+    src = {p.name for p in (Path(iw.__file__).parent / "godot" / "isla").iterdir() if p.suffix.startswith(".gd")}
+    assert src <= {p.name for p in (proj / "isla").iterdir()}
+
+
+@pytest.mark.parametrize("change", ["missing", "altered"])
+def test_a_terrain_with_a_missing_or_changed_file_is_refused(tmp_path, change):
+    t = terrain(tmp_path / "t")
+    if change == "missing":
+        (t / "waves.u8").unlink()
+    else:
+        (t / "height.f32").write_bytes(b"another ground")
+    (tmp_path / "p").mkdir()
+    with pytest.raises(ValueError, match="waves.u8" if change == "missing" else "height.f32"):
+        iw._isla(tmp_path / "p", t)
+
+
+def test_the_cities_stand_on_the_pads_the_terrain_made():
+    a = {"tiles": {"ponce": {"anchor": [0, 0], "tile_origin_y": 4.0, "ground_y": 3.5, "floor_y": 3.0,
+                             "island_buildings_over": [1, 2]}}, "round11_embed": {"x": 1}}
+    b = iw.bare_anchors(a, {"cities": {"ponce": {"top": 9.2}}})
+    c = b["tiles"]["ponce"]
+    assert (c["tile_origin_y"], c["ground_y"], c["floor_y"], c["island_buildings_over"]) == (9.2, 8.7, 8.2, [])
+    assert b["bare"] is True and a["tiles"]["ponce"]["tile_origin_y"] == 4.0
+    with pytest.raises(ValueError, match="ponce"):
+        iw.bare_anchors(a, {"cities": {}})
+
+
+def test_places_take_the_new_grounds_height():
+    isl = {"cities": [{"name": "A", "pos": [1.0, 2.0]}, {"name": "B", "pos": [9e9, 0.0]}], "landmarks": [{"name": "L", "pos": [3.0, 99.0, 4.0]}]}
+    p = iw.places(isl, lambda x, z: float("nan") if x > 1e6 else x + z)
+    assert [c["y"] for c in p["cities"]] == [3.0, None] and p["landmarks"][0]["pos"] == [3.0, 7.0, 4.0]
+
+
+# ------------------------------------------------------------------ the ground gate dealt out
+def report(missing, rays, off=0.0):
+    ok = missing == 0
+    return {"gates": {"ground_everywhere": {"ok": ok, "value": {"rays": rays, "missing": missing, "max_off": off}}},
+            "ground": {"island": {"rays": rays, "missing": missing, "max_off": off, "where": [["missing"]] * missing}},
+            "passed": ok, "failed_gates": [] if ok else ["ground_everywhere"], "seconds": 1.0, "exit_code": 0, "script_errors": 0,
+            "rescues": []}
+
+
+def test_the_ground_gate_can_be_dealt_out_and_one_bad_part_fails_it():
+    assert [n for n, *_ in ip.parts("ground", 4)] == ["ground"]
+    p = ip.parts("ground,solids", 4, ("ground", "solids"))
+    assert [(m, k, n) for _, m, k, n in p if m == "ground"] == [("ground", k, 4) for k in range(4)]
+    good = ip.merge({"ground0": report(0, 10, 0.01), "ground1": report(0, 20, 0.03)})
+    g = good["gates"]["ground_everywhere"]
+    assert g == {"ok": True, "value": {"rays": 30, "missing": 0, "max_off": 0.03}} and good["passed"]
+    bad = ip.merge({"ground0": report(0, 10), "ground1": report(2, 20)})
+    assert not bad["passed"] and bad["gates"]["ground_everywhere"]["value"]["missing"] == 2
+    assert len(bad["ground"]["island"]["where"]) == 2
+
+
+def test_one_report_merges_to_itself():
+    r = report(0, 7, 0.02)
+    m = ip.merge({"ground": r})
+    assert m["gates"]["ground_everywhere"] == r["gates"]["ground_everywhere"] and m["ground"] == r["ground"]

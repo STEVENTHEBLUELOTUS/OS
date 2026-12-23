@@ -148,19 +148,29 @@ WALK_SUMS = ("samples", "ok", "blocked", "steep", "covered", "fell", "swam_on_la
 STUCK_MAX = 0.002                                   # qa_bot.gd's share of walk samples
 EDGE_SHARDS = 4                                     # one city each
 WAY = ("ok", "blocked", "fell", "stuck")
-SWIM_SUMS = ("points", "ok", "no_swim", "not_back", "fell", "skipped")
+SWIM_SUMS = ("points", "ok", "waded", "no_swim", "not_back", "fell", "skipped")
 
 
-def parts(qa: str, jobs: int) -> list:
+def parts(qa: str, jobs: int, split: tuple = ()) -> list:
     """The independent runs a QA splits into: (name, mode, shard, shards). Edges go by city, the walk and the swim by
     sample; more parts than jobs is fine (they queue)."""
     modes = [m for m in MODES if qa == "all" or m in qa.split(",")]
     unknown = [m for m in qa.split(",") if m != "all" and m not in MODES]
     if unknown or not modes:
         raise ValueError(f"unknown QA mode {', '.join(unknown) or qa!r} (use {', '.join(MODES)} or all)")
-    n = {"ground": 1, "solids": 1, "walk": max(1, jobs), "edges": EDGE_SHARDS, "swim": max(1, min(2, jobs))}
+    n = {"ground": jobs if "ground" in split else 1, "solids": min(2, jobs) if "solids" in split else 1, "walk": max(1, jobs), "edges": EDGE_SHARDS, "swim": max(1, min(2, jobs))}
     return [(m if n[m] == 1 else f"{m}{k}", m, k, n[m]) for m in ("edges", "walk", "swim", "solids", "ground") if m in modes
             for k in range(n[m])]
+
+
+def _sum(a, b):
+    """Two shards' numbers as one: counts added, the largest max_*, lists joined."""
+    if a is None or b is None:
+        return b if a is None else a
+    if isinstance(a, dict):
+        return {k: (max(a[k], b[k]) if k.startswith("max") else _sum(a.get(k), b.get(k))) if k in a and k in b else a.get(k, b.get(k))
+                for k in {**a, **b}}
+    return a + b if isinstance(a, (int, float, list)) and not isinstance(a, bool) else a
 
 
 def merge(reports: dict) -> dict:
@@ -180,10 +190,11 @@ def merge(reports: dict) -> dict:
                 got.append(r[k])
         for k in ("ground", "solids_check"):
             if k in r:
-                out[k] = r[k]
+                out[k] = _sum(out.get(k), r[k])
         for k, g in r["gates"].items():
             if k.startswith("ground") or k == "solids_as_drawn":
-                out["gates"][k] = g
+                was = out["gates"].get(k)
+                out["gates"][k] = g if was is None else {"ok": was["ok"] and g["ok"], "value": _sum(was["value"], g["value"])}
     if walks:
         w = {k: sum(x[k] for x in walks) for k in WALK_SUMS}
         w["land_cells"] = walks[0]["land_cells"]
@@ -219,16 +230,28 @@ def merge(reports: dict) -> dict:
 def check_scripts(out: Path, godot: str) -> None:
     """Every script this build adds must parse: a script that does not leaves Godot idling until the timeout."""
     proj = Path(out) / "project"
-
-    def one(rel):
-        r = subprocess.run([godot, "--headless", "--audio-driver", "Dummy", "--path", str(proj), "--check-only",
-                            "--script", f"res://{rel}"], capture_output=True, text=True, timeout=120)
-        return [f"{rel}: {x.strip()}" for x in (r.stdout + r.stderr).splitlines() if "Parse Error" in x]
-    files = sorted(str(p.relative_to(proj)) for d in ("play", "slice") for p in (proj / d).glob("*.gd"))
-    with ThreadPoolExecutor(max_workers=min(4, os.cpu_count() or 1)) as ex:
-        bad = [m for ms in ex.map(one, files) for m in ms]
+    files = sorted(str(p.relative_to(proj)) for d in ("play", "slice", "isla") for p in (proj / d).glob("*.gd"))
+    probe = proj / "parse_check.gd"
+    probe.write_text("extends SceneTree\nfunc _initialize() -> void:\n" + "".join(
+        f"\tprint(\"PARSED {f} \", load(\"res://{f}\") != null)\n" for f in files) + "\tquit()\n")
+    try:
+        r = subprocess.run([godot, "--headless", "--audio-driver", "Dummy", "--path", str(proj), "--script",
+                            "res://parse_check.gd"], capture_output=True, text=True, timeout=120)
+    finally:
+        for p in (probe, probe.with_suffix(".gd.uid")):
+            p.unlink(missing_ok=True)
+    said = (r.stdout + r.stderr).splitlines()
+    bad = [" ".join(x.strip() for x in said[k:k + 2]) for k, m in enumerate(said) if "Parse Error" in m or "Compile Error" in m]
+    bad += [f"{f}: not loaded" for f in files if f"PARSED {f} true" not in said]
     if bad:
         raise ValueError("scripts that do not parse: " + "; ".join(bad[:6]))
+
+
+def _env(out: Path, k: int) -> dict:
+    """A user folder for each process side by side: they would write over each other's shader cache."""
+    d = Path(out) / "user" / str(k)
+    d.mkdir(parents=True, exist_ok=True)
+    return {**os.environ, "XDG_DATA_HOME": str(d.resolve())}
 
 
 def _xvfb(k: int) -> list:
@@ -240,9 +263,9 @@ def _script_errors(log: Path) -> int:
 
 
 def run(out: Path, godot: str, qa: str = "all", samples: int = 400, tag: str = "qa", timeout: int = 7200,
-        jobs: int = 0) -> dict:
+        jobs: int = 0, split: tuple = ()) -> dict:
     out = Path(out)
-    todo = parts(qa, jobs or min(4, os.cpu_count() or 1))
+    todo = parts(qa, jobs or min(4, os.cpu_count() or 1), split)
     _import(out, godot)
     check_scripts(out, godot)
     rd = out / "runs" / tag
@@ -259,7 +282,8 @@ def run(out: Path, godot: str, qa: str = "all", samples: int = 400, tag: str = "
                "--samples", str(samples), "--shard", f"{shard}/{shards}", "--out", str(pd)]
         with open(pd / "godot.log", "w") as log:
             try:
-                code = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT, text=True, timeout=timeout).returncode
+                code = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT, text=True, timeout=timeout,
+                                      env=_env(out, k)).returncode
             except subprocess.TimeoutExpired:
                 code = "timeout"
         rep = json.loads(rp.read_text()) if rp.exists() else {"passed": False, "gates": {}}

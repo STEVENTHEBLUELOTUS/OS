@@ -116,7 +116,8 @@ func setup(anchor_data: Dictionary, island_node: Node3D, follow: Node3D) -> void
 		for l in lowerables.size():
 			if lowerables[l].verts.size() == want:
 				terrain_l = l
-		if terrain_l < 0 and layout_error == "":
+		if terrain_l < 0 and layout_error == "" and not anchors.get("bare", false):    # bare (V9.12): nothing gives way,
+			# the ground is level under each city already
 			layout_error = "plate mode: no island mesh has the terrain's %d vertices" % want
 
 

@@ -11,6 +11,8 @@ extends CharacterBody3D
 const GRAVITY := 9.8
 const JUMP_V := 4.2
 const STEP_H := 0.36
+const STEP_REACH := 0.36           # how far ahead a step's top is looked for
+const STEP_FACING := 0.30          # the share of the way that must go at the edge; less and the body slides along it
 const CAP_R := 0.215
 const CAP_H := 1.80
 const SWIM_IN_DEPTH := 1.0       # water this deep under the body: swim
@@ -43,6 +45,7 @@ var ride_socket: Node3D = null
 var t := 0.0
 var events: Array = []
 var clips_played := {}
+var eased := Vector3.ZERO            # how far the drawn body is still behind the one that has taken a step
 var step_ups := 0
 var air_t := 0.0
 var jump_y0 := 0.0
@@ -329,10 +332,14 @@ func _physics_process(dt: float) -> void:
 	want_jump = false
 	var before := global_position
 	move_and_slide()
+	var slid := global_position - before
 	if is_on_floor() and want.length() > 0.1 and is_on_wall():
-		var got := Vector2(global_position.x - before.x, global_position.z - before.z).length()
-		if got < want.length() * dt * 0.5 and _step_up(want * dt):
+		var into := -get_wall_normal()
+		into.y = 0.0
+		if want.normalized().dot(into.normalized()) > STEP_FACING and _step_up(want * dt, into.normalized()):
 			step_ups += 1
+			slid = Vector3.ZERO
+	_ease(dt, slid, on_floor)
 	if mode == "air":
 		air_t += dt
 		jump_peak = max(jump_peak, global_position.y)
@@ -350,33 +357,51 @@ func _physics_process(dt: float) -> void:
 	_animate(dt)
 
 
-func _step_up(motion: Vector3) -> bool:
-	# Curbs, shop steps, the boardwalk. Lift by up to STEP_H, probe ahead past the capsule's radius (a probe of one
-	# tick's motion lands back on the step's corner, which is too steep to stand on), settle down onto a walkable top,
-	# then lift the body by that step's height and move it by this tick's motion only.
+func _step_up(motion: Vector3, into: Vector3) -> bool:
+	# Curbs, shop steps, the boardwalk. Lift by STEP_H, go forward until the body comes down on something it can stand
+	# on (up to STEP_REACH: the capsule's own radius and what a slant adds; first the way it walks, then straight at the
+	# edge), and stand there. Moving by one tick's motion only, as before V9.12, slid a walking body back off the edge.
+	var way := Vector3(motion.x, 0, motion.z)
+	if way.length() < 0.0001:
+		return false
 	var xf := global_transform
-	var up := Vector3(0, STEP_H, 0)
+	var up := Vector3(0, STEP_H + 0.01, 0)
 	if test_move(xf, up):
 		return false
-	var horiz := Vector3(motion.x, 0, motion.z)
-	if horiz.length() < 0.0001:
-		return false
-	var probe := horiz.normalized() * maxf(horiz.length(), CAP_R + 0.06)
-	var xf_up := xf.translated(up)
-	if test_move(xf_up, probe):
-		return false
+	var over := xf.translated(up)
 	var col := KinematicCollision3D.new()
-	if not test_move(xf_up.translated(probe), -up * 1.2, col) or col.get_normal().angle_to(Vector3.UP) > floor_max_angle:
-		return false
-	var h: float = STEP_H + col.get_travel().y               # the step's height (travel is downwards, negative)
-	if h < 0.01 or h > STEP_H:
-		return false
-	var lifted := xf.translated(Vector3(0, h + 0.01, 0))
-	if test_move(lifted, horiz):
-		return false
-	global_position = lifted.origin + horiz
-	_event("step_up", snappedf(h, 0.001))
-	return true
+	for dir: Vector3 in [way.normalized(), into]:
+		var d := maxf(way.length(), 0.05)
+		while d <= STEP_REACH:
+			if test_move(over, dir * d):
+				break
+			if test_move(over.translated(dir * d), -up, col) and col.get_normal().angle_to(Vector3.UP) <= floor_max_angle:
+				var h: float = up.y + col.get_travel().y      # the step's height (travel is downwards, negative)
+				if h > 0.01 and h <= STEP_H:
+					global_position = xf.origin + dir * d + Vector3(0, h + 0.005, 0)
+					eased += xf.origin - global_position
+					_event("step_up", snappedf(h, 0.001))
+					return true
+			d += 0.05
+	return false
+
+
+func drawn_position() -> Vector3:
+	# where the body is drawn: a step taken in one tick is eased over the time it takes to walk it
+	return global_position + eased
+
+
+func _ease(dt: float, moved: Vector3, on_floor: bool) -> void:
+	# a floor that drops or rises by more than its slope within a tick (a curb down) is eased the same way
+	var level := Vector2(moved.x, moved.z).length()
+	if on_floor and is_on_floor() and absf(moved.y) > level * 1.1 + 0.03 and absf(moved.y) <= STEP_H + 0.02:
+		eased.y -= moved.y
+	var rate := maxf(1.4, Vector2(velocity.x, velocity.z).length())
+	var flat := Vector2(eased.x, eased.z).move_toward(Vector2.ZERO, rate * dt)
+	eased = Vector3(flat.x, move_toward(eased.y, 0.0, rate * dt), flat.y)
+	if mode != "ground" or eased.length() > 0.8:
+		eased = Vector3.ZERO
+	visual.position = eased
 
 
 func _face(hv: Vector3, dt: float) -> void:
