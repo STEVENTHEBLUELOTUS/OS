@@ -48,11 +48,12 @@ def orch(tmp_path, **lim):
 
 
 def test_roster_is_300_roles_in_12_squads_of_25():
-    r = roster.roster()
+    # V9.10.5: the 12 original squads (300 roles) come first, unchanged; Steven's 12-20 lanes add 4 squads (400)
+    r = [x for x in roster.roster() if x["squad"] in list(roster.SQUADS)[:12]]
     assert len(r) == 300 and len({x["id"] for x in r}) == 300 and len({x["title"] for x in r}) == 300
-    assert len(roster.SQUADS) == 12 and all(len(t) == 25 for _, t in roster.SQUADS.values())
+    assert len(roster.SQUADS) == 16 and all(len(t) == 25 for _, t in roster.SQUADS.values())
     for code in roster.SQUADS:
-        sq = [x for x in r if x["squad"] == code]
+        sq = [x for x in roster.roster() if x["squad"] == code]
         assert sum(x["lead"] for x in sq) == 1 and sum(x["evidence_writer"] for x in sq) == 1
     with pytest.raises(KeyError):
         roster.role("XXX-01")
@@ -292,7 +293,7 @@ def test_proposed_tasks_seed_the_next_wave_and_paid_ones_go_to_steven(tmp_path):
 def test_cli_lists_the_roster_and_reports_status(tmp_path):
     cli = [sys.executable, "-I", str(ROOT / "agentic" / "edon_agents.py")]
     r = subprocess.run(cli + ["roster"], capture_output=True, text=True)
-    assert r.returncode == 0 and r.stdout.strip().splitlines()[-1] == "300 roles"
+    assert r.returncode == 0 and r.stdout.strip().splitlines()[-1] == "400 roles"
     (tmp_path / "t.json").write_text(json.dumps([{"id": "a", "role": "LID-07", "goal": "georeference"}]))
     r = subprocess.run(cli + ["add", str(tmp_path / "run"), str(tmp_path / "t.json")], capture_output=True, text=True)
     assert r.returncode == 0 and json.loads(r.stdout)["tasks"]["QUEUED"] == 1

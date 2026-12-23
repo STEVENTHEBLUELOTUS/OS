@@ -1,0 +1,12 @@
+{
+ "what": "self-crossings of the playtest hero's OUTER surface (faces next to the outside air: 3,611 of 4,075; inner layers left out), ipctk edge-triangle pairs (pairs sharing a vertex skipped), clip frames sampled as cloth_ipc_check.py samples them (5 fps, 2-24 frames)",
+ "hero_sha256_prefix": "b16822f959c5",
+ "command": "venv python -I elroble/tools/knee_probe.py hero.glb A_TPose Walk_Loop Idle_Loop (scratch tool; the voxel outer-face rule of acceptance/body_hull.py, voxel 0.0075, crack 1)",
+ "rest_self_crossings": 272,
+ "clips": {
+  "A_TPose": {"max_in_a_frame": 383, "frames_crossing": "13 of 13", "top_pairs": [["Head-Head", 1560], ["pelvis-pelvis", 572], ["calf_r-calf_r", 260], ["thigh_l-thigh_r", 247], ["calf_l-calf_l", 247]]},
+  "Walk_Loop": {"max_in_a_frame": 724, "frames_crossing": "8 of 8", "top_pairs": [["Head-Head", 924], ["hand_r-middle_02_r", 540], ["pelvis-pelvis", 349], ["lowerarm_l-middle_02_l", 311], ["middle_02_r-middle_02_r", 232]]},
+  "Idle_Loop": {"max_in_a_frame": 706, "frames_crossing": "13 of 13", "top_pairs": [["Head-Head", 1482], ["hand_r-middle_02_r", 884], ["pelvis-pelvis", 591], ["thigh_l-thigh_l", 589], ["lowerarm_l-middle_02_l", 507]]}
+ },
+ "reading": "the hero's own skin crosses itself at rest (dreadlocks, pelvis) and in every sampled frame of these clips (dreadlocks, fingers, pelvis, legs): a garment that follows this body by skinning inherits those crossings, so 0 crossings in every frame (the production gate) is out of reach on this hero without a clean rigged base body or a cloth simulation"
+}

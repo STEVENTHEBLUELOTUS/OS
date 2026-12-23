@@ -1,0 +1,6 @@
+        assert ea.Rig(out).names[ea.Rig(out).mesh_node] == "Garment"          # the default rule: most vertices
+E       TypeError: Rig.__init__() got an unexpected keyword argument 'mesh'
+tests/test_cloth_body_pick_v9105.py:34: TypeError
+            raise IpcError("no garment mesh: the file has one skinned mesh")
+>           raise IpcError(f"no skinned mesh named {garment!r} (have {sorted(others)})")
+E           cloth_ipc_check.IpcError: no skinned mesh named 'Garment' (have ['Body'])

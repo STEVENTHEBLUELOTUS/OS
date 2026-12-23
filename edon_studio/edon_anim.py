@@ -171,7 +171,9 @@ def sample(ch: Channel, times):
 class Rig:
     """Skeleton, skin, mesh and clips of a skinned GLB."""
 
-    def __init__(self, raw: bytes):
+    def __init__(self, raw: bytes, mesh=None):
+        """mesh: the skinned mesh node to use (node index or node name); None = the one with the most vertices (a
+        fitted GLB keeps the body's vertex count, so a big garment can outnumber the body: pass the body there)."""
         g, blob = read_glb(raw)
         self.g, self.blob = g, blob
         nodes = g.get("nodes", [])
@@ -194,12 +196,14 @@ class Rig:
         best = None
         for i, nd in enumerate(nodes):
             if "mesh" in nd and "skin" in nd:
+                if mesh is not None and mesh != i and mesh != nd.get("name"):
+                    continue
                 cnt = sum(g["accessors"][p["attributes"]["POSITION"]]["count"]
                           for p in g["meshes"][nd["mesh"]]["primitives"] if "POSITION" in p.get("attributes", {}))
                 if best is None or cnt > best[0]:
                     best = (cnt, i)
         if best is None:
-            raise AnimError("no skinned mesh in the file")
+            raise AnimError("no skinned mesh in the file" if mesh is None else f"no skinned mesh node {mesh!r}")
         self.mesh_node = best[1]
         nd = nodes[self.mesh_node]
         self.mesh_index = nd["mesh"]

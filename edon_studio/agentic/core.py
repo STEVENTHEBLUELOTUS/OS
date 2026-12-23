@@ -295,6 +295,18 @@ class Orchestrator:
                       "cost_used_usd": 0.0})
         return w[-1]
 
+    def _spawn_window(self, v: dict, now: _dt.datetime) -> dict:
+        """The usage window an instance was spawned in: its minutes and cost are charged there, also when the wave is
+        merged after that window closed (Round 2: wave 4's merge opened a new window and charged it). An instance with
+        no spawn time, or one outside every recorded window (state from before windows), is charged to the current
+        window as before."""
+        t = _t(v.get("spawned"))
+        if t is not None:
+            for w in reversed(self.state["windows"]):
+                if _t(w["start"]) <= t < _t(w["end"]):
+                    return w
+        return self._window(now)
+
     def alive(self):
         return [i for i, v in self.state["instances"].items() if v["state"] in ALIVE]
 
@@ -556,11 +568,11 @@ class Orchestrator:
         the cost guard, retry or quarantine what failed, then dispel every instance of the wave."""
         rep = self._report(wave)
         now = _dt.datetime.now(_dt.timezone.utc)
-        win = self._window(now)
         for inst in sorted(i for i, v in self.state["instances"].items() if v["wave"] == wave):
             v = self.state["instances"][inst]
             if v["state"] == "DISPELLED":
                 continue
+            win = self._spawn_window(v, now)
             if v["state"] in ALIVE:                              # merged before it finished
                 v["state"], v["errors"] = "FAILED", (v.get("errors") or []) + ["not collected before the merge"]
             t = self.state["queue"][v["task"]]

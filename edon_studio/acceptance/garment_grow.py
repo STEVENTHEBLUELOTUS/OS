@@ -17,7 +17,10 @@ along the body's normal by the garment's offset. Optionally wrapped (V9.10.4, `-
 smoothed and projected back out to the offset from the body's closest point, so on a single-surface body the cloth
 bridges the body's folds instead of folding with them (tests/test_garment_grow_v9104.py). On the playtest hero, whose
 body has inner surfaces, the closest point is often an inner one, and wrap 12 raised the ipctk rest crossings on 5 of 7
-El Roble garments (docs/evidence/v9104_round2). Cylinder UVs in the body's height frame, cut at the front; the
+El Roble garments (docs/evidence/v9104_round2). Grown instead from the hero's hull (acceptance/body_hull.py: one closed
+shell, weights from the hero) with `--wrap 12` and fitted on the hero, 5 of 7 had 0 crossings and 0 self-crossings at
+rest (V9.10.5, docs/evidence/v9105_round3); in motion they still cross: the hero's own skin crosses itself in every
+sampled frame. Cylinder UVs in the body's height frame, cut at the front; the
 texture is a small PNG (PS2 look, NEAREST samplers) in the garment's colour, with an optional print ("EL ROBLE")
 centred on the upper back, a chest number and a front zip.
 Exit codes: 0 written, 2 usage, 3 a garment came out empty or unreadable input.

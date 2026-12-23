@@ -1,0 +1,46 @@
+{
+ "voxel_m": 0.0075,
+ "crack_voxels": 1,
+ "sigma_voxels": 0.6,
+ "grid": [
+  143,
+  255,
+  69
+ ],
+ "solid_voxels": 341393,
+ "marching_cubes_faces": 152296,
+ "fold_faces_removed": 6,
+ "crumb_faces_removed": 0,
+ "tool": "body_hull",
+ "version": "9.10.5",
+ "input_sha256": "b16822f959c560be5a1fc3e07945a877b1dd209ac92a24311ea862b5b584f820",
+ "body_mesh": "Dreadlock_Jeans",
+ "body_faces": 4075,
+ "body_outer_faces": 3611,
+ "body_inner_faces": 464,
+ "faces": 5994,
+ "vertices": 2999,
+ "edges_not_2": 0,
+ "edge_shells": 1,
+ "euler": 2,
+ "genus": 0,
+ "closed": true,
+ "volume_m3": 0.14303,
+ "self_crossings_rest": 0,
+ "self_crossings_note": null,
+ "weights_from_body_m": {
+  "max": 0.0195,
+  "p95": 0.0075
+ },
+ "body_outside_hull": {
+  "samples": 653500,
+  "frac_over_1mm": 0.0059,
+  "max_m": 0.0198
+ },
+ "hull_outside_body_median_m": 0.0046,
+ "joints": 65,
+ "clips": 43,
+ "output_sha256": "2303140e10a520ba14732e84f1bb417c20a3fb09cd3fe8fdc738520d67d36cd2",
+ "source_type": "synthetic (made by rule from the body's bytes)",
+ "result": "PASS"
+}

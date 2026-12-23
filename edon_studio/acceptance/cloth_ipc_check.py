@@ -51,11 +51,25 @@ def _ipctk():
     return ipctk
 
 
+def _mesh_key(g, i):
+    """The name skinned_meshes() gives node i."""
+    nd = g["nodes"][i]
+    return nd.get("name") or g["meshes"][nd["mesh"]].get("name") or f"mesh{nd['mesh']}"
+
+
+def _node_of(raw, key):
+    g, _ = ea.read_glb(raw)
+    for i, nd in enumerate(g.get("nodes", [])):
+        if "mesh" in nd and "skin" in nd and _mesh_key(g, i) == key:
+            return i
+    raise IpcError(f"no skinned mesh named {key!r}")
+
+
 def skinned_meshes(raw):
     """Every mesh node with a skin: name -> (P, F, J, W) as stored (bind space), primitives stacked."""
     g, blob = ea.read_glb(raw)
     out = {}
-    for nd in g.get("nodes", []):
+    for i, nd in enumerate(g.get("nodes", [])):
         if "mesh" not in nd or "skin" not in nd:
             continue
         m = g["meshes"][nd["mesh"]]
@@ -75,7 +89,7 @@ def skinned_meshes(raw):
         if P:
             Wm = np.vstack(W)
             s = Wm.sum(1, keepdims=True)
-            out[nd.get("name") or m.get("name") or f"mesh{nd['mesh']}"] = (
+            out[_mesh_key(g, i)] = (
                 np.vstack(P), np.vstack(F), np.vstack(J), Wm / np.where(s > 0, s, 1.0))
     return out
 
@@ -148,9 +162,15 @@ def check_frame(ipctk, pair, Xb, Xg, dhat):
 def check(raw, garment=None, clips=None, fps=5.0, max_frames=24, dhat_frac=DHAT_FRAC, threads=1):
     ipctk = _ipctk()
     ipctk.set_num_threads(int(threads))
-    rig = ea.Rig(raw)
     meshes = skinned_meshes(raw)
-    body_name = rig.names[rig.mesh_node]
+    if garment is not None and garment in meshes and len(meshes) > 1:
+        # the body is the largest skinned mesh that is not the garment (Round 3: a jumpsuit outnumbered the culled
+        # hero, and the largest-mesh rule took it for the body)
+        body_name = max((k for k in meshes if k != garment), key=lambda k: len(meshes[k][0]))
+        rig = ea.Rig(raw, mesh=_node_of(raw, body_name))
+    else:
+        rig = ea.Rig(raw)
+        body_name = _mesh_key(rig.g, rig.mesh_node)
     others = {k: v for k, v in meshes.items() if k != body_name}
     if not others:
         raise IpcError("no garment mesh: the file has one skinned mesh")

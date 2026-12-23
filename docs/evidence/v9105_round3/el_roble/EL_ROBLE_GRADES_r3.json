@@ -1,0 +1,899 @@
+{
+ "set": "el_roble",
+ "round": 3,
+ "source_type": "synthetic",
+ "generator": "acceptance/garment_grow.py",
+ "nedo_runs": 0,
+ "nedo_run_ids": [],
+ "nedo": "MISSING (docs/evidence/v9104_round2/NEDO_SEARCH.json; no NeDo file has arrived since)",
+ "body": "grown from the hero's hull (acceptance/body_hull.py, voxel 0.0075, sigma 0.6, 6,000 faces: one closed shell, 0 self-crossings); fitted on and checked against the playtest hero (hero.glb b16822f959c5: 4,075 triangles, 65 joints, 43 clips)",
+ "runs": {
+  "w12": {
+   "dir": "$S/elroble/r3_hull_w12",
+   "garments": [
+    {
+     "garment": "tee",
+     "run_id": "R3-ELROBLE-HULL-W12-TEE-20261220",
+     "glb_sha256": "123593aac9d3924416ec4ee8099d55ca39f01e9d3c2c39f4db93e4fc74dde64b",
+     "triangles": 1243,
+     "hem_loops": 4,
+     "wrap_iters": 12,
+     "intake": true,
+     "garment_studio": {
+      "result": "FAIL",
+      "failed_gates": [
+       "poke_poses"
+      ],
+      "rest_pokes": 0,
+      "pose_pokes": 46,
+      "body_faces_culled": 284,
+      "small_shells_culled": 3,
+      "hems": [
+       [
+        42,
+        true
+       ],
+       [
+        76,
+        true
+       ],
+       [
+        31,
+        true
+       ],
+       [
+        34,
+        true
+       ]
+      ]
+     },
+     "cloth_ipc": {
+      "result": "FAIL",
+      "rest_crossings": 0,
+      "rest_self_crossings": 0,
+      "frames": 368,
+      "frames_crossing": 367,
+      "frames_self_crossing": 304,
+      "clips_crossing": 43,
+      "max_crossings_in_a_pose": 237,
+      "has_intersections_agrees": true,
+      "rest_crossings_by_body_joint": {}
+     },
+     "rest_clean": true,
+     "verified": false,
+     "production": false
+    },
+    {
+     "garment": "tank",
+     "run_id": "R3-ELROBLE-HULL-W12-TANK-20261220",
+     "glb_sha256": "21e007e2dd3c05c35fe5ea2f1a0adc2a86bf0694a5298a6c65c8a8a9a5ba7c4c",
+     "triangles": 1004,
+     "hem_loops": 2,
+     "wrap_iters": 12,
+     "intake": true,
+     "garment_studio": {
+      "result": "FAIL",
+      "failed_gates": [
+       "poke_poses"
+      ],
+      "rest_pokes": 0,
+      "pose_pokes": 35,
+      "body_faces_culled": 217,
+      "small_shells_culled": 3,
+      "hems": [
+       [
+        76,
+        true
+       ],
+       [
+        120,
+        true
+       ]
+      ]
+     },
+     "cloth_ipc": {
+      "result": "FAIL",
+      "rest_crossings": 0,
+      "rest_self_crossings": 0,
+      "frames": 368,
+      "frames_crossing": 346,
+      "frames_self_crossing": 344,
+      "clips_crossing": 43,
+      "max_crossings_in_a_pose": 209,
+      "has_intersections_agrees": true,
+      "rest_crossings_by_body_joint": {}
+     },
+     "rest_clean": true,
+     "verified": false,
+     "production": false
+    },
+    {
+     "garment": "shirt_long",
+     "run_id": "R3-ELROBLE-HULL-W12-SHIRT_LONG-20261220",
+     "glb_sha256": "43df1713f94a92aa13cd16460cbe37bdd9a6ca902e29a8d949229e42ef034dd4",
+     "triangles": 1873,
+     "hem_loops": 4,
+     "wrap_iters": 12,
+     "intake": true,
+     "garment_studio": {
+      "result": "FAIL",
+      "failed_gates": [
+       "poke_poses"
+      ],
+      "rest_pokes": 0,
+      "pose_pokes": 24,
+      "body_faces_culled": 625,
+      "small_shells_culled": 3,
+      "hems": [
+       [
+        19,
+        true
+       ],
+       [
+        76,
+        true
+       ],
+       [
+        31,
+        true
+       ],
+       [
+        29,
+        true
+       ]
+      ]
+     },
+     "cloth_ipc": {
+      "result": "FAIL",
+      "rest_crossings": 0,
+      "rest_self_crossings": 0,
+      "frames": 368,
+      "frames_crossing": 297,
+      "frames_self_crossing": 307,
+      "clips_crossing": 39,
+      "max_crossings_in_a_pose": 169,
+      "has_intersections_agrees": true,
+      "rest_crossings_by_body_joint": {}
+     },
+     "rest_clean": true,
+     "verified": false,
+     "production": false
+    },
+    {
+     "garment": "pants",
+     "run_id": "R3-ELROBLE-HULL-W12-PANTS-20261220",
+     "glb_sha256": "9e9d434a70791cadf1ea4de991d60766f34fe3a92375f86da5ad0ebca5ea4a2e",
+     "triangles": 2844,
+     "hem_loops": 3,
+     "wrap_iters": 12,
+     "intake": true,
+     "garment_studio": {
+      "result": "FAIL",
+      "failed_gates": [
+       "poke_poses"
+      ],
+      "rest_pokes": 0,
+      "pose_pokes": 25,
+      "body_faces_culled": 422,
+      "small_shells_culled": 0,
+      "hems": [
+       [
+        48,
+        true
+       ],
+       [
+        64,
+        true
+       ],
+       [
+        66,
+        true
+       ]
+      ]
+     },
+     "cloth_ipc": {
+      "result": "FAIL",
+      "rest_crossings": 0,
+      "rest_self_crossings": 0,
+      "frames": 368,
+      "frames_crossing": 367,
+      "frames_self_crossing": 344,
+      "clips_crossing": 43,
+      "max_crossings_in_a_pose": 350,
+      "has_intersections_agrees": true,
+      "rest_crossings_by_body_joint": {}
+     },
+     "rest_clean": true,
+     "verified": false,
+     "production": false
+    },
+    {
+     "garment": "shorts",
+     "run_id": "R3-ELROBLE-HULL-W12-SHORTS-20261220",
+     "glb_sha256": "3d913ca5d94f798c9cca9d7abc95e1897986039e76cfc5c73300763bbc35c29e",
+     "triangles": 786,
+     "hem_loops": 2,
+     "wrap_iters": 12,
+     "intake": true,
+     "garment_studio": {
+      "result": "FAIL",
+      "failed_gates": [
+       "poke_poses"
+      ],
+      "rest_pokes": 0,
+      "pose_pokes": 29,
+      "body_faces_culled": 123,
+      "small_shells_culled": 0,
+      "hems": [
+       [
+        88,
+        true
+       ],
+       [
+        64,
+        true
+       ]
+      ]
+     },
+     "cloth_ipc": {
+      "result": "FAIL",
+      "rest_crossings": 0,
+      "rest_self_crossings": 0,
+      "frames": 368,
+      "frames_crossing": 367,
+      "frames_self_crossing": 47,
+      "clips_crossing": 43,
+      "max_crossings_in_a_pose": 244,
+      "has_intersections_agrees": true,
+      "rest_crossings_by_body_joint": {}
+     },
+     "rest_clean": true,
+     "verified": false,
+     "production": false
+    },
+    {
+     "garment": "jumpsuit",
+     "run_id": "R3-ELROBLE-HULL-W12-JUMPSUIT-20261220",
+     "glb_sha256": "9f2751ffda00125ef5d82cd7a9f94206501e153e683541aa7e7caa920c6a0ae1",
+     "triangles": 3601,
+     "hem_loops": 5,
+     "wrap_iters": 12,
+     "intake": true,
+     "garment_studio": {
+      "result": "FAIL",
+      "failed_gates": [
+       "poke_poses"
+      ],
+      "rest_pokes": 0,
+      "pose_pokes": 47,
+      "body_faces_culled": 675,
+      "small_shells_culled": 3,
+      "hems": [
+       [
+        48,
+        true
+       ],
+       [
+        42,
+        true
+       ],
+       [
+        31,
+        true
+       ],
+       [
+        66,
+        true
+       ],
+       [
+        34,
+        true
+       ]
+      ]
+     },
+     "cloth_ipc": {
+      "result": "FAIL",
+      "rest_crossings": 0,
+      "rest_self_crossings": 28,
+      "frames": 368,
+      "frames_crossing": 367,
+      "frames_self_crossing": 368,
+      "clips_crossing": 43,
+      "max_crossings_in_a_pose": 387,
+      "has_intersections_agrees": true,
+      "rest_crossings_by_body_joint": {}
+     },
+     "rest_clean": false,
+     "verified": false,
+     "production": false
+    },
+    {
+     "garment": "shoes",
+     "run_id": "R3-ELROBLE-HULL-W12-SHOES-20261220",
+     "glb_sha256": "df2d460f2387e3814c02a1f87778e07a9522541009c541d25a19add9d5e232ba",
+     "triangles": 744,
+     "hem_loops": 2,
+     "wrap_iters": 12,
+     "intake": true,
+     "garment_studio": {
+      "result": "FAIL",
+      "failed_gates": [
+       "poke_poses"
+      ],
+      "rest_pokes": 0,
+      "pose_pokes": 26,
+      "body_faces_culled": 241,
+      "small_shells_culled": 0,
+      "hems": [
+       [
+        55,
+        true
+       ],
+       [
+        69,
+        true
+       ]
+      ]
+     },
+     "cloth_ipc": {
+      "result": "FAIL",
+      "rest_crossings": 4,
+      "rest_self_crossings": 0,
+      "frames": 368,
+      "frames_crossing": 368,
+      "frames_self_crossing": 354,
+      "clips_crossing": 43,
+      "max_crossings_in_a_pose": 175,
+      "has_intersections_agrees": true,
+      "rest_crossings_by_body_joint": {
+       "foot_l": 4
+      }
+     },
+     "rest_clean": false,
+     "verified": false,
+     "production": false
+    }
+   ],
+   "counts": {
+    "intake": 7,
+    "rest_clean": 5,
+    "verified": 0,
+    "production": 0
+   }
+  },
+  "h3500": {
+   "dir": "$S/elroble/r3_hull3500_w12",
+   "garments": [
+    {
+     "garment": "tee",
+     "run_id": "R3-ELROBLE-HULL-H3500-TEE-20261220",
+     "glb_sha256": "15c6810df31507b611d98fc2da9597724ae94b82df4c49035c6389b3ee00d278",
+     "triangles": 814,
+     "hem_loops": 4,
+     "wrap_iters": 12,
+     "intake": true,
+     "garment_studio": {
+      "result": "FAIL",
+      "failed_gates": [
+       "poke_poses"
+      ],
+      "rest_pokes": 0,
+      "pose_pokes": 51,
+      "body_faces_culled": 212,
+      "small_shells_culled": 3,
+      "hems": [
+       [
+        29,
+        true
+       ],
+       [
+        58,
+        true
+       ],
+       [
+        31,
+        true
+       ],
+       [
+        26,
+        true
+       ]
+      ]
+     },
+     "cloth_ipc": {
+      "result": "FAIL",
+      "rest_crossings": 0,
+      "rest_self_crossings": 0,
+      "frames": 368,
+      "frames_crossing": 367,
+      "frames_self_crossing": 262,
+      "clips_crossing": 43,
+      "max_crossings_in_a_pose": 251,
+      "has_intersections_agrees": true,
+      "rest_crossings_by_body_joint": {}
+     },
+     "rest_clean": true,
+     "verified": false,
+     "production": false
+    },
+    {
+     "garment": "tank",
+     "run_id": "R3-ELROBLE-HULL-H3500-TANK-20261220",
+     "glb_sha256": "e7009ae43df426641bcb1a0b59382d00c8e93ab5844a59a47634709f10bf0c8e",
+     "triangles": 650,
+     "hem_loops": 2,
+     "wrap_iters": 12,
+     "intake": true,
+     "garment_studio": {
+      "result": "FAIL",
+      "failed_gates": [
+       "poke_poses"
+      ],
+      "rest_pokes": 0,
+      "pose_pokes": 39,
+      "body_faces_culled": 172,
+      "small_shells_culled": 3,
+      "hems": [
+       [
+        58,
+        true
+       ],
+       [
+        84,
+        true
+       ]
+      ]
+     },
+     "cloth_ipc": {
+      "result": "FAIL",
+      "rest_crossings": 0,
+      "rest_self_crossings": 0,
+      "frames": 368,
+      "frames_crossing": 367,
+      "frames_self_crossing": 186,
+      "clips_crossing": 43,
+      "max_crossings_in_a_pose": 208,
+      "has_intersections_agrees": true,
+      "rest_crossings_by_body_joint": {}
+     },
+     "rest_clean": true,
+     "verified": false,
+     "production": false
+    },
+    {
+     "garment": "shirt_long",
+     "run_id": "R3-ELROBLE-HULL-H3500-SHIRT_LONG-20261220",
+     "glb_sha256": "2827d58fa36418b1135c45ef9bf43a782a344f57f33d2854bf538f4767dc15b3",
+     "triangles": 1111,
+     "hem_loops": 4,
+     "wrap_iters": 12,
+     "intake": true,
+     "garment_studio": {
+      "result": "FAIL",
+      "failed_gates": [
+       "poke_poses"
+      ],
+      "rest_pokes": 0,
+      "pose_pokes": 32,
+      "body_faces_culled": 566,
+      "small_shells_culled": 3,
+      "hems": [
+       [
+        18,
+        true
+       ],
+       [
+        58,
+        true
+       ],
+       [
+        31,
+        true
+       ],
+       [
+        20,
+        true
+       ]
+      ]
+     },
+     "cloth_ipc": {
+      "result": "FAIL",
+      "rest_crossings": 0,
+      "rest_self_crossings": 0,
+      "frames": 368,
+      "frames_crossing": 367,
+      "frames_self_crossing": 297,
+      "clips_crossing": 43,
+      "max_crossings_in_a_pose": 225,
+      "has_intersections_agrees": true,
+      "rest_crossings_by_body_joint": {}
+     },
+     "rest_clean": true,
+     "verified": false,
+     "production": false
+    },
+    {
+     "garment": "pants",
+     "run_id": "R3-ELROBLE-HULL-H3500-PANTS-20261220",
+     "glb_sha256": "128a0187b069056aa7c633b90023669fa19ccdd0020a8d4d6730c3535c08705e",
+     "triangles": 1712,
+     "hem_loops": 3,
+     "wrap_iters": 12,
+     "intake": true,
+     "garment_studio": {
+      "result": "FAIL",
+      "failed_gates": [
+       "poke_poses"
+      ],
+      "rest_pokes": 0,
+      "pose_pokes": 32,
+      "body_faces_culled": 395,
+      "small_shells_culled": 0,
+      "hems": [
+       [
+        41,
+        true
+       ],
+       [
+        50,
+        true
+       ],
+       [
+        47,
+        true
+       ]
+      ]
+     },
+     "cloth_ipc": {
+      "result": "FAIL",
+      "rest_crossings": 0,
+      "rest_self_crossings": 0,
+      "frames": 368,
+      "frames_crossing": 367,
+      "frames_self_crossing": 340,
+      "clips_crossing": 43,
+      "max_crossings_in_a_pose": 278,
+      "has_intersections_agrees": true,
+      "rest_crossings_by_body_joint": {}
+     },
+     "rest_clean": true,
+     "verified": false,
+     "production": false
+    },
+    {
+     "garment": "shorts",
+     "run_id": "R3-ELROBLE-HULL-H3500-SHORTS-20261220",
+     "glb_sha256": "4093c753c3c4c6b09011905d0fe7d6446d7247e86f4a9b93182afa3d9720f6ac",
+     "triangles": 509,
+     "hem_loops": 2,
+     "wrap_iters": 12,
+     "intake": true,
+     "garment_studio": {
+      "result": "FAIL",
+      "failed_gates": [
+       "poke_poses"
+      ],
+      "rest_pokes": 0,
+      "pose_pokes": 38,
+      "body_faces_culled": 98,
+      "small_shells_culled": 0,
+      "hems": [
+       [
+        65,
+        true
+       ],
+       [
+        50,
+        true
+       ]
+      ]
+     },
+     "cloth_ipc": {
+      "result": "FAIL",
+      "rest_crossings": 0,
+      "rest_self_crossings": 0,
+      "frames": 368,
+      "frames_crossing": 367,
+      "frames_self_crossing": 25,
+      "clips_crossing": 43,
+      "max_crossings_in_a_pose": 263,
+      "has_intersections_agrees": true,
+      "rest_crossings_by_body_joint": {}
+     },
+     "rest_clean": true,
+     "verified": false,
+     "production": false
+    },
+    {
+     "garment": "jumpsuit",
+     "run_id": "R3-ELROBLE-HULL-H3500-JUMPSUIT-20261220",
+     "glb_sha256": "d81f155519fc77396bd8abacb0106cfcb1fa8706b5c7b0237a2a3f8f7653cbf3",
+     "triangles": 2204,
+     "hem_loops": 5,
+     "wrap_iters": 12,
+     "intake": true,
+     "garment_studio": {
+      "result": "FAIL",
+      "failed_gates": [
+       "poke_poses"
+      ],
+      "rest_pokes": 0,
+      "pose_pokes": 68,
+      "body_faces_culled": 595,
+      "small_shells_culled": 3,
+      "hems": [
+       [
+        41,
+        true
+       ],
+       [
+        29,
+        true
+       ],
+       [
+        31,
+        true
+       ],
+       [
+        47,
+        true
+       ],
+       [
+        26,
+        true
+       ]
+      ]
+     },
+     "cloth_ipc": {
+      "result": "FAIL",
+      "rest_crossings": 0,
+      "rest_self_crossings": 30,
+      "frames": 368,
+      "frames_crossing": 367,
+      "frames_self_crossing": 368,
+      "clips_crossing": 43,
+      "max_crossings_in_a_pose": 389,
+      "has_intersections_agrees": true,
+      "rest_crossings_by_body_joint": {}
+     },
+     "rest_clean": false,
+     "verified": false,
+     "production": false
+    },
+    {
+     "garment": "shoes",
+     "run_id": "R3-ELROBLE-HULL-H3500-SHOES-20261220",
+     "glb_sha256": "adb9de1eea79394cab5cbabf020f2f9149105ece38949f9d89b3312a303452e4",
+     "triangles": 444,
+     "hem_loops": 2,
+     "wrap_iters": 12,
+     "intake": true,
+     "garment_studio": {
+      "result": "FAIL",
+      "failed_gates": [
+       "poke_poses"
+      ],
+      "rest_pokes": 0,
+      "pose_pokes": 29,
+      "body_faces_culled": 211,
+      "small_shells_culled": 0,
+      "hems": [
+       [
+        46,
+        true
+       ],
+       [
+        46,
+        true
+       ]
+      ]
+     },
+     "cloth_ipc": {
+      "result": "FAIL",
+      "rest_crossings": 0,
+      "rest_self_crossings": 0,
+      "frames": 368,
+      "frames_crossing": 297,
+      "frames_self_crossing": 303,
+      "clips_crossing": 39,
+      "max_crossings_in_a_pose": 144,
+      "has_intersections_agrees": true,
+      "rest_crossings_by_body_joint": {}
+     },
+     "rest_clean": true,
+     "verified": false,
+     "production": false
+    }
+   ],
+   "counts": {
+    "intake": 7,
+    "rest_clean": 6,
+    "verified": 0,
+    "production": 0
+   }
+  },
+  "carve": {
+   "dir": "$S/elroble/r3_carve_w12",
+   "garments": [
+    {
+     "garment": "tee",
+     "run_id": "R3-ELROBLE-HULL-CARVE-TEE-20261220",
+     "glb_sha256": "5c7f7e26e2ea85d40375a89b1e0df6e81a87a62b3db7927ba0a32484cc194f0a",
+     "triangles": 1227,
+     "hem_loops": 4,
+     "wrap_iters": 12,
+     "intake": true,
+     "rest_clean": false,
+     "verified": false,
+     "production": false
+    },
+    {
+     "garment": "tank",
+     "run_id": "R3-ELROBLE-HULL-CARVE-TANK-20261220",
+     "glb_sha256": "e23a01ba48c6d431708fb4bde933d75acd74e3d442da30fcee56dc46b6702be9",
+     "triangles": 1003,
+     "hem_loops": 2,
+     "wrap_iters": 12,
+     "intake": true,
+     "rest_clean": false,
+     "verified": false,
+     "production": false
+    },
+    {
+     "garment": "shirt_long",
+     "run_id": "R3-ELROBLE-HULL-CARVE-SHIRT_LONG-20261220",
+     "glb_sha256": "3d8a5b711a21298d7b7f9f4917ddc29bda02e328bcf7a93ce7f631ad3e4bd4f7",
+     "triangles": 1845,
+     "hem_loops": 4,
+     "wrap_iters": 12,
+     "intake": true,
+     "rest_clean": false,
+     "verified": false,
+     "production": false
+    },
+    {
+     "garment": "pants",
+     "run_id": "R3-ELROBLE-HULL-CARVE-PANTS-20261220",
+     "glb_sha256": "5522ba450ccec473474cfc731e4dc50b5b0c8a5bca3b0737bcc4b797d124e9e7",
+     "triangles": 2882,
+     "hem_loops": 3,
+     "wrap_iters": 12,
+     "intake": true,
+     "garment_studio": {
+      "result": "FAIL",
+      "failed_gates": [
+       "poke_poses"
+      ],
+      "rest_pokes": 0,
+      "pose_pokes": 30,
+      "body_faces_culled": 427,
+      "small_shells_culled": 0,
+      "hems": [
+       [
+        48,
+        true
+       ],
+       [
+        65,
+        true
+       ],
+       [
+        65,
+        true
+       ]
+      ]
+     },
+     "cloth_ipc": {
+      "result": "FAIL",
+      "rest_crossings": 42,
+      "rest_self_crossings": 146,
+      "frames": 368,
+      "frames_crossing": 368,
+      "frames_self_crossing": 368,
+      "clips_crossing": 43,
+      "max_crossings_in_a_pose": 323,
+      "has_intersections_agrees": true,
+      "rest_crossings_by_body_joint": {
+       "thigh_r": 24,
+       "pelvis": 18
+      }
+     },
+     "rest_clean": false,
+     "verified": false,
+     "production": false
+    },
+    {
+     "garment": "shorts",
+     "run_id": "R3-ELROBLE-HULL-CARVE-SHORTS-20261220",
+     "glb_sha256": "3f219a455ca15bf71163e05ee5edff05d7fa8fb47c30b9b6b2c1a0194200c424",
+     "triangles": 858,
+     "hem_loops": 3,
+     "wrap_iters": 12,
+     "intake": true,
+     "rest_clean": false,
+     "verified": false,
+     "production": false
+    },
+    {
+     "garment": "jumpsuit",
+     "run_id": "R3-ELROBLE-HULL-CARVE-JUMPSUIT-20261220",
+     "glb_sha256": "c4e18b830b6aa76ed9b7bb7262175111e1602a1fc0c4b60b9ab4ac04ff03b2c2",
+     "triangles": 3628,
+     "hem_loops": 5,
+     "wrap_iters": 12,
+     "intake": true,
+     "garment_studio": {
+      "result": "FAIL",
+      "failed_gates": [
+       "poke_poses"
+      ],
+      "rest_pokes": 0,
+      "pose_pokes": 62,
+      "body_faces_culled": 655,
+      "small_shells_culled": 3,
+      "hems": [
+       [
+        48,
+        true
+       ],
+       [
+        42,
+        true
+       ],
+       [
+        31,
+        true
+       ],
+       [
+        65,
+        true
+       ],
+       [
+        32,
+        true
+       ]
+      ]
+     },
+     "cloth_ipc": {
+      "result": "FAIL",
+      "rest_crossings": 72,
+      "rest_self_crossings": 122,
+      "frames": 368,
+      "frames_crossing": 368,
+      "frames_self_crossing": 368,
+      "clips_crossing": 43,
+      "max_crossings_in_a_pose": 482,
+      "has_intersections_agrees": true,
+      "rest_crossings_by_body_joint": {
+       "thigh_r": 44,
+       "pelvis": 22,
+       "thigh_l": 4,
+       "calf_r": 2
+      }
+     },
+     "rest_clean": false,
+     "verified": false,
+     "production": false
+    },
+    {
+     "garment": "shoes",
+     "run_id": "R3-ELROBLE-HULL-CARVE-SHOES-20261220",
+     "glb_sha256": "4fc54d8ab196b499f0b777c6b369b071b35c4f4f3d23c0e5b6af7186feb4adcd",
+     "triangles": 729,
+     "hem_loops": 2,
+     "wrap_iters": 12,
+     "intake": true,
+     "rest_clean": false,
+     "verified": false,
+     "production": false
+    }
+   ],
+   "counts": {
+    "intake": 7,
+    "rest_clean": 0,
+    "verified": 0,
+    "production": 0
+   }
+  }
+ }
+}

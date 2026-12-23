@@ -1,0 +1,280 @@
+{
+ "body": "hull_h75_c1_s60_t6000.glb",
+ "faces": 5994,
+ "rest_self_crossings": 0,
+ "clips": [
+  {
+   "name": "A_TPose",
+   "frames": 13,
+   "frames_self_crossing": 13,
+   "max": 229
+  },
+  {
+   "name": "Crouch_Fwd_Loop",
+   "frames": 11,
+   "frames_self_crossing": 11,
+   "max": 559
+  },
+  {
+   "name": "Crouch_Idle_Loop",
+   "frames": 16,
+   "frames_self_crossing": 16,
+   "max": 553
+  },
+  {
+   "name": "Dance_Loop",
+   "frames": 6,
+   "frames_self_crossing": 6,
+   "max": 578
+  },
+  {
+   "name": "Death01",
+   "frames": 13,
+   "frames_self_crossing": 13,
+   "max": 520
+  },
+  {
+   "name": "Driving_Loop",
+   "frames": 9,
+   "frames_self_crossing": 9,
+   "max": 582
+  },
+  {
+   "name": "Fixing_Kneeling",
+   "frames": 24,
+   "frames_self_crossing": 24,
+   "max": 512
+  },
+  {
+   "name": "Hit_Chest",
+   "frames": 3,
+   "frames_self_crossing": 3,
+   "max": 515
+  },
+  {
+   "name": "Hit_Head",
+   "frames": 3,
+   "frames_self_crossing": 3,
+   "max": 516
+  },
+  {
+   "name": "Idle_Loop",
+   "frames": 13,
+   "frames_self_crossing": 13,
+   "max": 544
+  },
+  {
+   "name": "Idle_Talking_Loop",
+   "frames": 16,
+   "frames_self_crossing": 16,
+   "max": 409
+  },
+  {
+   "name": "Idle_Torch_Loop",
+   "frames": 7,
+   "frames_self_crossing": 7,
+   "max": 496
+  },
+  {
+   "name": "Interact",
+   "frames": 11,
+   "frames_self_crossing": 11,
+   "max": 582
+  },
+  {
+   "name": "Jog_Fwd_Loop",
+   "frames": 6,
+   "frames_self_crossing": 6,
+   "max": 697
+  },
+  {
+   "name": "Jump_Land",
+   "frames": 7,
+   "frames_self_crossing": 7,
+   "max": 700
+  },
+  {
+   "name": "Jump_Loop",
+   "frames": 13,
+   "frames_self_crossing": 13,
+   "max": 318
+  },
+  {
+   "name": "Jump_Start",
+   "frames": 8,
+   "frames_self_crossing": 8,
+   "max": 724
+  },
+  {
+   "name": "PickUp_Table",
+   "frames": 5,
+   "frames_self_crossing": 5,
+   "max": 558
+  },
+  {
+   "name": "Pistol_Aim_Down",
+   "frames": 2,
+   "frames_self_crossing": 2,
+   "max": 819
+  },
+  {
+   "name": "Pistol_Aim_Neutral",
+   "frames": 2,
+   "frames_self_crossing": 2,
+   "max": 709
+  },
+  {
+   "name": "Pistol_Aim_Up",
+   "frames": 2,
+   "frames_self_crossing": 2,
+   "max": 679
+  },
+  {
+   "name": "Pistol_Idle_Loop",
+   "frames": 9,
+   "frames_self_crossing": 9,
+   "max": 708
+  },
+  {
+   "name": "Pistol_Reload",
+   "frames": 9,
+   "frames_self_crossing": 9,
+   "max": 709
+  },
+  {
+   "name": "Pistol_Shoot",
+   "frames": 4,
+   "frames_self_crossing": 4,
+   "max": 709
+  },
+  {
+   "name": "Punch_Cross",
+   "frames": 6,
+   "frames_self_crossing": 6,
+   "max": 690
+  },
+  {
+   "name": "Punch_Jab",
+   "frames": 5,
+   "frames_self_crossing": 5,
+   "max": 639
+  },
+  {
+   "name": "Push_Loop",
+   "frames": 14,
+   "frames_self_crossing": 14,
+   "max": 607
+  },
+  {
+   "name": "Roll",
+   "frames": 8,
+   "frames_self_crossing": 8,
+   "max": 583
+  },
+  {
+   "name": "Sitting_Enter",
+   "frames": 7,
+   "frames_self_crossing": 7,
+   "max": 515
+  },
+  {
+   "name": "Sitting_Exit",
+   "frames": 6,
+   "frames_self_crossing": 6,
+   "max": 512
+  },
+  {
+   "name": "Sitting_Idle_Loop",
+   "frames": 9,
+   "frames_self_crossing": 9,
+   "max": 373
+  },
+  {
+   "name": "Sitting_Talking_Loop",
+   "frames": 16,
+   "frames_self_crossing": 16,
+   "max": 396
+  },
+  {
+   "name": "Spell_Simple_Enter",
+   "frames": 3,
+   "frames_self_crossing": 3,
+   "max": 496
+  },
+  {
+   "name": "Spell_Simple_Exit",
+   "frames": 3,
+   "frames_self_crossing": 3,
+   "max": 492
+  },
+  {
+   "name": "Spell_Simple_Idle_Loop",
+   "frames": 11,
+   "frames_self_crossing": 11,
+   "max": 95
+  },
+  {
+   "name": "Spell_Simple_Shoot",
+   "frames": 3,
+   "frames_self_crossing": 3,
+   "max": 81
+  },
+  {
+   "name": "Sprint_Loop",
+   "frames": 4,
+   "frames_self_crossing": 4,
+   "max": 637
+  },
+  {
+   "name": "Swim_Fwd_Loop",
+   "frames": 8,
+   "frames_self_crossing": 8,
+   "max": 412
+  },
+  {
+   "name": "Swim_Idle_Loop",
+   "frames": 18,
+   "frames_self_crossing": 18,
+   "max": 250
+  },
+  {
+   "name": "Sword_Attack",
+   "frames": 9,
+   "frames_self_crossing": 9,
+   "max": 648
+  },
+  {
+   "name": "Sword_Idle",
+   "frames": 9,
+   "frames_self_crossing": 9,
+   "max": 434
+  },
+  {
+   "name": "Walk_Formal_Loop",
+   "frames": 8,
+   "frames_self_crossing": 8,
+   "max": 608
+  },
+  {
+   "name": "Walk_Loop",
+   "frames": 8,
+   "frames_self_crossing": 8,
+   "max": 588
+  }
+ ],
+ "clean_clips": [],
+ "by_joint": {
+  "thigh_l": 41168,
+  "calf_l": 27827,
+  "middle_02_r": 18899,
+  "middle_02_l": 8743,
+  "upperarm_l": 5990,
+  "thumb_03_r": 5852,
+  "thigh_r": 5802,
+  "hand_r": 5442,
+  "hand_l": 3767,
+  "Head": 3589,
+  "foot_l": 3574,
+  "spine_02": 3489
+ }
+}

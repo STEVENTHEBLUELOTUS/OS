@@ -1,0 +1,16 @@
+{
+ "from": "AgentGPT relay rev 25 (received 12-20)",
+ "status": "UNVERIFIED (REPORTED): no files received; nothing below was measured here",
+ "claims": {
+  "build": "all three prototypes in one Godot 4.8 project, a playable source ZIP and an evidence ZIP (our builds: Godot 4.4.1)",
+  "qa": {"mom_route_controls": "14/14", "el_roble_yard_collision": "13/13", "maker_editor_controls": "16/16", "shared_launcher": "23/23"},
+  "recovered_rounds": {"R21": "3/3, 39/39", "R22_mega_merge": "3/3, 71/71", "total": "6/6, 110/110"},
+  "animation": {"native_playback": "38/38", "bone_transforms": 508430, "nonfinite": 0, "local_hashes": 218, "production": "178/4000"},
+  "sfx": {"original_wavs": 132, "runtime_mom_buffers": 6, "waveform_tests": "5/5"},
+  "cloth": "self-crossing in the sleeve/upper-torso component, 18 each, zero waist-band vertices",
+  "training": {"V16_mocap_params": 517488067, "promoted": false, "kaggle_sdot00": "exhausted", "sigmamuse": "unverified"},
+  "gates": "6/26 + 1/6", "nedo_runs": 0, "meshy_balance": 279, "spend_usd": 0,
+  "open_by_their_account": ["ObjectDB leak warning", "local integration prototype, not production masterpiece"]
+ },
+ "asked_for": ["the source ZIP", "the evidence ZIP"]
+}

@@ -1,0 +1,6 @@
+        assert len(briefs) == 2
+>       assert len(w) == 1, "a merge is not a spawn: it must not open a usage window"
+E       AssertionError: a merge is not a spawn: it must not open a usage window
+E       assert 2 == 1
+tests/test_agentic_lanes_v9105.py:80: AssertionError
+1 failed, 5 passed in 0.14s

@@ -1,5 +1,8 @@
 # Boriken council loop: rounds, scoreboard, next prompt
 
+**From 12-23 the loop continues in `docs/island/ISLAND_LOOP.md`** (Steven's whole-island directive, until January 6,
+2027). This file keeps the history of Rounds 1-3.
+
 Deadline (Steven): the Mom prototype is due 12-21 11:59 PM ET = 12-22 04:59 UTC; then the hill-climb runs on to
 12-22 11:59 PM ET = 12-23 04:59 UTC (Steven, 12-20: deadline extended; three prototypes, a mega-merge). Every round: (1) the round's prompt is written here;
 (2) the swarm builds in waves of temporary instances (`docs/agentic/EDON_AGENTIC_300.md`); (3) every result is graded
@@ -14,12 +17,14 @@ no destination choice without Steven; AgentGPT's 26 + 6 register is not readable
 |---|---|---|---|---|---|---|---|---|
 | 1 | 12-20 | run 1: 14 / 19; run 2: 17 / 19; run 3 (clean build): **19 / 20** and **19 / 20** (the fail: `clip_floors`, the sprint clip's own slide 0.571) | 574 passed, 0 failed | 48 (gap 3,952; 142 distinct motions, 2,929 instances) | 8 / 3 / 5 (requeued) / 3, plus 2 council ingests | `training_policy.py` in code; no lane run here (Kaggle unreachable, no GPU); V15 REPORTED | 8 of 12 instances in the 01:21-06:21 window; $0 | this commit (V9.10.3 Round 1) |
 | 2 | 12-20 | r3 (clean build): **22 / 23** and **22 / 23**, touch **16 / 16** (the fail: `clip_floors`, the sprint clip's own slide 0.571; with the foot lock the drawn sprint foot slides 0.046) | 603 passed, 1 skipped (ipctk; 4 pass in its venv), 0 failed | 178 (gap 3,822; 276 distinct motions, 3,108 instances; +125 CMU retargets) | 6 / 6 / 0 / 6, plus 2 relay ingests (AgentGPT rev 15-20, 21-22) | lidar_v4 CPU lane: 6 runs, best hgb-realonly 0.5508 balanced accuracy on the frozen real-only val, re-graded by Ezra 6/6; 2 promotions within noise | wave 3: 3 instances in 01:21-06:21 (11 of 12 with Round 1's), wave 4: 3 in 09:48-14:48; $0; one 5-hour usage stop | this commit (V9.10.4 Round 2) |
+| 3 | 12-23 (cut short 12-20 19:55 by the 5-hour usage limit) | unchanged (no Mom work merged) | 608 passed, 5 skipped, 0 failed (+ 11 cloth/hull tests in the ipctk venv) | 178 (unchanged; census r3 not run) | wave 5: 3 / 0 / 3 (saved, unreviewed) / 0; wave 6 not spawned; roster 400 | none | 3 instances in 15:01-20:01; $0; one 5-hour usage stop | this commit (V9.10.5 Round 3) |
 
 ### Per prototype (from Round 2; Steven 12-20: three prototypes, controls fixed; graded intake / verified / production)
 
 | round | Mom prototype (due 12-22 04:59 UTC) | El Roble / Orion prototype | Map Maker / Character Maker prototype |
 |---|---|---|---|
 | 2 | bot play-test 22 / 23 (desktop), 22 / 23 (390 x 844 window), touch 16 / 16 (injected events); keyboard + touch controls in; foot lock in; verified by the bot, production 0 (Steven grades); tablet NOT RUN | outfits: 7 garments, intake 7 / verified 0 / production 0 (every one fails the poke gates and the cloth check on the dressed hero; NeDo MISSING, 0 runs); prison-yard slice: not started; controls: none yet | world: interior test 19 / 19 with the door-ground fix, streaming and slice checks as V9.10.2; Garment Studio V9.10.4 + the cloth check; animation library 178 / 4,000; editor controls: not built |
+| 3 | unchanged; SFX (wave 5) saved, unreviewed; parkour, gamepad, sprint clip not started | base body: the hero's hull PASS (one shell, 0 self-crossings); outfits grown from it: intake 7, rest-clean 5 (6 on a coarser hull), verified 0, production 0; prison yard (wave 5) saved, unreviewed | editor and character maker (wave 5) saved, unreviewed |
 
 How the three animation counts relate (AgentGPT asked to reconcile 3,858 vs 3,871): 4,000 - 142 = 3,858 counts every
 distinct motion, the 13 pose holds and the 81 edited variants included; 4,000 - 129 = 3,871 (Ezra's first figure)

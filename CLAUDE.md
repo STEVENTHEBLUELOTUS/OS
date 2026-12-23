@@ -1,6 +1,10 @@
 # Edon 3-D Labs & Studios — notes for Claude Code (and Ezra / Mifrenzi)
 
-Start with `docs/evidence/v9104_round2/README.md` (V9.10.4, newest, local commit, not pushed: Round 2 of the
+Start with `docs/island/ISLAND_LOOP.md` (Steven's 12-23 directive, until January 6, 2027: one seamless, playable
+island; the plan, the scoreboard, the log and the next step). Then `docs/evidence/v9105_round3/README.md` (V9.10.5,
+local commit, not pushed: Round 3 closed as a checkpoint: El Roble's base body `acceptance/body_hull.py`, the outfits
+grown from it (rest-clean 5 of 7, verified 0), the cloth check's body pick and the swarm's window accounting fixed,
+wave 5 saved but unreviewed). Then `docs/evidence/v9104_round2/README.md` (V9.10.4, local commit, not pushed: Round 2 of the
 council loop: the foot lock and touch controls in the Mom slice (bot play-test 22/23, touch 16/16), the El Roble
 outfits (intake 7, verified 0, production 0: the hero is a dressed body with inner layers), the NeDo search (MISSING),
 the cloth check with ipctk, 126 CMU clips retargeted (178 of 4,000), the lidar_v4 lane, the door ground;
@@ -206,6 +210,11 @@ node tools/node/fbx_probe.mjs out.fbx # three.js FBXLoader: meshes/triangles/bon
   `fight_lab/retarget_mixamo.py` reads BVH in numpy (bpy optional; the CMU joint map). `exterior_v2.gd` door aprons;
   `interior_test.gd` keeps the island's sun outside the hidden island. A dressed body (inner layers, several shells)
   cannot carry grown garments: El Roble needs a single-surface base body.
+- V9.10.5 (12-23, Round 3): `acceptance/body_hull.py build BODY OUT` (the outside of a dressed, layered body as one
+  closed shell: voxels, crack closing, flood fill, marching cubes, QEM decimation with folds and crumbs removed, the
+  body's own weights; needs scikit-image + fast-simplification, in the ipctk venv; exit 0/3/2), `edon_anim.Rig(raw,
+  mesh=NAME|INDEX)` (default still the skinned mesh with the most vertices), `cloth_ipc_check.py` (a named garment is
+  never taken for the body), `agentic/`: 400 roles, a merge charges the window its instances were spawned in.
 - `edon_studio/edon_region_alloc.py` + `acceptance/blender_region_decimate.py` — Fix #11 (Sigma's design): regions
   (face core / hair / body), weld, density normalization, planner (face priority, 35% body floor, waterfill,
   honest INFEASIBLE), per-region collapse with locked seams and small islands, floor re-plan, then the gates:

@@ -1,4 +1,5 @@
-"""The Edon agentic roster (V9.10.3): 300 named roles in 12 squads of 25.
+"""The Edon agentic roster: 400 named roles in 16 squads of 25 (V9.10.3: the first 300 in 12 squads; V9.10.5 adds
+Steven's 12-20 lanes: sound, physics, gameplay and editor tools; the 300 are unchanged and listed first).
 
 A role is a template, not a standing agent. An instance is spawned from a role for one task, works in its own
 workspace, hands back a data-transfer packet and is dispelled (see core.py). 300 is the roster's capacity across
@@ -95,6 +96,35 @@ SQUADS = {
         "Versioned-candidate keeper", "Mastered-system guard", "Device handoff preparer", "Phone transfer packer",
         "Sigma transfer packer", "Godot export checker", "Android frametime runner", "Release regression runner",
         "Release provenance clerk", "Release evidence writer"]),
+    # V9.10.5: Steven's 12-20 lanes (SFX, physics, gameplay mechanics) and the Map Maker / Character Maker prototype
+    "SFX": ("sound", [
+        "Squad lead (sound)", "Footstep foley maker", "Surface-map reader", "Spatial audio wirer", "Ambience bed maker",
+        "UI sound maker", "Vehicle sound maker", "Water sound maker", "Impact sound maker", "Voice-bark planner",
+        "Music-sting maker", "Loudness normaliser", "Loop-seam checker", "Distinctness auditor", "Clipping checker",
+        "Sample-rate checker", "Audio bus mixer", "Attenuation tuner", "Occlusion checker", "Sound-event tester",
+        "Audio licence checker", "Audio provenance clerk", "Audio budget keeper", "Audio regression runner",
+        "Sound evidence writer"]),
+    "PHY": ("physics", [
+        "Squad lead (physics)", "Cloth contact checker", "Collision shape fitter", "Character controller tuner",
+        "Step-height checker", "Slope limiter", "Ragdoll builder", "Joint-limit setter", "Vehicle body builder",
+        "Wheel collider tuner", "Buoyancy tuner", "Water-volume checker", "Trigger-volume wirer", "Tunnelling checker",
+        "Physics tick timer", "Contact-pair counter", "Self-intersection checker", "Penetration measurer",
+        "Rest-state checker", "Prop physics placer", "Physics profiler", "Physics regression runner",
+        "Physics provenance clerk", "Physics spec writer", "Physics evidence writer"]),
+    "GMP": ("gameplay", [
+        "Squad lead (gameplay)", "Controls mapper (keyboard)", "Touch controls builder", "Gamepad mapper",
+        "Camera rig tuner", "Parkour tier designer", "Vault builder", "Ledge-climb builder", "Errand designer",
+        "Interaction prompt writer", "NPC placer", "PvE encounter designer", "Co-op session planner",
+        "Mini-game builder (domino)", "HUD layout checker", "Accessibility checker", "Input latency timer",
+        "Bot play-tester", "Desktop play-tester", "Phone play-tester", "Tablet run keeper", "Difficulty tuner",
+        "Gameplay regression runner", "Gameplay spec writer", "Gameplay evidence writer"]),
+    "EDT": ("editor tools", [
+        "Squad lead (editor tools)", "Fly-camera builder", "Selection picker", "Placement tool builder", "Gizmo builder",
+        "Palette builder", "Undo-stack keeper", "Layout saver", "Layout loader", "Snapping checker",
+        "Character maker builder", "Body picker", "Garment picker", "Clip previewer", "Rigger front end",
+        "Animator timeline builder", "Sculpt brush builder", "Editor touch controls", "Editor keyboard map",
+        "Editor bot tester", "Editor shot director", "Editor profiler", "Editor regression runner",
+        "Editor spec writer", "Editor evidence writer"]),
 }
 
 # Where an instance of a squad may propose changes (it writes only inside its own workspace; the orchestrator applies
@@ -105,11 +135,15 @@ PROPOSE_SCOPE = {
     "OUT": ["edon_studio/acceptance/", "edon_studio/edon_garment.py"], "ANM": ["edon_studio/acceptance/"],
     "MSY": ["edon_studio/acceptance/"], "TRN": ["neural/", "edon_studio/training_ledger.py"],
     "QAG": ["edon_studio/tests/"], "REG": ["docs/"], "REL": ["docs/"],
+    "SFX": ["edon_studio/sfx/", "edon_studio/map_maker/godot/", "edon_studio/acceptance/"],
+    "PHY": ["edon_studio/acceptance/", "edon_studio/map_maker/godot/"],
+    "GMP": ["edon_studio/map_maker/godot/", "edon_studio/map_maker/"],
+    "EDT": ["edon_studio/map_maker/", "edon_studio/acceptance/"],
 }
 
 
 def roster():
-    """The 300 roles: [{id, squad, squad_name, title, lead, evidence_writer, propose_scope}]."""
+    """The 400 roles: [{id, squad, squad_name, title, lead, evidence_writer, propose_scope}]."""
     out = []
     for code, (sname, titles) in SQUADS.items():
         for i, t in enumerate(titles, 1):
