@@ -89,6 +89,59 @@ def test_roads_go_round_a_scan_city_and_not_through_it():
     assert len(np.unique(n.joined())) == 1 and (n.degree() == 3).sum() == 4       # four roads end on one road all round
 
 
+def test_a_ring_road_stays_off_its_city_at_the_corners_and_round_a_small_pad():
+    """Its line is softened after it is drawn: at a corner of the plate, and where a pad for one lamp or tree sticks out,
+    it was pulled in under the plate (V9.13, measured in the game: 66 rays of the roads gate hit a city's plate)."""
+    px = R.PX
+
+    def core(q):                                            # a 140 x 100 m city, a pad 6 m wide standing 11 m out of it
+        box = lambda x, z, w, h: np.hypot(np.maximum(np.abs(q[..., 0] - x) - w, 0), np.maximum(np.abs(q[..., 1] - z) - h, 0)) \
+            + np.minimum(np.maximum(np.abs(q[..., 0] - x) - w, np.abs(q[..., 1] - z) - h), 0)
+        return np.minimum(box(300, 200, 70, 50), box(300, 140, 3, 11))
+    zz, xx = np.meshgrid((np.arange(200) + 0.5) * px, (np.arange(300) + 0.5) * px, indexing="ij")
+    n = R.network(lines((1, [[20, 200], [580, 200]]), (2, [[300, 380], [300, 200]])), 0, 0, 151, 101, CELL,
+                  core=core(np.stack([xx, zz], -1)))
+    n.tidy((0, 0, 60.0))
+    n = R.contract(n)
+    y = np.full((101, 151), 10.0, np.float32)
+    R.route(n, y, np.zeros_like(y), CELL, 0, 0, core=core)
+    ring = [e for e in n.edges if e["ring"]]
+    assert ring
+    for e in n.edges:
+        q = R._even(e["p"], 0.5)
+        assert core(q).min() > R.WIDTH[e["kind"]] / 2 + 0.6, (e["kind"], e["ring"])
+        assert R._radius(R._even(e["p"], 2.0), 2)[2:-2].min() > 0.8 * R.TIGHT[e["kind"]]
+
+
+def side_by_side(net):
+    """The longest stretch two roads out of one junction share before their pavements part, metres."""
+    worst = 0
+    for k, ends in enumerate(net.degree()):
+        out = [e["p"][:, :2] if e["a"] == k else e["p"][::-1, :2] for e in net.edges if k in (e["a"], e["b"])]
+        kind = [e["kind"] for e in net.edges if k in (e["a"], e["b"])]
+        for i in range(len(out)):
+            for j in range(i + 1, len(out)):
+                p, q = R._even(out[i], 1.0), R._even(out[j], 1.0)
+                d = np.hypot(p[:, None, 0] - q[None, :, 0], p[:, None, 1] - q[None, :, 1]).min(1)
+                far = np.flatnonzero(d >= (R.WIDTH[kind[i]] + R.WIDTH[kind[j]]) / 2 + 0.6)
+                worst = max(worst, int(far[0]) if len(far) else len(p))
+    return worst
+
+
+def test_roads_that_leave_a_junction_side_by_side_run_as_one_until_they_part():
+    n = net_of((1, [[0, 100], [200, 100]]), (2, [[0, 100], [40, 102], [70, 106], [110, 130], [200, 190]]), (2, [[0, 100], [0, 0]]),
+               (2, [[0, 100], [-100, 100]]))
+    assert side_by_side(n) > 60
+    assert R.part(n) == 1
+    assert side_by_side(n) <= 20 and max(R.mouths(n, cut=False).ravel()) <= 24
+    assert sorted(n.degree().tolist()) == [1, 1, 1, 1, 3, 3] and len(np.unique(n.joined())) == 1
+    main = [e for e in n.edges if e["kind"] == 1]
+    assert len(main) == 2 and all(np.abs(e["p"][:, 1] - 100).max() < 0.5 for e in main)       # the main road keeps its line
+    b = [e for e in n.edges if e["kind"] == 2 and np.hypot(*(e["p"][[0, -1], :2] - [200, 190]).T).min() < 1][0]
+    assert R._radius(R._even(b["p"][:, :2], 2.0), 2)[2:-2].min() > 0.8 * R.TIGHT[2]
+    assert R.part(n) == 0                                   # nothing left to do
+
+
 def test_no_bend_is_tighter_than_the_least_radius():
     z = [[0, 0], [60, 0], [62, 6], [4, 12], [2, 18], [60, 24], [90, 24]]
     p = R._even(R._round_off(R._soft(z, 2.0), 8.0))
@@ -103,6 +156,88 @@ def test_roads_that_cross_share_a_junction():
     assert R.join_crossings(n) == 1 and not R.crossings(n)
     k = int(np.hypot(*(n.nodes - [100, 100]).T).argmin())
     assert n.degree()[k] == 4 and len(np.unique(n.joined())) == 1
+
+
+def test_stations_stand_where_a_junctions_ground_ends():
+    p = R._even([[0, 0], [40, 0], [40, 30]], 4)
+    q = R._spaced(p, 9.3, 13.1)
+    s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(q, axis=0).T))])
+    assert np.abs(s - 9.3).min() < 1e-6 and np.abs(s[-1] - 13.1 - s).min() < 1e-6
+    assert np.diff(s).max() < 6.0 and np.allclose(q[[0, -1]], p[[0, -1]])
+    assert np.allclose(R._spaced(p, 0.0, 0.0), R._even(p))
+
+
+def test_junctions_whose_crossings_overlap_become_one():
+    rows = [(2, [[0, 0], [100, 0]]), (2, [[100, 0], [112, 0]]), (2, [[112, 0], [220, 0]]), (2, [[100, 0], [100, 90]]), (2, [[112, 0], [112, -90]])]
+    n = net_of(*rows)
+    assert R.mouths(n, cut=False)[1].sum() > 12 > R.mouths(n)[1].sum()              # they need more than there is between them
+    assert R.merge_near(n) == 1
+    d = n.degree()
+    assert sorted(d.tolist()) == [1, 1, 1, 1, 4] and len(np.unique(n.joined())) == 1 and not R.crossings(n)
+    assert np.hypot(*(n.nodes[d == 4][0] - [106, 0])) < 0.1
+    for e in n.edges:
+        assert R._radius(R._even(e["p"], 2.0), 2)[2:-2].min() > 0.8 * R.TIGHT[2]
+    m = net_of(*[(k, [[x * (3 if 100 < x < 200 else 1), z] for x, z in p]) for k, p in rows])          # far enough apart
+    assert R.merge_near(m) == 0 and len(m.edges) == 5
+
+
+def test_a_road_that_ends_beside_another_joins_it_and_stubs_go():
+    n = net_of((1, [[0, 0], [200, 0]]), (2, [[90, 120], [92, 9]]),                  # ends 1.4 m short of the pavement
+               (2, [[300, 0], [420, 0]]), (2, [[428, 3], [540, 60]]),               # two ends that face each other
+               (2, [[0, 300], [100, 300]]), (1, [[100, 300], [100, 330]]), (1, [[100, 300], [200, 280]]))     # a stub
+    assert R.join_ends(n) == 2
+    assert R.join_crossings(n) == 1
+    n.tidy(stub=R.STUB)
+    d = n.degree()
+    x = n.nodes[d == 3]
+    assert len(x) == 1 and np.hypot(*(x[0] - [92, 0])) < 0.2                          # the junction, on the main road's line
+    parts = n.joined()
+    assert len(np.unique(parts)) == 3
+    assert not any(330 in np.round(e["p"][[0, -1], 1]) for e in n.edges)              # the stub is gone
+    assert sorted(d.tolist()) == [1, 1, 1, 1, 1, 1, 1, 2, 3]                          # and nobody else's end was touched
+    assert R.join_ends(n) == 0
+
+
+def test_two_roads_made_one_do_not_meet_in_a_corner():
+    n = net_of((1, [[0, 0], [100, 0]]), (1, [[100, 0], [130, 95]]), (2, [[100, 0], [160, -60]]))
+    n.edges.pop()                                                                   # the road that made it a junction goes
+    n.tidy(stub=(0, 0, 0))
+    assert len(n.edges) == 1
+    assert R._radius(R._even(n.edges[0]["p"], 2.0), 2).min() < 0.6 * R.TIGHT[1]
+    R.round_bends(n)
+    q = R._even(n.edges[0]["p"], 2.0)
+    assert R._radius(q, 2)[2:-2].min() > 0.95 * R.TIGHT[1]
+    assert {tuple(np.round(p, 6)) for p in (q[0], q[-1])} == {(0.0, 0.0), (130.0, 95.0)}
+
+
+def test_a_road_carries_the_number_and_name_most_of_its_lines_have():
+    src = {**lines((0, [[0, 0], [200, 0]]), (0, [[200, 0], [600, 0]]), (0, [[0, 3], [600, 3]]),             # a motorway's two sides
+                   (2, [[0, 12], [600, 12]]), (2, [[300, 0], [300, 200]]), (2, [[300, 200], [300, 400]]), (2, [[500, 0], [500, 90]])),
+           "ref": np.array(["52", "", "52;PR-1", "PR 1", "", "Pr-0552", ""]),
+           "name": np.array(["", "Autopista Luis", "Autopista Luis", "", "Carretera Quemados", "Carretera Quemados", ""])}
+    num, name = R.numbers(src)
+    assert num == ["52", "52", "52", "1", "552", "552", ""]                         # a line's own; its name's; none
+    n = net_of((0, [[0, 1.5], [600, 1.5]]), (2, [[300, 1.5], [300, 400]]), (2, [[500, 1.5], [500, 90]]), (2, [[0, 300], [90, 300]]))
+    R.call(n, src)
+    assert [(e["ref"], e["name"]) for e in n.edges] == [("52", "Autopista Luis"), ("552", "Carretera Quemados"), ("", ""), ("", "")]
+    one = {**lines((2, [[0, 0], [90, 0]]), (2, [[90, 0], [900, 0]])), "ref": np.array(["105", ""]), "name": np.array(["Ruta Panorámica"] * 2)}
+    assert R.numbers(one)[0] == ["105", ""]                                          # a tenth of a name does not speak for all
+    n = net_of((2, [[0, 0], [30, 0]]), (2, [[30, 0], [200, 0]]))
+    for e, q in zip(n.edges, ("8", "14")):
+        e.update(ref=q, name="Carretera " + q)
+    n.tidy()
+    assert [(e["ref"], e["name"]) for e in n.edges] == [("14", "Carretera 14")]      # made one: the longer part's
+    n = net_of((2, [[0, 0], [30, 0]]))
+    R.call(n, lines((2, [[0, 0], [30, 0]])))                                         # a source that names nothing
+    assert n.edges[0]["ref"] == n.edges[0]["name"] == ""
+
+
+@pytest.mark.parametrize("text,number", [("PR-129", "129"), ("2", "2"), ("Carretera 157", "157"), ("Carr. 0843", "843"), ("Pr-552", "552"),
+                                         ("PR 3", "3"), ("Calle 5", ""), ("Avenida Regimiento 65 de Infantería", ""), ("", ""),
+                                         ("Carretera PR-4416", "4416"), ("Ruta 66", "66"), ("Calle 25 de Julio", ""),
+                                         ("65 de Infantería", ""), ("Carretera Estatal 183", "183"), ("PR-167R", "167R"), ("Calle 4R", "")])
+def test_a_route_number_is_read_from_what_people_write(text, number):
+    assert R._number(text) == number
 
 
 # ------------------------------------------------------------------ heights
@@ -128,6 +263,28 @@ def test_heights_keep_the_grade_the_water_and_level_junctions():
     for e in n.edges:                                       # level as far as the other roads' pavements reach
         near = np.hypot(*(e["p"][:, :2] - [100, 200]).T) < 4.0
         assert np.ptp(e["p"][near, 2]) < 1e-9
+
+
+def slope_changes(e):
+    p = e["p"]
+    s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(p[:, :2], axis=0).T))])
+    g = np.diff(p[:, 2]) / np.maximum(np.diff(s), 1e-3)
+    return s, g
+
+
+def test_a_road_leaves_a_junction_gently_and_goes_over_a_river_without_a_peak():
+    n = net_of((2, [[60, 200], [300, 200]]), (2, [[300, 200], [540, 200]]), (2, [[300, 200], [300, 40]]), (2, [[300, 200], [300, 360]]))
+    f = T.HeightField(hill(0.22), 0, 0, CELL)
+    at = lambda p: f.height(p[:, 0], p[:, 1])
+    floor = lambda p: np.where(np.abs(p[:, 0] - 440) < 5, 61.0, -np.inf)          # a river's bank to clear, 7 m over the ground
+    R.profile(n, at, floor, lambda p: np.zeros(len(p), bool))
+    for e in n.edges:
+        s, g = slope_changes(e)
+        assert np.abs(np.diff(g)).max() < 0.13
+        out, into = int(np.searchsorted(s, e["mouth"][0] - 1e-6)), int(np.searchsorted(s, s[-1] - e["mouth"][1] - 1e-6))
+        assert max(abs(g[out]), abs(g[into - 1])) <= 0.35 * R.GRADE[e["kind"]]
+    p = n.edges[1]["p"]
+    assert p[np.abs(p[:, 0] - 440) < 5, 2].min() >= 61.0 - 1e-6
 
 
 def test_a_road_too_steep_for_its_kind_goes_up_in_hairpins():

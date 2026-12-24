@@ -47,6 +47,8 @@ func run(main: Node3D, modes: PackedStringArray, samples: int, dir: String, shar
 			await _ground()
 		if "solids" in modes or "all" in modes:
 			await _solids()
+		if "roads" in modes or ("all" in modes and has_method("_roads")):
+			await call("_roads")
 		if "walk" in modes or "all" in modes:
 			await _walk(samples)
 		if "edges" in modes or "all" in modes:

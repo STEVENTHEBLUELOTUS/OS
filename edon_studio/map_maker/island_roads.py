@@ -51,6 +51,7 @@ BANK = math.tan(math.radians(38.0))                # cuts and fills beside it
 CLEAR = 1.7                                        # a deck's top over the water it crosses, at least
 DRY = 1.0                                          # and any road over the sea
 BLOCK = 1800.0                                     # m2: a smaller block between roads is closed
+STUB = (45.0, 45.0, 45.0)                          # metres: a dead end shorter than this leads nowhere (by kind, 2 = the rest)
 
 
 # ---------------------------------------------------------------------------------------------- the source
@@ -129,6 +130,67 @@ def lines(folder) -> dict:
            "ref": np.array(ref), "name": np.array(name)}
     np.savez_compressed(d / "roads.npz", **out)
     return out
+
+
+_NUMBER = re.compile(r"(?:\bPR|\bCarr(?:etera|\.)?|\bRuta)(?:\s+Estatal)?[\s.-]*0*(\d{1,4}R?)(?!\w)|^\s*0*(\d{1,4}R?)\s*$", re.I)
+
+
+def _number(text) -> str:
+    """The route number in a reference or a road's name ("PR-129", "2", "Carretera 157", "PR-167R": a branch), "" if none."""
+    m = _NUMBER.search(str(text).split(";")[0].strip())
+    return (m.group(1) or m.group(2)).upper() if m else ""
+
+
+def numbers(src):
+    """Every line's route number and name: its own reference's number, else its name's, else the one the numbered lines of
+    its name carry, where these are a third of all with that name and nine tenths of them agree (the Ruta Panoramica is one
+    name over some forty routes)."""
+    ref, name = src.get("ref"), src.get("name")
+    n = len(src["at"]) - 1
+    if ref is None or name is None:
+        return [""] * n, [""] * n
+    name = [str(q) for q in name]
+    num = [_number(r) or _number(q) for r, q in zip(ref, name)]
+    ln = [_len(src["xz"][a:b]) for a, b in zip(src["at"][:-1], src["at"][1:])]
+    of = {}
+    for q, r, w in zip(name, num, ln):
+        if q:
+            c = of.setdefault(q, {})
+            c[r] = c.get(r, 0.0) + w
+    for q, c in of.items():
+        whole, r = sum(c.values()), max((r for r in c if r), key=c.get, default="")
+        with_one = whole - c.get("", 0.0)
+        of[q] = r if r and with_one >= whole / 3 and c[r] >= 0.9 * with_one else ""
+    return [r or of.get(q, "") for q, r in zip(name, num)], name
+
+
+def call(net, src, near=14.0, far=26.0, share=0.3):
+    """Each road's route number and name: those of the source's lines beside it, the best class first (a motorway and the
+    road along it are one road here), if `share` of its length has them."""
+    from scipy.spatial import cKDTree
+    num, name = numbers(src)
+    P, of = [], []
+    for k, (a, b) in enumerate(zip(src["at"][:-1], src["at"][1:])):
+        q = _even(src["xz"][a:b], 5.0)
+        P.append(q)
+        of.append(np.full(len(q), k))
+    P, of = np.concatenate(P), np.concatenate(of)
+    tree = cKDTree(P)
+    for e in net.edges:
+        q = _even(e["p"][:, :2], 5.0)
+        votes = ({}, {})
+        for p in q:
+            i = tree.query_ball_point(p, near) or tree.query_ball_point(p, far)
+            if not i:
+                continue
+            d = np.hypot(*(P[i] - p).T)
+            k = of[i[int(np.lexsort((d, src["kind"][of[i]]))[0])]]
+            for v, t in zip(votes, (num[k], name[k])):
+                v[t] = v.get(t, 0) + 1
+        for v, key in zip(votes, ("ref", "name")):
+            v.pop("", None)
+            t = max(v, key=v.get) if v else ""
+            e[key] = t if t and v[t] >= share * len(q) else ""
 
 
 # ---------------------------------------------------------------------------------------------- lines into one network
@@ -307,7 +369,8 @@ class Net:
             p = a["p"] if a["b"] == n else a["p"][::-1]
             q = b["p"] if b["a"] == n else b["p"][::-1]
             first, last = (a["a"] if a["b"] == n else a["b"]), (b["b"] if b["a"] == n else b["a"])
-            self.edges[i] = {**a, "a": first, "b": last, "p": np.concatenate([p, q[1:]])}
+            long = a if _len(a["p"]) >= _len(b["p"]) else b      # the longer one's number and name
+            self.edges[i] = {**a, **{t: long[t] for t in ("ref", "name") if t in long}, "a": first, "b": last, "p": np.concatenate([p, q[1:]])}
             gone.add(j)
             self._into = getattr(self, "_into", {})
             self._into[j] = i
@@ -363,6 +426,17 @@ def _even(p, step=STEP):
     s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(p[:, :2], axis=0).T))])
     n = max(int(round(s[-1] / step)), 1)
     t = np.linspace(0, s[-1], n + 1)
+    return np.stack([np.interp(t, s, p[:, k]) for k in range(p.shape[1])], 1)
+
+
+def _spaced(p, a, b, step=STEP):
+    """The line's points about `step` apart with one exactly `a` metres from its start and one `b` metres from its end."""
+    s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(p[:, :2], axis=0).T))])
+    marks = [0.0] + [q for q in (a, s[-1] - b) if 0.05 < q < s[-1] - 0.05] + [s[-1]]
+    t = [np.zeros(1)]
+    for q, r in zip(marks[:-1], marks[1:]):
+        t.append(np.linspace(q, r, max(int(round((r - q) / step)), 1) + 1)[1:])
+    t = np.concatenate(t)
     return np.stack([np.interp(t, s, p[:, k]) for k in range(p.shape[1])], 1)
 
 
@@ -602,6 +676,198 @@ def through(net: Net, reach=44.0, sharp=24.0, only=None):
     return done
 
 
+def _bent(p, spot, reach=30.0):
+    """The line with its start moved to `spot`, the first `reach` metres (or nearly half of it) bent over to it."""
+    s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(p, axis=0).T))])
+    f = np.clip(1 - s / max(min(reach, 0.45 * s[-1]), 1e-9), 0, 1)
+    return p + (np.asarray(spot) - p[0]) * (f * f * (3 - 2 * f))[:, None]
+
+
+def merge_near(net: Net, most=40.0, share=0.92, rounds=6):
+    """Junctions so near each other that their crossings would overlap become one: the road between them goes, the other
+    roads bend over to the middle (to the ring's own junction where one of the two is on a ring road). Returns how many."""
+    done = 0
+    for _ in range(rounds):
+        need = mouths(net, most, cut=False)
+        ln = np.array([_len(e["p"]) for e in net.edges])
+        deg = net.degree()
+        ring = {n for e in net.edges if e.get("ring") for n in (e["a"], e["b"])}
+        busy, gone = set(), set()
+        at = {}
+        for k, e in enumerate(net.edges):
+            at.setdefault(e["a"], []).append((k, 0))
+            at.setdefault(e["b"], []).append((k, 1))
+        for k in np.argsort(ln):
+            e = net.edges[k]
+            a, b = e["a"], e["b"]
+            if a == b or need[k].sum() <= share * ln[k] or a in busy or b in busy:
+                continue
+            w = np.array([deg[a] + 1e3 * (a in ring), deg[b] + 1e3 * (b in ring)], float)
+            if min(w) > 1e3:
+                w = np.array([deg[a], deg[b]], float)
+            spot = (net.nodes[a] * w[0] + net.nodes[b] * w[1]) / w.sum() if max(w) < 1e3 else net.nodes[a if w[0] > w[1] else b].copy()
+            gone.add(int(k))
+            for n in (a, b):
+                busy.add(n)
+                for q, side in at[n]:
+                    if q in gone:
+                        continue
+                    f = net.edges[q]
+                    busy.update((f["a"], f["b"]))
+                    p = _bent(f["p"][::-1] if side else f["p"], spot)
+                    p = _even(_round_off(p, TIGHT[f["kind"]]))
+                    f["p"] = p[::-1].copy() if side else p
+                    f["b" if side else "a"] = a
+            net.nodes[a] = spot
+            done += 1
+        if not gone:
+            break
+        out, seen = [], {}
+        for k, e in enumerate(net.edges):
+            if k in gone or (e["a"] == e["b"] and _len(e["p"]) < 70):
+                continue
+            key = (min(e["a"], e["b"]), max(e["a"], e["b"]))
+            twin = seen.get(key)
+            if twin is not None and _beside(e["p"], out[twin]["p"]):
+                out[twin]["kind"] = min(out[twin]["kind"], e["kind"])
+                continue
+            seen[key] = len(out)
+            out.append(e)
+        net.edges = out
+        net.tidy(stub=(0, 0, 0), keep=ring)
+    return done
+
+
+def _push(q, core, need):
+    """Each point nearer to a city than `need` moved straight away from it, at most 2 m."""
+    d = core(q)
+    g = np.stack([core(q + o) - core(q - o) for o in ([1.0, 0.0], [0.0, 1.0])], 1)
+    g /= np.maximum(np.hypot(*g.T), 1e-6)[:, None]
+    return q + g * np.clip(need + 0.05 - d, 0, 2.0)[:, None]
+
+
+def _clear_of(p, core, need, radius, sigma=0.0, passes=300):
+    """The line with its bends rounded over `sigma` metres and no tighter than `radius`, `need` metres from the cities all
+    the way; its ends stay. core: metres to the nearest city at [x, z] points. Rounded a little at a time and pushed out
+    again each time: softened in one go, the line would cut a corner of the plate, or the whole of a pad that sticks out.
+    Where a corner makes it turn too tightly it goes round further out."""
+    q = _even(np.asarray(p, float)[:, :2], 2.0)
+    if len(q) < 4 or (not sigma and core(q)[1:-1].min() >= need):
+        return p
+    q = np.column_stack([q, np.zeros(len(q))])               # x, z, how much further out than `need`
+    soft = int(math.ceil(2 * (sigma / 2.0) ** 2))           # a quarter of each neighbour is half a step squared
+    for n in range(soft + passes):
+        i = np.arange(1, len(q) - 1)
+        if n >= soft:
+            t = np.flatnonzero(_radius(q[:, :2], 2) < radius)
+            i = np.unique(np.clip(t[:, None] + np.arange(-5, 6), 1, len(q) - 2))
+            if len(i):
+                near = i[core(q[i, :2]) < need + q[i, 2] + 0.6]
+                q[near, 2] = np.minimum(q[near, 2] + 0.1, max(radius + 0.5 - need, 0.0))
+        r = q.copy()
+        r[i] = 0.5 * q[i] + 0.25 * (q[i - 1] + q[i + 1])
+        m = core(r[:, :2]) < need + r[:, 2]
+        m[[0, -1]] = False
+        if n >= soft and not len(i) and not (core(q[:, :2])[1:-1] < need - 0.05).any():
+            break
+        if m.any():
+            r[m, :2] = _push(r[m, :2], core, need + r[m, 2])
+        q = _even(r, 2.0)
+    return _even(q[:, :2])
+
+
+def round_bends(net: Net, core=None):
+    """No road turns tighter than its kind may (two roads made one can meet in a corner), and none runs into a city."""
+    for e in net.edges:
+        r = TIGHT[e["kind"]]
+        e["p"] = _even(_round_off(e["p"][:, :2], r))
+        if core is not None:
+            e["p"] = _clear_of(e["p"], core, WIDTH[e["kind"]] / 2 + SHOULDER + 0.3, r)
+
+
+def _near_for(p, q, w):
+    """How many points of p, from its start, stay within w of the line q, and the last that does."""
+    d = np.hypot(p[:, None, 0] - q[None, :, 0], p[:, None, 1] - q[None, :, 1]).min(1)
+    far, close = np.flatnonzero(d >= w), np.flatnonzero(d < w)
+    return int(far[0]) if len(far) else len(p), int(close[-1]) if len(close) else 0
+
+
+def part(net: Net, reach=130.0, rounds=3):
+    """Two roads that leave a junction side by side, so that their pavements lie over each other for longer than twice
+    their width, run as one until they part: the lesser one leaves the main one at a junction of its own, at an angle
+    that keeps the two apart. Returns how many did."""
+    done = 0
+    for _ in range(rounds):
+        at = {}
+        for k, e in enumerate(net.edges):
+            if e["a"] != e["b"]:
+                at.setdefault(e["a"], []).append((k, 0))
+                at.setdefault(e["b"], []).append((k, 1))
+        nodes, busy, more, before = [q for q in net.nodes], set(), [], done
+        for n, ends in at.items():
+            out = {}
+            for k, side in ends:
+                if k not in busy and len(ends) > 1:
+                    e = net.edges[k]
+                    out[k] = _even((e["p"][::-1] if side else e["p"])[:, :2], 1.0)
+            wide = lambda i, j: (WIDTH[net.edges[i]["kind"]] + WIDTH[net.edges[j]["kind"]]) / 2 + 0.6
+            rank = sorted(out, key=lambda k: (not net.edges[k].get("ring"), net.edges[k]["kind"], -len(out[k])))
+            pairs = [(_near_for(out[k][:160], out[m][:160], wide(m, k))[0], m, k) for i, m in enumerate(rank) for k in rank[i + 1:]]
+            for lap, m, k in sorted(pairs, reverse=True):
+                w = wide(m, k)
+                if lap <= max(2 * w, 16.0):
+                    continue
+                q, p = out[m], out[k]
+                room = max([_near_for(q[:40], out[o][:54], wide(m, o))[1] for o in out if o not in (m, k)] + [w])
+                first = max((room + w + 4.0) / 0.92 + 3.0, 24.0)   # so far from the junction it has one of its own
+                got = _leave(q, p, w, first, reach)
+                if got is None:
+                    continue
+                a, b = got
+                em, ek = net.edges[m], net.edges[k]
+                end = lambda e: e["b"] if e["a"] == n else e["a"]
+                r = _soft(_fillet(np.concatenate([q[a:a + 1], _simple(p[b:], 0.5)]), TURN[ek["kind"]]), 2.0)
+                more += [{**em, "a": len(nodes), "b": end(em), "p": _even(q[a:])},
+                         {**ek, "a": len(nodes), "b": end(ek), "p": _even(_round_off(r, TIGHT[ek["kind"]]))}]
+                net.edges[m] = {**em, "a": n, "b": len(nodes), "p": _even(q[:a + 1])}
+                net.edges[k] = None
+                nodes.append(q[a].copy())
+                busy.update((m, k))
+                done += 1
+                break                                       # its other roads: in the next round
+        net.nodes, net.edges = np.array(nodes), [e for e in net.edges if e is not None] + more
+        if done == before:
+            break
+    return done
+
+
+def _leave(q, p, w, first, reach):
+    """Where the road p, beside the road q from their common start (both a point a metre), can leave it: (points along q,
+    the point of p it then goes straight to), the first pair for which their pavements part soon; None: nowhere."""
+    for b in range(int(w), min(len(p) - 12, int(first + reach))):
+        d = np.hypot(*(q - p[b]).T)
+        c = int(d.argmin())
+        if d[c] < w + 3.0:
+            continue
+        for back in (1.25, 0.8, 0.45):
+            a = int(max(first, c - d[c] * back))
+            if a > len(q) - first:
+                continue
+            u = p[b] - q[a]
+            l = float(np.hypot(*u))
+            r = np.concatenate([q[a] + u * np.arange(0, 1, 1 / max(l, 1.0))[:, None], p[b:b + 40]])[:60]
+            if max(_near_for(r, q[a:a + 80], w)[1], _near_for(r, q[max(a - 60, 0):a + 1], w)[1]) <= 1.7 * w:
+                return a, b
+    return None
+
+
+def _beside(p, q, gap=14.0):
+    """Whether two lines between the same two junctions run side by side all the way."""
+    from scipy.spatial import cKDTree
+    a, b = _even(p, 2.0), _even(q, 2.0)
+    return max(float(cKDTree(b).query(a)[0].max()), float(cKDTree(a).query(b)[0].max())) < gap
+
+
 def crossings(net: Net, near=6.0):
     """Where roads cross with no junction: [(edge, how far along it in points, edge, how far, [x, z])]; an edge may cross
     itself."""
@@ -658,6 +924,41 @@ def join_crossings(net: Net, short=9.0):
             last, at = s, n
     net.nodes, net.edges = np.array(nodes), out
     return len(hits)
+
+
+def join_ends(net: Net, reach=11.0):
+    """A road that ends beside another, its end within `reach` metres of that one's pavement, goes on to its middle, where
+    join_crossings makes the junction, or to its end where that is nearer. Returns how many did."""
+    from scipy.spatial import cKDTree
+    line = [_even(e["p"][:, :2], 1.0) for e in net.edges]
+    P = np.concatenate(line)
+    of = np.repeat(np.arange(len(line)), [len(q) for q in line])
+    half = np.array([WIDTH[e["kind"]] / 2 for e in net.edges])[of]
+    tree, deg, busy, done = cKDTree(P), net.degree(), set(), 0
+    for k, e in enumerate(net.edges):
+        for side, n in ((0, e["a"]), (1, e["b"])):
+            i = np.array(tree.query_ball_point(net.nodes[n], reach + max(WIDTH) / 2), int) if deg[n] == 1 and k not in busy else []
+            i = [q for q in i if of[q] != k and int(of[q]) not in busy]
+            if not i:
+                continue
+            d = np.hypot(*(P[i] - net.nodes[n]).T) - half[i]
+            if d.min() > reach:
+                continue
+            j = i[int(d.argmin())]
+            f = net.edges[of[j]]
+            p = e["p"][::-1, :2] if side else e["p"][:, :2]
+            end = min((f["a"], f["b"]), key=lambda q: float(np.hypot(*(net.nodes[q] - P[j]))))
+            if np.hypot(*(net.nodes[end] - P[j])) < 9.0:
+                p = np.concatenate([[net.nodes[end]], p])
+                e["b" if side else "a"] = end
+            else:                                           # a hair past the middle, so that the two do cross
+                u = P[j] - net.nodes[n]
+                p = np.concatenate([[P[j] + u / max(float(np.hypot(*u)), 1e-6) * 0.05], p])
+                net.nodes[n] = p[0]
+            e["p"] = p[::-1].copy() if side else p
+            busy.update((k, int(of[j])))
+            done += 1
+    return done
 
 
 def _hairpins(a, b, guide, h, cost, cell, reach, limit, k=3, turn=34.0):
@@ -796,9 +1097,14 @@ def route(net: Net, y, cost, cell, x0, z0, core=None, log=lambda *a: None) -> Ne
                 break
         used.add(b)
         G[n] = b
+    off = WIDTH[PRIMARIA] / 2 + SHOULDER + 0.3              # a ring road's gravel ends short of its city
     for n in range(len(G)):
         if n not in onring:
             net.nodes[n] = [x0 + G[n, 1] * cell, z0 + G[n, 0] * cell]
+        else:
+            for _ in range(8):
+                if core(net.nodes[n:n + 1])[0] < off:
+                    net.nodes[n] = _push(net.nodes[n:n + 1], core, off)[0]
     cost = cost.copy()
     order = sorted(range(len(net.edges)), key=lambda q: (not ring[q], net.edges[q]["kind"], -_len(net.edges[q]["p"])))
     lost = 0
@@ -816,7 +1122,10 @@ def route(net: Net, y, cost, cell, x0, z0, core=None, log=lambda *a: None) -> Ne
                     p[0], p[-1] = net.nodes[e["a"]], net.nodes[e["b"]]
                     break
             lost += w is None
-        e["p"] = _even(_round_off(_soft(p, SOFT[e["kind"]]), TIGHT[e["kind"]]))
+        if core is not None and core(p).min() < hw + SHOULDER + 2 * SOFT[e["kind"]]:
+            e["p"] = _clear_of(p, core, hw + SHOULDER + 0.3, TIGHT[e["kind"]], SOFT[e["kind"]])
+        else:
+            e["p"] = _even(_round_off(_soft(p, SOFT[e["kind"]]), TIGHT[e["kind"]]))
         e["ring"] = bool(ring[q])
         g = np.rint(at(_even(e["p"], cell))).astype(int)         # the next ones keep off it
         r = int(math.ceil((hw + 9.0) / cell))
@@ -830,8 +1139,9 @@ def route(net: Net, y, cost, cell, x0, z0, core=None, log=lambda *a: None) -> Ne
     return net
 
 
-def mouths(net: Net, most=18.0):
-    """How far from each end a road's pavement is clear of the other roads' there: (at a, at b) for every edge."""
+def mouths(net: Net, most=40.0, cut=True):
+    """How far from each end a road's pavement is clear of the other roads' there: (at a, at b) for every edge; not cut:
+    also where the road between is too short for it."""
     at = {}
     for k, e in enumerate(net.edges):
         at.setdefault(e["a"], []).append((k, 0))
@@ -851,8 +1161,8 @@ def mouths(net: Net, most=18.0):
                 o = o[:int(most) + 14]
                 d = np.hypot(p[:, None, 0] - o[None, :, 0], p[:, None, 1] - o[None, :, 1]).min(1)
                 close = np.flatnonzero(d < (WIDTH[e["kind"]] + WIDTH[net.edges[m]["kind"]]) / 2 + 0.6)
-                need = max(need, float(close.max()) + 1.0 if len(close) else 0.0)
-            out[k, side] = min(need, most, 0.42 * _len(e["p"])) if len(ends) > 1 else 0.0
+                need = max(need, float(close.max()) + 2.0 if len(close) else 0.0)
+            out[k, side] = min(need, most, 0.42 * _len(e["p"]) if cut else most) if len(ends) > 1 else 0.0
     return out
 
 
@@ -882,11 +1192,11 @@ def profile(net: Net, ground, floor, free, log=lambda *a: None):
     n = len(net.nodes)
     var, rows = [], []
     for k, e in enumerate(net.edges):
-        p = e["p"][:, :2]
+        p = e["p"] = _spaced(e["p"][:, :2], *mouth[k])
         m = len(p)
-        s = np.linspace(0, _len(p), m)
+        s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(p, axis=0).T))])
         v = np.empty(m, int)
-        a, b = s <= mouth[k, 0], s >= s[-1] - mouth[k, 1]
+        a, b = s <= mouth[k, 0] + 1e-6, s >= s[-1] - mouth[k, 1] - 1e-6
         a[0], b[-1] = True, True
         mid = ~a & ~b
         v[a], v[b] = e["a"], e["b"]
@@ -901,17 +1211,21 @@ def profile(net: Net, ground, floor, free, log=lambda *a: None):
     g, lo, fr = ground(P), floor(P), free(P)
     w = np.where(fr, 0.02, 1.0)
     first = np.cumsum([0] + [len(v) for v in var])
-    A2, L2, I, J, step = [], [], [], [], []
+    A2, B2, L2, I, J, step = [], [], [], [], [], []
     for k, e in enumerate(net.edges):
         v = var[k]
-        ds = rows[k][-1] / max(len(v) - 1, 1)
+        ds = np.maximum(np.diff(rows[k]), 0.05)
         if len(v) > 2:
+            u, w2 = STEP / np.maximum(ds[:-1], 0.5), STEP / np.maximum(ds[1:], 0.5)
             A2.append(np.stack([v[:-2], v[1:-1], v[2:]], 1))
+            B2.append(np.stack([u, -u - w2, w2], 1))
             L2.append(np.full(len(v) - 2, 90.0 if e["kind"] == AUTOPISTA else 30.0))
         I.append(v[:-1])
         J.append(v[1:])
-        step.append(np.full(len(v) - 1, ds * GRADE[e["kind"]] * 0.97))
-    A2, L2, I, J, step = (np.concatenate(q) for q in (A2, L2, I, J, step))
+        q = 0.5 * (rows[k][1:] + rows[k][:-1])                # leaving and nearing a junction it steepens little by little
+        q = np.minimum(q - mouth[k, 0], rows[k][-1] - mouth[k, 1] - q)
+        step.append(ds * GRADE[e["kind"]] * 0.97 * np.clip((q + 1.0) / 10.0, 0.3, 1.0))
+    A2, B2, L2, I, J, step = (np.concatenate(q) for q in (A2, B2, L2, I, J, step))
     own = I != J
     I, J, step = I[own], J[own], step[own]
     mean = np.bincount(V, w * np.maximum(g, lo), n) / np.maximum(np.bincount(V, w, n), 1e-9)
@@ -936,11 +1250,17 @@ def profile(net: Net, ground, floor, free, log=lambda *a: None):
     C = coo_matrix((np.concatenate([np.ones(len(a)), -np.ones(len(a))]), (np.tile(np.arange(len(a)), 2), np.concatenate([a, b]))),
                    (len(a), n)).tocsr()
     m = len(A2)
-    S = coo_matrix((np.concatenate([np.full(m, 1.0), np.full(m, -2.0), np.full(m, 1.0)]),
-                    (np.tile(np.arange(m), 3), A2.T.ravel())), (m, n)).tocsr()
+    S = coo_matrix((B2.T.ravel(), (np.tile(np.arange(m), 3), A2.T.ravel())), (m, n)).tocsr()
     base = np.bincount(V, w, n) + 1e-6
     M = (S.T @ diags(L2) @ S + diags(base) + C.T @ diags(pull) @ C).tocsc()
     y = spsolve(M, base * np.nan_to_num(t))
+    hold = np.zeros(n)                                      # where that passes under what it must clear, it is drawn over it:
+    for _ in range(12):                                     # a rounded crest, where a cut at the limit leaves a peak
+        low = np.nan_to_num(need, nan=-np.inf) - y > 0.02
+        if not low.any():
+            break
+        hold[low] = np.maximum(hold[low] * 3, 20.0)
+        y = spsolve((M + diags(hold)).tocsc(), base * np.nan_to_num(t) + hold * np.where(hold > 0, need + 0.05, 0))
     y = held(y)
     d = np.abs(y[J] - y[I]) / step * 0.97
     log("heights: steepest x%.3f of its limit," % float(d.max() if len(d) else 0), "highest fill %.1f, deepest cut %.1f m" % (
@@ -1049,6 +1369,7 @@ def lay(src, y, cell, x0, z0, d=None, rivers=(), river_bed=None, lakes=(), lake_
     if shapes:
         core = city_distance(shapes, x0 + (np.arange(n[1]) + 0.5) * PX, z0 + (np.arange(n[0]) + 0.5) * PX)
     net = network(src, x0, z0, nx, nz, cell, core=core, log=log)
+    call(net, src)
     net.tidy((0, 0, 60.0))
     net = contract(net)
     log(len(net.nodes), "junctions,", len(net.edges), "roads,", round(net.length() / 1000, 1), "km")
@@ -1081,6 +1402,20 @@ def lay(src, y, cell, x0, z0, d=None, rivers=(), river_bed=None, lakes=(), lake_
         for e in net.edges:
             e["p"] = e["p"][:, :2]
         log("junctions the main road now runs through", through(net), "and new ones where roads crossed", join_crossings(net))
+        net.tidy(STUB, keep={q for e in net.edges if e.get("ring") for q in (e["a"], e["b"])})
+        near = parted = ends = 0
+        for _ in range(4):                                  # bending roads over to a junction may make them cross again
+            k = merge_near(net)
+            near += k
+            u = part(net)
+            parted += u
+            j = join_ends(net)
+            ends += j
+            if not k + u + j + join_crossings(net):
+                break
+        log("junctions merged with one beside them", near, "roads side by side made one until they part", parted,
+            "ends joined to the road beside them", ends)
+        round_bends(net, of if shapes else None)
         profile(net, on, floor, free, log=log)
     keep = bed | lake | (d < 0) & (near > PAD_MARGIN)
     grade(y, net, cell, x0, z0, np.where(keep, y, np.inf))
@@ -1152,14 +1487,14 @@ def settle(net: Net, field, gap=0.75, lap=1, log=lambda *a: None):
     return n
 
 
-def paint(net: Net, shape, cell, x0, z0, reach=14.0):
+def paint(net: Net, shape, cell, x0, z0, reach=14.0, bridges=False):
     """Metres from every point of the grid to the nearest pavement's edge, inside it negative; `reach` at most. Roads on
-    bridges are left out: the ground under them is not paved."""
+    bridges are left out (the ground under them is not paved) unless `bridges`: nothing may grow up through one."""
     from scipy.spatial import cKDTree
     out = np.full(shape, reach, np.float32)
     for e in net.edges:
         hw = WIDTH[e["kind"]] / 2
-        q = _even(np.column_stack([e["p"][:, :2], e.get("deck", np.zeros(len(e["p"])))]), 1.0)
+        q = _even(np.column_stack([e["p"][:, :2], np.zeros(len(e["p"])) if bridges else e.get("deck", np.zeros(len(e["p"])))]), 1.0)
         q = q[q[:, 2] < 0.5, :2]
         if not len(q):
             continue

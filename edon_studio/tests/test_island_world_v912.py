@@ -55,6 +55,24 @@ def test_the_cities_stand_on_the_pads_the_terrain_made():
         iw.bare_anchors(a, {"cities": {}})
 
 
+def test_a_terrain_made_for_other_anchors_is_refused_before_anything_is_copied(tmp_path):
+    t = terrain(tmp_path / "t")
+    a, b = tmp_path / "a.json", tmp_path / "b.json"
+    a.write_text('{"tiles": {}}')
+    b.write_text('{"tiles": {}, "moved": 1}')
+    m = json.loads((t / "terrain.json").read_text())
+    (t / "terrain.json").write_text(json.dumps({**m, "cities": {}, "inputs_sha256": {"anchors": sha256(a)}}))
+    proj = tmp_path / "out" / "project"
+    for d in ("play", "scripts", "slice", "isla/ter", "data"):
+        (proj / d).mkdir(parents=True)
+    (proj / "data" / "anchors_isla.json").write_text(a.read_text())
+    (proj / "isla" / "ter" / "height.f32").write_bytes(b"the ground that is there")
+    with pytest.raises(ValueError, match="other anchors"):
+        iw.refresh(tmp_path / "out", t, b)
+    assert (proj / "isla" / "ter" / "height.f32").read_bytes() == b"the ground that is there"
+    assert not list((proj / "isla").glob("*.gd"))
+
+
 def test_places_take_the_new_grounds_height():
     isl = {"cities": [{"name": "A", "pos": [1.0, 2.0]}, {"name": "B", "pos": [9e9, 0.0]}], "landmarks": [{"name": "L", "pos": [3.0, 99.0, 4.0]}]}
     p = iw.places(isl, lambda x, z: float("nan") if x > 1e6 else x + z)

@@ -6,6 +6,7 @@ render_mode world_vertex_coords, cull_disabled, diffuse_lambert_wrap, specular_d
 uniform sampler2D surface_tex : filter_nearest, repeat_disable;
 uniform sampler2D atlas : source_color, filter_nearest_mipmap, repeat_disable;
 uniform sampler2D shade_tex : hint_default_white, filter_linear, repeat_disable;
+uniform sampler2D road_tex : hint_default_white, filter_linear, repeat_disable;
 uniform float step_m = 0.95;       // metres between tufts
 uniform float n = 56.0;            // tufts along a side of the grid
 uniform float chance[16];          // by surface: how many of its places have a tuft,
@@ -30,6 +31,7 @@ void vertex() {
 	float reach = n * step_m * 0.5;
 	float h = tall[k] * (0.7 + 0.6 * r3) * (1.0 - smoothstep(0.62 * reach, 0.96 * reach, d));
 	float patch = noise(w * 0.09);
+	h *= smoothstep(1.3, 2.6, textureLod(road_tex, (g + 0.5) / vec2(size), 0.0).r * 16.0 - 8.0);      // none on a road's gravel
 	if (r3 > chance[k] * (0.35 + 1.1 * patch) || h < 0.03 || y < grid.w + 0.25) {
 		VERTEX = vec3(w.x, y - 1.0, w.y);
 	} else {

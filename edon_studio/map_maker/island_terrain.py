@@ -808,7 +808,8 @@ def compose(H, cover, island=None, anchors=None, cell=CELL, x0=X0, z0=Z0, lon=No
     s = surfaces(y, cover, land, d, lake_bed, river_bed & (d > 0), pads, dry, cell, sea, noise(H.shape, 1.2, 11))
     return {"h": y, "surface": s, "dry": dry, "d": d, "rivers": rivers, "lakes": lake_list, "towns": town_list,
             "cities": cities, "land": (y > SEA_Y), "was_land": land, "cover": cover, "lake_bed": lake_bed, "river_bed": river_bed, "pads": pads,
-            **({"net": net, "road": island_roads.paint(net, y.shape, cell, x0, z0)} if net is not None else {})}
+            **({"net": net, "road": island_roads.paint(net, y.shape, cell, x0, z0),
+                "roadside": island_roads.paint(net, y.shape, cell, x0, z0, bridges=True)} if net is not None else {})}
 
 
 # ---------------------------------------------------------------------------------------------- measuring
@@ -900,6 +901,10 @@ def save(res, out, meta):
     patch_bounds(h).astype("<f4").tofile(out / "bounds.f32")
     np.rint(res["dry"] * 255).astype(np.uint8).tofile(out / "dry.u8")
     np.asarray(res["pads"], np.uint8).tofile(out / "keep.u8")            # where nothing may grow: 1 a city's pad
+    if res.get("roadside") is not None:                                 # nor beside a road: metres past its pavement x 16 + 128
+        np.rint(np.clip(res["roadside"] * 16 + 128, 0, 255)).astype(np.uint8).tofile(out / "roadside.u8")
+    else:
+        (out / "roadside.u8").unlink(missing_ok=True)
     wv = waves(h, SEA_Y, meta["cell"])
     wv.tofile(out / "waves.u8")
     if res.get("tint") is not None:
@@ -931,6 +936,13 @@ def build(src, out, island_json, anchors_json=None, photo=None, log=print, roads
     stats["highest"] = round(float(f.h.max()), 2)
     stats["surface_share"] = {SURFACES[k]: round(float((res["surface"][res["land"]] == k).mean()), 4) for k in range(12)}
     src_f = {p.name: sha(p) for p in sorted(Path(src).glob("*.tif"))}
+    Path(out).mkdir(parents=True, exist_ok=True)
+    for old in Path(out).glob("isla_road*"):               # a road of another ground would float over this one
+        if "tiles" not in old.name:
+            old.unlink()
+    if "net" in res:
+        import island_road_mesh
+        stats["roads"] = {k: v for k, v in island_road_mesh.write(res["net"], f, res["road"], out, log).items() if k != "hulls"}
     return save(res, out, {"x0": X0, "z0": Z0, "cell": CELL, "scale": SCALE, "broad": BROAD, "detail": DETAIL,
                            "inputs_sha256": {**src_f, "island": sha(island_json),
                                              **({"anchors": sha(anchors_json)} if anchors_json else {}),

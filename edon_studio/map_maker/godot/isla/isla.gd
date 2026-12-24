@@ -10,6 +10,7 @@ const FOG_DENSITY := 0.00020
 
 var water: Node3D
 var plants: Node3D
+var roads: Node3D
 var sun: DirectionalLight3D
 var env: Environment
 
@@ -35,11 +36,21 @@ func _make_world() -> void:
 	if plants.error != "":
 		push_error("ISLA plants: " + plants.error)
 	print("ISLA plants ", plants.stats)
+	if FileAccess.file_exists(DIR.path_join("isla_roads.json")):
+		roads = load("res://isla/roads.gd").new()
+		roads.name = "roads"
+		add_child(roads)
+		roads.setup(ground, DIR, draw)
+		if roads.error != "":
+			push_error("ISLA roads: " + roads.error)
+		print("ISLA roads ", roads.stats)
 	if draw:
 		_sky()
 	_make_player()
 	player.collision_mask |= plants.PLANT_BIT
 	plants.hero = player
+	if roads != null:
+		roads.hero = player
 	island = Node3D.new()                       # what the streamer would swap out: nothing
 	island.name = "island"
 	add_child(island)
@@ -101,12 +112,14 @@ func on_street(x: float, z: float, y: float) -> bool:
 	for t in streamer.shown_tiles():
 		if streamer._over(t, x, z) and absf(y - float(anchors.tiles[t].tile_origin_y)) < 0.05:
 			return true
-	return false
+	return roads != null and absf(top(x, z, roads.ROAD_BIT) - y) < 0.02
 
 
 func settle_at(x: float, z: float) -> void:
 	await super(x, z)
 	plants.solid_round(Vector3(x, 0, z), true)
+	if roads != null:
+		roads.follow(Vector3(x, 0, z), true)
 	if not plants.near_mm.is_empty():
 		plants.show_round(Vector3(x, 0, z), true)
 	await get_tree().physics_frame

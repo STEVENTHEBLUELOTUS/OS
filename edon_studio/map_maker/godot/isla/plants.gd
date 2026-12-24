@@ -286,7 +286,7 @@ func _tufts(meta: Dictionary, atlas: Texture2D, cu: float, cv: float) -> void:
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
 	var m := ShaderMaterial.new()
 	m.shader = load("res://isla/tufts.gdshader")
-	for p in ["height_tex", "surface_tex", "shade_tex", "grid", "size"]:
+	for p in ["height_tex", "surface_tex", "shade_tex", "road_tex", "grid", "size"]:
 		var val = ground.mat.get_shader_parameter(p)
 		if val != null:
 			m.set_shader_parameter(p, val)

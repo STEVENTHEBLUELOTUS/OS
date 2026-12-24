@@ -3,7 +3,7 @@ island_terrain.py turns into a 4 m grid, with the scan cities on level pads and 
 
   python3 map_maker/island_world.py build WORLD_PROJECT HERO.glb OUT_DIR --terrain TERRAIN_DIR --island SEATED.json
                                           --anchors ANCHORS.json [--physics default|jolt]
-  python3 map_maker/island_world.py refresh OUT_DIR [--terrain TERRAIN_DIR]
+  python3 map_maker/island_world.py refresh OUT_DIR [--terrain TERRAIN_DIR [--anchors ANCHORS.json]]
   python3 map_maker/island_world.py run OUT_DIR --godot GODOT [--qa all|ground,solids,walk,edges,swim] [--samples N]
   python3 map_maker/island_world.py shots OUT_DIR --godot GODOT [--only NAME,NAME] [--jobs N] [--tag NAME]
   python3 map_maker/island_world.py verify REPORT.json
@@ -122,9 +122,14 @@ def build(world: Path, hero: Path, out: Path, terrain: Path, island: Path, ancho
     return prov
 
 
-def refresh(out: Path, terrain: Path | None = None) -> None:
-    """This repo's current scripts into an existing build (and a new terrain, with its anchors and places)."""
+def refresh(out: Path, terrain: Path | None = None, anchors: Path | None = None) -> None:
+    """This repo's current scripts into an existing build (and a new terrain, with its anchors and places; `anchors` when
+    the cities moved too: the terrain must have been made for them)."""
     proj = Path(out) / "project"
+    meta = json.loads((terrain / "terrain.json").read_text()) if terrain is not None else {}
+    made_for = meta.get("inputs_sha256", {}).get("anchors")
+    if anchors is not None and made_for and made_for != sha256(anchors):          # before anything is copied
+        raise ValueError(f"{terrain} was made for other anchors than {anchors}")
     for names, src, dst in ((island_play.ISLAND, "island", "play"), (island_play.EDON_WORLD, ".", "scripts"),
                             (island_play.HERO, "mom", "slice")):
         for n in names:
@@ -132,9 +137,8 @@ def refresh(out: Path, terrain: Path | None = None) -> None:
                 shutil.copy2(HERE / "godot" / src / n, proj / dst / n)
     _isla(proj, terrain)
     if terrain is not None:
-        meta = json.loads((terrain / "terrain.json").read_text())
         ap = proj / "data" / "anchors_isla.json"
-        ap.write_text(json.dumps(bare_anchors(json.loads(ap.read_text()), meta)))
+        ap.write_text(json.dumps(bare_anchors(json.loads((anchors or ap).read_text()), meta)))
         from island_terrain import HeightField
         hf = HeightField.load(terrain)
         pp = proj / "isla" / "places.json"
@@ -177,6 +181,7 @@ def main(argv=None) -> int:
     f = sub.add_parser("refresh")
     f.add_argument("out")
     f.add_argument("--terrain")
+    f.add_argument("--anchors")
     r = sub.add_parser("run")
     s = sub.add_parser("shots")
     for p in (r, s):
@@ -198,7 +203,7 @@ def main(argv=None) -> int:
                                    Path(a.anchors), a.physics)["isla"], indent=1)[:900])
             return 0
         if a.cmd == "refresh":
-            refresh(Path(a.out), Path(a.terrain) if a.terrain else None)
+            refresh(Path(a.out), Path(a.terrain) if a.terrain else None, Path(a.anchors) if a.anchors else None)
             return 0
         if a.cmd in ("run", "shots") and not a.godot:
             print("island_world: --godot GODOT (or EDON_GODOT)", file=sys.stderr)
@@ -207,7 +212,7 @@ def main(argv=None) -> int:
             shots(Path(a.out), a.godot, a.only, a.resolution, a.tag, a.jobs)
             return 0
         if a.cmd == "run":
-            rep = island_play.run(Path(a.out), a.godot, a.qa, a.samples, a.tag, a.timeout, a.jobs, ("ground", "solids"))
+            rep = island_play.run(Path(a.out), a.godot, a.qa, a.samples, a.tag, a.timeout, a.jobs, ("ground", "solids", "roads"))
             print(json.dumps({k: rep.get(k) for k in ("passed", "failed_gates", "seconds", "script_errors")}))
             return island_play.verify(Path(a.out) / "runs" / a.tag / "REPORT.json")
         return island_play.verify(Path(a.report))

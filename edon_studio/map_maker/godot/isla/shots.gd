@@ -16,6 +16,11 @@ const PLACES := [
 	["10_rio", 0.0, 0.0, 0.0, -14.0, 7.0],
 	["11_playa_boqueron", -4792.0, 1204.0, 40.0, -8.0, 5.5],
 	["12_vieques", 7012.0, 700.0, 130.0, -8.0, 5.5],
+	["30_autopista", 0.0, 0.0, 0.0, -7.0, 6.0],
+	["31_cruce", 0.0, 0.0, 0.0, -14.0, 9.0],
+	["32_puente", 0.0, 0.0, 0.0, -6.0, 6.0],
+	["33_curva_cerrada", 0.0, 0.0, 0.0, -12.0, 7.0],
+	["34_terciaria", 0.0, 0.0, 0.0, -7.0, 6.0],
 ]
 const AERIALS := [
 	["20_isla_entera", Vector3(190, 5200, 4600), Vector3(190, 0, 130)],
@@ -23,6 +28,8 @@ const AERIALS := [
 	["22_ponce_desde_el_aire", Vector3(-1170, 330, 1900), Vector3(-1170, 10, 1200)],
 	["23_yunque_desde_el_aire", Vector3(4600, 420, 400), Vector3(4200, 90, -600)],
 	["24_cordillera_central", Vector3(-900, 420, 1000), Vector3(-900, 130, 0)],
+	["40_autopista_desde_el_aire", Vector3(-1290, 230, 760), Vector3(-1480, 120, 460)],
+	["41_cruce_desde_el_aire", Vector3(2921, 60, -1262), Vector3(2921, 8, -1317)],
 ]
 
 
@@ -78,8 +85,8 @@ func _foot(m: Node3D, p: Array) -> void:
 	var x: float = p[1]
 	var z: float = p[2]
 	var yaw: float = p[3]
-	if x == 0.0 and z == 0.0:                              # the widest lake or river, from its bank
-		var b: Array = water_view(m, p[0])
+	if x == 0.0 and z == 0.0:                              # the widest lake or river, from its bank; a road
+		var b: Array = road_view(m, p[0]) if int(p[0]) >= 30 else water_view(m, p[0])
 		x = b[0]
 		z = b[1]
 		yaw = b[2]
@@ -93,6 +100,49 @@ func _foot(m: Node3D, p: Array) -> void:
 	for k in 50:                                           # a few steps away from the camera: mid-stride, facing ahead
 		m.player.move_input = ahead
 		await m.get_tree().physics_frame
+
+
+func road_view(m: Node3D, name: String) -> Array:
+	# a spot on the network: the highest motorway, a junction of four main roads, the tallest bridge, the tightest turn
+	var r: Node = m.roads
+	var best := -INF
+	var at := Vector3.ZERO
+	var d := Vector3.FORWARD
+	var deg := {}
+	for e in r.edges:
+		for n in [int(e[0]), int(e[1])]:
+			deg[n] = deg.get(n, 0) + (3 if e[2] == 1 else 1)
+	for e in r.edges:
+		var a := int(e[3])
+		var n := int(e[4])
+		if name.contains("cruce"):
+			var s: float = deg[int(e[0])] + 0.001 * n
+			if n > 12 and int(e[2]) == 1 and s > best:
+				best = s
+				at = r.at[a + 9]
+				d = r.at[a] - r.at[a + 9]
+			continue
+		for k in range(a + 6, a + n - 6, 2):
+			var p: Vector3 = r.at[k]
+			var t: Vector3 = r.at[k + 3] - r.at[k - 3]
+			var s := -INF
+			if name.contains("autopista"):
+				s = p.y if int(e[2]) == 0 else -INF
+			elif name.contains("puente"):
+				s = p.y - m.ground.height(p.x, p.z) - (0.0 if int(e[2]) < 2 else 4.0)
+			elif name.contains("curva"):
+				var u := Vector2(r.at[k].x - r.at[k - 4].x, r.at[k].z - r.at[k - 4].z)
+				var v := Vector2(r.at[k + 4].x - r.at[k].x, r.at[k + 4].z - r.at[k].z)
+				s = absf(u.angle_to(v)) if int(e[2]) == 2 else -INF
+			elif int(e[2]) == 2:
+				s = -absf(p.y - 60.0) - 100.0 * absf(t.normalized().y)
+			if s > best:
+				best = s
+				at = p
+				d = t
+	if name.contains("curva") or name.contains("puente"):
+		at -= d.normalized() * 14.0 * Vector3(1, 0, 1)
+	return [at.x, at.z, rad_to_deg(atan2(-d.x, -d.z))]
 
 
 func water_view(m: Node3D, name: String) -> Array:

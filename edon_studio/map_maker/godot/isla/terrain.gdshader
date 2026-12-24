@@ -1,13 +1,15 @@
 shader_type spatial;
 render_mode cull_back, diffuse_lambert, specular_disabled;
 // The island's ground: heights from the grid, a surface per 4 m cell with ragged borders, the island photo's broad
-// colour over it, the shade under trees and walls, the forest's canopy where the trees themselves are no longer drawn.
+// colour over it, the shade under trees and walls, the forest's canopy where the trees themselves are no longer drawn,
+// and the roads: gravel round them always, their asphalt where their meshes (roads.gd) are no longer drawn.
 
 #include "res://isla/ground.gdshaderinc"
 uniform sampler2D surface_tex : filter_nearest, repeat_disable;
 uniform sampler2D normal_tex : filter_linear_mipmap, repeat_disable;
 uniform sampler2D tint_tex : hint_default_white, filter_linear_mipmap, repeat_disable;
 uniform sampler2D shade_tex : hint_default_white, filter_linear_mipmap, repeat_disable;
+uniform sampler2D road_tex : hint_default_white, filter_linear_mipmap, repeat_disable;
 uniform sampler2DArray tiles : source_color, filter_nearest_mipmap, repeat_enable;
 uniform sampler2DArray tiles_soft : source_color, filter_linear_mipmap, repeat_enable;      // the same tiles, smoothed
 uniform float tile_m[16];
@@ -111,6 +113,14 @@ void fragment() {
 	}
 	col *= 0.90 + 0.20 * noise(at.xz * 0.021);
 	col *= mix(texture(shade_tex, uv).r, 1.0, 0.7 * smoothstep(canopy_from, canopy_full, dist));
+	float past = texture(road_tex, uv).r * 16.0 - 8.0;       // metres past the nearest pavement's edge
+	if (past < 5.0) {
+		float px = max(length(dx.xz) + length(dy.xz), 0.25);
+		float ragged = past + (noise(at.xz * 0.9) - 0.5) * 1.8 + (noise(at.xz * 3.1) - 0.5) * 0.7;
+		float grain = 0.72 + 0.56 * noise(at.xz * 5.3) * (1.0 - smoothstep(20.0, 60.0, dist)) + 0.28 * smoothstep(20.0, 60.0, dist);
+		col = mix(col, vec3(0.557, 0.494, 0.408) * grain, clamp((2.1 - ragged) / max(px, 0.8) + 0.5, 0.0, 1.0));
+		col = mix(col, vec3(0.361, 0.357, 0.353) * (0.86 + 0.28 * noise(at.xz * 0.11)), clamp(0.5 - past / px, 0.0, 1.0));
+	}
 	// wet at the water's edge
 	col *= mix(0.62, 1.0, smoothstep(grid.w - 0.05, grid.w + 0.55, at.y + (noise(at.xz * 0.6) - 0.5) * 0.25));
 	ALBEDO = col;

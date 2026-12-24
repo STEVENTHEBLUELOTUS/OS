@@ -144,6 +144,7 @@ def _import(out: Path, godot: str) -> None:
 
 
 MODES = ("ground", "solids", "walk", "edges", "swim")
+EXTRA = ("roads",)                                      # gates only some worlds have: named in `split` or asked for
 WALK_SUMS = ("samples", "ok", "blocked", "steep", "covered", "fell", "swam_on_land", "stuck", "no_floor", "swam_in_water")
 STUCK_MAX = 0.002                                   # qa_bot.gd's share of walk samples
 EDGE_SHARDS = 4                                     # one city each
@@ -154,12 +155,13 @@ SWIM_SUMS = ("points", "ok", "waded", "no_swim", "not_back", "fell", "skipped")
 def parts(qa: str, jobs: int, split: tuple = ()) -> list:
     """The independent runs a QA splits into: (name, mode, shard, shards). Edges go by city, the walk and the swim by
     sample; more parts than jobs is fine (they queue)."""
-    modes = [m for m in MODES if qa == "all" or m in qa.split(",")]
-    unknown = [m for m in qa.split(",") if m != "all" and m not in MODES]
+    every = MODES + EXTRA
+    modes = [m for m in every if (qa == "all" and (m in MODES or m in split)) or m in qa.split(",")]
+    unknown = [m for m in qa.split(",") if m != "all" and m not in every]
     if unknown or not modes:
-        raise ValueError(f"unknown QA mode {', '.join(unknown) or qa!r} (use {', '.join(MODES)} or all)")
-    n = {"ground": jobs if "ground" in split else 1, "solids": min(2, jobs) if "solids" in split else 1, "walk": max(1, jobs), "edges": EDGE_SHARDS, "swim": max(1, min(2, jobs))}
-    return [(m if n[m] == 1 else f"{m}{k}", m, k, n[m]) for m in ("edges", "walk", "swim", "solids", "ground") if m in modes
+        raise ValueError(f"unknown QA mode {', '.join(unknown) or qa!r} (use {', '.join(every)} or all)")
+    n = {"roads": jobs, "ground": jobs if "ground" in split else 1, "solids": min(2, jobs) if "solids" in split else 1, "walk": max(1, jobs), "edges": EDGE_SHARDS, "swim": max(1, min(2, jobs))}
+    return [(m if n[m] == 1 else f"{m}{k}", m, k, n[m]) for m in ("edges", "walk", "swim", "solids", "roads", "ground") if m in modes
             for k in range(n[m])]
 
 
@@ -188,11 +190,11 @@ def merge(reports: dict) -> dict:
         for k, got in (("walk", walks), ("edges", edges), ("swim", swims)):
             if k in r:
                 got.append(r[k])
-        for k in ("ground", "solids_check"):
+        for k in ("ground", "solids_check", "roads"):
             if k in r:
                 out[k] = _sum(out.get(k), r[k])
         for k, g in r["gates"].items():
-            if k.startswith("ground") or k == "solids_as_drawn":
+            if k.startswith(("ground", "roads")) or k == "solids_as_drawn":
                 was = out["gates"].get(k)
                 out["gates"][k] = g if was is None else {"ok": was["ok"] and g["ok"], "value": _sum(was["value"], g["value"])}
     if walks:

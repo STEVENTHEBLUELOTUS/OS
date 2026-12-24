@@ -208,6 +208,10 @@ func _material(dir: String, raw: PackedByteArray) -> void:
 		var sh := Image.create_from_data(nx, nz, false, Image.FORMAT_R8, FileAccess.get_file_as_bytes(dir.path_join("isla_shade.u8")))
 		sh.generate_mipmaps()
 		mat.set_shader_parameter("shade_tex", ImageTexture.create_from_image(sh))
+	if FileAccess.file_exists(dir.path_join("isla_road.u8")):               # metres past a pavement's edge, + 8, of 16
+		var ro := Image.create_from_data(nx, nz, false, Image.FORMAT_R8, FileAccess.get_file_as_bytes(dir.path_join("isla_road.u8")))
+		ro.generate_mipmaps()
+		mat.set_shader_parameter("road_tex", ImageTexture.create_from_image(ro))
 	var tj: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(dir.path_join("tiles.json")))
 	var rgb := FileAccess.get_file_as_bytes(dir.path_join("tiles.rgb8"))
 	var s := int(tj.size)

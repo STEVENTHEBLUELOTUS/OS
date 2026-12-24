@@ -791,8 +791,15 @@ def lake_level(water, shape, x0=0):
     return a
 
 
-def plant_map(h, surface, dry, keep, water=None, cell=4.0, x0=0.0, z0=0.0, sea_y=3.5, seed=20261223):
-    """One byte per cell: 0 nothing, k + 1 a plant of kind k. keep: True where nothing may grow (cities, roads, houses)."""
+# metres between a pavement and what grows beside it: trees; shrubs and tall grass (KINDS' third field); a stone's edge
+VERGE = {0: 2.6, 1: 1.7}
+STONES = ("piedra", "pena")
+
+
+def plant_map(h, surface, dry, keep, water=None, cell=4.0, x0=0.0, z0=0.0, sea_y=3.5, seed=20261223, roadside=None, radii=None):
+    """One byte per cell: 0 nothing, k + 1 a plant of kind k. keep: True where nothing may grow (cities, houses);
+    roadside: metres from every point to a road's pavement, which trunks and leaves stay clear of; radii: each kind's
+    radius as modelled, so that a stone's side stays clear too, not only its middle."""
     from scipy import ndimage as ndi
 
     import island_terrain as T
@@ -901,6 +908,13 @@ def plant_map(h, surface, dry, keep, water=None, cell=4.0, x0=0.0, z0=0.0, sea_y
     stone = (kind == K["piedra"]) | (kind == K["pena"])
     good = (kind >= 0) & (stone | (over > 0.30)) & (over > -1.0)
     out[j[good], i[good]] = kind[good] + 1
+    if roadside is not None:
+        j, i = np.nonzero(out)
+        x, z, _, size = stand(i, j, x0, z0, cell)
+        d = ndi.map_coordinates(np.asarray(roadside, np.float32), [(z - z0) / cell, (x - x0) / cell], order=1, mode="nearest")
+        wide = np.array([0.0] + [float(r) if k[0] in STONES else 0.0 for k, r in zip(KINDS, radii or [0.0] * len(KINDS))])
+        near = d < np.array([0.0] + [VERGE[k[2]] for k in KINDS])[out[j, i]] + wide[out[j, i]] * size
+        out[j[near], i[near]] = 0
     return out
 
 
@@ -924,10 +938,12 @@ def scatter_dir(d: Path, seed=20261223) -> dict:
     keep = np.fromfile(d / "keep.u8", np.uint8).reshape(shape) if (d / "keep.u8").is_file() else np.zeros(shape, np.uint8)
     dry = np.fromfile(d / "dry.u8", np.uint8).reshape(shape) / np.float32(255)
     water = json.loads((d / "water.json").read_text())
-    m = plant_map(f.h, f.surface, dry, keep, water, f.cell, f.x0, f.z0, meta["sea_y"], seed)
+    side = d / "roadside.u8"
+    side = (np.fromfile(side, np.uint8).reshape(shape).astype(np.float32) - 128) / 16 if side.is_file() else None
+    radii = [k["radius"] for k in json.loads((d / "isla_plants.json").read_text())["kinds"]]
+    m = plant_map(f.h, f.surface, dry, keep, water, f.cell, f.x0, f.z0, meta["sea_y"], seed, side, radii)
     m.tofile(d / "isla_plants.u8")
-    kinds = json.loads((d / "isla_plants.json").read_text())["kinds"]
-    shade_map(m, [k["radius"] for k in kinds], f.cell).tofile(d / "isla_shade.u8")
+    shade_map(m, radii, f.cell).tofile(d / "isla_shade.u8")
     n = np.bincount(m.ravel(), minlength=len(KINDS) + 1)[1:]
     return {"plants": int(n.sum()), "trees": int(sum(v for v, k in zip(n, KINDS) if k[2] == 0)),
             "kinds": {k[0]: int(v) for v, k in zip(n, KINDS)}}
