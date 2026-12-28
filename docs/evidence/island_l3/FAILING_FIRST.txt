@@ -1,0 +1,36 @@
+tests/test_island_roads_v913.py (as in 0d48639) run on checkpoint 2's code (cb2e2bf): 4 failed, 34 passed. On 0d48639: 38 passed.
+Tests 1 and 2 fail by behaviour. Tests 3 and 4 fail only because the old profile() has no 'pin' argument; their
+behaviour before the fix was measured on the real network (README, sections 2 and 3).
+
+....F..F......................FF......                                   [100%]
+=================================== FAILURES ===================================
+__ test_roads_that_bow_apart_and_touch_again_are_one_until_they_part_for_good __
+tests/test_island_roads_v913.py:153: in test_roads_that_bow_apart_and_touch_again_are_one_until_they_part_for_good
+    assert R.part(n) == 1
+E   assert 0 == 1
+E    +  where 0 = <function part at 0x7fcf12d95c60>(<island_roads.Net object at 0x7fcf12db09e0>)
+E    +    where <function part at 0x7fcf12d95c60> = R.part
+__________________ test_a_straight_road_does_not_cross_itself __________________
+tests/test_island_roads_v913.py:182: in test_a_straight_road_does_not_cross_itself
+    assert R.crossings(n) == []
+E   assert [(0, 6.0, 0, ...74229])), ...] == []
+E     
+E     Left contains 5720 more items, first extra item: (0, 6.0, 0, 10.0, array([-2.46931567e+03,  1.35851234e+00]))
+E     Use -v to get more diff
+_______________ test_a_ring_road_keeps_its_citys_level_all_round _______________
+tests/test_island_roads_v913.py:308: in test_a_ring_road_keeps_its_citys_level_all_round
+    R.profile(n, at, *dry, pin=lambda p: np.where(ring(p), 54.12, np.nan))
+E   TypeError: profile() got an unexpected keyword argument 'pin'
+_ test_a_road_that_cannot_keep_up_with_its_mountain_may_climb_more_steeply_and_no_other _
+tests/test_island_roads_v913.py:325: in test_a_road_that_cannot_keep_up_with_its_mountain_may_climb_more_steeply_and_no_other
+    run()
+tests/test_island_roads_v913.py:324: in <lambda>
+    run = lambda: R.profile(n, up, *dry, pin=pin)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: profile() got an unexpected keyword argument 'pin'
+=========================== short test summary info ============================
+FAILED tests/test_island_roads_v913.py::test_roads_that_bow_apart_and_touch_again_are_one_until_they_part_for_good
+FAILED tests/test_island_roads_v913.py::test_a_straight_road_does_not_cross_itself
+FAILED tests/test_island_roads_v913.py::test_a_ring_road_keeps_its_citys_level_all_round
+FAILED tests/test_island_roads_v913.py::test_a_road_that_cannot_keep_up_with_its_mountain_may_climb_more_steeply_and_no_other
+4 failed, 34 passed in 0.79s

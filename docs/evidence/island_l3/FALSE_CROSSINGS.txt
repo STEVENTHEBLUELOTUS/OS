@@ -1,0 +1,5 @@
+round 1 roads 2823 | before the fix: 17 of them a road with itself 0 | after: 17 with itself 0
+round 2 roads 2707 | before the fix: 7453 of them a road with itself 7437 | after: 3 with itself 0
+round 3 roads 2683 | before the fix: 0 of them a road with itself 0 | after: 0 with itself 0
+round 4 roads 2682 | before the fix: 0 of them a road with itself 0 | after: 0 with itself 0
+round 5 roads 2682 | before the fix: 0 of them a road with itself 0 | after: 0 with itself 0

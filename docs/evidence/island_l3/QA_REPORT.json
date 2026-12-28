@@ -1,0 +1,447 @@
+{
+ "format": "edon-island-qa/1",
+ "gates": {
+  "solids_as_drawn": {
+   "ok": true,
+   "value": {
+    "agree": 11337,
+    "max_off": 0.005,
+    "off": 0,
+    "off_the_ground": 0,
+    "rays": 11776,
+    "tested": 1500
+   }
+  },
+  "roads_as_laid": {
+   "ok": true,
+   "value": {
+    "covered": 0,
+    "max_off": 0.0,
+    "missing": 0,
+    "off": 0,
+    "rays": 578270,
+    "roads": 2682,
+    "slipped": 38,
+    "stations": 92713
+   }
+  },
+  "ground_everywhere": {
+   "ok": true,
+   "value": {
+    "max_off": 0.0,
+    "missing": 0,
+    "off": 0,
+    "rays": 4516108
+   }
+  },
+  "ground_round_cities": {
+   "ok": true,
+   "value": {
+    "max_off": 0.0,
+    "missing": 0,
+    "off": 0,
+    "rays": 177000
+   }
+  },
+  "walk_no_falls": {
+   "ok": true,
+   "value": {
+    "fell": 0,
+    "no_floor": 0,
+    "swam_on_land": 0
+   }
+  },
+  "walk_no_stuck": {
+   "ok": true,
+   "value": {
+    "stuck": 0,
+    "samples": 480
+   }
+  },
+  "edges_crossed": {
+   "value": {
+    "in": {
+     "ok": 458,
+     "blocked": 0,
+     "fell": 0,
+     "stuck": 0
+    },
+    "out": {
+     "ok": 458,
+     "blocked": 0,
+     "fell": 0,
+     "stuck": 1
+    },
+    "skipped": 13,
+    "at_sea": 0,
+    "not_shown": []
+   },
+   "ok": false
+  },
+  "swim_and_back": {
+   "ok": true,
+   "value": {
+    "points": 76,
+    "ok": 68,
+    "waded": 8,
+    "no_swim": 0,
+    "not_back": 0,
+    "fell": 0,
+    "skipped": 3,
+    "shore_crossings": 80,
+    "awash": 1
+   }
+  },
+  "no_rescues": {
+   "ok": true,
+   "value": 0
+  }
+ },
+ "parts": {
+  "edges0": {
+   "passed": true,
+   "failed_gates": [],
+   "seconds": 27.298,
+   "exit_code": 0,
+   "script_errors": 0
+  },
+  "edges1": {
+   "passed": true,
+   "failed_gates": [],
+   "seconds": 20.175,
+   "exit_code": 0,
+   "script_errors": 0
+  },
+  "edges2": {
+   "passed": true,
+   "failed_gates": [],
+   "seconds": 19.714,
+   "exit_code": 0,
+   "script_errors": 0
+  },
+  "edges3": {
+   "passed": false,
+   "failed_gates": [
+    "edges_crossed"
+   ],
+   "seconds": 21.528,
+   "exit_code": 1,
+   "script_errors": 0
+  },
+  "walk0": {
+   "passed": true,
+   "failed_gates": [],
+   "seconds": 43.313,
+   "exit_code": 0,
+   "script_errors": 0
+  },
+  "walk1": {
+   "passed": true,
+   "failed_gates": [],
+   "seconds": 36.031,
+   "exit_code": 0,
+   "script_errors": 0
+  },
+  "walk2": {
+   "passed": true,
+   "failed_gates": [],
+   "seconds": 43.581,
+   "exit_code": 0,
+   "script_errors": 0
+  },
+  "walk3": {
+   "passed": true,
+   "failed_gates": [],
+   "seconds": 46.542,
+   "exit_code": 0,
+   "script_errors": 0
+  },
+  "swim0": {
+   "passed": true,
+   "failed_gates": [],
+   "seconds": 24.425,
+   "exit_code": 0,
+   "script_errors": 0
+  },
+  "swim1": {
+   "passed": true,
+   "failed_gates": [],
+   "seconds": 20.697,
+   "exit_code": 0,
+   "script_errors": 0
+  },
+  "solids0": {
+   "passed": true,
+   "failed_gates": [],
+   "seconds": 3.501,
+   "exit_code": 0,
+   "script_errors": 0
+  },
+  "solids1": {
+   "passed": true,
+   "failed_gates": [],
+   "seconds": 3.104,
+   "exit_code": 0,
+   "script_errors": 0
+  },
+  "roads0": {
+   "passed": true,
+   "failed_gates": [],
+   "seconds": 22.589,
+   "exit_code": 0,
+   "script_errors": 0
+  },
+  "roads1": {
+   "passed": true,
+   "failed_gates": [],
+   "seconds": 31.811,
+   "exit_code": 0,
+   "script_errors": 0
+  },
+  "roads2": {
+   "passed": true,
+   "failed_gates": [],
+   "seconds": 16.252,
+   "exit_code": 0,
+   "script_errors": 0
+  },
+  "roads3": {
+   "passed": true,
+   "failed_gates": [],
+   "seconds": 28.677,
+   "exit_code": 0,
+   "script_errors": 0
+  },
+  "ground0": {
+   "passed": true,
+   "failed_gates": [],
+   "seconds": 9.276,
+   "exit_code": 0,
+   "script_errors": 0
+  },
+  "ground1": {
+   "passed": true,
+   "failed_gates": [],
+   "seconds": 9.315,
+   "exit_code": 0,
+   "script_errors": 0
+  },
+  "ground2": {
+   "passed": true,
+   "failed_gates": [],
+   "seconds": 6.754,
+   "exit_code": 0,
+   "script_errors": 0
+  },
+  "ground3": {
+   "passed": true,
+   "failed_gates": [],
+   "seconds": 7.743,
+   "exit_code": 0,
+   "script_errors": 0
+  }
+ },
+ "rescues": [],
+ "godot": "4.4.1-stable (official)",
+ "solids": {
+  "chunks": 1026,
+  "draw_ms": 0,
+  "points": 4207169,
+  "solid_ms": 86
+ },
+ "solids_check": {
+  "agree": 11337,
+  "defects": [],
+  "hidden_by_others": 439,
+  "kinds": {
+   "arbol": 174,
+   "arbol_seco": 40,
+   "arbolito": 724,
+   "bambu": 23,
+   "cactus": 12,
+   "ceiba": 25,
+   "flamboyan": 39,
+   "helecho_arboreo": 39,
+   "mangle": 9,
+   "mango": 131,
+   "palma": 7,
+   "palma_real": 63,
+   "pena": 12,
+   "piedra": 44,
+   "platano": 92,
+   "yagrumo": 66
+  },
+  "max_off": 0.00515418052673344,
+  "off": 0,
+  "off_the_ground": 0,
+  "rays": 11776,
+  "solids": 1321974,
+  "tested": 1500
+ },
+ "roads": {
+  "covered": 0,
+  "max_off": 0.0,
+  "missing": 0,
+  "off": 0,
+  "rays": 578270,
+  "roads": 2682,
+  "slipped": 38,
+  "stations": 92713,
+  "where": []
+ },
+ "ground": {
+  "island": {
+   "max_off": 0.0,
+   "missing": 0,
+   "off": 0,
+   "rays": 4516108,
+   "where": []
+  },
+  "round_cities": {
+   "max_off": 0.0,
+   "missing": 0,
+   "off": 0,
+   "rays": 177000,
+   "where": []
+  }
+ },
+ "walk": {
+  "samples": 480,
+  "ok": 463,
+  "blocked": 7,
+  "steep": 0,
+  "covered": 0,
+  "fell": 0,
+  "swam_on_land": 0,
+  "stuck": 0,
+  "no_floor": 0,
+  "swam_in_water": 10,
+  "land_cells": 77708,
+  "defects": []
+ },
+ "edges": {
+  "total": {
+   "in": {
+    "ok": 458,
+    "blocked": 0,
+    "fell": 0,
+    "stuck": 0
+   },
+   "out": {
+    "ok": 458,
+    "blocked": 0,
+    "fell": 0,
+    "stuck": 1
+   },
+   "skipped": 13,
+   "at_sea": 0,
+   "not_shown": [],
+   "defects": [
+    [
+     "mayaguez",
+     "out",
+     "stuck",
+     "(-4392.2, 10.7, 277.5)",
+     "(-4392.6, 10.5, 277.4)",
+     -5.6,
+     [
+      [
+       "touches",
+       "collision_v2",
+       "(-4392.8, 10.65, 277.39)",
+       "(0.89, 0.41, 0.17)"
+      ]
+     ]
+    ]
+   ]
+  },
+  "per_city": {
+   "vsj": {
+    "at_sea": 0,
+    "crossings": 282,
+    "in": {
+     "blocked": 0,
+     "fell": 0,
+     "ok": 138,
+     "stuck": 0
+    },
+    "out": {
+     "blocked": 0,
+     "fell": 0,
+     "ok": 141,
+     "stuck": 0
+    },
+    "skipped": 3
+   },
+   "santurce": {
+    "at_sea": 0,
+    "crossings": 212,
+    "in": {
+     "blocked": 0,
+     "fell": 0,
+     "ok": 104,
+     "stuck": 0
+    },
+    "out": {
+     "blocked": 0,
+     "fell": 0,
+     "ok": 104,
+     "stuck": 0
+    },
+    "skipped": 4
+   },
+   "ponce": {
+    "at_sea": 0,
+    "crossings": 210,
+    "in": {
+     "blocked": 0,
+     "fell": 0,
+     "ok": 104,
+     "stuck": 0
+    },
+    "out": {
+     "blocked": 0,
+     "fell": 0,
+     "ok": 101,
+     "stuck": 0
+    },
+    "skipped": 5
+   },
+   "mayaguez": {
+    "at_sea": 0,
+    "crossings": 226,
+    "in": {
+     "blocked": 0,
+     "fell": 0,
+     "ok": 112,
+     "stuck": 0
+    },
+    "out": {
+     "blocked": 0,
+     "fell": 0,
+     "ok": 112,
+     "stuck": 1
+    },
+    "skipped": 1
+   }
+  }
+ },
+ "swim": {
+  "points": 76,
+  "ok": 68,
+  "waded": 8,
+  "no_swim": 0,
+  "not_back": 0,
+  "fell": 0,
+  "skipped": 3,
+  "shore_crossings": 80,
+  "awash": 1,
+  "defects": []
+ },
+ "failed_gates": [
+  "edges_crossed"
+ ],
+ "script_errors": 0,
+ "seconds": 46.542,
+ "passed": false
+}

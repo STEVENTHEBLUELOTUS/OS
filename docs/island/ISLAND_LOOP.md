@@ -97,4 +97,10 @@ highway; many trees and buildings float or sink. The four scan-tile cities cover
   A bug of loop 2 found on the way: the cities' pads lay 5 m off their plates (half a give-way cell); now read from the
   plate's own outline (`docs/evidence/island_l3/pad_shift_failing_first.txt`). Old San Juan is moved 150 m north so San Juan
   bay opens to the sea; the cities' long street tails are left off (`--strip-reach 12`): the island's roads run there now.
-- Next: road meshes (pavement, gravel, bridges, rails, junctions, markings), then the car, the map and fast travel.
+- Checkpoint 2 (12-24, cb2e2bf): the roads as built things: pavement, gravel, bridges, rails, junctions, markings, route
+  numbers and names; every station checked by rays.
+- Checkpoint 3 (12-28, 0d48639; `docs/evidence/island_l3/README.md`): false crossings 7,451 -> 3; ring roads level with their
+  cities (walks in: 10 stuck -> 0); the 38 m cut that caused is gone (deepest now 23.0 m, PR-10 above Ponce; 423 m of road
+  cut over 10 m, 842 at checkpoint 2). 740 tests pass. 8 of 9 gates: one walk out of Mayaguez jams on a 14 cm kerb in 2 of
+  5 runs, at (-4392.6, 277.4).
+- Next: that jam (the hero's step-up does not fire; `MAYAGUEZ_JAM.txt`), then the car, road signs, the map and fast travel.

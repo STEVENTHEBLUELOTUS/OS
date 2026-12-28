@@ -1,7 +1,8 @@
 # Edon 3-D Labs & Studios — notes for Claude Code (and Ezra / Mifrenzi)
 
 Start with `docs/island/ISLAND_LOOP.md` (Steven's 12-23 directive, until January 6, 2027: one seamless, playable
-island; the plan, the scoreboard, the log and the next step), then `docs/evidence/island_l2/README.md` (V9.12, local
+island; the plan, the scoreboard, the log and the next step), then `docs/evidence/island_l3/README.md` (V9.13, local commits, not
+pushed: loop 3 in progress, the roads; 8 of 9 gates, no car yet), then `docs/evidence/island_l2/README.md` (V9.12, local
 commits, not pushed: loop 2, Puerto Rico's real ground, water and plants, 8 of 8 gates), then
 `docs/evidence/island_l1/README.md` (V9.11.1, local commits, not pushed: loop 1, the whole island on foot). Then `docs/evidence/v9105_round3/README.md` (V9.10.5,
 local commit, not pushed: Round 3 closed as a checkpoint: El Roble's base body `acceptance/body_hull.py`, the outfits
@@ -230,6 +231,11 @@ node tools/node/fbx_probe.mjs out.fbx # three.js FBXLoader: meshes/triangles/bon
   height-map shapes for the whole island, near triangles = physics triangles; plants placed by one byte per cell and a hash
   that Python and GDScript share; needs xvfb). Heights come in raw files (`isla/ter/`): an export filter must name them.
   Godot 4.4.1 Compatibility: one texture has one filter, so nearest and linear reads need two textures.
+- V9.13 (12-28, island loop 3, in progress): `map_maker/island_roads.py` (Overture's roads as one network at game scale: merged,
+  joined, graded, bridged; `profile(pin=...)` holds a ring road at its city's level, `steepen()` lets only a road that would
+  leave its hill climb more), `island_road_mesh.py`, `godot/isla/roads.gd`, the `roads` gate. Godot 4.4.1 Compatibility: a
+  custom vertex array reaches the shader with only its first component (pack whole numbers under 2^24 in UV2); shader
+  colours are display values; a ray can slip exactly between two triangles of a concave shape (cast a second one beside it).
 - `edon_studio/edon_region_alloc.py` + `acceptance/blender_region_decimate.py` — Fix #11 (Sigma's design): regions
   (face core / hair / body), weld, density normalization, planner (face priority, 35% body floor, waterfill,
   honest INFEASIBLE), per-region collapse with locked seams and small islands, floor re-plan, then the gates:

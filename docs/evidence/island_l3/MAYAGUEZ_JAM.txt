@@ -1,0 +1,15 @@
+The jam at Mayaguez: the same walk from 12 starts 4 cm apart (scratch probe, 2026-12-28). 11 cross the kerb; one does not:
+it has floor and wall contact, and the step-up never fires (step_ups stays at 9).
+
+SPOT floor true wall false mode ground step_ups 1 vy 0.0 walk from (-4392.2, 0.0, 277.5) to (-4402.68, 10.53, 275.68) [["touches", "<Object#null>", (-4402.68, 10.51, 275.68), (0.0, 1.0,
+SPOT floor true wall false mode ground step_ups 2 vy 0.0 walk from (-4392.16, 0.0, 277.5) to (-4401.69, 10.53, 275.85) [["touches", "<Object#null>", (-4401.69, 10.51, 275.85), (0.0, 1.0
+SPOT floor true wall false mode ground step_ups 3 vy 0.0 walk from (-4392.12, 0.0, 277.5) to (-4401.64, 10.53, 275.85) [["touches", "<Object#null>", (-4401.64, 10.51, 275.85), (0.0, 1.0
+SPOT floor true wall false mode ground step_ups 4 vy 0.0 walk from (-4392.08, 0.0, 277.5) to (-4401.65, 10.53, 275.84) [["touches", "<Object#null>", (-4401.65, 10.51, 275.84), (0.0, 1.0
+SPOT floor true wall false mode ground step_ups 5 vy 0.0 walk from (-4392.2, 0.0, 277.54) to (-4402.69, 10.53, 275.72) [["touches", "<Object#null>", (-4402.69, 10.51, 275.72), (0.0, 1.0
+SPOT floor true wall false mode ground step_ups 6 vy 0.0 walk from (-4392.16, 0.0, 277.54) to (-4401.69, 10.53, 275.89) [["touches", "<Object#null>", (-4401.69, 10.51, 275.89), (0.0, 1.
+SPOT floor true wall false mode ground step_ups 7 vy 0.0 walk from (-4392.12, 0.0, 277.54) to (-4401.62, 10.53, 275.89) [["touches", "<Object#null>", (-4401.62, 10.51, 275.89), (0.0, 1.
+SPOT floor true wall false mode ground step_ups 8 vy 0.0 walk from (-4392.08, 0.0, 277.54) to (-4402.56, 10.53, 275.72) [["touches", "<Object#null>", (-4402.56, 10.51, 275.72), (0.0, 1.
+SPOT floor true wall false mode ground step_ups 9 vy 0.0 walk from (-4392.2, 0.0, 277.58) to (-4401.74, 10.53, 275.92) [["touches", "<Object#null>", (-4401.74, 10.51, 275.92), (0.0, 1.0
+SPOT floor true wall true mode ground step_ups 9 vy 0.0 walk from (-4392.16, 0.0, 277.58) to (-4392.62, 10.51, 277.5) [["touches", "collision_v2", (-4392.81, 10.65, 277.46), (0.89, 0.41
+SPOT floor true wall false mode ground step_ups 10 vy 0.0 walk from (-4392.12, 0.0, 277.58) to (-4401.62, 10.53, 275.93) [["touches", "<Object#null>", (-4401.62, 10.51, 275.93), (0.0, 1
+SPOT floor true wall false mode ground step_ups 11 vy 0.0 walk from (-4392.08, 0.0, 277.58) to (-4402.56, 10.53, 275.76) [["touches", "<Object#null>", (-4402.56, 10.51, 275.76), (0.0, 1

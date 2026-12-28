@@ -30,6 +30,9 @@ const AERIALS := [
 	["24_cordillera_central", Vector3(-900, 420, 1000), Vector3(-900, 130, 0)],
 	["40_autopista_desde_el_aire", Vector3(-1290, 230, 760), Vector3(-1480, 120, 460)],
 	["41_cruce_desde_el_aire", Vector3(2921, 60, -1262), Vector3(2921, 8, -1317)],
+	["42_corte_mas_hondo_pr10", Vector3(-1010, 135, 1190), Vector3(-1136, 30, 1069)],
+	["43_antes_38_m_adjuntas", Vector3(-1380, 250, 600), Vector3(-1486, 140, 457)],
+	["44_borde_de_mayaguez", Vector3(-4440, 60, 330), Vector3(-4392, 11, 277)],
 ]
 
 
