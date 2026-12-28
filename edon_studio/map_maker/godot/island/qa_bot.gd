@@ -304,6 +304,23 @@ func _obstacle(from: Vector3, dir: Vector3, metres: float) -> bool:
 	return false
 
 
+func _touch(dir: Vector3) -> Array:
+	# what holds a stuck hero: the bodies it slides on, and the first thing ahead at each height
+	var p: CharacterBody3D = m.player
+	var out := []
+	for k in p.get_slide_collision_count():
+		var c := p.get_slide_collision(k)
+		out.append(["touches", str(c.get_collider()).get_slice(":", 0), c.get_position().snapped(Vector3(0.01, 0.01, 0.01)), c.get_normal().snapped(Vector3(0.01, 0.01, 0.01))])
+	for y in [0.05, 0.2, 0.3, 0.4, 0.6, 1.0, 1.7]:
+		var a := p.global_position + Vector3(0, y, 0)
+		var q := PhysicsRayQueryParameters3D.create(a, a + dir * 2.0, p.collision_mask)
+		q.exclude = [p.get_rid()]
+		var hit := _space().intersect_ray(q)
+		if hit:
+			out.append(["ahead", y, snappedf(a.distance_to(hit.position), 0.01), str(hit.collider).get_slice(":", 0), hit.normal.snapped(Vector3(0.01, 0.01, 0.01))])
+	return out
+
+
 func _on_terrain(p: Vector3) -> bool:
 	var h: float = m.ground.height(p.x, p.z)
 	return not is_nan(h) and absf(p.y - h) < 0.06
@@ -434,7 +451,7 @@ func _edges() -> void:
 					pt[way].blocked += 1
 				else:
 					pt[way].stuck += 1
-					tot.defects.append([t, way, "stuck", from.snapped(Vector3(0.1, 0.1, 0.1)), d.end.snapped(Vector3(0.1, 0.1, 0.1)), snappedf(past, 0.1)])
+					tot.defects.append([t, way, "stuck", from.snapped(Vector3(0.1, 0.1, 0.1)), d.end.snapped(Vector3(0.1, 0.1, 0.1)), snappedf(past, 0.1), _touch(dir)])
 		per[t] = pt
 		for way in ["in", "out"]:
 			for k in pt[way]:
@@ -471,12 +488,19 @@ func _swim() -> void:
 	var shore := _shore()
 	var n := mini(SWIM_POINTS, shore.size())
 	var out := {"shore_crossings": shore.size(), "points": 0, "ok": 0, "waded": 0, "no_swim": 0, "not_back": 0, "fell": 0, "skipped": 0,
-		"defects": []}
+		"awash": 0, "defects": []}
 	for s in range(part, n, parts):
 		var c = shore[int(floor((s + 0.5) * shore.size() / n))]
 		var up: Vector3 = c[1]
 		var lv: float = c[2]
 		var from: Vector3 = c[0] + up * 10.0
+		var land := -INF
+		for d in range(0, 26, 2):
+			var h: float = m.ground.height(c[0].x + up.x * d, c[0].z + up.z * d)
+			land = maxf(land, -INF if is_nan(h) else h)
+		if land < lv + 0.1:
+			out.awash += 1                                  # a bar level with the sea: no land there to come back to
+			continue
 		await m.settle_at(from.x, from.z)
 		var st := _start(from.x, from.z)
 		if not st.ok or _obstacle(st.at, -up, 12.0) or m.on_street(st.at.x, st.at.z, st.at.y):
@@ -498,12 +522,12 @@ func _swim() -> void:
 			out.defects.append(["never swam", st.at.snapped(Vector3(0.1, 0.1, 0.1)), a.end.snapped(Vector3(0.1, 0.1, 0.1))])
 		elif p.mode == "swim" or p.global_position.y < lv - 1.0:
 			out.not_back += 1
-			out.defects.append(["not back on land", st.at.snapped(Vector3(0.1, 0.1, 0.1)), p.global_position.snapped(Vector3(0.1, 0.1, 0.1)), p.mode])
+			out.defects.append(["not back on land", st.at.snapped(Vector3(0.1, 0.1, 0.1)), p.global_position.snapped(Vector3(0.1, 0.1, 0.1)), p.mode, _touch(up)])
 		else:
 			out.ok += 1
 	rep["swim"] = out
 	_gate("swim_and_back", out.fell == 0 and out.not_back == 0 and out.ok > 0,
-		{"points": out.points, "ok": out.ok, "waded": out.waded, "never_swam": out.no_swim, "not_back": out.not_back, "fell": out.fell, "skipped": out.skipped})
+		{"points": out.points, "ok": out.ok, "waded": out.waded, "never_swam": out.no_swim, "not_back": out.not_back, "fell": out.fell, "skipped": out.skipped, "awash": out.awash})
 	print("ISLAND_QA swim ", rep["gates"]["swim_and_back"])
 
 

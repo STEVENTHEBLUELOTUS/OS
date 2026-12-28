@@ -218,6 +218,7 @@ def merge(reports: dict) -> dict:
     if swims:
         w = {k: sum(x[k] for x in swims) for k in SWIM_SUMS}
         w["shore_crossings"] = swims[0]["shore_crossings"]
+        w["awash"] = sum(x.get("awash", 0) for x in swims)   # bars level with the sea: no land to come back to
         out["swim"] = {**w, "defects": [d for x in swims for d in x["defects"]]}
         out["gates"]["swim_and_back"] = {"ok": w["ok"] > 0 and not w["fell"] and not w["not_back"] and not w["no_swim"],
                                          "value": w}

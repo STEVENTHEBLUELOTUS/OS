@@ -142,6 +142,19 @@ def test_roads_that_leave_a_junction_side_by_side_run_as_one_until_they_part():
     assert R.part(n) == 0                                   # nothing left to do
 
 
+def test_roads_that_bow_apart_and_touch_again_are_one_until_they_part_for_good():
+    """A real junction (V9.13): its two roads were a road's width apart after 10 m and touched again after 40."""
+    a = [[0, 0], [-3.9, -7], [-10.6, -10.9], [-17.5, -7.3], [-21.4, -.3], [-24.8, 6.9], [-28.3, 14.1], [-31.8, 21.3], [-33, 29.1],
+         [-30.1, 36.5], [-26.6, 43.6], [-22.6, 50.5], [-17.4, 56.5], [-11.7, 62.2], [5.2, 79.1], [40, 160]]
+    b = [[0, 0], [-7.8, -2.5], [-15.5, -.3], [-20.3, 6.4], [-21.2, 14.5], [-19, 22.3], [-15.6, 29.5], [-11.8, 36.5], [-6.9, 42.8],
+         [-1.2, 48.3], [5.3, 52.9], [12.4, 56.7], [47.8, 74.9], [160, 110]]
+    n = net_of((2, a), (1, b), (1, [[0, 0], [3.7, -6.3], [8.7, -21.2], [16.4, -35.2], [30, -150]]))
+    assert R.mouths(n, cut=False).max() > 35
+    assert R.part(n) == 1
+    assert R.mouths(n, cut=False).max() < 20
+    assert len(np.unique(n.joined())) == 1
+
+
 def test_no_bend_is_tighter_than_the_least_radius():
     z = [[0, 0], [60, 0], [62, 6], [4, 12], [2, 18], [60, 24], [90, 24]]
     p = R._even(R._round_off(R._soft(z, 2.0), 8.0))
@@ -156,6 +169,19 @@ def test_roads_that_cross_share_a_junction():
     assert R.join_crossings(n) == 1 and not R.crossings(n)
     k = int(np.hypot(*(n.nodes - [100, 100]).T).argmin())
     assert n.degree()[k] == 4 and len(np.unique(n.joined())) == 1
+
+
+def test_a_straight_road_does_not_cross_itself():
+    """Two stretches of one straight line are parallel but for rounding noise, which put a crossing at random on one road in
+    three as soon as any road had one long step (7,451 of them, V9.13)."""
+    rng = np.random.default_rng(3)
+    rows = [(2, R._even([c, c + 300 * np.array([math.cos(a), math.sin(a)])])) for c, a in
+            zip(rng.uniform(-3000, 3000, (40, 2)) * [1, 0.01] + np.arange(40)[:, None] * [0, 900], rng.uniform(0, 6.28, 40))]
+    n = net_of(*rows, (2, [[9000, 0], [9000, 18]]))                                  # one long step
+    n.edges[-1]["p"] = np.array([[9000.0, 0.0], [9000.0, 18.0]])
+    assert R.crossings(n) == []
+    n = net_of((2, [[0, 0], [100, 0]]), (2, [[50, -50], [50, 50]]))
+    assert len(R.crossings(n)) == 1
 
 
 def test_stations_stand_where_a_junctions_ground_ends():
@@ -263,6 +289,48 @@ def test_heights_keep_the_grade_the_water_and_level_junctions():
     for e in n.edges:                                       # level as far as the other roads' pavements reach
         near = np.hypot(*(e["p"][:, :2] - [100, 200]).T) < 4.0
         assert np.ptp(e["p"][near, 2]) < 1e-9
+
+
+def test_a_ring_road_keeps_its_citys_level_all_round():
+    """Where steep roads joined it the ring was pulled up to 1.7 m under the city's pad, and the plate's edge stood there
+    like a wall (V9.13: ten walks of the QA bot got stuck at one)."""
+    box = [[200, 150], [400, 150], [400, 250], [200, 250]]
+    n = net_of((1, [box[0], box[1]]), (1, [box[1], box[2]]), (1, [box[2], box[3]]), (1, [box[3], box[0]]), (2, [box[0], [200, 20]]),
+               (2, [box[2], [400, 390]]), (2, [box[3], [20, 250]]))
+    y = hill(0.22)
+    y[34:66, 47:103] = 54.0                                                         # the pad, on a slope that falls 0.22 m a metre
+    f = T.HeightField(y, 0, 0, CELL)
+    at = lambda p: f.height(p[:, 0], p[:, 1])
+    ring = lambda p: (np.abs(np.maximum(np.abs(p[:, 0] - 300) / 100, np.abs(p[:, 1] - 200) / 50) - 1) < 0.02)
+    dry = (lambda p: np.full(len(p), -np.inf)), (lambda p: np.zeros(len(p), bool))
+    R.profile(n, at, *dry)
+    assert max(np.abs(e["p"][ring(e["p"]), 2] - 54.0).max() for e in n.edges) > 0.4   # left to itself it dips
+    R.profile(n, at, *dry, pin=lambda p: np.where(ring(p), 54.12, np.nan))
+    for e in n.edges:
+        p = e["p"]
+        on = ring(p)
+        assert on.any() and np.abs(p[on, 2] - 54.12).max() < 1e-6
+        s = np.hypot(*np.diff(p[:, :2], axis=0).T)
+        assert (np.abs(np.diff(p[:, 2])) / s).max() <= R.GRADE[e["kind"]] + 1e-6
+
+
+def test_a_road_that_cannot_keep_up_with_its_mountain_may_climb_more_steeply_and_no_other():
+    """From a city's level ring a motorway climbing 16% reached the hills up to 38 m under the ground (V9.13, PR-10)."""
+    n = net_of((0, [[20, 200], [300, 200]]), (0, [[300, 200], [580, 200]]), (2, [[300, 200], [300, 20]]), (0, [[20, 380], [580, 380]]))
+    up = lambda p: np.where(p[:, 1] < 300, 10 + 0.21 * np.maximum(p[:, 0] - 20, 0), 10 + 0.05 * p[:, 0])
+    dry = (lambda p: np.full(len(p), -np.inf)), (lambda p: np.zeros(len(p), bool))
+    pin = lambda p: np.where((p[:, 0] < 22) & (p[:, 1] < 300), 10.0, np.nan)
+    off = lambda: max(float((up(e["p"]) - e["p"][:, 2]).max()) for e in n.edges)
+    run = lambda: R.profile(n, up, *dry, pin=pin)
+    run()
+    assert off() > 20
+    assert R.steepen(n, up, run) >= 1
+    assert off() < R.OFF + 1
+    assert R.GRADE[0] < n.edges[0]["grade"] <= R.STEEP[0]
+    assert n.edges[3].get("grade", R.GRADE[0]) == R.GRADE[0]                         # the road on the plain keeps its own
+    for e in n.edges:
+        s = np.hypot(*np.diff(e["p"][:, :2], axis=0).T)
+        assert (np.abs(np.diff(e["p"][:, 2])) / s).max() <= e.get("grade", R.GRADE[e["kind"]]) + 1e-6
 
 
 def slope_changes(e):

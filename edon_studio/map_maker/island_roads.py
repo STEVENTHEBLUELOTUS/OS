@@ -40,7 +40,9 @@ REACH = [6.0, 5.0, 4.5]                            # each class drawn this far t
 PX = 2.0                                           # metres a pixel, where the lines are merged
 RING = 6.2                                         # a ring road's middle, metres from the scan city it goes round
 STEP = 4.0                                         # metres between a road's stations
-GRADE = [0.16, 0.24, 0.30, 0.20]                   # steepest a road of each kind climbs
+GRADE = [0.16, 0.24, 0.30, 0.20]                   # steepest a road of each kind climbs ...
+STEEP = [0.27, 0.30, 0.34, 0.27]                   # ... and where it would else run OFF metres under or over its hill
+OFF = 8.0
 SOFT = [14.0, 9.0, 7.5, 6.0]                       # metres its bends are rounded over
 TIGHT = [13.0, 8.5, 7.5, 7.0]                      # no bend is tighter than this
 TURN = [15.0, 10.0, 8.5, 8.0]                      # radius of a hairpin, metres
@@ -792,6 +794,17 @@ def _near_for(p, q, w):
     return int(far[0]) if len(far) else len(p), int(close[-1]) if len(close) else 0
 
 
+def _lap(p, q, w, gap=24):
+    """How many points of p, from its start, lie beside the line q before the two part for good: not only for a stretch
+    shorter than `gap` points, after which they touch again."""
+    d = np.hypot(p[:, None, 0] - q[None, :, 0], p[:, None, 1] - q[None, :, 1]).min(1)
+    close = np.flatnonzero(d < w)
+    if not len(close):
+        return 0
+    cut = np.flatnonzero(np.diff(close) > gap)
+    return int(close[cut[0]] if len(cut) else close[-1]) + 1
+
+
 def part(net: Net, reach=130.0, rounds=3):
     """Two roads that leave a junction side by side, so that their pavements lie over each other for longer than twice
     their width, run as one until they part: the lesser one leaves the main one at a junction of its own, at an angle
@@ -812,7 +825,7 @@ def part(net: Net, reach=130.0, rounds=3):
                     out[k] = _even((e["p"][::-1] if side else e["p"])[:, :2], 1.0)
             wide = lambda i, j: (WIDTH[net.edges[i]["kind"]] + WIDTH[net.edges[j]["kind"]]) / 2 + 0.6
             rank = sorted(out, key=lambda k: (not net.edges[k].get("ring"), net.edges[k]["kind"], -len(out[k])))
-            pairs = [(_near_for(out[k][:160], out[m][:160], wide(m, k))[0], m, k) for i, m in enumerate(rank) for k in rank[i + 1:]]
+            pairs = [(_lap(out[k][:160], out[m][:160], wide(m, k)), m, k) for i, m in enumerate(rank) for k in rank[i + 1:]]
             for lap, m, k in sorted(pairs, reverse=True):
                 w = wide(m, k)
                 if lap <= max(2 * w, 16.0):
@@ -886,8 +899,9 @@ def crossings(net: Net, near=6.0):
     c = u[:, 0] * v[:, 1] - u[:, 1] * v[:, 0]
     c = np.where(np.abs(c) < 1e-9, np.inf, c)
     s, t = (w[:, 0] * v[:, 1] - w[:, 1] * v[:, 0]) / c, (w[:, 0] * u[:, 1] - w[:, 1] * u[:, 0]) / c
+    met = np.hypot(*((A[i] + u * s[:, None]) - (A[j] + v * t[:, None])).T) < 0.01         # not so for two stretches of one line
     out = []
-    for k in np.flatnonzero((s >= 0) & (s < 1) & (t >= 0) & (t < 1)):
+    for k in np.flatnonzero((s >= 0) & (s < 1) & (t >= 0) & (t < 1) & met):
         a, b, x = int(of[i[k]]), int(of[j[k]]), A[i[k]] + u[k] * s[k]
         ends = {net.edges[a]["a"], net.edges[a]["b"]} & {net.edges[b]["a"], net.edges[b]["b"]}
         if a != b and any(np.hypot(*(net.nodes[q] - x)) < near for q in ends):
@@ -1181,10 +1195,11 @@ def _climb(value, I, J, step):
     return dijkstra(m, directed=True, indices=n)[:n] + lo
 
 
-def profile(net: Net, ground, floor, free, log=lambda *a: None):
+def profile(net: Net, ground, floor, free, pin=None, log=lambda *a: None):
     """Every road's height at its stations: near the ground, never steeper than its kind may be, its crests and dips
     rounded, level through its junctions, level with a road close beside it, over the water it crosses. ground, floor:
-    functions of [x, z] points; free: a station the ground does not pull (over water)."""
+    functions of [x, z] points; free: a station the ground does not pull (over water); pin: the height a road must have
+    there (beside a city: the city's own), nan elsewhere."""
     from scipy.sparse import coo_matrix, diags
     from scipy.sparse.linalg import spsolve
     from scipy.spatial import cKDTree
@@ -1224,7 +1239,7 @@ def profile(net: Net, ground, floor, free, log=lambda *a: None):
         J.append(v[1:])
         q = 0.5 * (rows[k][1:] + rows[k][:-1])                # leaving and nearing a junction it steepens little by little
         q = np.minimum(q - mouth[k, 0], rows[k][-1] - mouth[k, 1] - q)
-        step.append(ds * GRADE[e["kind"]] * 0.97 * np.clip((q + 1.0) / 10.0, 0.3, 1.0))
+        step.append(ds * e.get("grade", GRADE[e["kind"]]) * 0.97 * np.clip((q + 1.0) / 10.0, 0.3, 1.0))
     A2, B2, L2, I, J, step = (np.concatenate(q) for q in (A2, B2, L2, I, J, step))
     own = I != J
     I, J, step = I[own], J[own], step[own]
@@ -1232,13 +1247,23 @@ def profile(net: Net, ground, floor, free, log=lambda *a: None):
     need = np.full(n, -np.inf)
     np.maximum.at(need, V, lo)
     used = np.bincount(V, minlength=n) > 0
+    fixed = np.full(n, np.nan)
+    if pin is not None:
+        q = pin(P)
+        on = np.isfinite(q)
+        fixed[V[on]] = q[on]
+        fixed[need > fixed] = np.nan                        # over water: high enough comes first
+        on = np.isfinite(fixed)
+        mean[on] = fixed[on]
+        w = np.where(on[V], 400.0, w)
     mean[~used], need[~used] = np.nan, np.nan
+    most, least = _climb(fixed, I, J, step), _climb(-fixed, I, J, step)       # what a road can still climb down or up to them
 
     def held(t):
         """t no steeper than the roads may be, over the water: half cut and half filled where it was too steep."""
         t = np.where(used, t, np.nan)
         up, down = _climb(t, I, J, step), -_climb(-t, I, J, step)
-        return np.maximum(0.5 * (up + down), -_climb(-need, I, J, step))
+        return np.maximum(np.clip(0.5 * (up + down), -least, most), -_climb(-need, I, J, step))
     t = held(mean)
     # roads whose pavements nearly touch lie at one height
     tree = cKDTree(P)
@@ -1270,6 +1295,35 @@ def profile(net: Net, ground, floor, free, log=lambda *a: None):
         e["mouth"] = mouth[k]
         e["free"] = fr[first[k]:first[k + 1]]
     return net
+
+
+def steepen(net: Net, ground, again, off=OFF, rounds=6, log=lambda *a: None):
+    """The roads that end up more than `off` metres under or over the ground because they, or the ones that lead there,
+    climb as steeply as they may: those may climb more (STEEP at most), and the heights are made `again`. The rest keep
+    their grade. Returns how many roads were given more."""
+    given = set()
+    for _ in range(rounds):
+        full, bad = [], []
+        for k, e in enumerate(net.edges):
+            p, g = e["p"], e.get("grade", GRADE[e["kind"]])
+            s = np.maximum(np.hypot(*np.diff(p[:, :2], axis=0).T), 0.05)
+            full.append(bool((np.abs(np.diff(p[:, 2])) / s > 0.9 * g).any()))
+            d = np.where(e["free"], 0, np.nan_to_num(ground(p) - p[:, 2]))
+            bad.append(float(np.abs(d).max()) > off)
+        m = np.array(full) | np.array(bad)                  # a chain: from one road at its limit to the next
+        part = Net(net.nodes, [e for e, q in zip(net.edges, m) if q]).joined()
+        hit = {int(part[e["a"]]) for e, q in zip(net.edges, bad) if q}
+        more = [k for k, e in enumerate(net.edges) if full[k] and int(part[e["a"]]) in hit
+                and e.get("grade", GRADE[e["kind"]]) < STEEP[e["kind"]] - 1e-9]
+        if not more:
+            break
+        for k in more:
+            e = net.edges[k]
+            e["grade"] = min(e.get("grade", GRADE[e["kind"]]) * 1.15, STEEP[e["kind"]])
+        given.update(more)
+        again()
+    log("roads that may climb more steeply", len(given))
+    return len(given)
 
 
 def _window(p, reach, shape, cell, x0, z0):
@@ -1396,8 +1450,14 @@ def lay(src, y, cell, x0, z0, d=None, rivers=(), river_bed=None, lakes=(), lake_
     def free(p):
         lv, e = water(p)
         return (e < 1.5) | (f.height(p[:, 0], p[:, 1]) < SEA_Y - 0.3)
+    tops = np.array([(cities or {}).get(q, {}).get("top", np.nan) for q in shapes])
+
+    def pin(p):                                             # a road along a city's edge lies level with it
+        far = np.stack([_sample(s.d, (p[:, 1] - s.o[1]) / s.px, (p[:, 0] - s.o[0]) / s.px) for s in shapes.values()])
+        return np.where(far.min(0) < RING + 5.0, tops[far.argmin(0)], np.nan)
+    pin = pin if shapes else None
     on = lambda p: across(p, 2.5)
-    profile(net, on, floor, free, log=log)
+    profile(net, on, floor, free, pin=pin, log=log)
     if reclimb(net, y, cost, cell, x0, z0, on, log=log):
         for e in net.edges:
             e["p"] = e["p"][:, :2]
@@ -1416,7 +1476,8 @@ def lay(src, y, cell, x0, z0, d=None, rivers=(), river_bed=None, lakes=(), lake_
         log("junctions merged with one beside them", near, "roads side by side made one until they part", parted,
             "ends joined to the road beside them", ends)
         round_bends(net, of if shapes else None)
-        profile(net, on, floor, free, log=log)
+        profile(net, on, floor, free, pin=pin, log=log)
+    steepen(net, on, lambda: profile(net, on, floor, free, pin=pin, log=log), log=log)
     keep = bed | lake | (d < 0) & (near > PAD_MARGIN)
     grade(y, net, cell, x0, z0, np.where(keep, y, np.inf))
     return net
