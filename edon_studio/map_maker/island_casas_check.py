@@ -57,6 +57,8 @@ FREE = 0.6                                      # ground in front of a door
 PARAPET = 1.3                                   # over `h` on a flat roof
 PLACEHOLDER = (6.2, 9.3, 12.4)                  # the three heights whoever drew the map filled in ...
 PLACEHOLDER_IN = {"mayaguez": (1, 10 ** 9), "ponce": (1, 10 ** 9), "vsj": (878, 1232)}          # ... in these buildings
+SHORT_INDEX = 65536                                     # corners from which a surface's indices take four bytes in the game, not two
+ONE_STOREY = 2.75                                       # what a real height too low for a person is raised to, give or take 6 cm
 LEVEL, LEVEL_COUNTS = 3.1, {"vsj": 877}                 # Old San Juan's buildings 1 to 877: the scan's height is a level count x 3.1 m
 DRAWS, TRIS = {"calle": 160, "aire": 200}, {"calle": 400_000, "aire": 500_000}      # A9
 BUFFER_MB, TEXTURE_MB = 24.0, 16.0
@@ -1207,13 +1209,16 @@ def _set_back(c: City):
     return np.where((front >= 0) & (front < P.count), P.first + front, -1), porch, terrace
 
 
+def _behind_front(c: City, W: dict) -> np.ndarray:
+    """How far each wall line stands behind the line of its house's front."""
+    e = np.maximum(_set_back(c)[0][W["b"]], 0)
+    return -((W["foot"] - c.plans.A[e]) * c.plans.n[e]).sum(1)
+
+
 def _beside(c: City, W: dict, deep: np.ndarray) -> np.ndarray:
     """The wall lines before and beside a recess of that depth behind the front wall."""
-    fr = _set_back(c)[0]
     ib = W["b"]
-    e = np.maximum(fr[ib], 0)
-    d = -((W["foot"] - c.plans.A[e]) * c.plans.n[e]).sum(1)
-    return (fr[ib] >= 0) & (deep[ib] > 0) & (d < deep[ib] + TOL)
+    return (_set_back(c)[0][ib] >= 0) & (deep[ib] > 0) & (_behind_front(c, W) < deep[ib] + TOL)
 
 
 def plan(c: City) -> Check:
@@ -1254,7 +1259,7 @@ def plan(c: City) -> Check:
     levels = np.rint(raw / LEVEL)
     counted = (num <= LEVEL_COUNTS.get(c.tile, 0)) & (levels >= 1) & (np.abs(raw - levels * LEVEL) < 0.005)
     by_level = counted & moved & (np.abs(c.h - np.maximum(raw * V2_H, 0.5 + 2.65 * np.minimum(levels, 4))) < TOL)
-    raised = real & moved & ~by_level & (raw * V2_H < STOREY + 0.01) & (c.h > raw * V2_H)
+    raised = real & moved & ~by_level & (raw * V2_H < STOREY + 0.01) & (np.abs(c.h - ONE_STOREY) < 0.06)
     lost = real & moved & ~raised & ~by_level
     k.fail("a real height was changed", num[lost], P.mid[lost], np.stack([raw * V2_H, c.h], 1)[lost])
     k.numbers["heights"] = {"real_in_the_scan": int(real.sum()), "kept": int((real & ~moved).sum()), "raised_to_a_storey": int(raised.sum()), "a_storey_for_each_level": int(by_level.sum()),
@@ -1448,12 +1453,18 @@ def _street(c: City, k: Check) -> None:
 
 def _listed(c: City, k: Check) -> None:
     """The list of pieces against the mesh, both ways."""
+    # A wall or roof on no list stands over its own house: not by its middle alone, a tower may stand over a notch or over the
+    # house next door with one corner. Whose it is was guessed: on the line between two houses it may be either's, but one's whole.
     far, off = np.flatnonzero((c.piece < 0) & (c.part == FAR) & (c.owner > 0)), c.off.copy()
-    for u in range(3):                                            # not by its middle alone: a tower may stand over a notch with one corner
-        p = 0.2 * c.mid[far] + 0.8 * c.T[far, u]
-        d = c.plans.signed(p[:, [0, 2]], c.owner[far] - 1)[0]
-        d[c.plans.inside(p[:, [0, 2]], -0.03)[0]] = 0.0           # in another's footprint: where two overlap, whose wall it is was only guessed
-        off[far] = np.maximum(off[far], d)
+    p = np.stack([0.2 * c.mid[far] + 0.8 * c.T[far, u] for u in range(3)] + [c.mid[far]], 1)[..., [0, 2]]
+    over = lambda x, b: c.plans.signed(p[x].reshape(-1, 2), np.repeat(b, 4))[0].reshape(-1, 4).max(1)
+    d = over(np.arange(len(far)), c.owner[far] - 1)
+    x = np.flatnonzero(d > 0.03)
+    i, b = c.plans.inside(p[x].reshape(-1, 2), -0.03)             # the other houses it stands over with a corner
+    if len(i):
+        i, b = np.unique(np.stack([i // 4, b], 1), axis=0).T
+        np.minimum.at(d, x[i], over(x[i], b))
+    off[far] = d
     t = np.flatnonzero((c.piece < 0) & ((c.part != FAR) | (off > 0.03)))
     if len(t):
         n = int(c.W.max()) + 1
@@ -1516,6 +1527,18 @@ def scale(c: City) -> Check:
     nm = names[c.layer[t]]
     bad = (up < STOREY - 0.01) | (up > STOREY_MAX)
     k.fail("a storey drawn lower than 2.2 m or over 6 m", c.owner[t[bad]], c.mid[t[bad]], np.round(up[bad], 3))
+    # the list against the drawing: below the roof a storey's picture stands on a floor of the list, on the ground or on a step
+    each = [b.get("storeys") or [h / max(n, 1)] * max(n, 1) for b, n, h in zip(c.buildings, fl, c.h)]
+    floor = np.full((len(each), max(map(len, each), default=0) + 1), np.inf)
+    for i, v in enumerate(each):
+        floor[i, :len(v) + 1] = np.concatenate([[0.0], np.cumsum(v)])
+    own = np.maximum(c.owner[t], 1) - 1
+    v = c.UV[c.I[t]][:, :, 1].mean(1)
+    with np.errstate(invalid="ignore"):
+        foot = c.mid[t, 1] - PLATE - (np.ceil(v - 1e-3) - v) * up
+        off = np.where((foot > -TOL) & (foot < STEP_H + TOL), 0.0, np.abs(foot[:, None] - floor[own]).min(1))
+        bad = (c.owner[t] > 0) & (foot < c.h[own] - TOL) & (off > TOL)
+    k.fail("a storey drawn elsewhere than listed", c.owner[t[bad]], c.mid[t[bad]], np.round(foot[bad], 3))
     ow = np.array([DOOR_TILES.get(x, (0, 0))[0] / 256 for x in nm])
     oh = np.array([(256 - DOOR_TILES[x][1]) / 256 if x in DOOR_TILES else 0 for x in nm])
     dr = ow > 0
@@ -1788,18 +1811,25 @@ def ground(c: City) -> Check:
     need1 = PLATE + c.h[ib] - TOL
     front = e == fr[ib]
     bare, at, _, low = union(W["col"], W["y0"], W["y1"], len(e), need0, np.maximum(need1, need0))
-    # the open side of a porch begins at its floor, or where the wall of a lower neighbour ends that hides the rest of it
-    is_porch = _beside(c, W, porch) & (at < np.maximum(PLATE + STEP_H, need0) + 0.02) & (at + bare < PLATE + c.storey_low[ib] + TOL)
+    # the opening of a porch begins at its floor, or where the wall of a lower neighbour ends that hides the rest of it
+    is_porch = (bare > 0.02) & _beside(c, W, porch) & (at < np.maximum(PLATE + STEP_H, need0) + 0.02) & (at + bare < PLATE + c.storey_low[ib] + TOL)
+    # beside the front it is open as high as the front is, and over its whole depth (all but the corners' posts): else it is a hole
+    lintel = np.full(len(c.buildings), np.inf)
+    for b in np.unique(ib[is_porch & front]):
+        lintel[b] = np.median((at + bare)[is_porch & front & (ib == b)])
+    is_porch &= front | (np.abs(at + bare - lintel[ib]) < 0.02)
+    inside = _beside(c, W, porch - 2 * TOL) & ~front & (_behind_front(c, W) > 0.2) & (need0 < lintel[ib] - 0.02)
+    is_porch &= front | ~np.isin(e, np.unique(e[inside & ~is_porch]))
     is_terrace = _beside(c, W, terrace) & (at + bare > need1 - 0.02) & (at > PLATE + c.h[ib] - c.storey_top[ib] - TOL)
     hole = (bare > 0.02) & ~is_porch & ~is_terrace
     foot = hole & (at < PLATE + 0.02)
     p = np.column_stack([W["foot"][:, 0], at, W["foot"][:, 1]])
     k.fail("a wall that does not reach the plate", ib[foot] + 1, p[foot], bare[foot])
     k.fail("a hole in a wall", ib[hole & ~foot] + 1, p[hole & ~foot], bare[hole & ~foot])
-    k.numbers["wall_lines"] = {"looked_at": len(e), "hidden_by_a_neighbour": int((need0 >= need1).sum()), "open_porch": int((is_porch & (bare > 0.02)).sum()),
+    k.numbers["wall_lines"] = {"looked_at": len(e), "hidden_by_a_neighbour": int((need0 >= need1).sum()), "open_porch": int(is_porch.sum()), "open_beside_it": int((is_porch & ~front).sum()),
                                "set_back": int((is_terrace & (bare > 0.02)).sum()), "lowest_m": float(np.min(low[np.isfinite(low)], initial=9))}
     walls = Skin(c.T[c.part == FAR])
-    _behind(c, k, W, (is_porch & front & (bare > 0.02)), porch, PLATE + 1.4, "no wall behind the porch", walls)
+    _behind(c, k, W, is_porch & front, porch, PLATE + 1.4, "no wall behind the porch", walls)
     _behind(c, k, W, (is_terrace & front & (bare > 0.02)), terrace, None, "no wall behind the terrace", walls)
     _floats(c, k)
     return k
@@ -2108,8 +2138,8 @@ def budget(c: City) -> Check:
                         "raw_mb": round(sum(x["raw"] for x in v) / 1048576, 2), "file_mb": round(sum(x["bytes"] for x in v) / 1048576, 2),
                         "most_raw_mb_in_a_square": round(max((x["raw"] for x in v), default=0) / 1048576, 2)}
     # what the engine keeps: 28 bytes a corner; a surface of up to 65,535 corners has indices of two bytes, not four
-    mb = sum(x["raw"] - (2 * 3 * x["tris"] if (x["raw"] - 12 * x["tris"]) // 28 < 65536 else 0) for p in PARTS for x in S[p].values()) / 1048576
-    k.numbers["buffers_mb"] = round(mb, 2)
+    mb = sum(x["raw"] - (2 * 3 * x["tris"] if (x["raw"] - 12 * x["tris"]) // 28 < SHORT_INDEX else 0) for p in PARTS for x in S[p].values()) / 1048576
+    k.numbers["buffers_mb"] = round(mb, 4)
     if mb > BUFFER_MB:
         k.fail("more than 24 MB of buffers", value=mb)
     # pictures: the shared tiles and mask with their mipmaps, and this city's streets

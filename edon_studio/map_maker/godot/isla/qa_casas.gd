@@ -4,7 +4,8 @@
 #           further to a side than a walk can (`thrown`);
 #   along   from before the door along the wall, both ways: where nothing solid higher than the hero can step stands in the way
 #           of its middle or sides it must get on, over the steps and kerbs there. A walk that ends early is looked at once
-#           more, with rays closer together than a lamp's pole is wide: only a thing they meet excuses it;
+#           more, with rays closer together than a lamp's pole is wide: only a thing they meet where it ended excuses it (`met`),
+#           not one farther on; nothing excuses a fall;
 #   walls   rays at WALL_Y over the door's foot meet the wall where it is drawn;
 #   trees   every tree the city brought is met from four sides where its trunk is drawn, and stands on the city's ground.
 # Written by the author of the buildings, not by the independent checker: island_casas_check.py reads the same files without
@@ -24,7 +25,7 @@ const TREE_TOL := 0.05
 var bot: Node
 var m: Node3D
 var out := {"doors": 0, "reached": 0, "left": 0, "short": 0, "inside": 0, "fell": 0, "no_floor": 0, "held": 0, "tight": 0,
-	"thrown": 0, "max_aside_in_a_tick": 0.0, "along": {"walks": 0, "on": 0, "jammed": 0, "in_the_way": 0}, "walls": {"rays": 0, "agree": 0, "off": 0, "max_off": 0.0},
+	"thrown": 0, "max_aside_in_a_tick": 0.0, "along": {"walks": 0, "on": 0, "jammed": 0, "fell": 0, "in_the_way": 0, "met": 0}, "walls": {"rays": 0, "agree": 0, "off": 0, "max_off": 0.0},
 	"trees": {"trees": 0, "rays": 0, "agree": 0, "hidden": 0, "off": 0, "off_the_ground": 0},
 	"cities": {}, "not_shown": [], "defects": []}
 
@@ -37,14 +38,18 @@ func run(b: Node) -> void:
 		if FileAccess.file_exists("res://isla/ter/isla_casas_%s.json" % t):
 			await _city(t)
 	bot.rep["casas"] = out
+	_gates()
+	print("ISLAND_QA casas ", bot.rep["gates"]["casas_doors"], " ", bot.rep["gates"]["casas_along"], " ", bot.rep["gates"]["casas_walls"], " ",
+		bot.rep["gates"]["casas_trees"], " in ", Time.get_ticks_msec() - t0, " ms")
+
+
+func _gates() -> void:
 	var a: Dictionary = out.along
 	bot._gate("casas_doors", out.doors > 0 and out.reached == out.doors and out.left == out.doors and out.thrown == 0 and out.not_shown.is_empty(),
 		{"doors": out.doors, "reached": out.reached, "left": out.left, "thrown": out.thrown, "short": out.short, "inside": out.inside, "fell": out.fell, "no_floor": out.no_floor, "held": out.held, "tight": out.tight})
-	bot._gate("casas_along", a.on > 0 and a.jammed == 0, a)
+	bot._gate("casas_along", a.on > 0 and a.jammed == 0 and a.fell == 0 and a.walks == a.on + a.in_the_way + a.met, a)
 	bot._gate("casas_walls", out.walls.agree > 0 and out.walls.off == 0, out.walls)
 	bot._gate("casas_trees", out.trees.agree > 0 and out.trees.off == 0 and out.trees.off_the_ground == 0, out.trees)
-	print("ISLAND_QA casas ", bot.rep["gates"]["casas_doors"], " ", bot.rep["gates"]["casas_along"], " ", bot.rep["gates"]["casas_walls"], " ",
-		bot.rep["gates"]["casas_trees"], " in ", Time.get_ticks_msec() - t0, " ms")
 
 
 func _city(t: String) -> void:
@@ -185,13 +190,17 @@ func _door(t: String, n: Node3D, d: Dictionary) -> void:
 			out.along.in_the_way += 1
 			continue
 		var a: Dictionary = await _go(t, d, w * s, ALONG_S, func(q): return (q.global_position - from).dot(w * s) > 1.1)
-		if (a.end - from).dot(w * s) > 0.9 and a.end.y > from.y - 0.6:
+		var got: float = (a.end - from).dot(w * s)
+		if a.end.y < from.y - 0.6:
+			out.along.fell += 1
+			_say("fell along", t, d, a.end, [snappedf(got, 0.01), s])
+		elif got > 0.9:
 			out.along.on += 1
-		elif not _free(from, w * s, 1.4, 9):              # 5 cm apart: a pole of 8 cm stood between the three
-			out.along.in_the_way += 1
+		elif not _free(from, w * s, got + p.CAP_R + 0.1, 9):   # 5 cm apart: a pole of 8 cm stood between the three
+			out.along.met += 1
 		else:
 			out.along.jammed += 1
-			_say("along", t, d, a.end, [snappedf((a.end - from).dot(w * s), 0.01), s, bot._touch(w * s)])
+			_say("along", t, d, a.end, [snappedf(got, 0.01), s, bot._touch(w * s)])
 
 
 func _trees(t: String, n: Node3D) -> void:

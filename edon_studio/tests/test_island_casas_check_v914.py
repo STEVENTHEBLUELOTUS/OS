@@ -103,12 +103,15 @@ class Bake:
     # ---- a house
     def house(self, poly, floors, storey, kind, roof, wall, accent, window, front, name="", door="puerta", porch=0.0, step=0.0,
               parapet=0.0, scan_h=None, skip=(), ridge=1.2, light=127, shop=None, terrace=0.0, bay=2.4, solid_bays=True):
+        """`storey`: a height for all of them, or a list of one height each (that goes into the list of the plan, too)."""
         poly = [tuple(map(float, p)) for p in poly]
-        b, h, n = len(self.buildings) + 1, floors * storey, len(poly)
+        each = list(storey) if isinstance(storey, (list, tuple)) else [storey] * floors
+        Y = PLATE + np.concatenate([[0.0], np.cumsum(each)])
+        b, h, n = len(self.buildings) + 1, float(sum(each)), len(poly)
         self.buildings.append({"b": b, "name": name, "type": kind, "floors": floors, "h": round(h, 4), "scan_h": scan_h if scan_h is not None else 5.115,
                                "roof": roof, "wall": wall, "accent": accent, "window": window, "front": front, "porch": porch,
-                               "terrace": terrace, "poly": [list(p) for p in poly]})
-        top = PLATE + h
+                               "terrace": terrace, "poly": [list(p) for p in poly], **({"storeys": each} if isinstance(storey, (list, tuple)) else {})})
+        top, storey = PLATE + h, each[0]
         for k in range(n):
             if k in skip:
                 continue
@@ -120,7 +123,7 @@ class Bake:
             m = max(1, int(round(L / bay)))
             at = lambda s, y, off=0.0: [A[0] + d[0] * s + out[0] * off, y, A[1] + d[1] * s + out[1] * off]
             for f in range(floors):
-                y0, y1 = PLATE + f * storey, PLATE + (f + 1) * storey
+                y0, y1 = float(Y[f]), float(Y[f + 1])
                 off = -porch if porch and k == front and f == 0 else -terrace if terrace and k == front and f == floors - 1 else 0.0
                 for i in range(m):
                     s0, s1 = L * i / m, L * (i + 1) / m
@@ -604,6 +607,53 @@ def _tiny(signs, g):
     g["w"] = 0.4
 
 
+def _slab(metres):
+    """A wall right before the third house, as high as its sign: one reads the name only from between the two."""
+    def go(s):
+        s.box(3, "fin", quad(X + 13.0, X + 22.2, Z - metres, Z - metres - 0.2), [0.0, PLATE + 5.0], "liso", solid=True)
+    return go
+
+
+def side_of_the_porch(s, high, hole=None):
+    """The porch of the third house looks out on its right, too: over the roof of a house `high` metres tall built there. With
+    `hole` (z0, z1, y0, y1) that side is a wall instead, with that hole in it."""
+    x = X + 21.2
+    drop(s, "far", faces(s, "far", x=x, y=(0, 2.8)))
+    look, top = [1, 0, 0], PLATE + 2.8
+    wall = lambda z0, z1, y0, y1: s.face("far", [[x, y0, z0], [x, y0, z1], [x, y1, z1], [x, y1, z0]], "liso", wall=2, acc=7, look=look, solid=True)
+    wall(Z + 1.2, Z + 7, 0.0, top)
+    if hole:
+        a, b, c, d = hole
+        for q in ((Z, a, 0.0, top), (b, Z + 1.2, 0.0, top), (a, b, 0.0, c), (a, b, d, top)):
+            if q[1] - q[0] > 1e-6 and q[3] - q[2] > 1e-6:
+                wall(*q)
+    s.house([(x, Z), (x + 3, Z), (x + 3, Z + 5), (x, Z + 5)], 1, high, "tienda", "azotea", 1, 6, "liso", -1, skip=(3,))
+
+
+def _gap_over_the_porch(s):
+    """The front of the upper floor begins 60 cm too high: over the porch one looks into the house."""
+    for f in faces(s, "far", x=(X + 14, X + 21.2), y=(2.9, 5.6), z=Z, look=[0, 0, -1]):
+        f[0][np.abs(f[0][:, 1] - (PLATE + 2.8)) < 1e-6, 1] += 0.6
+
+
+def _side_of_the_terrace(s):
+    """The third storey's side wall has a hole of 1 x 1 m where the terrace is."""
+    x, y = X + 48, PLATE + 5.6
+    drop(s, "far", [f for f in faces(s, "far", x=x, y=(5.7, 8.4), look=[-1, 0, 0])])
+    for a, b, c, d in ((Z, Z + 0.2, y, y + 2.8), (Z + 1.2, Z + 5, y, y + 2.8), (Z + 0.2, Z + 1.2, y, y + 0.9), (Z + 0.2, Z + 1.2, y + 1.9, y + 2.8)):
+        s.face("far", [[x, c, a], [x, c, b], [x, d, b], [x, d, a]], "liso", wall=2, acc=6, look=[-1, 0, 0])
+
+
+def _under_the_terrace(s):
+    """The front of the storey under the terrace is missing."""
+    drop(s, "far", faces(s, "far", x=(X + 48, X + 52.8), y=(2.9, 5.6), z=Z, look=[0, 0, -1]))
+
+
+def _half_open(s):
+    """Before the porch of the third house a wall as high as its rail, drawn as a wall and not listed: it begins to open 1 m up."""
+    s.face("far", [[X + 14, 0.0, Z], [X + 21.2, 0.0, Z], [X + 21.2, PLATE + 1.0, Z], [X + 14, PLATE + 1.0, Z]], "liso", wall=2, acc=7, look=[0, 0, -1], solid=True)
+
+
 def _tower(s):
     """On the L's roof a wall that runs out over its notch with one end: its middle is still over the house."""
     y = PLATE + 3.0
@@ -649,8 +699,10 @@ DEFECTS = {                                               # what is wrong: (chec
     "a wall with one end over a notch": ("neighbours", "drawn but not in `relief`", 4, _tower),
     "a piece smaller than listed": ("neighbours", "drawn smaller than `relief` says", 2, _smaller),
     "storeys of 2 m": ("scale", "a storey lower than 2.2 m (h / floors)", 9, _short_storey),
+    "fewer storeys listed than there are": ("scale", "storeys that are not the building's", 1, _b(1, storeys=[5.4])),
     "storeys that do not add up": ("scale", "storeys that are not the building's", 1, _b(1, storeys=[2.7, 2.5])),
     "a storey of 2.1 m on the list": ("scale", "storeys that are not the building's", 1, _b(1, storeys=[3.3, 2.1])),
+    "storeys listed where they are not drawn": ("scale", "a storey drawn elsewhere than listed", 1, _b(1, storeys=[3.1, 2.3])),
     "storeys drawn 2 m high": ("scale", "a storey drawn lower than 2.2 m or over 6 m", 9, _short_storey),
     "a door of 0.67 m": ("scale", "a door drawn under 0.85 x 2.0 m", 9, _narrow_door),
     "a door listed wider than drawn": ("scale", "a door listed in another size than it is drawn", 5, _door(5, lambda d: d.update(w=1.4))),
@@ -669,6 +721,13 @@ DEFECTS = {                                               # what is wrong: (chec
     "nothing behind the porch": ("ground", "no wall behind the porch", 3, _no_back("porch")),
     "nothing behind the terrace": ("ground", "no wall behind the terrace", 7, _no_back("terrace")),
     "a bay missing upstairs": ("ground", "a hole in a wall", 6, _bay_gone),
+    "a hole in the side of a porch": ("ground", "a hole in a wall", 3, lambda s: side_of_the_porch(s, 2.3, (Z + 0.2, Z + 1.0, PLATE + 2.32, PLATE + 2.72))),
+    "a slot in the side of a porch": ("ground", "a hole in a wall", 3, lambda s: side_of_the_porch(s, 2.3, (Z + 0.2, Z + 0.65, PLATE + 2.3, PLATE + 2.8))),
+    "a slit along the side of a porch": ("ground", "a hole in a wall", 3, lambda s: side_of_the_porch(s, 2.3, (Z, Z + 1.2, PLATE + 2.3, PLATE + 2.5))),
+    "a gap over a porch": ("ground", "a wall that does not reach the plate", 3, _gap_over_the_porch),
+    "a hole in the side of a terrace": ("ground", "a hole in a wall", 7, _side_of_the_terrace),
+    "no wall under a terrace": ("ground", "a hole in a wall", 7, _under_the_terrace),
+    "a porch that opens a metre up": ("ground", "a hole in a wall", 3, _half_open),
     "a box in the air": ("ground", "floats", 6, box(6, "ac", quad(X + 40, X + 40.5, Z - 0.2, Z - 0.6), [3.0, 3.5])),
     "a box on the neighbour's wall": ("ground", "touches only another building", 1, _on_the_neighbour),
     "something solid nobody sees": ("solid", "solid where nothing is drawn", None, _ghost),
@@ -694,6 +753,7 @@ DEFECTS = {                                               # what is wrong: (chec
     "a sign on the neighbour": ("names", "a sign that is not on a wall of its building, or wider than it", 1, _sign(1, _elsewhere)),
     "a sign with two lines of something else": ("names", "a sign whose lines are not its name", 1, _sign(1, lambda v, g: g.update(lines=["Hotel", "Colonia"]))),
     "a sign behind a canopy": ("names", "a sign nobody can read from outside", 3, _hidden),
+    "a sign read only from under it": ("names", "a sign nobody can read from outside", 3, _slab(0.7)),
     "a sign for ants": ("names", "letters too small to read", 1, _sign(1, _tiny)),
 }
 
@@ -746,23 +806,28 @@ def test_real_heights_are_kept_and_the_lowest_raised(tmp_path):
     rep = check(tmp_path / "kept", s, scan_of(s, h))
     n = rep["checks"]["plan"]
     assert n["ok"] and n["numbers"]["heights"]["kept"] == 7 and n["numbers"]["heights"]["raised_to_a_storey"] == 1, n
-    h[0] = 7.0 / 0.55
+    h[0], h[1], h[4] = 7.0 / 0.55, 3.0, 2.4 / 0.55             # the second: 1.65 m, here 3.1: more than a storey for a shed; the fifth: a person fits
     s = street()
     s.tile = "santurce"
     bad = check(tmp_path / "lost", s, scan_of(s, h))["checks"]["plan"]["bad"]
-    assert [o["b"] for o in bad["a real height was changed"]["first"]] == [1]
+    assert [o["b"] for o in bad["a real height was changed"]["first"]] == [1, 2, 5]
 
 
-def test_a_level_of_old_san_juan_may_be_a_storey_to_stand_in(tmp_path):
-    """There the scan counts levels (3.1 m each): 0.5 + 2.65 m a level is right, 1.7 m a level or another height is not."""
-    s = Bake("vsj", [2126.58, 8.5, -1782.46])
-    for i, h in enumerate((5.8, 3.15, 5.8, 6.5)):
-        x = X + 6 * i
-        n = 1 + (h > 4)
-        s.house([(x, Z), (x + 4.8, Z), (x + 4.8, Z + 5), (x, Z + 5)], n, h / n, "criollo", "losa", i, 6, "persiana", 0)
-    rep = check(tmp_path, s, scan_of(s, (6.2, 3.1, 6.2, 6.2)))["checks"]["plan"]
-    assert rep["numbers"]["heights"]["a_storey_for_each_level"] == 3, rep["numbers"]
-    assert [o["b"] for o in rep["bad"]["a real height was changed"]["first"]] == [4]
+def test_a_level_of_old_san_juan_may_be_a_storey_to_stand_in(tmp_path, monkeypatch):
+    """There the scan counts levels (3.1 m each): 0.5 + 2.65 m a level is right, for four at most, and never lower than the scan;
+    1.7 m a level or another height is not. In another city, or past the last building so counted, metres are metres."""
+    def town(tile, origin=(2126.58, 8.5, -1782.46)):
+        s = Bake(tile, list(origin))
+        for i, h in enumerate((5.8, 3.15, 5.8, 6.5, 11.1, 13.75, 11.1)):
+            x, n = X + 6 * i, max(1, round(h / 2.8))
+            s.house([(x, Z), (x + 4.8, Z), (x + 4.8, Z + 5), (x, Z + 5)], n, h / n, "criollo", "losa", i, 6, "persiana", 0)
+        return s, scan_of(s, (6.2, 3.1, 6.2, 6.2, 15.5, 15.5, 31.0))
+    wrong_ones = lambda rep: [o["b"] for o in rep["checks"]["plan"]["bad"]["a real height was changed"]["first"]]
+    rep = check(tmp_path / "vsj", *town("vsj"))
+    assert rep["checks"]["plan"]["numbers"]["heights"]["a_storey_for_each_level"] == 4 and wrong_ones(rep) == [4, 6, 7]
+    monkeypatch.setattr(C, "LEVEL_COUNTS", {"vsj": 2})
+    assert wrong_ones(check(tmp_path / "two", *town("vsj"))) == [3, 4, 5, 6, 7]
+    assert 1 in wrong_ones(check(tmp_path / "santurce", *town("santurce", (2472.24, 5.5, -1319.74))))
 
 
 def test_a_long_name_on_two_lines_is_read_by_its_longest_line(tmp_path):
@@ -785,11 +850,83 @@ def test_a_neighbour_on_the_front_s_line_is_not_the_terrace_s_wall(tmp_path):
     assert 7 in [o["b"] for w in bad if "behind the terrace" in w for o in bad[w]["first"]], bad
 
 
-def test_small_pieces_have_indices_of_two_bytes(tmp_path):
+def sound(tmp_path, s, name, words=""):
+    """The faults a check finds that speak of `words`, in a town with houses added."""
+    bad = check(tmp_path, s, bigger(scan_of(street()), s))["checks"][name]["bad"]
+    return {w: v for w, v in bad.items() if words in w}
+
+
+def test_a_porch_open_over_a_lower_neighbour_is_no_hole(tmp_path):
     s = street()
-    rep = check(tmp_path, s)["checks"]["budget"]["numbers"]
+    side_of_the_porch(s, 2.3)
+    assert not sound(tmp_path, s, "ground")
+
+
+def test_a_wall_set_back_is_looked_for_only_inside_its_house(tmp_path):
+    """The house gets narrower behind its front: beside that corner one looks along the terrace and out of the house."""
+    s = street()
+    x, y = X + 70, PLATE + 2.8
+    s.house([(x, Z), (x + 4.8, Z), (x + 4.8, Z + 5), (x + 1.5, Z + 5)], 2, 2.8, "torre", "losa", 5, 6, "rejas", 0, terrace=1.5)
+    drop(s, "far", faces(s, "far", x=(x, x + 4.8), z=Z + 1.5, look=[0, 0, -1]))
+    s.face("far", [[x + 0.45, y, Z + 1.5], [x + 4.8, y, Z + 1.5], [x + 4.8, y + 2.8, Z + 1.5], [x + 0.45, y + 2.8, Z + 1.5]], "rejas", wall=5, acc=6, look=[0, 0, -1], solid=True)
+    assert not sound(tmp_path, s, "ground", "terrace")
+
+
+def test_a_brow_is_not_the_wall_behind_a_terrace(tmp_path):
+    """Over the terrace's windows a brow juts out 20 cm, just where the wall is looked for: the wall is behind it."""
+    s = street()
+    x = X + 30 + 9 * 2
+    s.box(7, "brow", quad(x + 0.05, x + 4.75, Z + 1.5, Z + 1.3), [PLATE + 8.4 - 0.5, PLATE + 8.4 - 0.4], open_to="back")
+    assert not sound(tmp_path, s, "ground", "terrace")
+
+
+@pytest.mark.parametrize("storeys, k", [([3.2, 2.4], dict(porch=1.2)), ([2.4, 3.2], dict(terrace=1.5))], ids=["porch", "terrace"])
+def test_storeys_of_two_heights_are_measured_as_listed(tmp_path, storeys, k):
+    """A porch as high as a high ground floor, a terrace as high as a high top floor: no holes, and drawn where the list says."""
+    s = street()
+    x = X + 70
+    s.house([(x, Z), (x + 4.8, Z), (x + 4.8, Z + 6), (x, Z + 6)], 2, storeys, "torre", "losa", 5, 6, "rejas", 0, **k)
+    rep = check(tmp_path, s, bigger(scan_of(street()), s))["checks"]
+    assert not rep["ground"]["bad"] and not [w for w in rep["scale"]["bad"] if "listed" in w and "storey" in w], (rep["ground"]["bad"], rep["scale"]["bad"])
+
+
+def test_what_stands_on_a_step_or_on_the_roof_is_no_storey(tmp_path):
+    """A door drawn from its step up, and the door of a room on the roof: neither is a floor the list has to name."""
+    s = street()
+    for x, y in ((X + 40, PLATE + 0.3), (X + 40, PLATE + 5.6 + 0.15)):
+        s.face("near", [[x, y, Z - 0.03], [x + 2.4, y, Z - 0.03], [x + 2.4, y + 2.5, Z - 0.03], [x, y + 2.5, Z - 0.03]], "puerta", wall=1, acc=6, look=[0, 0, -1])
+    assert not sound(tmp_path, s, "scale", "elsewhere than listed")
+
+
+def test_a_tower_over_the_house_next_door_is_seen(tmp_path):
+    """Its owner is only guessed there, so its distance is not measured; but it is in another building's footprint."""
+    s = street()
+    y = PLATE + 5.4 + 0.7
+    s.face("far", [[X + 5.2, y, Z + 3], [X + 7.7, y, Z + 3], [X + 7.7, y + 1, Z + 3], [X + 5.2, y + 1, Z + 3]], "liso", wall=3, acc=7, look=[0, 0, -1])
+    assert not check(tmp_path, s)["checks"]["neighbours"]["ok"]
+
+
+def test_a_sign_is_read_from_across_a_lane(tmp_path):
+    s = street()
+    _slab(1.3)(s)
+    assert not sound(tmp_path, s, "names", "read from outside")
+
+
+def test_a_strip_of_roof_on_the_line_between_two_houses_may_be_either_s(tmp_path):
+    """Eight centimetres of the second house's roof along the first: its middle lies on both, so whose it is can only be guessed."""
+    s = street()
+    s.face("far", [[X + 7.2, PLATE + 3.15, Z + 1], [X + 7.28, PLATE + 3.15, Z + 2], [X + 7.2, PLATE + 3.15, Z + 3]], "azotea", look=[0, 1, 0])
+    assert not sound(tmp_path, s, "neighbours", "not in `relief`")
+
+
+@pytest.mark.parametrize("small, wide", [(65536, 0), (300, 1)], ids=["all small", "some large"])
+def test_small_pieces_have_indices_of_two_bytes(tmp_path, monkeypatch, small, wide):
+    monkeypatch.setattr(C, "SHORT_INDEX", small)
+    rep = check(tmp_path, street())["checks"]["budget"]["numbers"]
     parts = json.loads((tmp_path / "ter/isla_casas_mayaguez.json").read_text())["parts"]
-    assert rep["buffers_mb"] == pytest.approx(sum(28 * v[3] + 2 * v[4] for p in ("far", "near", "cut") for v in parts[p].values()) / 1048576, abs=0.006)
+    v = [v for p in ("far", "near", "cut") for v in parts[p].values()]
+    assert any(n[3] >= small for n in v) == bool(wide)
+    assert rep["buffers_mb"] == pytest.approx(sum(28 * n[3] + (2 if n[3] < small else 4) * n[4] for n in v) / 1048576, abs=6e-5)
 
 
 def test_the_budget_is_counted_as_drawn(tmp_path, monkeypatch):

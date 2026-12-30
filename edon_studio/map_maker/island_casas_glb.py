@@ -5,11 +5,12 @@ to put it before a validator that knows nothing of the game.
   python3 map_maker/island_casas_glb.py TER TILE OUT.glb --box X0,Z0,X1,Z1 [--px 256]
 
 TER is a terrain folder with isla_casas_<tile>.json, .bin and _plan.json and isla_casas_tiles.*. The box is in the island's
-metres (x east, -z north): every house whose middle lies in it is written, whole, with what hangs on it; without a box the
-whole city. A triangle is written as the game draws it: place, normal, picture; the two paints go into the pictures, a
-face's own light into COLOR_0. The origin is the box's middle at the height of the city's ground.
+metres (x east, -z north): every house whose middle lies in it is written, whole, with what hangs on it and the lamps that
+stand nearest to it (up to 3 m away); without a box the whole city. A triangle is written as the game draws it: place, normal,
+picture; the two paints go into the pictures, a face's own light into COLOR_0. The origin is the box's middle at the height of
+the city's ground.
 Not in the file, because the game makes them when it runs: the sun and its shadows, the ground, the letters of the signs,
-lamps, plants. Exit 0; 2 when asked wrongly or nothing lies in the box."""
+plants. Exit 0; 2 when asked wrongly or nothing lies in the box."""
 import argparse
 import json
 import sys
@@ -48,6 +49,29 @@ def _away(p, poly):
     return np.where(hit.sum(1) % 2 == 1, 0.0, far)
 
 
+def _street(plan, P):
+    """Which lamp or monument of the street each triangle is part of (-1: none). They are listed by their posts: what is within a
+    lamp's reach of one, on no house and in none of the pieces listed for the houses, is the lamp's."""
+    m, who = P.mean(1)[:, [0, 2]], np.full(len(P), -1)
+    for k, s in enumerate(plan.get("street", ())):
+        q = np.array(s["q"], float)
+        who[np.linalg.norm(m - q.mean(0), axis=1) < (1.4 if s["kind"] == "lamp" else np.linalg.norm(q - q.mean(0), axis=1).max() + 0.1)] = k
+    at = np.nonzero(who >= 0)[0]
+    if len(at):
+        for b in plan["buildings"]:
+            h = np.array(b["poly"], float)
+            x = at[((m[at] > h.min(0) - 0.1) & (m[at] < h.max(0) + 0.1)).all(1)]
+            who[x[_away(m[x], h) < 0.03]] = -1
+        for r in plan["relief"]:
+            q = np.array(r["q"], float)
+            x = at[((m[at] > q.min(0) - 0.05) & (m[at] < q.max(0) + 0.05)).all(1)]
+            if len(x):
+                c = P[x].reshape(-1, 3)
+                on = (_away(c[:, [0, 2]], q) < 0.03) & (c[:, 1] > r["y"][0] - 0.03) & (c[:, 1] < r["y"][1] + 0.03)
+                who[x[on.reshape(-1, 3).all(1)]] = -1
+    return who
+
+
 def triangles(ter: Path, tile: str, box=None):
     """What the game draws of a city (or of a box of it): for each triangle its three corners (local metres), the pictures'
     places, its normal, its layer, two paints and light, and whether it is cut out (railings)."""
@@ -61,22 +85,31 @@ def triangles(ter: Path, tile: str, box=None):
             t = np.frombuffer(raw, "<u4", ni, nv * 28).reshape(-1, 3).astype(int)
             P.append(v[t]), U.append(u[t]), W.append(w[t[:, 0]]), C.append(np.full(len(t), part == "cut"))
     P, U, W, C = np.concatenate(P).astype(float), np.concatenate(U).astype(float), np.concatenate(W).astype(np.int64), np.concatenate(C)
+    n = np.stack([W[:, 0] % 256, W[:, 0] // 256 % 256, W[:, 0] // 65536], 1) - 128.0
+    n /= np.maximum(np.linalg.norm(n, axis=1), 1e-9)[:, None]
     if box is not None:
         ox, _, oz = head["origin"]
         lo, hi = np.array([box[0] - ox, box[1] - oz]), np.array([box[2] - ox, box[3] - oz])
-        houses = [np.array(b["poly"], float) for b in json.loads((ter / f"isla_casas_{tile}_plan.json").read_text())["buildings"]]
-        mine = [h for h in houses if ((h.min(0) + h.max(0)) / 2 >= lo).all() and ((h.min(0) + h.max(0)) / 2 < hi).all()]
+        plan = json.loads((ter / f"isla_casas_{tile}_plan.json").read_text())
+        houses = [np.array(b["poly"], float) for b in plan["buildings"]]
+        mine = np.array([((h.min(0) + h.max(0)) / 2 >= lo).all() and ((h.min(0) + h.max(0)) / 2 < hi).all() for h in houses])
         keep = np.zeros(len(P), bool)
-        if mine:
-            lo, hi = np.min([h.min(0) for h in mine], 0) - 3.0, np.max([h.max(0) for h in mine], 0) + 3.0
-            m = P.mean(1)[:, [0, 2]]
+        if mine.any():
+            lo, hi = np.min([h.min(0) for h, w in zip(houses, mine) if w], 0) - 4.5, np.max([h.max(0) for h, w in zip(houses, mine) if w], 0) + 4.5
+            # a piece belongs to one house, the nearest to what is right behind its face: on the line two houses share, a wall is
+            # the house's it looks away from
+            m = P.mean(1)[:, [0, 2]] - 0.03 * n[:, [0, 2]]
             near = np.nonzero(((m >= lo) & (m <= hi)).all(1))[0]
-            other = [h for h in houses if (h.max(0) > lo - 3.0).all() and (h.min(0) < hi + 3.0).all() and not any(h is q for q in mine)]
-            far = lambda some: np.min([_away(m[near], h) for h in some], 0) if some else np.full(len(near), np.inf)
-            keep[near] = far(mine) < far(other)                              # a piece belongs to the house it is nearest to
-        P, U, W, C = P[keep], U[keep], W[keep], C[keep]
-    n = np.stack([W[:, 0] % 256, W[:, 0] // 256 % 256, W[:, 0] // 65536], 1) - 128.0
-    n /= np.maximum(np.linalg.norm(n, axis=1), 1e-9)[:, None]
+            some = [k for k, h in enumerate(houses) if (h.max(0) > lo - 3.0).all() and (h.min(0) < hi + 3.0).all()]
+            lamp = _street(plan, P[near])                                    # a lamp by its post, so that it comes whole or not at all
+            post = np.array([np.mean(s["q"], 0) for s in plan.get("street", ())]).reshape(-1, 2)
+            m[near[lamp >= 0]] = post[lamp[lamp >= 0]]
+            far, whose = np.full(len(near), np.inf), np.zeros(len(near), int)
+            for k in some:
+                d = _away(m[near], houses[k])
+                whose, far = np.where(d < far, k, whose), np.minimum(d, far)
+            keep[near] = mine[whose] & (far < 3.0)
+        P, U, W, C, n = P[keep], U[keep], W[keep], C[keep], n[keep]
     look = np.stack([W[:, 1] % 32, W[:, 1] // 32 % 64, W[:, 1] // 2048 % 64], 1)
     return head, P, U, n, look, W[:, 1] // 131072, C
 
@@ -151,8 +184,12 @@ def main(argv=None) -> int:
     ap.add_argument("ter", type=Path)
     ap.add_argument("tile")
     ap.add_argument("out", type=Path)
-    ap.add_argument("--box", default="", help="X0,Z0,X1,Z1 on the island")
+    ap.add_argument("--box", default="", metavar="X0,Z0,X1,Z1", help="on the island, in metres")
     ap.add_argument("--px", type=int, default=256, choices=(64, 128, 256))
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if "--box" in argv[:-1]:                                      # the west of the island is below zero: a number, not an option
+        i = argv.index("--box")
+        argv[i:i + 2] = [f"--box={argv[i + 1]}"]
     a = ap.parse_args(argv)
     try:
         box = [float(v) for v in a.box.split(",")] if a.box else None
