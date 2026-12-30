@@ -55,6 +55,9 @@ def bare_anchors(anchors: dict, terrain: dict) -> dict:
     for t, c in a["tiles"].items():
         top = float(terrain["cities"][t]["top"])
         c.update(tile_origin_y=top, ground_y=round(top - 0.5, 4), floor_y=round(top - 1.0, 4), island_buildings_over=[])
+        p = c.get("plate")
+        if p:                                              # its edge hangs from the new origin to the same height, or a metre
+            p["skirt_bottom_local"] = round((min(float(p["skirt_bottom_world"]), top - 1.0) - top) / float(c.get("node_scale", 1.0)), 4)
     return a
 
 

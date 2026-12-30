@@ -212,7 +212,8 @@ def merge(reports: dict) -> dict:
         for k in ("skipped", "at_sea"):
             e[k] = sum(x["total"].get(k, 0) for x in edges)
         e["not_shown"] = [t for x in edges for t in x["total"]["not_shown"]]
-        out["edges"] = {"total": {**e, "defects": [d for x in edges for d in x["total"]["defects"]]},
+        out["edges"] = {"total": {**e, "defects": [d for x in edges for d in x["total"]["defects"]],
+                                  "blocked_by": [d for x in edges for d in x["total"].get("blocked_by", [])]},
                         "per_city": {t: v for x in edges for t, v in x["per_city"].items()}}
         out["gates"]["edges_crossed"] = {"value": e, "ok": not e["not_shown"] and all(
             e[w]["fell"] == 0 and e[w]["stuck"] == 0 and e[w]["ok"] > 0 for w in ("in", "out"))}

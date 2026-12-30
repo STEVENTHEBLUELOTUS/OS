@@ -57,6 +57,7 @@ FREE = 0.6                                      # ground in front of a door
 PARAPET = 1.3                                   # over `h` on a flat roof
 PLACEHOLDER = (6.2, 9.3, 12.4)                  # the three heights whoever drew the map filled in ...
 PLACEHOLDER_IN = {"mayaguez": (1, 10 ** 9), "ponce": (1, 10 ** 9), "vsj": (878, 1232)}          # ... in these buildings
+LEVEL, LEVEL_COUNTS = 3.1, {"vsj": 877}                 # Old San Juan's buildings 1 to 877: the scan's height is a level count x 3.1 m
 DRAWS, TRIS = {"calle": 160, "aire": 200}, {"calle": 400_000, "aire": 500_000}      # A9
 BUFFER_MB, TEXTURE_MB = 24.0, 16.0
 V2_MB = 26.67                                   # facade_atlas.png and its normals, 2560 x 1024 each, with mipmaps: v3 needs neither
@@ -671,6 +672,10 @@ def prepare(c: City) -> None:
     c.plans = Plans([b["poly"] if len(b.get("poly", [])) >= 3 else [[0, 0], [0.01, 0], [0, 0.01]] for b in c.buildings])
     c.h = np.array([float(b["h"]) for b in c.buildings])
     c.storey = c.h / np.array([max(int(b.get("floors", 1) or 1), 1) for b in c.buildings])
+    c.storey_low, c.storey_top = c.storey.copy(), c.storey.copy()                    # the lowest storey and the highest: as listed, else all alike
+    for i, b in enumerate(c.buildings):
+        if b.get("storeys"):
+            c.storey_low[i], c.storey_top[i] = float(b["storeys"][0]), float(b["storeys"][-1])
     c.rings = [clean_ring(b["poly"]) for b in c.scan["buildings"]]
     key = np.rint((c.V + 1000.0) * 1000.0).astype(np.int64)                 # corners a millimetre apart are one
     _, c.weld = np.unique((key[:, 0] << 42) | (key[:, 1] << 21) | key[:, 2], return_inverse=True)
@@ -800,8 +805,8 @@ def recess(c: City, p: np.ndarray, b: np.ndarray, more: float = 0.0) -> np.ndarr
     q = p[:, [0, 2]] - c.plans.A[e]
     deep = -(q * c.plans.n[e]).sum(1)
     y = p[:, 1] - PLATE
-    low = y < c.storey[b] + more
-    top = y > c.h[b] - c.storey[b] - more
+    low = y < c.storey_low[b] + more
+    top = y > c.h[b] - c.storey_top[b] - more
     return (fr[b] >= 0) & (deep > -0.02 - more) & (((porch[b] > 0) & (deep < porch[b] + more) & low) | ((terrace[b] > 0) & (deep < terrace[b] + more) & top))
 
 
@@ -1244,10 +1249,15 @@ def plan(c: City) -> Check:
     num = np.arange(1, n + 1)
     real = ~(np.isin(np.round(raw, 2), PLACEHOLDER) & (num >= a) & (num <= b))
     moved = np.abs(c.h - raw * V2_H) > TOL
-    raised = real & moved & (raw * V2_H < STOREY + 0.01) & (c.h > raw * V2_H)
-    lost = real & moved & ~raised
+    # Old San Juan inside the walls: the scan knows levels, not metres (level x 3.1 m). A level may stand as a storey a person
+    # fits in: 0.5 + 2.65 m x levels, to four levels, never lower than the scan (criterion A4 as changed on 12-30, CRITERIA.md)
+    levels = np.rint(raw / LEVEL)
+    counted = (num <= LEVEL_COUNTS.get(c.tile, 0)) & (levels >= 1) & (np.abs(raw - levels * LEVEL) < 0.005)
+    by_level = counted & moved & (np.abs(c.h - np.maximum(raw * V2_H, 0.5 + 2.65 * np.minimum(levels, 4))) < TOL)
+    raised = real & moved & ~by_level & (raw * V2_H < STOREY + 0.01) & (c.h > raw * V2_H)
+    lost = real & moved & ~raised & ~by_level
     k.fail("a real height was changed", num[lost], P.mid[lost], np.stack([raw * V2_H, c.h], 1)[lost])
-    k.numbers["heights"] = {"real_in_the_scan": int(real.sum()), "kept": int((real & ~moved).sum()), "raised_to_a_storey": int(raised.sum()),
+    k.numbers["heights"] = {"real_in_the_scan": int(real.sum()), "kept": int((real & ~moved).sum()), "raised_to_a_storey": int(raised.sum()), "a_storey_for_each_level": int(by_level.sum()),
                             "placeholder": int((~real).sum()), "set_by_type": int((~real & moved).sum()),
                             "scan": [float(raw.min() * V2_H), float(np.median(raw) * V2_H), float(raw.max() * V2_H)],
                             "bake": [float(c.h.min()), float(np.median(c.h)), float(c.h.max())]}
@@ -1438,13 +1448,19 @@ def _street(c: City, k: Check) -> None:
 
 def _listed(c: City, k: Check) -> None:
     """The list of pieces against the mesh, both ways."""
-    t = np.flatnonzero((c.piece < 0) & ((c.part != FAR) | (c.off > 0.03)))
+    far, off = np.flatnonzero((c.piece < 0) & (c.part == FAR) & (c.owner > 0)), c.off.copy()
+    for u in range(3):                                            # not by its middle alone: a tower may stand over a notch with one corner
+        p = 0.2 * c.mid[far] + 0.8 * c.T[far, u]
+        d = c.plans.signed(p[:, [0, 2]], c.owner[far] - 1)[0]
+        d[c.plans.inside(p[:, [0, 2]], -0.03)[0]] = 0.0           # in another's footprint: where two overlap, whose wall it is was only guessed
+        off[far] = np.maximum(off[far], d)
+    t = np.flatnonzero((c.piece < 0) & ((c.part != FAR) | (off > 0.03)))
     if len(t):
         n = int(c.W.max()) + 1
         e = np.concatenate([c.W[t][:, [0, 1]], c.W[t][:, [1, 2]]])
         _, lab = connected_components(coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), (n, n)), directed=False)
         one = _once(lab[c.W[t, 0]][:, None])
-        k.fail("drawn but not in `relief`", c.owner[t[one]], c.mid[t[one]], [f"{PARTS[c.part[x]]}, {round(float(c.off[x]), 2)} m out" for x in t[one]])
+        k.fail("drawn but not in `relief`", c.owner[t[one]], c.mid[t[one]], [f"{PARTS[c.part[x]]}, {round(float(off[x]), 2)} m out" for x in t[one]])
     k.numbers["relief"] = {"listed": len(c.R), "triangles_not_listed": len(t)}
     if not len(c.R):
         return
@@ -1490,6 +1506,9 @@ def scale(c: City) -> Check:
     num = np.arange(1, len(fl) + 1)
     bad = (fl < 1) | (c.h / np.maximum(fl, 1) < STOREY - 0.01)
     k.fail("a storey lower than 2.2 m (h / floors)", num[bad], P.mid[bad], (c.h / np.maximum(fl, 1))[bad])
+    listed = [b.get("storeys") for b in c.buildings]              # where every storey's height is listed: as many as floors, together `h`, none under 2.2 m
+    bad = np.array([v is not None and (len(v) != n or abs(sum(v) - h) > 0.01 or min(v, default=0) < STOREY - 0.01) for v, n, h in zip(listed, fl, c.h)], bool)
+    k.fail("storeys that are not the building's", num[bad], P.mid[bad], [listed[i] for i in np.flatnonzero(bad)])
     # as drawn: how many metres of wall one tile covers, up and along
     names = np.array((c.tiles or []) + ["?"] * (64 - len(c.tiles or [])))
     t = np.flatnonzero((c.part != CUT) & (np.abs(c.front[:, 1]) < 0.1) & (c.twice > 2e-6) & np.isin(names[c.layer], WINDOW_TILES))
@@ -1770,8 +1789,8 @@ def ground(c: City) -> Check:
     front = e == fr[ib]
     bare, at, _, low = union(W["col"], W["y0"], W["y1"], len(e), need0, np.maximum(need1, need0))
     # the open side of a porch begins at its floor, or where the wall of a lower neighbour ends that hides the rest of it
-    is_porch = _beside(c, W, porch) & (at < np.maximum(PLATE + STEP_H, need0) + 0.02) & (at + bare < PLATE + c.storey[ib] + TOL)
-    is_terrace = _beside(c, W, terrace) & (at + bare > need1 - 0.02) & (at > PLATE + c.h[ib] - c.storey[ib] - TOL)
+    is_porch = _beside(c, W, porch) & (at < np.maximum(PLATE + STEP_H, need0) + 0.02) & (at + bare < PLATE + c.storey_low[ib] + TOL)
+    is_terrace = _beside(c, W, terrace) & (at + bare > need1 - 0.02) & (at > PLATE + c.h[ib] - c.storey_top[ib] - TOL)
     hole = (bare > 0.02) & ~is_porch & ~is_terrace
     foot = hole & (at < PLATE + 0.02)
     p = np.column_stack([W["foot"][:, 0], at, W["foot"][:, 1]])
@@ -1779,8 +1798,9 @@ def ground(c: City) -> Check:
     k.fail("a hole in a wall", ib[hole & ~foot] + 1, p[hole & ~foot], bare[hole & ~foot])
     k.numbers["wall_lines"] = {"looked_at": len(e), "hidden_by_a_neighbour": int((need0 >= need1).sum()), "open_porch": int((is_porch & (bare > 0.02)).sum()),
                                "set_back": int((is_terrace & (bare > 0.02)).sum()), "lowest_m": float(np.min(low[np.isfinite(low)], initial=9))}
-    _behind(c, k, W, (is_porch & front & (bare > 0.02)), porch, PLATE + 1.4, "no wall behind the porch", c.skin)
-    _behind(c, k, W, (is_terrace & front & (bare > 0.02)), terrace, None, "no wall behind the terrace", c.skin)
+    walls = Skin(c.T[c.part == FAR])
+    _behind(c, k, W, (is_porch & front & (bare > 0.02)), porch, PLATE + 1.4, "no wall behind the porch", walls)
+    _behind(c, k, W, (is_terrace & front & (bare > 0.02)), terrace, None, "no wall behind the terrace", walls)
     _floats(c, k)
     return k
 
@@ -1788,13 +1808,21 @@ def ground(c: City) -> Check:
 def _behind(c: City, k: Check, W: dict, on: np.ndarray, deep: np.ndarray, y, what: str, skin: Skin) -> None:
     """Through an opening in the front: the wall set back must be met."""
     i = np.flatnonzero(on)
+    if len(i):                                                    # beside a slanting corner a line runs out of the house before it gets there
+        n = c.plans.n[W["edge"][i]]
+        q, b = c.plans.inside(W["foot"][i] - n * (deep[W["b"][i]] + 0.03)[:, None], 0.0)
+        there = np.zeros(len(i), bool)
+        there[q[b == W["b"][i][q]]] = True
+        i = i[there]
     if not len(i):
         return
     e, ib = W["edge"][i], W["b"][i]
     n = c.plans.n[e]
-    o = np.column_stack([W["foot"][i][:, 0], np.full(len(i), y) if y is not None else PLATE + c.h[ib] - 0.45, W["foot"][i][:, 1]]) + np.column_stack([n[:, 0], np.zeros(len(i)), n[:, 1]]) * 0.02
-    t, tri, front = skin.cast(o, -np.column_stack([n[:, 0], np.zeros(len(i)), n[:, 1]]), deep[ib] + 0.6)
-    bad = ~np.isfinite(t) | ((tri >= 0) & ~front & (skin is c.skin))
+    into = -np.column_stack([n[:, 0], np.zeros(len(i)), n[:, 1]])
+    o = np.column_stack([W["foot"][i][:, 0], np.full(len(i), y) if y is not None else PLATE + c.h[ib] - 0.45, W["foot"][i][:, 1]])
+    t, tri, front = skin.cast(o + into * 0.05, into, deep[ib] + 0.6)                       # from inside the front's line: on it a neighbour's wall may stand
+    t = t + 0.07                                                  # 2 cm more than from the front's line, as the lines below take it
+    bad = ~np.isfinite(t) | ((tri >= 0) & ~front & (skin is not c.solid))
     k.fail(what, ib[bad] + 1, o[bad], np.where(np.isfinite(t), t - 0.02, -1)[bad])
     for x in np.unique(ib):
         m = float(np.median(t[ib == x])) - 0.02
@@ -2079,7 +2107,8 @@ def budget(c: City) -> Check:
         k.numbers[p] = {"squares": len(v), "triangles": sum(x["tris"] for x in v), "most_in_a_square": max((x["tris"] for x in v), default=0),
                         "raw_mb": round(sum(x["raw"] for x in v) / 1048576, 2), "file_mb": round(sum(x["bytes"] for x in v) / 1048576, 2),
                         "most_raw_mb_in_a_square": round(max((x["raw"] for x in v), default=0) / 1048576, 2)}
-    mb = sum(k.numbers[p]["raw_mb"] for p in PARTS)
+    # what the engine keeps: 28 bytes a corner; a surface of up to 65,535 corners has indices of two bytes, not four
+    mb = sum(x["raw"] - (2 * 3 * x["tris"] if (x["raw"] - 12 * x["tris"]) // 28 < 65536 else 0) for p in PARTS for x in S[p].values()) / 1048576
     k.numbers["buffers_mb"] = round(mb, 2)
     if mb > BUFFER_MB:
         k.fail("more than 24 MB of buffers", value=mb)
@@ -2308,13 +2337,15 @@ def names(c: City) -> Check:
     y = at[:, 1] - PLATE
     bad = (y < 1.9) | (y > c.h[b - 1] + PARAPET)
     k.fail("a sign too low or over the roof", b[bad], at[bad], y[bad])
-    size = w / np.array([max(len(str(s.get("text", ""))), 1) for s in L])
+    size = w / np.array([max(max(map(len, s.get("lines") or [str(s.get("text", ""))])), 1) for s in L])        # of its longest line
+    two = np.array([bool(s.get("lines")) and " ".join(s["lines"]) != s.get("text") for s in L])
+    k.fail("a sign whose lines are not its name", b[two], at[two])
     k.fail("letters too small to read", b[size < 0.035], at[size < 0.035], size[size < 0.035])
     k.numbers.update(width_m=_range(w), metres_a_letter=_range(size), height_m=_range(y))
-    # read from the street: some place 2 to 7 m away, eye at 1.6 m, that sees its middle and both ends
+    # read from the street: some place 1.1 to 12 m away (1.1: across a lane), eye at 1.6 m, that sees its middle and both ends
     o3 = np.column_stack([out[:, 0], np.zeros(len(L)), out[:, 1]])
     side = np.column_stack([-out[:, 1], np.zeros(len(L)), out[:, 0]])
-    spots = [(d, a) for d in (12.0, 9.0, 6.5, 5.0, 3.5, 2.2, 1.4) for a in (0.0, 1.5, -1.5, 3.0, -3.0, 6.0, -6.0) if abs(a) <= d]
+    spots = [(d, a) for d in (12.0, 9.0, 6.5, 5.0, 3.5, 2.2, 1.4, 1.1) for a in (0.0, 1.5, -1.5, 3.0, -3.0, 6.0, -6.0) if abs(a) <= d]
     iron = np.isin(np.array((c.tiles or []) + ["?"] * (64 - len(c.tiles or [])))[c.layer], ["hierro"])
     thick = Skin(c.T[~iron])
     clear = np.zeros((len(L), len(spots)), int)

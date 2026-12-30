@@ -62,14 +62,16 @@ def houses():
     return out
 
 
-def write(d: Path, tile: str) -> Path:
-    """The town as the project keeps a city: its scan and its anchors."""
+def write(d: Path, tile: str, more=(), high=None, H=None, roads=()) -> Path:
+    """The town as the project keeps a city: its scan and its anchors. `more`: buildings of their own (name, corners, height);
+    `high`: the heights the scan gives the others."""
     r = random.Random(5)
-    H = houses()
+    H = H or houses()
     names = {0: "Farmacia del Pueblo", 7: "Iglesia de la Prueba", 15: "Panadería La Esquina"}
-    scan = {"buildings": [{"poly": [[round(x / 2.5, 4), round(z / 2.5, 4)] for x, z in p], "h": r.choice((6.2, 9.3, 9.3, 12.4)) if tile == "mayaguez" else r.choice(KNOWN),
-                           "name": names.get(k, ""), "type": "yes"} for k, p in enumerate(H)],
-            "roads": [{"kind": k, "name": "Calle", "pts": [[x / 2.5, z / 2.5] for x, z in p]} for k, p in ROADS]}
+    high = high or ((6.2, 9.3, 9.3, 12.4) if tile == "mayaguez" else KNOWN)
+    scan = {"buildings": [{"poly": [[round(x / 2.5, 4), round(z / 2.5, 4)] for x, z in p], "h": h, "name": name, "type": "yes"}
+                          for name, p, h in [(names.get(k, ""), p, r.choice(high)) for k, p in enumerate(H)] + list(more)],
+            "roads": [{"kind": k, "name": "Calle", "pts": [[x / 2.5, z / 2.5] for x, z in p]} for k, p in ROADS + list(roads)]}
     ground = (44.0, 32.0)
     pl = pt.Plate(scan, ground)
     (ox, oz), y = ORIGIN[tile]

@@ -405,7 +405,7 @@ func _walk(samples: int) -> void:
 # ---------------------------------------------------------------------------- city edges
 func _edges() -> void:
 	var tot := {"in": {"ok": 0, "blocked": 0, "fell": 0, "stuck": 0}, "out": {"ok": 0, "blocked": 0, "fell": 0, "stuck": 0},
-		"skipped": 0, "at_sea": 0, "not_shown": [], "defects": []}
+		"skipped": 0, "at_sea": 0, "not_shown": [], "defects": [], "blocked_by": []}
 	var per := {}
 	var names: Array = m.anchors.tiles.keys()
 	for ti in range(part, names.size(), parts):
@@ -451,6 +451,7 @@ func _edges() -> void:
 					pt[way].ok += 1
 				elif _obstacle(d.end, dir, 1.5):
 					pt[way].blocked += 1
+					tot.blocked_by.append([t, way, d.end.snapped(Vector3(0.1, 0.1, 0.1)), _touch(dir)])
 				else:
 					pt[way].stuck += 1
 					tot.defects.append([t, way, "stuck", from.snapped(Vector3(0.1, 0.1, 0.1)), d.end.snapped(Vector3(0.1, 0.1, 0.1)), snappedf(past, 0.1), _touch(dir)])

@@ -55,6 +55,22 @@ def test_the_cities_stand_on_the_pads_the_terrain_made():
         iw.bare_anchors(a, {"cities": {}})
 
 
+def test_a_plate_s_edge_hangs_down_from_the_new_ground():
+    """Old San Juan's plate was made for a round-2 island 13.5 m under the sea: its edge ended 16.5 m over its origin, and
+    set down on the new ground it stood round the city as a wall that high (found by loop 4, in every build since loop 2)."""
+    a = {"tiles": {"vsj": {"anchor": [0, 0], "node_scale": 1.0, "tile_origin_y": -13.5,
+                           "plate": {"skirt_bottom_world": 3.0, "skirt_bottom_local": 16.5}},
+                   "ponce": {"anchor": [0, 0], "node_scale": 0.5, "tile_origin_y": 12.5,
+                             "plate": {"skirt_bottom_world": 3.0, "skirt_bottom_local": -19.0}},
+                   "low": {"anchor": [0, 0], "node_scale": 1.0, "tile_origin_y": 12.5,
+                           "plate": {"skirt_bottom_world": 3.0, "skirt_bottom_local": -9.5}}}}
+    meta = {"cities": {"vsj": {"top": 8.5}, "ponce": {"top": 8.0}, "low": {"top": 3.2}}}
+    b = iw.bare_anchors(a, meta)
+    edge = {t: c["plate"]["skirt_bottom_local"] for t, c in b["tiles"].items()}
+    assert edge == {"vsj": -5.5, "ponce": -10.0, "low": -1.0}        # to the same height as before, or a metre at least
+    assert iw.bare_anchors(b, meta) == b                              # a second refresh changes nothing
+
+
 def test_a_terrain_made_for_other_anchors_is_refused_before_anything_is_copied(tmp_path):
     t = terrain(tmp_path / "t")
     a, b = tmp_path / "a.json", tmp_path / "b.json"

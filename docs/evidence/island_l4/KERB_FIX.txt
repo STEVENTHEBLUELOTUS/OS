@@ -29,3 +29,36 @@ PASS  edges_crossed          {"in": {"ok": 458, "blocked": 0, "fell": 0, "stuck"
 ISLAND_PLAY PASS gates=2 failed=[] script_errors=0
 PASS  edges_crossed          {"in": {"ok": 458, "blocked": 0, "fell": 0, "stuck": 0}, "out": {"ok": 459, "blocked": 0, "fell": 0, "stuck": 0}, "skipped": 13, "at_sea": 0, "not_shown": []}
 ISLAND_PLAY PASS gates=2 failed=[] script_errors=0
+
+
+========================================================================================================================
+Correction, the same day: the fix above was wrong elsewhere, and what stands now (commit 76bfa53, on this machine only)
+========================================================================================================================
+
+Everything above this line was written with commit 6ca413b and is true for the one place it looked at. It was not enough.
+A second look, made by a separate worker with a gate of its own (map_maker/godot/isla/qa_kerb.gd), found that 6ca413b cured
+the jam at Mayaguez's south rim and made new ones: where a wall, a tree or another kerb stands close behind the hero, the
+place 3 cm further back is not free, and the step was refused there. None of it was ever pushed.
+
+What it does now (mom/mom_player.gd, _step_up): the way up is tried from where the hero stands AND from 3 cm further back; the
+step is refused only when both are blocked.
+
+Jams counted by the worker, same starts, three versions of the hero's script (26191fd = before any fix; 6ca413b = the fix
+above; now = 76bfa53, script SHA-256 a61fc2e0...), on the city as it was before loop 4's buildings:
+
+  starts                                               26191fd   6ca413b   now
+  Mayaguez's south kerb, 300 starts on a 1 cm grid        5         0        0
+  444 starts at kerbs with something close behind         5        99        0
+  36,000 starts round the rims of the four cities        20        49        0
+  the gate `kerb`: 756 starts                            44       103        0
+
+(The first line counts 5 where the note above says 2: the worker's starts are another grid of 300 at the same kerb.)
+
+Unit tests, tests/test_island_kerb_v914.py (built in Godot, six cases): 26191fd 2 failed, 4 passed; 6ca413b 1 failed, 5 passed;
+now 6 passed. Without Godot they are skipped, and say so.
+
+Ten edge runs in a row with the script as it is now, old buildings: each 458 ways in and 459 ways out crossed, 0 stuck.
+Nine gates of the island: 9 of 9. Loop 1's world and the touch controls: pass. The Mom slice's play test ends with one
+failing check, clip_floors (0.5706): the same check, the same number, as before the change.
+
+With the four rebuilt cities the ground and what stands on it are new: the counts are in README.md beside this file.

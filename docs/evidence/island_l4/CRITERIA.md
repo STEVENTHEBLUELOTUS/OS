@@ -91,3 +91,56 @@ QA gates in files of their own: `qa.gd` runs `load("res://isla/qa_<name>.gd").ne
 of counts, `max_*` and lists: shards are added up by island_play._sum), `_land(at)`, `_drive(dir, gait, seconds, until)`,
 `_obstacle`, `_touch`, `part` and `parts` (this shard; `casas` runs as four, one city each in `m.anchors.tiles` order), and
 `m`, the main node (`m.settle_at`, `m.streamer.nodes[tile]`, `m.top(x, z)`, `m.player`). Gate names start with the mode's name.
+
+
+## Corrections, 2026-12-30, after the work
+
+Nothing above this line was changed. What turned out wrong or was decided otherwise:
+
+**The criteria**
+
+- The block has **nine** buildings, not ten: 390 and 391 (Yatai), 392 (Farmacia La Candelaria), 1033 (Western Ballet
+  Theater), 1034, 1035 (Casita Rosa), 1036 (Atelier Dally Núñez), 1037 (Hotel Colonial) and 1038 (Bartopia). I had counted
+  the ones in the box wrongly.
+- **A3, height over a step.** 2.1 m is too low where a solid thing hangs over a step or a kerb: the hero worker measured that
+  the hero needs 2.20 m there. Solid things over steps are at 2.20 m or higher.
+- **A4 in Viejo San Juan.** 865 of its first 877 heights are a number of levels times 3.1 m, not metres. At exterior v2's
+  0.55 a level is 1.7 m, less than a person. There a level is a storey one can stand in: 0.5 m + 2.65 m a level (four at
+  most count so). 852 buildings stand higher than the scan times 0.55 for that reason. In Santurce the heights are mixed
+  with real metres, so they are kept, and only what was lower than one storey was raised (374 of 1,805, to 2.2 m).
+- **A4 and A5, landmarks.** The Catedral of Mayagüez has towers over its wall height, and the two other churches likewise: the
+  checker lets named landmarks stand higher than `h`.
+- **A6 is not met as written.** "Sigma's trees, cars and lamps stay": they do not. Their scale was the old city's: a
+  parked car 1.16 m long and 0.20 m high, a street lamp 1.55 m high, beside a hero of 1.80 m. Trees and lamps are replaced by the island's own plants (solid trunks) and new lamps;
+  the parked cars are not replaced and are missing from the new cities. Exterior v2 still shows all three.
+- **A9** is measured with one or two cities loaded, as the camera has it: Viejo San Juan and Santurce are near each other and
+  load together.
+
+**The files**
+
+- One more file a city: `isla_luz_<tile>.rgh` (half floats): up to which height the island's sun does not reach (r, below
+  zero where it reaches the ground) and how much sky the ground sees (g). In the head: `ground.light`.
+- `isla_suelo_<tile>.rgba8`: r is the height of the ground over the plate, 128 + 100 a metre; the others say what it is.
+- `isla_casas_tiles.rgba8` has 32 layers, so UV2.y has no room for more.
+- The head also has `plants` and `street` (lamps and monuments), and `terrain.json` has `city_rims` (`island_casas.py rim`: the
+  bare pad round a city turned to grass and thicket with trees; heights and roads untouched).
+- The plan file also lists each building's `storeys`.
+- Corners of solid triangles lie on a grid of 1/2048 m. Beyond 4,096 m from the world's middle a float32 keeps no
+  more, and Godot adds the city's place to every corner: without the grid, faces of one box came apart and threw the hero
+  sideways (25 throws, up to 0.70 m in one tick, in Mayagüez).
+
+**The checker** (`island_casas_check.py`) was written by the mesh worker, who did not see the generator's code. The generator's
+author changed it afterwards in these places, and each has a test that plants the fault it is there for:
+
+1. An open side of a porch may begin 2 cm over what the hero can step up.
+2. A4's rule for Viejo San Juan's levels, as above.
+3. The wall behind a terrace is looked for only where the house's own footprint is, among the walls (not a window's brow), and
+   from 5 cm inside the front's line: a neighbour's wall can stand in that very line.
+4. New: the storeys listed must be as many as the building's floors, add up to its height and be 2.2 m or more each.
+5. The budget counts what the game keeps: 28 bytes a corner, indices of 2 bytes for pieces under 65,536 corners.
+6. Names on two lines are measured by the longer line; two lines that are not the name are a fault; a sign is also looked
+   at from 1.1 m, for lanes.
+7. Stricter: a far piece is measured near each of its corners, not only at its middle. A church tower could hang 30 cm over
+   its side street unseen.
+
+Its limit: it looks at a wall every 30 cm, so a narrower crack shows only by luck. The generator's own tests look for cracks.

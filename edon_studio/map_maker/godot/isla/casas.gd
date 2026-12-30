@@ -265,11 +265,11 @@ func _shape(body: StaticBody3D, f: PackedVector3Array) -> void:
 func _sign(n, s: Dictionary) -> void:
 	var l := Label3D.new()
 	l.name = "sign_%d" % int(s.b)
-	l.text = s.text
+	l.text = "\n".join(s.lines) if s.has("lines") else s.text	# a long name on a small wall: two lines
 	l.font_size = 40
 	l.outline_size = 0
 	l.modulate = INK.get(s.get("ink", "pale"), INK.pale)
-	var size: Vector2 = ThemeDB.fallback_font.get_string_size(s.text, HORIZONTAL_ALIGNMENT_LEFT, -1, l.font_size)
+	var size: Vector2 = ThemeDB.fallback_font.get_multiline_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, l.font_size)
 	l.pixel_size = minf(float(s.w) / maxf(size.x, 1.0), float(s.get("h", 0.3)) / maxf(size.y, 1.0) * 1.15)
 	l.position = Vector3(s.at[0], s.at[1], s.at[2])
 	var out := Vector3(s.out[0], 0, s.out[1])

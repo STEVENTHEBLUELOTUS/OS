@@ -3,7 +3,8 @@
 #           must end against it, before its leaf, and not in the wall; then away. In none of these walks may a tick move it
 #           further to a side than a walk can (`thrown`);
 #   along   from before the door along the wall, both ways: where nothing solid higher than the hero can step stands in the way
-#           of its middle or sides it must get on, over the steps and kerbs there;
+#           of its middle or sides it must get on, over the steps and kerbs there. A walk that ends early is looked at once
+#           more, with rays closer together than a lamp's pole is wide: only a thing they meet excuses it;
 #   walls   rays at WALL_Y over the door's foot meet the wall where it is drawn;
 #   trees   every tree the city brought is met from four sides where its trunk is drawn, and stands on the city's ground.
 # Written by the author of the buildings, not by the independent checker: island_casas_check.py reads the same files without
@@ -100,12 +101,12 @@ func _go(t: String, d: Dictionary, way: Vector3, seconds: float, until: Callable
 	return r
 
 
-func _free(at: Vector3, way: Vector3, far: float) -> bool:
-	# nothing in the way of the capsule's middle and sides
+func _free(at: Vector3, way: Vector3, far: float, rays := 3) -> bool:
+	# nothing in the way of the capsule: its middle and sides, or `rays` of them across it
 	var side: Vector3 = Vector3(-way.z, 0, way.x) * (m.player.CAP_R - 0.01)
 	for y in LOOK:
-		for s in [-1.0, 0.0, 1.0]:
-			if _ray(at + side * s + Vector3(0, y, 0), way, far, m.player.collision_mask) < INF:
+		for i in rays:
+			if _ray(at + side * (2.0 * i / (rays - 1) - 1.0) + Vector3(0, y, 0), way, far, m.player.collision_mask) < INF:
 				return false
 	return true
 
@@ -186,6 +187,8 @@ func _door(t: String, n: Node3D, d: Dictionary) -> void:
 		var a: Dictionary = await _go(t, d, w * s, ALONG_S, func(q): return (q.global_position - from).dot(w * s) > 1.1)
 		if (a.end - from).dot(w * s) > 0.9 and a.end.y > from.y - 0.6:
 			out.along.on += 1
+		elif not _free(from, w * s, 1.4, 9):              # 5 cm apart: a pole of 8 cm stood between the three
+			out.along.in_the_way += 1
 		else:
 			out.along.jammed += 1
 			_say("along", t, d, a.end, [snappedf((a.end - from).dot(w * s), 0.01), s, bot._touch(w * s)])

@@ -604,6 +604,12 @@ def _tiny(signs, g):
     g["w"] = 0.4
 
 
+def _tower(s):
+    """On the L's roof a wall that runs out over its notch with one end: its middle is still over the house."""
+    y = PLATE + 3.0
+    s.face("far", [[X + 6.9, y, Z - 10.5], [X + 4.2, y, Z - 10.5], [X + 4.2, y + 1, Z - 10.5], [X + 6.9, y + 1, Z - 10.5]], "liso", wall=3, acc=7, look=[0, 0, -1])
+
+
 DEFECTS = {                                               # what is wrong: (check that must fail, what it must say, building or None, how)
     "a byte of the file changed": ("format", "SHA-256 is another", None, _flip_byte),
     "no plan file": ("format", "missing file", None, _no_plan),
@@ -640,8 +646,11 @@ DEFECTS = {                                               # what is wrong: (chec
                                           box(7, "awning", quad(X + 49, X + 52, Z, Z - 0.8), [1.5, 1.6], open_to="back")),
     "a piece on the list only": ("neighbours", "in `relief` but not drawn", 6, _not_drawn),
     "a piece in the mesh only": ("neighbours", "drawn but not in `relief`", 6, _unlisted),
+    "a wall with one end over a notch": ("neighbours", "drawn but not in `relief`", 4, _tower),
     "a piece smaller than listed": ("neighbours", "drawn smaller than `relief` says", 2, _smaller),
     "storeys of 2 m": ("scale", "a storey lower than 2.2 m (h / floors)", 9, _short_storey),
+    "storeys that do not add up": ("scale", "storeys that are not the building's", 1, _b(1, storeys=[2.7, 2.5])),
+    "a storey of 2.1 m on the list": ("scale", "storeys that are not the building's", 1, _b(1, storeys=[3.3, 2.1])),
     "storeys drawn 2 m high": ("scale", "a storey drawn lower than 2.2 m or over 6 m", 9, _short_storey),
     "a door of 0.67 m": ("scale", "a door drawn under 0.85 x 2.0 m", 9, _narrow_door),
     "a door listed wider than drawn": ("scale", "a door listed in another size than it is drawn", 5, _door(5, lambda d: d.update(w=1.4))),
@@ -683,6 +692,7 @@ DEFECTS = {                                               # what is wrong: (chec
     "a sign wider than its wall": ("names", "a sign that is not on a wall of its building, or wider than it", 1, _sign(1, _wide)),
     "a sign that looks into the wall": ("names", "a sign that is not on a wall of its building, or wider than it", 1, _sign(1, _turned)),
     "a sign on the neighbour": ("names", "a sign that is not on a wall of its building, or wider than it", 1, _sign(1, _elsewhere)),
+    "a sign with two lines of something else": ("names", "a sign whose lines are not its name", 1, _sign(1, lambda v, g: g.update(lines=["Hotel", "Colonia"]))),
     "a sign behind a canopy": ("names", "a sign nobody can read from outside", 3, _hidden),
     "a sign for ants": ("names", "letters too small to read", 1, _sign(1, _tiny)),
 }
@@ -741,6 +751,45 @@ def test_real_heights_are_kept_and_the_lowest_raised(tmp_path):
     s.tile = "santurce"
     bad = check(tmp_path / "lost", s, scan_of(s, h))["checks"]["plan"]["bad"]
     assert [o["b"] for o in bad["a real height was changed"]["first"]] == [1]
+
+
+def test_a_level_of_old_san_juan_may_be_a_storey_to_stand_in(tmp_path):
+    """There the scan counts levels (3.1 m each): 0.5 + 2.65 m a level is right, 1.7 m a level or another height is not."""
+    s = Bake("vsj", [2126.58, 8.5, -1782.46])
+    for i, h in enumerate((5.8, 3.15, 5.8, 6.5)):
+        x = X + 6 * i
+        n = 1 + (h > 4)
+        s.house([(x, Z), (x + 4.8, Z), (x + 4.8, Z + 5), (x, Z + 5)], n, h / n, "criollo", "losa", i, 6, "persiana", 0)
+    rep = check(tmp_path, s, scan_of(s, (6.2, 3.1, 6.2, 6.2)))["checks"]["plan"]
+    assert rep["numbers"]["heights"]["a_storey_for_each_level"] == 3, rep["numbers"]
+    assert [o["b"] for o in rep["bad"]["a real height was changed"]["first"]] == [4]
+
+
+def test_a_long_name_on_two_lines_is_read_by_its_longest_line(tmp_path):
+    narrow = lambda **k: _sign(3, lambda v, g: g.update(w=0.30, **k))
+    for name, plant, ok in (("one", narrow(), False), ("two", narrow(lines=["Casa", "Rosa"]), True)):
+        s = street()
+        plant(s)
+        assert ("letters too small to read" not in check(tmp_path / name, s)["checks"]["names"]["bad"]) == ok, name
+
+
+def test_a_neighbour_on_the_front_s_line_is_not_the_terrace_s_wall(tmp_path):
+    """Its back stands before a terrace's opening, in the very line of the front: the wall set back is still looked for behind."""
+    s = street()
+    x = X + 30 + 9 * 2                                         # the house with the terrace
+    s.house([(x + 3.4, Z - 2), (x + 4.8, Z - 2), (x + 4.8, Z), (x + 3.4, Z)], 3, 2.8, "torre", "losa", 5, 6, "rejas", 0)
+    rep = check(tmp_path / "sound", s, bigger(scan_of(street()), s))["checks"]["ground"]
+    assert not [w for w in rep["bad"] if "terrace" in w], rep["bad"]
+    drop(s, "far", [f for f in faces(s, "far", z=Z + 1.5) if x < f[0].mean(0)[0] < x + 4.8 and f[0].mean(0)[1] > 5.6])
+    bad = check(tmp_path / "gone", s, bigger(scan_of(street()), s))["checks"]["ground"]["bad"]
+    assert 7 in [o["b"] for w in bad if "behind the terrace" in w for o in bad[w]["first"]], bad
+
+
+def test_small_pieces_have_indices_of_two_bytes(tmp_path):
+    s = street()
+    rep = check(tmp_path, s)["checks"]["budget"]["numbers"]
+    parts = json.loads((tmp_path / "ter/isla_casas_mayaguez.json").read_text())["parts"]
+    assert rep["buffers_mb"] == pytest.approx(sum(28 * v[3] + 2 * v[4] for p in ("far", "near", "cut") for v in parts[p].values()) / 1048576, abs=0.006)
 
 
 def test_the_budget_is_counted_as_drawn(tmp_path, monkeypatch):

@@ -47,6 +47,20 @@ GROUND_M = 0.3                            # metres a cell of the ground picture
 L = {n: k for k, n in enumerate(NAMES)}
 SUN = np.array((-0.412, 0.743, 0.527))    # to the sun: isla.gd turns its light by (-48, -38, 0) degrees
 PLACEHOLDER = {"mayaguez": (6.2, 9.3, 12.4), "ponce": (6.2, 9.3, 12.4)}     # heights the scan gives where it has none
+LEVEL = 3.1                               # metres the scan gives a level where it knows levels and no height
+COUNTED = {"vsj": 877}                    # Old San Juan inside the walls: buildings 1 to 877 are level counts
+
+
+def niveles(tile, b, h) -> int:
+    """How many levels a height of the scan stands for; 0 where it is a height of its own or a placeholder."""
+    n = int(round(h / LEVEL))
+    return n if b <= COUNTED.get(tile, 0) and n >= 1 and abs(h - n * LEVEL) < 0.005 else 0
+
+
+def por_nivel(n) -> float:
+    """What n levels are high when a person can stand in each: past four the scan's own height is the higher one."""
+    return 0.5 + 2.65 * min(n, 4)
+
 
 PAINT = {
     "blanco": (240, 238, 230), "hueso": (236, 226, 204), "crema": (244, 228, 182), "amarillo": (244, 208, 110), "mostaza": (224, 170, 72),
@@ -70,6 +84,12 @@ KINDS = {
                     trims="p_blanco p_botella p_marino p_caoba p_vino p_turquesa p_marron", street=("puerta_alta", "postigos", "puerta_alta", "arco"),
                     side=("postigos",), door=("puerta_alta",),
                     roof=dict(cornisa=5, balaustrada=2.4, parapeto=2, escalonado=1, teja=0.3), rail=("hierro", "hierro", "balaustres")),
+    "sanjuanera": dict(walls="celeste cielo azul menta verde agua turquesa rosa rosa_vieja melon coral crema amarillo mostaza ocre lila blanco hueso terracota",
+                       trims="p_blanco p_botella p_marron p_caoba p_anil p_verde p_turquesa p_marino", street=("puerta_alta", "puerta_alta", "postigos"), side=("postigos",),
+                       door=("puerta_alta",), roof=dict(cornisa=4, parapeto=4, balaustrada=1), rail=("torneado", "torneado", "hierro")),
+    "terrera": dict(walls="celeste cielo menta agua rosa melon crema amarillo mostaza lila blanco hueso coral ocre", trims="p_blanco p_botella p_marron p_caoba p_anil p_turquesa",
+                    street=("postigos", "puerta_alta"), side=("postigos",), door=("puerta_alta",), roof=dict(cornisa=4, parapeto=3, teja=3, balaustrada=0.6), rail=("hierro",)),
+    "fuerte": dict(walls="arena", trims="p_caoba", street=("postigos",), side=("postigos",), door=("arco",), roof=dict(parapeto=1), rail=("hierro",)),
     "madera": dict(walls="turquesa amarillo rosa menta blanco cielo verde celeste melon limon agua hueso", trims="p_blanco p_botella p_marino p_rojo p_turquesa p_marron p_verde",
                    street=("tablas_ventana",), side=("tablas_ventana",), door=("tablas_puerta",), roof=dict(dos_aguas=5, cuatro_aguas=3), rail=("hierro", "balaustres")),
     "casa": dict(walls="blanco hueso crema beige arena gris_claro celeste menta melon rosa limon agua amarillo", trims="p_blanco p_marron p_aluminio p_marino p_verde p_grafito p_vino p_anil",
@@ -152,9 +172,37 @@ CITY = {
                  "USPS Miguel Ángel García Méndez": dict(kind="civico", storeys=[3.5, 3.0], roof="cornisa"),
                  "Centro Cultural Baudilio Vega": dict(kind="civico", storeys=[3.4, 3.1], roof="parapeto", wall="blanco", acc="p_grafito", window="arco"),
                  "Friends Cafe": dict(kind="nave", storeys=[3.2], roof="kiosco", wall="blanco", acc="p_verde")}),
-    "ponce": dict(centre=None, reach=(70.0, 150.0), plazas=[], fronts={}, special={}),
-    "vsj": dict(centre=None, reach=(400.0, 500.0), plazas=[], fronts={}, special={}),
-    "santurce": dict(centre=None, reach=(0.0, 1.0), plazas=[], fronts={}, special={}),
+    "ponce": dict(
+        centre=(-1003.0, 1388.0), reach=(75.0, 160.0), plazas=[((-1015.7, 1372.5), (-991.0, 1369.2), (-989.0, 1405.2), (-1008.4, 1405.9))],       # Las Delicias
+        fronts={"Parque de Bombas": (0.98, -0.21), "Catedral de Nuestra Señora de Guadalupe": (-0.97, 0.23), "Casa Armstrong-Poventud": (0.98, -0.19),
+                "Antiguo Casino de Ponce Gobernador Rafael Hernández Colón": (-1.0, -0.1), "Casa Paoli": (-0.98, -0.21)},
+        special={"Parque de Bombas": dict(kind="madera", storeys=[2.95, 2.70], roof="bombas", wall="p_rojo", acc="p_negro", porch=False, terrace=False),
+                 "Catedral de Nuestra Señora de Guadalupe": dict(kind="civico", storeys=[5.6], roof="catedral", wall="celeste", acc="gris", window="arco"),
+                 "Casa Armstrong-Poventud": dict(kind="criollo", roof="balaustrada", wall="crema", acc="p_caoba"),
+                 "Antiguo Casino de Ponce Gobernador Rafael Hernández Colón": dict(kind="civico", storeys=[3.5, 3.2], roof="balaustrada", wall="hueso", acc="p_caoba"),
+                 "Casa Paoli": dict(kind="criollo", wall="melon", acc="p_blanco", roof="cornisa")}),
+    "vsj": dict(
+        centre=(2082.5, -1762.7), reach=(500.0, 700.0),
+        plazas=[((2071.7, -1763.0), (2091.6, -1767.8), (2092.7, -1762.4), (2073.0, -1757.4)), ((2197.5, -1792.8), (2208.2, -1794.7), (2208.3, -1781.2), (2201.0, -1780.1))],     # de Armas, Colon
+        middle=[("fuente", 2088.4, -1764.2), ("colon", 2203.8, -1787.4)],
+        kinds={1: dict(terrera=78, comercio=13, casa=9), 2: dict(sanjuanera=57, criollo=22, comercio=10, deco=4, apartamentos=4, casa=3),
+               0: dict(casa=30, comercio=22, criollo=14, apartamentos=14, madera=8, deco=7, nave=5)},
+        large=dict(comercio=30, civico=28, deco=22, criollo=20), named=dict(comercio=4, sanjuanera=4, criollo=2, deco=1), flats="sanjuanera",
+        quarters=[((2020.0, -1895.0, 2195.0, -1844.0), dict(casa=55, madera=45))],                                      # La Perla, under the wall
+        fronts={"Catedral de San Juan Bautista": (-0.98, 0.21), "Teatro Alejandro Tapia y Rivera": (1.0, 0.02), "Casa Alcaldía de San Juan": (0.23, 0.97),
+                "Banco Popular de Puerto Rico": (0.25, 0.97)},
+        special={"Catedral de San Juan Bautista": dict(kind="civico", storeys=[6.82], roof="catedral", towers=False, wall="blanco", acc="p_caoba", window="arco"),
+                 "Teatro Alejandro Tapia y Rivera": dict(kind="civico", roof="balaustrada", wall="amarillo", acc="p_caoba", window="arco"),
+                 "Casa Alcaldía de San Juan": dict(kind="civico", storeys=[3.6, 3.22], roof="balaustrada", window="arco"),
+                 "Banco Popular de Puerto Rico": dict(kind="deco", roof="escalonado", wall="crema", acc="p_grafito"),
+                 "Casa Blanca": dict(wall="blanco"), "Museo Casa Blanca": dict(kind="criollo", wall="blanco"), "Iglesia de San José": dict(kind="civico", wall="blanco"),
+                 **{k: dict(kind="fuerte") for k in ("Castillo San Cristóbal", "Fuerte San Cristóbal", "La Garita del Diablo", "Bastión San Agustín", "Bastión Santo Domingo", "Bastión San Antonio")}}),
+    "santurce": dict(
+        centre=None, reach=(0.0, 1.0), plazas=[], kinds={0: dict(casa=40, comercio=17, apartamentos=14, madera=12, deco=8, criollo=4, nave=3)},
+        fronts={"Museo de Arte de Puerto Rico": (-0.84, -0.55), "Museo de Arte Contemporáneo de Puerto Rico": (-0.8, -0.6), "Antiguo Teatro Paramount": (-0.61, 0.79),
+                "Plaza de Mercado": (-0.78, -0.63)},
+        special={"Museo de Arte de Puerto Rico": dict(kind="civico", roof="balaustrada", wall="hueso"), "Museo de Arte Contemporáneo de Puerto Rico": dict(kind="civico", wall="teja_pared", acc="p_blanco"),
+                 "Antiguo Teatro Paramount": dict(kind="deco", roof="escalonado")}),
 }
 
 
@@ -169,17 +217,30 @@ def tidy(poly, tol=0.04) -> list:
     p = [q for i, q in enumerate(p) if math.dist(q, p[i - 1]) > 1e-4]
     if area(p) < 0:
         p.reverse()
+    gone = [[] for _ in p]                                      # what was dropped between a corner and the one before it
+
+    def off(a, b, c):
+        w = math.dist(a, c)
+        return abs((c[0] - a[0]) * (b[1] - a[1]) - (c[1] - a[1]) * (b[0] - a[0])) / w if w > 1e-6 else math.dist(a, b)
+
+    def from_wall(a, b, c):                                     # from b to the piece a to c, not to the line it lies in
+        x, z = c[0] - a[0], c[1] - a[1]
+        t = min(max(((b[0] - a[0]) * x + (b[1] - a[1]) * z) / max(x * x + z * z, 1e-12), 0.0), 1.0)
+        return math.dist(b, (a[0] + t * x, a[1] + t * z))
     while len(p) > 3:
         best = None
         for i in range(len(p)):
-            a, b, c = p[i - 1], p[i], p[(i + 1) % len(p)]
-            w = math.dist(a, c)
-            d = abs((c[0] - a[0]) * (b[1] - a[1]) - (c[1] - a[1]) * (b[0] - a[0])) / w if w > 1e-6 else math.dist(a, b)
-            if d < tol and (best is None or d < best[0]):
+            m = (i + 1) % len(p)
+            d = off(p[i - 1], p[i], p[m])
+            if d < tol and (best is None or d < best[0]) and all(from_wall(p[i - 1], q, p[m]) < 0.046 for q in gone[i] + [p[i]] + gone[m]):
                 best = (d, i)
         if best is None:
             break
-        p.pop(best[1])
+        i = best[1]
+        m = (i + 1) % len(p)
+        gone[m] = gone[i] + [p[i]] + gone[m]
+        p.pop(i)
+        gone.pop(i)
     return p
 
 
@@ -305,7 +366,7 @@ class Plano:
         self.street = np.asarray(street).copy()
         self.roads = [(k, p) for k, p in roads if k not in SKIP_ROADS and len(p) > 1]
         self.to_house = ndimage.distance_transform_edt(self.id == 0).astype(np.float32) * PX
-        lab, n = ndimage.label(self.to_house > 0.25)                 # the hero's 0.215 m and a little
+        lab, n = ndimage.label(self.to_house > 0.305)                # the hero's 0.215 m, and what the cells of a plan can hide
         big = np.bincount(lab.ravel())
         big[0] = 0
         self.walk = lab == int(big.argmax())                    # where a person can be, joined to the streets
@@ -361,6 +422,11 @@ class Plano:
         q = self.cell(x, z)
         return bool(np.isin(self.id[q], (0, b)).all() and np.isin(self.occ[q], (0, b)).all()) and not self.other(b, np.stack([x, z], 1))
 
+    def held(self, b, e) -> bool:
+        """Something of another house hangs over this line."""
+        s = np.linspace(0.0, e.L, max(int(e.L / 0.05), 2))
+        return not np.isin(self.occ[self.cell(e.a[0] + e.t[0] * s, e.a[1] + e.t[1] * s)], (0, b)).all()
+
     def open(self, b, e, s0, s1, depth) -> bool:
         """No other building stands before the wall from s0 to s1, to `depth` metres."""
         return not self.other(b, np.array([e.xz(s, d) for s in np.linspace(s0, s1, 11) for d in np.linspace(0.03, depth, 9)]))
@@ -379,8 +445,25 @@ class Plano:
                 return True
         return False
 
+    def seen(self, b, e, s0, s1) -> bool:
+        """Somebody before the wall sees what hangs on it from s0 to s1, both ends and the middle, past every house."""
+        ends = np.array([e.xz(s0 + (s1 - s0) * f, 0.06) for f in (0.5, 0.05, 0.95)])
+        t = np.linspace(0.0, 1.0, 90)[:, None]
+        for d in (12.0, 9.0, 6.5, 5.0, 3.5, 2.2, 1.4, 1.1):
+            for a in (0.0, 1.5, -1.5, 3.0, -3.0, 6.0, -6.0):
+                eye = np.array(e.xz((s0 + s1) / 2 + a, d))
+                if abs(a) > d or self.to_house[self.cell(*eye)] < 0.25:
+                    continue
+                for q in ends:
+                    k = self.id[self.cell(*(eye + (q - eye) * t).T)]
+                    if np.any((k != 0) & ~((k == b) & (np.hypot(*((q - eye) * (1 - t)).T) < 0.3))):
+                        break
+                else:
+                    return True
+        return False
+
     def take(self, b, e, s0, s1, depth):
-        self.occ[self._grid(e, s0, s1, 0.0, depth)] = b
+        self.occ[self._grid(e, s0 - 0.05, s1 + 0.05, 0.0, depth + 0.05)] = b
 
     def inside(self, b, pts, margin=0.0) -> bool:
         """Every one of these places is in building b's footprint."""
@@ -406,8 +489,7 @@ class Plano:
 
     def reach(self, e, s) -> bool:
         """A person can stand before the wall at s, and get there from the streets."""
-        x, z = zip(*(e.xz(s, d) for d in (0.45, 0.62)))
-        return bool(np.all(self.walk[self.cell(x, z)]))
+        return bool(self.walk[self.cell(*e.xz(s, 0.50))])        # half a metre out: the middle of the narrowest lane there is a way through
 
 
 # ------------------------------------------------------------------------------------------------ the mesh
@@ -489,14 +571,14 @@ class Casa:
 
     def __init__(self, b, raw, poly):
         self.b, self.name, self.poly = b, (raw.get("name") or "").strip(), poly
-        self.area, self.scan_h = area(poly), float(raw["h"]) * TALL
+        self.area, self.scan_h, self.raw_h, self.levels = area(poly), float(raw["h"]) * TALL, float(raw["h"]), 0
         self.sides = [Lado(poly[k], poly[(k + 1) % len(poly)], k) for k in range(len(poly))]
         self.x, self.z = sum(p[0] for p in poly) / len(poly), sum(p[1] for p in poly) / len(poly)
         self.front, self.kind, self.floors, self.storeys, self.roof = -1, "casa", 1, [2.9], "parapeto"
         self.wall = self.acc = self.roof_paint = 0
         self.porch = self.terrace = self.step = 0.0
         self.window = self.door = self.balcony = self.rail = ""
-        self.pitch, self.doors, self.signs = 1.3, [], []
+        self.pitch, self.doors, self.signs, self.touching, self.tops = 1.3, [], [], [], ()
 
     @property
     def h(self):
@@ -550,7 +632,7 @@ def frentes(casas, plano, city):
         c.front = best[1]
 
 
-def elegir(c, tile, city, photo, beside):
+def elegir(c, tile, city, photo, beside, touching=()):
     """Kind, storeys, roof, paint of one building, from its place, its size, its street, its photo and its neighbours."""
     rng = c.rng = random.Random(f"{tile}/{c.b}/914")
     name = c.name.lower()
@@ -561,16 +643,24 @@ def elegir(c, tile, city, photo, beside):
     given = city["special"].get(c.name, {})
     fixed = tile not in PLACEHOLDER and not (tile == "vsj" and c.b >= 878) or not any(abs(c.scan_h - h * TALL) < 1e-3 for h in (6.2, 9.3, 12.4))
     c.fixed = fixed
+    c.levels = levels = niveles(tile, c.b, c.raw_h)
     # the kind
     core, near = city["reach"]
     w = dict(criollo=34, comercio=34, deco=12, casa=10, apartamentos=9, madera=2) if r < core else \
         dict(casa=33, criollo=21, madera=15, comercio=15, apartamentos=9, deco=5, nave=1) if r < near else \
         dict(casa=45, madera=33, criollo=7, comercio=8, apartamentos=6, nave=2)
-    w = {**w, **city.get("kinds", {})} if r < core else w
-    if A > 90:
+    if "kinds" in city:                                         # its own table, by the levels the scan counts
+        w = dict(city["kinds"].get(min(levels, 2), city["kinds"][0]))
+        ox, oz = city["origin"]
+        for (x0, z0, x1, z1), own in city.get("quarters", ()):
+            if not levels and x0 < c.x + ox < x1 and z0 < c.z + oz < z1:
+                w = dict(own)
+    if A > 90 and "large" in city:
+        w = dict(city["large"])
+    elif A > 90:
         w.update(casa=0, madera=0, nave=30, criollo=w.get("criollo", 0) * 0.4, apartamentos=30)
     elif A > 30:
-        w.update(madera=0, casa=w.get("casa", 0) * 0.5, apartamentos=w.get("apartamentos", 0) * 3, nave=6)
+        w.update(madera=0, casa=w.get("casa", 0) * 0.5, apartamentos=w.get("apartamentos", 0) * 3, nave=0 if "large" in city else 6)
     elif A < 5.5:
         w.update(apartamentos=0, comercio=w.get("comercio", 0) * 0.6, deco=w.get("deco", 0) * 0.5)
     if quad is None or max(quad) > 9:
@@ -586,14 +676,26 @@ def elegir(c, tile, city, photo, beside):
     if photo.get("red") and quad and "madera" in w:
         w["madera"] *= 2
     kind = given.get("kind") or ("civico" if any(k in name for k in CIVIC) else "nave" if any(k in name for k in SHED) else
-                                 ("torre" if c.scan_h > 9 else "apartamentos") if any(k in name for k in FLATS) else
-                                 "torre" if fixed and c.scan_h > 11 else _pick(rng, dict(comercio=5, criollo=3, deco=1.2)) if name and "casa" not in name and f is not None else _pick(rng, w))
-    if A < 1.6 or f is None and kind in ("comercio", "deco", "criollo", "civico"):
+                                 (city.get("flats") or ("torre" if c.scan_h > 9 else "apartamentos")) if any(k in name for k in FLATS) else
+                                 "torre" if fixed and c.scan_h > 11 else _pick(rng, city.get("named", dict(comercio=5, criollo=3, deco=1.2))) if name and "casa" not in name and f is not None else _pick(rng, w))
+    if levels == 1 and kind in ("sanjuanera", "apartamentos", "torre"):
+        kind = "terrera" if A < 35 else "nave"
+    if A < 1.6 or f is None and kind in ("comercio", "deco", "criollo", "civico", "sanjuanera", "terrera"):
         kind = "casa"
     c.kind = kind
     K = KINDS[kind]
     # storeys: the scan's where it knows, else what such a building has
-    if fixed:
+    if kind == "fuerte":
+        c.storeys = [max(c.scan_h, LOW)]
+    elif fixed and given.get("storeys"):
+        c.storeys = list(given["storeys"])
+    elif levels:                                                # the count is what is known: as many storeys, each for a person
+        H = max(c.scan_h, por_nivel(levels))
+        n = levels if levels < 5 else max(4, int(round(H / 2.85)))        # c.storeys below: the ground floor takes what is over
+        if kind in ("civico", "nave"):
+            n = max(1, min(n, int(round(H / 3.4))))
+        c.storeys = [H / n] * n if n == 1 or kind in ("civico", "nave") else [H - 2.65 * (n - 1)] + [2.65] * (n - 1) if kind != "sanjuanera" else [2.94] + [(H - 5.80) / (n - 2)] * (n - 2) + [2.86] if n > 2 else [2.94, H - 2.94]
+    elif fixed:
         H = c.scan_h if c.scan_h >= LOW else 2.75
         n = max(2 if H >= 4.5 else 1, min(int(round(H / 2.75)), int(H / 2.45)))
         if kind in ("civico", "nave"):
@@ -602,16 +704,22 @@ def elegir(c, tile, city, photo, beside):
         c.storeys = [g] + [(H - g) / (n - 1)] * (n - 1) if n > 1 else [H]
     else:
         big = A > 6.5
-        n = given.get("floors") or _pick(rng, {
+        n = given.get("floors") or 1 if A < 2.0 else given.get("floors") or _pick(rng, {
             "casa": {1: 62 if big else 80, 2: 38 if big else 20}, "madera": {1: 88, 2: 12}, "criollo": {1: 30 if big else 55, 2: 58 if big else 45, 3: 12 if A > 14 else 0},
             "comercio": {1: 38, 2: 46, 3: 16 if A > 12 else 0}, "deco": {1: 15, 2: 62, 3: 23 if A > 12 else 0}, "apartamentos": {2: 0 if A > 16 else 1, 3: 65 if A > 16 else 0, 4: 35 if A > 24 else 0},
-            "torre": {6: 1}, "civico": {2: 1}, "nave": {1: 1}}[kind])
-        g = {"criollo": 3.2, "comercio": 3.05, "deco": 3.05, "civico": 3.4, "nave": 4.1, "madera": 2.72}.get(kind, 2.85) + rng.uniform(-0.05, 0.22)
+            "torre": {6: 1}, "civico": {2: 1}, "nave": {1: 1}, "sanjuanera": {2: 1}, "terrera": {1: 1}}[kind])
+        g = {"criollo": 3.2, "comercio": 3.05, "deco": 3.05, "civico": 3.4, "nave": 4.1, "madera": 2.72, "terrera": 3.1}.get(kind, 2.85) + rng.uniform(-0.05, 0.22)
         if c.name:
             g = max(g, 3.1)
-        u = {"criollo": 2.95, "civico": 3.2, "deco": 2.8}.get(kind, 2.62) + rng.uniform(-0.04, 0.16)
+        u = {"criollo": 2.95, "civico": 3.2, "deco": 2.8, "sanjuanera": 2.9}.get(kind, 2.62) + rng.uniform(-0.04, 0.16)
         c.storeys = given.get("storeys") or [round(g, 2)] + [round(u, 2)] * (n - 1)
     c.floors = len(c.storeys)
+    c.touching = list(touching)
+    if touching:                                                # two roofs side by side are never at one height: they would flicker where footprints meet
+        for up in (0.0, 0.016, -0.016, 0.032, -0.032, 0.044, -0.044):
+            if c.h + up >= LOW and all(abs(c.h + up - q.h) > 0.013 for q in touching):
+                c.storeys[0] += up
+                break
     # the roof
     roofs = dict(K["roof"])
     if quad is None or not 1.5 < min(quad) < 7.5 or c.floors > 3:
@@ -638,13 +746,14 @@ def elegir(c, tile, city, photo, beside):
     if given.get("window"):
         c.window = given["window"]
     c.rail = given.get("rail") or rng.choice(K["rail"])
+    c.towers = given.get("towers", True)
     c.pitch = {"comercio": 1.75, "nave": 2.3, "torre": 1.6, "civico": 1.75, "apartamentos": 1.55}.get(kind, 1.28) + rng.uniform(0, 0.35)
     c.step = 0.0 if kind in ("comercio", "nave") and rng.random() < 0.6 else rng.choice((0.08, 0.10, 0.12, 0.14))
     if c.storeys[0] - c.step < LOW:                             # a low ground floor: its door without a step
         c.step = c.storeys[0] - LOW if c.storeys[0] - LOW >= 0.08 else 0.0
     if c.door == "arco" and c.storeys[0] - c.step < 2.62:
         c.door = "puerta_alta"
-    for q in beside[:1]:                                        # never the same house twice in a row
+    for q in beside[:1] if kind != "fuerte" else ():            # never the same house twice in a row
         while (q.kind, q.wall, q.acc, q.window, q.roof) == (c.kind, c.wall, c.acc, c.window, c.roof):
             c.wall, c.acc = P[rng.choice(walls)], P[rng.choice(trims)]
     # what stands back: a porch under the roof, a terrace over the street
@@ -652,10 +761,15 @@ def elegir(c, tile, city, photo, beside):
         a, b = c.sides[c.front - 1], c.sides[(c.front + 1) % len(c.poly)]
         square = abs(a.t[0] * f.t[0] + a.t[1] * f.t[1]) < 0.35 and abs(b.t[0] * f.t[0] + b.t[1] * f.t[1]) < 0.35
         deep = min(a.L, b.L) if square else 0.0
+        proud = a.n[0] * f.t[0] + a.n[1] * f.t[1] < 0 and f.n[0] * b.t[0] + f.n[1] * b.t[1] < 0          # between two wings a terrace would be a court
+        for q in c.poly:                                        # a corner of the house's back that comes near the front
+            s, d = (q[0] - f.a[0]) * f.t[0] + (q[1] - f.a[1]) * f.t[1], -((q[0] - f.a[0]) * f.n[0] + (q[1] - f.a[1]) * f.n[1])
+            if d > 0.05 and -0.3 < s < f.L + 0.3:
+                deep = min(deep, d)
         chance = {"madera": 0.85, "casa": 0.5, "criollo": 0.12}.get(kind, 0.0) if f.L < 6.5 else 0.0
         if given.get("porch", rng.random() < chance) and deep > 2.5 and c.storeys[0] - c.step >= 2.30:
             c.porch = round(min(1.05, 0.34 * deep, 0.85 + 0.2 * rng.random()), 2)
-        elif c.floors >= 2 and deep > 3.3 and given.get("terrace", rng.random() < {"casa": 0.45, "comercio": 0.25, "deco": 0.25, "apartamentos": 0.2, "criollo": 0.15}.get(kind, 0)):
+        elif c.floors >= 2 and deep > 3.3 and proud and given.get("terrace", rng.random() < {"casa": 0.45, "comercio": 0.25, "deco": 0.25, "apartamentos": 0.2, "criollo": 0.15}.get(kind, 0)):
             c.terrace = round(min(1.7, 0.36 * deep), 2)
 
 
@@ -697,9 +811,20 @@ def _cut(g, f):
     return [v for i, v in enumerate(out) if math.dist(v, out[i - 1]) > 1e-3] if len(out) > 2 else []
 
 
+def needles(p) -> set:
+    """The sides beside a corner where the wall turns back on itself: no band can be mitred round it."""
+    n, out = len(p), set()
+    for k in range(n):
+        a, b = Lado(p[k - 1], p[k]), Lado(p[k], p[(k + 1) % n])
+        if a.t[0] * b.t[0] + a.t[1] * b.t[1] < -0.94:
+            out |= {(k - 1) % n, k}
+    return out
+
+
 def even(c, p, by) -> list:
     """Two sides in nearly one line carry one band, not one that runs out along the longer."""
-    by = list(by)
+    sharp = needles(p)
+    by = [0.0 if k in sharp else v for k, v in enumerate(by)]
     n = len(p)
     for _ in range(2):
         for k in range(n):
@@ -789,6 +914,8 @@ class Obra:
                 x0, _, x1, _ = WINDOW[tile]
                 reach = (0.5 + min(x0, 256 - x1) / 256 - 0.012) * BAY * q
                 lo, hi = max(s0, mid - reach), min(s1, mid + reach)
+            lo = s0 if not run and lo - s0 < 0.012 else lo      # too narrow for a panel of its own: the tile's
+            hi = s1 if s1 - hi < 0.012 else hi
             if run or lo > s0:
                 panel(run[0] if run else s0, lo, 0.0, 1.0, plain)
             panel(lo, hi, mid if tile not in WHOLE else 0.0, q, tile)
@@ -874,7 +1001,7 @@ class Obra:
                 M.quad(part, ((a[0], y0, a[1]), (b[0], y0, b[1]), (r[0], y0, r[1]), (q[0], y0, q[1])), uv, (0.0, -1.0, 0.0), layer, c.wall, acc, dim=0.62)
             for u, w, end, o, sg in ((a, q, by[k - 1], (k - 1) % n, 1.0), (b, r, by[m], m, -1.0)):
                 g = Lado(p[o], p[(o + 1) % n])
-                out_ = (e.n[0] * g.t[0] + e.n[1] * g.t[1]) * sg > 0          # an outer corner; in a notch the wall beside it closes it
+                out_ = (e.n[0] * g.t[0] + e.n[1] * g.t[1]) * sg > -0.3       # an outer corner, or hardly one; in a notch the wall beside it closes it
                 if end <= 0.004 and ends and out_:              # it stops here: close it
                     g = Lado(u, w)
                     s = 1.0 if (g.n[0] * e.t[0] + g.n[1] * e.t[1]) * (1 if u is b else -1) > 0 else -1.0
@@ -894,12 +1021,20 @@ class Obra:
             self.M.tri(part, q, [(x / BAY, z / STOREY) for x, _, z in q], (0.0, up, 0.0), layer, paint, acc, solid, dim)
 
     # ---- the roofs
+    def over_own(self, c, a, b, q, r) -> bool:
+        """No other house between a wall a to b and the edge q to r of what stands out of it."""
+        L = max(math.dist(q, r), 0.05)
+        u = np.unique(np.clip(np.r_[np.linspace(0, 1, max(int(L / 0.06), 4)), np.array((0.004, 0.012, 0.022, 0.034, 0.048)) / L, 1 - np.array((0.004, 0.012, 0.022, 0.034, 0.048)) / L], 0, 1))
+        u, v = u[:, None, None], np.array((0.12, 0.25, 0.5, 0.75, 1.0))[None, :, None]
+        a, b, q, r = (np.array(k, float) for k in (a, b, q, r))
+        return not self.P.other(c.b, ((a + (b - a) * u) * (1 - v) + (q + (r - q) * u) * v).reshape(-1, 2))
+
     def overhang(self, c, p, want, beyond, least, less):
         """How far the roof stands out over each side of p: what is wanted, less where a neighbour or a piece of one is in the
         way, at the corners too. Returns that and the outline."""
-        n, by = len(p), []
+        n, by, sharp = len(p), [], needles(p)
         for k in range(n):
-            e, w = Lado(p[k], p[(k + 1) % n], k), want[k]
+            e, w = Lado(p[k], p[(k + 1) % n], k), 0.0 if k in sharp else want[k]
             while w > least and not self.P.free(c.b, e, -0.05, e.L + 0.05, w, beyond):
                 w -= less
             by.append(round(w, 3) if w > least else 0.0)
@@ -907,7 +1042,7 @@ class Obra:
             q = offset(p, by)
             if q is None:
                 return [0.0] * n, list(p)
-            bad = [k for k in range(n) if by[k] and not self.P.clear(c.b, Lado(q[k], q[(k + 1) % n]), 0.06)]
+            bad = [k for k in range(n) if by[k] and not (self.P.clear(c.b, Lado(q[k], q[(k + 1) % n]), 0.06) and self.over_own(c, p[k], p[(k + 1) % n], q[k], q[(k + 1) % n]))]
             if not bad:
                 break
             for k in bad:
@@ -931,6 +1066,7 @@ class Obra:
         if form == "alero":
             by, out = self.overhang(c, p, [0.34 if r in ("calle", "patio") else 0.0 for r in role], 0.2, 0.1, 0.08)
             y1 = y + 0.15
+            c.tops = (y1,)
             self.sheet(p, y1, "azotea", c.roof_paint, solid=True)
             for k in range(n):
                 m = (k + 1) % n
@@ -949,6 +1085,9 @@ class Obra:
             self.top = y1
             return
         low = {"parapeto": 0.55, "cornisa": 0.42, "escalonado": 0.36, "curvo": 0.36, "balaustrada": 0.42, "teja": 0.4}.get(form, 0.5) + rng.uniform(0, 0.16)
+        while any(abs(y + low - v) < 0.013 for q in c.touching for v in q.tops):       # nor the tops of two parapets
+            low += 0.015
+        c.tops = (y, y + low)
         th = 0.12
         inn = offset(p, [-th] * n) or offset(p, [-0.05] * n)
         self.sheet(p, y, "azotea", c.roof_paint, solid=True)
@@ -957,8 +1096,10 @@ class Obra:
             return
         tops = [low] * n
         rail = form == "balaustrada" and bool(streets)
+        open_ = [rail and role[k] == "calle" and not self.P.other(c.b, np.array([Lado(p[k], p[(k + 1) % n]).xz(s, d) for s in np.linspace(0.02, math.dist(p[k], p[(k + 1) % n]) - 0.02, 25) for d in (-0.16, 0.05)]))
+                 for k in range(n)]
         for k in range(n):
-            if rail and role[k] == "calle":
+            if open_[k]:
                 tops[k] = 0.16
         for k in range(n):
             m = (k + 1) % n
@@ -970,9 +1111,9 @@ class Obra:
                    (-g.n[0], 0.0, -g.n[1]), "liso", c.wall, c.acc, dim=0.92)
             M.quad("far", tuple((x, y1, z) for x, z in (p[k], p[m], inn[m], inn[k])), tuple((x / BAY, z / STOREY) for x, z in (p[k], p[m], inn[m], inn[k])),
                    (0.0, 1.0, 0.0), "moldura", c.wall, c.acc)
-            if rail and role[k] == "calle":
+            if open_[k]:
                 posts = max(1, int(round(e.L / 1.7)))
-                for i in range(1 if role[k - 1] == "calle" else 0, posts + 1):       # one post a corner
+                for i in range(1 if open_[k - 1] else 0, posts + 1):       # one post a corner
                     s = min(max(e.L * i / posts, 0.115), e.L - 0.115)
                     M.box(c.b, "post", e, s - 0.08, s + 0.08, y1, y1 + 0.66, -0.15, 0.03, "moldura", 0, 0, "FKTBLR", part="far")
                 self.rail(c, e, 0.08, e.L - 0.08, y1, 0.60, -0.055, "balaustres")
@@ -1018,7 +1159,8 @@ class Obra:
         A, B = (S[0].L + S[2].L) / 2, (S[1].L + S[3].L) / 2
         o = 1 if A < B else 0                                   # sides o and o+2 are the long ones: the eaves
         slope = 0.40 if c.roof != "teja" else 0.46
-        by, q = self.overhang(c, p, [0.30 if r in ("calle", "patio") else 0.16 for r in role], 0.08, 0.05, 0.06)
+        most = max((y + near - PLATE - 2.18) / slope, 0.0)       # the eaves of a low house: no lower than a head
+        by, q = self.overhang(c, p, [min(0.30 if r in ("calle", "patio") else 0.16, most) for r in role], 0.08, 0.05, 0.06)
         hip = c.roof != "dos_aguas"
         used = (0, 1, 2, 3) if hip else (o, o + 2)              # the walls the water runs to
         layer, acc = "teja" if c.roof == "teja" else "zinc", c.roof_paint
@@ -1115,11 +1257,12 @@ class Obra:
         M = self.M
         s0, s1 = apart(s0, marks), apart(s1, marks, -1.0)
         foot = apart(y - 0.30, levels)
-        M.box(c.b, "balcony", e, s0, s1, y - 0.12, y, 0.0, d, "moldura", 0, 0, "FTBLR")
-        for i in range(max(2, int(round((s1 - s0) / 1.1)) + 1)) if c.kind in ("criollo", "civico", "madera") else ():
+        look = ("pintura", 0, c.acc) if c.rail == "torneado" else ("moldura", 0, 0)            # of wood, painted like the doors, or of stone
+        M.box(c.b, "balcony", e, s0, s1, y - 0.12, y, 0.0, d, *look, "FTBLR")
+        for i in range(max(2, int(round((s1 - s0) / 1.1)) + 1)) if c.kind in ("criollo", "civico", "madera", "sanjuanera") else ():
             k = max(2, int(round((s1 - s0) / 1.1)) + 1)
             s = apart(s0 + 0.1 + (s1 - s0 - 0.2) * i / (k - 1), marks, 1.0 if i < k / 2 else -1.0, (-0.05, 0.05))
-            M.box(c.b, "balcony", e, s - 0.05, s + 0.05, foot, y - 0.12, 0.0, d * 0.55, "moldura", 0, 0, "FBLR")
+            M.box(c.b, "balcony", e, s - 0.05, s + 0.05, foot, y - 0.12, 0.0, d * (0.55 if c.rail != "torneado" else 0.92), *look, "FBLR")
         h = 0.95
         self.rail(c, e, s0 + 0.03, s1 - 0.03, y, h, d - 0.035, c.rail)
         for s in (apart(s0 + 0.03, marks), apart(s1 - 0.03, marks, -1.0)):
@@ -1128,8 +1271,8 @@ class Obra:
         self.P.take(c.b, e, s0, s1, d)
         if roofed:                                              # its own little roof on posts
             for s in (s0 + 0.06, s1 - 0.06):
-                M.box(c.b, "post", e, s - 0.045, s + 0.045, y, y + 2.36, d - 0.11, d - 0.02, "moldura", 0, 0, "FKLR")
-            self.lean(c, e, s0 - 0.015, s1 + 0.015, y + 2.72, y + 2.36, d + 0.10, "teja" if c.kind == "criollo" else "zinc", "canopy")
+                M.box(c.b, "post", e, s - 0.045, s + 0.045, y, y + 2.36, d - 0.11, d - 0.02, *look, "FKLR")
+            self.lean(c, e, apart(s0 - 0.015, marks), apart(s1 + 0.015, marks, -1.0), y + 2.72, y + 2.36, d + 0.10, "teja" if c.kind in ("criollo", "sanjuanera") else "zinc", "canopy")
 
     def lean(self, c, e, s0, s1, y1, y0, d, layer, kind, valance=0.0):
         """A sloping sheet from the wall at y1 down to y0, d metres out: an awning, a little roof."""
@@ -1260,11 +1403,11 @@ def levantar(c, O):
     for j in range(N):
         for k in range(n):
             e, r = E[j][k], role[k]
-            if r in ("ciega", "party") or e.L < 1.12:
+            own = k == F
+            if r in ("ciega", "party") or e.L < 1.12 or c.kind == "fuerte" and not own:
                 rows[j, k] = None
                 continue
-            own = k == F
-            B = bays(e.L, c.pitch * (1.0 if r == "calle" else 1.45), end if r == "calle" else 0.16)
+            B = bays(e.L, c.pitch * (1.0 if r == "calle" else 1.45) if c.kind != "fuerte" else 99.0, end if r == "calle" else 0.16)
             row = []
             door = -1
             if own and j == 0:                                  # the bay with the door: one a person can walk up to
@@ -1306,8 +1449,26 @@ def levantar(c, O):
                 if t is None and r != "ciega" and j == 0 and w > 1.8 and c.kind in ("comercio", "criollo", "casa", "apartamentos") and rng.random() < 0.05:
                     t = "bandera"
                 q = fit(t, w) if t else 0.0
+                if q and i != door:
+                    x0, _, x1, _ = WINDOW[t]
+                    x0, x1 = max(mid + (0.5 - x1 / 256) * BAY * q - 0.03, 0.0), min(mid + (0.5 - x0 / 256) * BAY * q + 0.03, e.L)
+                    if P.other(c.b, np.array([e.xz(v, d) for v in np.linspace(x0, x1, 9) for d in (0.0, 0.03, 0.06, 0.12)])):
+                        q = 0.0
                 row.append([s0, s1, mid, q or 1.0, t if q else None])
+            for was, now in (("cortina", "vitrina"), ("garaje", c.side), ("puerta_alta", c.side)):          # a low storey: the frames beside it leave this one no two metres
+                kv = stretch(Y[j + 1] - Y[j] - lift[j], row)
+                if any(t[4] in CLEAR and (1 - CLEAR[t[4]] / 256) * STOREY * kv < 2.0 for t in row):
+                    for i, t in enumerate(row):
+                        if t[4] == was and i != door:
+                            q = fit(now, B[i][3])
+                            t[3], t[4] = q or 1.0, now if q else None
             rows[j, k] = row
+    if step > 0 and F >= 0:
+        for s0, s1, mid, q, t in rows.get((0, F)) or ():
+            if t == c.door and not P.open(c.b, c.sides[F], mid - 0.25, mid + 0.25, 0.14 + 0.62):
+                c.step = 0.0                                    # no room for a step in this lane: level with the street
+                rng.setstate(state)
+                return levantar(c, O)
     if (c.porch or c.terrace) and not any(t[4] == c.door for t in rows.get((0, F)) or ()):
         c.porch = c.terrace = 0.0                               # nobody gets to its door: a plain house, then
         rng.setstate(state)
@@ -1321,16 +1482,16 @@ def levantar(c, O):
             row = rows.get((j, F))
             if not row or (c.terrace and j == N - 1) or j == 1 and Y[1] - 0.30 < PLATE + LOW:      # the hero goes under it upright
                 continue
-            want = {"criollo": 0.85, "civico": 0.0, "casa": 0.5, "comercio": 0.35, "apartamentos": 0.95, "torre": 0.9, "deco": 0.15, "madera": 0.7}.get(c.kind, 0.0)
+            want = {"criollo": 0.85, "civico": 0.0, "casa": 0.5, "comercio": 0.35, "apartamentos": 0.95, "torre": 0.9, "deco": 0.15, "madera": 0.7, "sanjuanera": 0.94}.get(c.kind, 0.0)
             if c.name == "Hotel Colonial":
                 want = 1.0
             if j == 1:
                 c.has_balcony = rng.random() < want
-                c.run = rng.random() < (0.7 if c.kind == "criollo" else 0.5)
+                c.run = rng.random() < (0.7 if c.kind in ("criollo", "sanjuanera") else 0.5)
                 c.deep = rng.choice((0.62, 0.72, 0.82))
             if not c.has_balcony or c.name and j == 1 and Y[1] - 0.32 - lintel(c, Y, rows.get((0, F))) < 0.28:       # its name goes there
                 continue
-            tile = "puerta_alta" if c.kind in ("criollo", "madera", "comercio") else "corrediza"
+            tile = "puerta_alta" if c.kind in ("criollo", "madera", "comercio", "sanjuanera") else "corrediza"
             fits = [i for i, q in enumerate(row) if fit(tile, q[1] - q[0] if 0 < i < len(row) - 1 else min(q[1] - q[0], 2 * min(q[2] - q[0], q[1] - q[2]) + 0.05))]
             if not fits:
                 continue
@@ -1347,12 +1508,12 @@ def levantar(c, O):
                 if d < 0.42 or s1 - s0 < 1.0:
                     continue
                 P.take(c.b, e, s0, s1, d)
-                hang.append((e, s0, s1, Y[j], d, j == N - 1 and c.kind in ("criollo", "madera") and rng.random() < 0.3 and c.roof not in ("dos_aguas", "cuatro_aguas", "teja", "alero") and c.storeys[j] > 2.85))
+                hang.append((e, s0, s1, Y[j], d, j == N - 1 and c.kind in ("criollo", "madera", "sanjuanera") and rng.random() < 0.3 and c.roof not in ("dos_aguas", "cuatro_aguas", "teja", "alero") and c.storeys[j] > 2.85))
                 c.balcony = "corrido" if c.run else "suelto"
                 shades.setdefault((j - 1, F), []).append((s0, s1, 0.66))
                 for i in range(i0, i1 + 1):
                     w = row[i][1] - row[i][0]
-                    if i in fits and (c.kind in ("criollo", "apartamentos", "torre") or i == (i0 + i1) // 2):
+                    if i in fits and (c.kind in ("criollo", "apartamentos", "torre", "sanjuanera") or i == (i0 + i1) // 2):
                         q = fit(tile, min(w, 2 * min(row[i][2] - row[i][0], row[i][1] - row[i][2]) + 0.05))
                         if q:
                             row[i][3], row[i][4] = q, tile
@@ -1414,17 +1575,28 @@ def levantar(c, O):
         qa, qb = plans[-1][F], plans[-1][(F + 1) % n]
         y = Y[N - 1]
         M.quad("far", tuple((x, y, z) for x, z in (a, b, qb, qa)), tuple((x / BAY, z / STOREY) for x, z in (a, b, qb, qa)), (0.0, 1.0, 0.0), "azotea", c.roof_paint, solid=True)
-        for u, v in ((a, b), (b, qb), (qa, a)):
+        ends, behind = "", edges(rows.get((N - 1, F)))          # where the windows' parts on the wall behind have their sides: no rail in their planes
+        for u, v, end in ((b, qb, "R"), (qa, a, "L"), (a, b, "")):
             g = Lado(u, v)
             if u is a and c.rail != "bloque":
                 O.rail(c, g, 0.0, g.L, y, 0.95, -0.03, c.rail)
+            elif u is a:
+                M.box(c.b, "rail", g, 0.0, g.L, y, y + 0.92, -0.10, 0.0, "liso", c.wall, c.acc, "FKTB" + ends, part="far")
             else:
-                M.box(c.b, "rail", g, 0.0, g.L, y, y + 0.92, -0.10, 0.0, "liso", c.wall, c.acc, "FKTB" if u is a else "FKTBLR", part="far")
+                far = [math.dist(qa, qb) - s if end == "R" else s for s in behind]
+                d = next((d for d in (0.0, 0.05, 0.08, 0.12, 0.15, 0.18, 0.22) if all(abs(d + w - s) > 0.0105 for s in far for w in (0.0, 0.10))
+                          and not P.other(c.b, np.array([g.xz(s, -d - w) for s in np.linspace(0.0, g.L, 16) for w in (0.0, 0.05, 0.10)]))), None)
+                if d is not None:                               # where the house beside it reaches farther in, its wall is the rail
+                    M.box(c.b, "rail", g, 0.0, g.L, y, y + 0.92, -0.10 - d, -d, "liso", c.wall, c.acc, "FKTBLR", part="far")
+                if d != 0.0:
+                    ends += end
     # ---- the roof
     O.top = H
     q = p if c.porch and N == 1 else plans[-1]                  # over the porch too
     if c.roof == "catedral":
         catedral(c, O, H)
+    elif c.roof == "bombas":
+        bombas(c, O, H, role, E, rows, Y)
     else:
         if c.roof in ("cupula", "kiosco"):
             c.roof, keep = ("balaustrada", "cupula") if c.roof == "cupula" else ("alero", "kiosco")
@@ -1433,13 +1605,15 @@ def levantar(c, O):
         O.roof(c, q, H, role)
         if keep == "cupula":
             cupula(c, O, q, H)
+        elif c.kind == "fuerte":
+            fuerte(c, O, q, H, role)
         elif c.roof in ("parapeto", "cornisa", "escalonado", "curvo", "balaustrada", "alero"):
             O.on_roof(c, q, O.top)
     # ---- on the front
     if f is not None:
         frente(c, O, E, Y, rows, hang, step, shop)
-    elif c.name:                                                # no front anyone gets to: its name where most room is before it
-        board(c, O, E, Y, hang, False, (), max(range(n), key=lambda k: min(c.sides[k].clear, 3.0) * min(c.sides[k].L, 3.0)))
+    elif c.name:                                                # no front anyone gets to
+        board(c, O, E, Y, hang, False, rows)
 
 
 def porche(c, O, E, Y, step, plain):
@@ -1516,21 +1690,21 @@ def frente(c, O, E, Y, rows, hang, step, shop):
                       heights(rows.get((j - 1, F)), Y[j - 1] + (c.step if j == 1 else 0.0), Y[j]))
     top = E[N - 1] if not c.porch or N > 1 else [Lado(c.poly[k], c.poly[(k + 1) % n], k) for k in range(n)]
     q = [e.a for e in top]
-    if flat and c.kind != "nave" and c.roof != "parapeto" or c.kind in ("civico", "criollo") and flat:
-        out = 0.20 if c.kind in ("civico", "criollo") else 0.10
+    if flat and c.kind != "nave" and c.roof != "parapeto" or c.kind in ("civico", "criollo", "sanjuanera") and flat:
+        out = 0.20 if c.kind in ("civico", "criollo", "sanjuanera") else 0.10
         by, _ = O.overhang(c, q, [out if k in streets else 0.0 for k in range(n)], 0.1, 0.05, 0.04 if out > 0.1 else 0.02)
         by = even(c, q, by)
         if any(by):
             O.ring(c, q, by, H - 0.10, H + 0.06, "cornice", "moldura")
-            if c.kind in ("civico", "criollo"):
+            if c.kind in ("civico", "criollo", "sanjuanera"):
                 O.ring(c, q, [max(b * 0.5, 0.075) if b else 0.0 for b in by], H - 0.22, H - 0.10, "cornice", "moldura", faces="V")
-    if N > 1 and c.kind in ("criollo", "civico", "deco", "comercio") and not c.porch:       # the line between the storeys
+    if N > 1 and c.kind in ("criollo", "civico", "deco", "comercio", "sanjuanera") and not c.porch:       # the line between the storeys
         for j in range(1, N):
             q = [e.a for e in E[j - 1]]
             band = even(c, q, [0.07 if k in streets else 0.0 for k in range(n)])
             for _ in range(n):                                  # none of it in a neighbour's wall, at the corners either
                 o = offset(q, band)
-                bad = [k for k in range(n) if o and band[k] and O.P.other(c.b, np.array([Lado(o[k], o[(k + 1) % n]).xz(v) for v in np.linspace(0, Lado(o[k], o[(k + 1) % n]).L, 24)]))]
+                bad = [k for k in range(n) if o and band[k] and (not O.over_own(c, q[k], q[(k + 1) % n], o[k], o[(k + 1) % n]) or O.P.held(c.b, Lado(o[k], o[(k + 1) % n])))]
                 if not bad:
                     break
                 for k in bad:
@@ -1540,21 +1714,22 @@ def frente(c, O, E, Y, rows, hang, step, shop):
     if c.kind in ("civico", "criollo") and f.L > 2.9 and not c.porch or c.kind == "deco" and f.L > 2.9:
         for s0, s1 in ((0.03, 0.23), (f.L - 0.23, f.L - 0.03)):
             if c.kind == "deco":
-                M.box(c.b, "fin", f, s0 + 0.04, s1 - 0.04, PLATE + 0.45, Y[N - 1] if c.terrace else H, 0.0, 0.05, "pintura", 0, c.acc, "FTBLR")
+                M.box(c.b, "fin", f, s0 + 0.04, s1 - 0.04, PLATE + 0.45, (Y[N - 1] if c.terrace else H) - 0.02, 0.0, 0.05, "pintura", 0, c.acc, "FTBLR")
             else:
-                M.box(c.b, "pilaster", f, s0, s1, 0.0, Y[1] - 0.10 if N > 1 else H - 0.2, 0.0, 0.045, "moldura", 0, 0, "FTLR")
+                M.box(c.b, "pilaster", f, s0, s1, 0.0, Y[1] - 0.14 if N > 1 else H - 0.2, 0.0, 0.045, "moldura", 0, 0, "FTLR")
         if c.kind == "civico" and len(rows.get((0, F)) or ()) > 2:
             row = rows[0, F]
             for a, b in zip(row, row[1:]):
-                M.box(c.b, "pilaster", f, a[1] - 0.10, a[1] + 0.10, 0.0, Y[1] - 0.10 if N > 1 else H - 0.2, 0.0, 0.045, "moldura", 0, 0, "FTLR")
+                M.box(c.b, "pilaster", f, a[1] - 0.10, a[1] + 0.10, 0.0, Y[1] - 0.14 if N > 1 else H - 0.2, 0.0, 0.045, "moldura", 0, 0, "FTLR")
     if c.kind == "deco":                                        # brows over the upper windows
         for j in range(1 if N > 1 else 0, N):
             e = top[F] if j == N - 1 else E[j][F]
-            y = Y[j] + (1 - 52 / 256) * STOREY + (0.0 if j else c.step)
-            if y + 0.08 < Y[j + 1] - 0.12 and not any(h[0] is E[j][F] for h in hang):
-                M.box(c.b, "brow", e, 0.26, e.L - 0.26, y, y + 0.08, 0.0, 0.22 if j else 0.075, "moldura", 0, 0, "FTBLR")
+            base, row = Y[j] + (0.0 if j else c.step), rows.get((j, F))
+            y = apart(base + (1 - 52 / 256) * STOREY * stretch(Y[j + 1] - base, row), heights(row, base, Y[j + 1]), 1.0, (0.0, 0.08))
+            if y > PLATE + 1.93 and y + 0.08 < Y[j + 1] - 0.12 and not any(h[0] is E[j][F] for h in hang):
+                M.box(c.b, "brow", e, apart(0.26, edges(row)), apart(e.L - 0.26, edges(row), -1.0), y, y + 0.08, 0.0, 0.22 if j else 0.075, "moldura", 0, 0, "FTBLR")
     # the base, in the colour of the doors
-    if c.kind in ("casa", "criollo", "comercio", "apartamentos") and rng.random() < 0.55 and rows.get((0, F)):
+    if c.kind in ("casa", "criollo", "comercio", "apartamentos", "sanjuanera", "terrera") and rng.random() < 0.55 and rows.get((0, F)):
         s = 0.0
         for t in rows[0, F] + [[f.L, f.L, f.L, 1.0, "puerta"]]:
             tall = t[4] in LEAF or t[4] in ("vitrina", "cortina", "garaje", "celosia")
@@ -1563,17 +1738,17 @@ def frente(c, O, E, Y, rows, hang, step, shop):
             x0, _, x1, _ = WINDOW[t[4]]
             a, b = t[2] - (x1 / 256 - 0.5) * BAY * t[3], t[2] + (0.5 - x0 / 256) * BAY * t[3]
             a = min(a, f.L)
-            if a - s > 0.15:
+            if a - s > 0.15 and not P.other(c.b, np.array([f.xz(v, d) for v in np.linspace(s, a, max(int((a - s) / 0.05), 2)) for d in (0.004, 0.03)])):
                 M.box(c.b, "frame", f, s, a, 0.0 if not c.porch else PLATE + c.step, PLATE + 0.46, 0.0, 0.025, "pintura", 0, c.acc, "FTLR")
             s = b
     # its name, or its trade
-    board(c, O, E, Y, hang, shop, rows.get((0, F)))
+    board(c, O, E, Y, hang, shop, rows)
     # the step at the door
     if c.doors and step > 0.05:
         d = c.doors[0]
         s, w = d["s"], d["w"] / 2 + 0.20
         s0, s1 = max(s - w, 0.0), min(s + w, f.L)
-        cut, deep = next(((u, v) for v in (0.30, 0.24, 0.18, 0.14) for u in (0.0, 0.18) if P.free(c.b, f, s0 + u + 0.05, s1 - u - 0.05, v, 0.0)), (0.18, 0.14))
+        cut, deep = next(((u, v) for v in (0.30, 0.24, 0.18, 0.14) for u in (0.0, 0.18) if P.free(c.b, f, s0 + u + 0.05, s1 - u - 0.05, v, 0.0) and P.open(c.b, f, s - 0.25, s + 0.25, v + 0.62)), (0.18, 0.14))
         s0, s1 = s0 + cut, s1 - cut
         M.box(c.b, "step", f, s0, s1, 0.0, PLATE + step, 0.0, deep, "moldura", 0, 0, "FTLR", solid=True)
         P.take(c.b, f, s0, s1, deep)
@@ -1585,7 +1760,7 @@ def frente(c, O, E, Y, rows, hang, step, shop):
         for j in range(N):
             for s0, s1, mid, q, tile in rows.get((j, F)) or ():
                 across += [(max(mid + (0.5 - r[0][2] / 256) * BAY * q, s0), min(mid + (0.5 - r[0][0] / 256) * BAY * q, s1)) for r in SALE.get(tile, ())]
-        s = next((v for v in s if not any(a < v + 0.11 and b > v - 0.05 for a, b in across)), None)
+        s = next((v for v in s if not any(a < v + 0.11 and b > v - 0.05 for a, b in across) and not P.other(c.b, np.array([f.xz(v + u, d) for u in (0.0, 0.03, 0.06) for d in (0.004, 0.05)]))), None)
         if s is not None:
             M.box(c.b, "pipe", f, s, s + 0.06, 0.0, H - 0.24, 0.0, 0.045, "moldura", 0, 0, "FTLR")
     if c.kind in ("casa", "comercio", "apartamentos", "torre"):
@@ -1599,33 +1774,62 @@ def frente(c, O, E, Y, rows, hang, step, shop):
                         P.take(c.b, e, s0, s1, 0.28)
 
 
-def board(c, O, E, Y, hang, shop, rows0=(), F=None):
+def in_two(name) -> list:
+    """A long name on two lines, cut at the space nearest its middle."""
+    cut = [i for i, v in enumerate(name) if v == " "]
+    if not cut:
+        return [name]
+    i = min(cut, key=lambda i: max(i, len(name) - i - 1))
+    return [name[:i], name[i + 1:]]
+
+
+def board(c, O, E, Y, hang, shop, rows):
     """The name on the wall (every building the map names), or the trade of a shop the map does not name."""
-    M, rng, F, N = O.M, c.rng, c.front if F is None else F, c.floors
-    e = E[0][F] if not c.porch else Lado(c.poly[F], c.poly[(F + 1) % len(c.poly)], F)
+    M, rng, N, m = O.M, c.rng, c.floors, len(c.poly)
+    F, n = c.front, len(c.name)
+
+    def wall(k):
+        return E[0][k] if not (c.porch and k == F) else Lado(c.poly[k], c.poly[(k + 1) % m], k)
+
+    def wide(k, letters):
+        L = wall(k).L
+        return min(L - (0.24 if L > 1.2 else 0.02 if L > 0.6 else 0.004), 0.115 * letters + 0.34)
+    lines = [c.name]
+    if c.name:                                                  # on the front, if it can be read there from the street; else where it can
+        order = ([F] if F >= 0 else []) + sorted((k for k in range(m) if k != F), key=lambda k: -min(c.sides[k].clear, 8.0) * min(c.sides[k].L, 3.0))
+        good = [k for k in order if O.P.seen(c.b, wall(k), *(wall(k).L / 2 + v * wide(k, n) / 2 for v in (-1, 1)))]
+        F = next((k for k in good if (wide(k, n) - 0.03) / n >= 0.045), (good or order)[0])
+        if (wide(F, n) - 0.03) / n < 0.045:
+            lines = in_two(c.name)
+            n = max(len(v) for v in lines)
+    e, rows0 = wall(F), rows.get((0, F)) or ()
     low = lintel(c, Y, rows0)
     over = [h for h in hang if h[0].k == F and h[3] <= Y[1] + 1e-6 and h[5] not in ("awning", "canopy")]
-    high = Y[1] - (0.32 if over else 0.12)
+    high = Y[1] - (0.32 if over else 0.26 if N == 1 and c.kind in ("civico", "criollo", "sanjuanera") else 0.12)
     if c.name:
-        n = len(c.name)
-        w = min(e.L - (0.24 if e.L > 1.2 else 0.02), 0.115 * n + 0.34)
-        hh = min(0.40, max(0.24, (w - 0.2) / n * 2.1))
+        w = wide(F, n)
+        hh = min(0.40, max(0.24, (w - 0.2) / n * 2.1)) * (1.0 if len(lines) == 1 else 1.6)
         if high - low > 0.26:
             hh = min(hh, high - low - 0.02)
         y = (low + high) / 2 if high - low > hh + 0.01 else Y[1] - 0.12 - hh / 2 if not over else Y[1] + 1.25
-        if c.kind == "civico" and N == 1:
+        if c.kind == "civico" and N == 1 and low + 0.45 + hh / 2 < high:
             y = low + 0.45
+        reach = PLATE + 1.93                                    # over what the hero touches, and under the eaves
+        if y - hh / 2 < reach:
+            hh = min(hh, max(Y[-1] - 0.02 - reach, 0.2))
+            y = reach + hh / 2
         y = apart(y, heights(rows0, Y[0] + c.step, Y[1]), 1.0, (-hh / 2, hh / 2))
         w = 2 * apart(w / 2, [abs(v - e.L / 2) for v in edges(rows0)], -1.0)
         M.box(c.b, "sign", e, e.L / 2 - w / 2, e.L / 2 + w / 2, y - hh / 2, y + hh / 2, 0.0, 0.09, "pintura", 0, c.acc, "FTBLR")
         x, z = e.xz(e.L / 2, 0.105)
         pale = [k for k in PALE if P[k] == c.acc]
-        c.signs.append(dict(b=c.b, text=c.name, at=[round(x, 3), round(y, 3), round(z, 3)], out=[round(e.n[0], 4), round(e.n[1], 4)], w=round(w - (0.14 if w > 1.0 else 0.03), 3), h=round(hh - 0.08, 3), ink="dark" if pale else "pale"))
+        c.signs.append(dict(b=c.b, text=c.name, at=[round(x, 3), round(y, 3), round(z, 3)], out=[round(e.n[0], 4), round(e.n[1], 4)], w=round(w - (0.14 if w > 1.0 else 0.02 if w > 0.6 else 0.01), 3), h=round(hh - 0.08, 3), ink="dark" if pale else "pale",
+                            **(dict(lines=lines) if len(lines) > 1 else {})))
     elif shop and c.kind in ("comercio", "deco") and rng.random() < 0.62 and high - low > 0.20 and not any(h[0].k == F and h[5] in ("awning", "canopy") and h[3] < high for h in hang):
         k = rng.randrange(len(ROTULOS))
         px = len(ROTULOS[k].replace("'", "")) * 18 + 22
         scale = min(1.25, (high - low - 0.02) / (30 / 256 * STOREY), (e.L - 0.2) / (px / 256 * BAY))
-        w, hh = px / 256 * BAY * scale, 30 / 256 * STOREY * scale
+        w, hh = 2 * apart(px / 512 * BAY * scale, [abs(v - e.L / 2) for v in edges(rows0)], -1.0), 30 / 256 * STOREY * scale
         y, s = apart((low + high) / 2, heights(rows0, Y[0] + c.step, Y[1]), 1.0, (-hh / 2, hh / 2)), e.L / 2
         M.box(c.b, "sign", e, s - w / 2, s + w / 2, y - hh / 2, y + hh / 2, 0.0, 0.08, "pintura", 0, c.acc, "TBLR")
         u = px / 512
@@ -1647,12 +1851,23 @@ def catedral(c, O, H):
             O.plain(c, Lado(p[k], p[m]), H, H + 0.5, "liso")
             M.quad("far", (g.at(0, H + 0.5), g.at(g.L, H + 0.5), g.at(g.L, H), g.at(0, H)), ((0, 0), (1, 0), (1, 0.2), (0, 0.2)), (-g.n[0], 0.0, -g.n[1]), "liso", c.wall, c.acc, dim=0.92)
             M.quad("far", tuple((x, H + 0.5, z) for x, z in (p[k], p[m], inn[m], inn[k])), tuple((x / BAY, z / STOREY) for x, z in (p[k], p[m], inn[m], inn[k])), (0.0, 1.0, 0.0), "moldura")
-    W, t = e.L, 1.55
+    before, after = c.sides[F - 1], c.sides[(F + 1) % n]
+    back, last = c.sides[F - 2], c.sides[(F + 2) % n]
+    room = [s.L - 0.02 for s, a, b in ((before, back, before), (after, after, last)) if a.n[0] * b.t[0] + a.n[1] * b.t[1] < 0]     # behind it the wall steps in: no deeper than that
+    W, t = e.L, min([1.55] + room) if c.towers else 0.0
     top = H + 0.5
     # the nave: two slopes of clay tiles behind the pediment
     depth = max(-((q[0] - e.a[0]) * e.n[0] + (q[1] - e.a[1]) * e.n[1]) for q in p) - 0.5
     y0, rise = H + 0.02, 1.25
-    s0, s1, m = t + 0.05, W - t - 0.05, W / 2
+    whole, side = np.array(p), [t + 0.05, W - t - 0.05]
+    for k, way in ((0, 1.0), (1, -1.0)):                        # where a flank steps in behind the front, the nave is as narrow as the house there
+        for _ in range(int(W / 4 / 0.05)):
+            if all(_in(whole, *e.xz(side[k] - 0.04 * way, -d)) for d in np.linspace(0.35, 0.75 * depth, 24)):
+                break
+            side[k] += 0.05 * way
+    s0, s1, m = *side, sum(side) / 2
+    while depth > 2.0 and not all(_in(whole, *e.xz(s, -d)) for s in (s0, m, s1) for d in np.linspace(0.35, depth, 24)):     # no farther back than the walls go
+        depth -= 0.25
     a, d0 = e.at, -0.30
     for u0, u1, sg in ((s0, m, -1.0), (s1, m, 1.0)):
         w = math.hypot(u1 - u0, rise)
@@ -1675,16 +1890,17 @@ def catedral(c, O, H):
         M.quad("far", (a(u0, top, 0.0), a(u0, top, 0.06), a(u0, top - drop, 0.06), a(u0, top - drop, 0.0)), ((0, 0), (0.03, 0), (0.03, 0.03), (0, 0.03)), (e.t[0] * sg, 0.0, e.t[1] * sg), "moldura")
     M.note(c.b, "pediment", (e.xz(s0, -0.30), e.xz(s1, -0.30), e.xz(s1, 0.06), e.xz(s0, 0.06)), top - drop, top + 1.45, False)
     # the towers: a belfry storey, a cornice, an eight-sided cap
-    for u in (0.0, W - t):
+    for u in (0.0, W - t) if t else ():
         y1 = top + 2.5
         g = [Lado(e.xz(u, 0.0), e.xz(u + t, 0.0)), Lado(e.xz(u + t, 0.0), e.xz(u + t, -t)), Lado(e.xz(u + t, -t), e.xz(u, -t)), Lado(e.xz(u, -t), e.xz(u, 0.0))]
-        for s in g:
-            O.storey(c, s, H + 0.001 if s is not g[0] else top, y1, y1 - 2.62, [[0.0, s.L, s.L / 2, 0.86, "arco"]], "liso")
+        for s, on in zip(g, (e, after if u else None, None, None if u else before)):       # on: the wall below, whose parapet it stands on
+            flush = on is not None and all(abs((q[0] - on.a[0]) * on.n[0] + (q[1] - on.a[1]) * on.n[1]) < 0.10 for q in (s.a, s.b))
+            O.storey(c, s, top if flush else H + 0.001, y1, y1 - 2.62, [[0.0, s.L, s.L / 2, 0.86, "arco"]], "liso")
         sq = [s.a for s in g]
         O.ring(c, sq, [0.12] * 4, y1 - 0.10, y1 + 0.08, "cornice", "moldura", part="far")
         O.sheet(sq, y1 + 0.08, "moldura", 0)
         x, z = e.xz(u + t / 2, -t / 2)
-        R, k8 = 0.66, 8
+        R, k8 = min(0.66, t / 2 - 0.115), 8
         ring = [(x + R * math.cos(k * math.pi / 4 + 0.39), z + R * math.sin(k * math.pi / 4 + 0.39)) for k in range(k8)]
         prev = [(r, y1 + 0.08) for r in ring]
         for lift_, shrink in ((0.45, 0.97), (0.85, 0.72), (1.10, 0.30), (1.45, 0.05)):
@@ -1698,6 +1914,69 @@ def catedral(c, O, H):
             prev = cur
         O.high.append((sq, y1))
     O.top = H
+
+
+def bombas(c, O, H, role, E, rows, Y):
+    """Ponce's old firehouse of 1882: boards striped in red and black, a low tower over either end of the front (written sources; the
+    sizes and the number of stripes are judgement)."""
+    M, F, n = O.M, c.front, len(c.poly)
+    c.roof = "parapeto"
+    O.roof(c, c.poly, H, role)
+    c.roof = "bombas"
+    e, t, up = c.sides[F], 1.05, 1.02
+    for u in (-0.04, e.L - t + 0.04):
+        sq = [e.xz(u, 0.04), e.xz(u + t, 0.04), e.xz(u + t, 0.04 - t), e.xz(u, 0.04 - t)]
+        y0, y1 = H - 0.02, H + up
+        for k in range(4):
+            O.plain(c, Lado(sq[k], sq[(k + 1) % 4]), y0, y1, "tablas")
+        O.sheet(sq, y0, "tablas", c.wall, up=-1.0, dim=0.62)
+        M.note(c.b, "room", sq, y0, y1, False)
+        o = offset(sq, [0.08] * 4)
+        O.sheet(o, y1, "pintura", 0, c.acc, up=-1.0, dim=0.62)
+        x, z, y2 = sum(q[0] for q in sq) / 4, sum(q[1] for q in sq) / 4, y1 + 0.85
+        for k in range(4):
+            g = Lado(o[k], o[(k + 1) % 4])
+            r = (x - g.a[0]) * -g.n[0] + (z - g.a[1]) * -g.n[1]
+            w = math.hypot(r, y2 - y1)
+            M.tri("far", (g.at(0, y1), g.at(g.L, y1), (x, y2, z)), ((0, 0), (1, 0), (0.5, 0.5)), (g.n[0] * (y2 - y1) / w, r / w, g.n[1] * (y2 - y1) / w), "pintura", 0, c.acc)
+        M.note(c.b, "room", o, y1, y2, False)
+    for j in range(c.floors):
+        for k in range(n):
+            if role[k] not in ("calle", "patio"):
+                continue
+            g, s = E[j][k], 0.03
+            base = Y[j] + (c.step if j == 0 else 0.0)
+            for q in (rows.get((j, k)) or []) + [[g.L, g.L, g.L, 1.0, None]]:
+                x0, _, x1, _ = WINDOW.get(q[4], (0, 0, 0, 0))
+                a, b = (q[2] - (x1 / 256 - 0.5) * BAY * q[3], q[2] + (0.5 - x0 / 256) * BAY * q[3]) if q[4] else (g.L, g.L) if q[0] == g.L else (None, None)
+                if a is None:
+                    continue
+                if min(a - 0.05, g.L - 0.03) - s > 0.12:
+                    for i in range(3):
+                        lo = base + 0.42 + 0.74 * i
+                        M.box(c.b, "frame", g, s, min(a - 0.05, g.L - 0.03), lo, lo + 0.37, 0.0, 0.022, "pintura", 0, c.acc, "FTBLR")
+                s = b + 0.05
+
+
+def fuerte(c, O, p, H, role):
+    """A fort's wall: a cord of stone under the parapet, a sentry box on the sharpest outer corners (San Juan's garitas; which corners
+    really have one was not looked up)."""
+    n = len(p)
+    by, _ = O.overhang(c, p, [0.10 if r in ("calle", "patio") else 0.0 for r in role], 0.1, 0.05, 0.02)
+    if any(by):
+        O.ring(c, p, by, H - 0.46, H - 0.32, "cornice", "liso")
+    inn = offset(p, [-0.66] * n)
+    got = []
+    for k in sorted(range(n), key=lambda k: Lado(p[k - 1], p[k]).t[0] * Lado(p[k], p[(k + 1) % n]).t[0] + Lado(p[k - 1], p[k]).t[1] * Lado(p[k], p[(k + 1) % n]).t[1]) if inn else ():
+        a, b = Lado(p[k - 1], p[k]), Lado(p[k], p[(k + 1) % n])
+        if min(a.L, b.L) < 1.6 or a.t[0] * b.n[0] + a.t[1] * b.n[1] < 0.6 or len(got) == 4:
+            continue                                            # an outer corner of 143 degrees or less
+        x, z = inn[k]
+        if any(math.dist((x, z), q) < 7.0 for q in got) or not all(_in(np.array(p), x + 0.6 * math.cos(v), z + 0.6 * math.sin(v)) for v in np.linspace(0, 6.28, 12)):
+            continue
+        torno(O.M, x, z, H, ((0.0, 0.46), (1.86, 0.46), (1.90, 0.55), (2.02, 0.55), (2.34, 0.38), (2.56, 0.12), (2.72, 0.02)), "liso", c.wall, c.acc)
+        O.M.note(c.b, "room", ((x - 0.55, z - 0.55), (x + 0.55, z - 0.55), (x + 0.55, z + 0.55), (x - 0.55, z + 0.55)), H, H + 2.72, False)
+        got.append((x, z))
 
 
 def cupula(c, O, p, y):
@@ -1747,6 +2026,12 @@ class Fuera:
         self.plaza = np.full(self.X.shape, -9.0, np.float32)          # metres inside a plaza
         for a, b, c, d in city["plazas_local"]:
             self.plaza = np.maximum(self.plaza, np.minimum(np.minimum(self.X - a, c - self.X), np.minimum(self.Z - b, d - self.Z)))
+        self.views = []                                         # before the front of whatever stands on a plaza nothing is planted
+        for q in city["plazas_free"]:
+            sides = [Lado(q[k], q[(k + 1) % len(q)]) for k in range(len(q))]
+            inn = np.min([-(self.X - e.a[0]) * e.n[0] - (self.Z - e.a[1]) * e.n[1] for e in sides], 0)
+            self.plaza = np.maximum(self.plaza, inn.astype(np.float32))
+            self.views += [c.sides[c.front] for c in casas if c.front >= 0 and _in(np.array(q), c.x, c.z)]
         doors = [(d["at"][0] + d["out"][0] * 0.6, d["at"][2] + d["out"][1] * 0.6) for c in casas for d in c.doors] or [(1e6, 1e6)]
         self.door = cKDTree(np.array(doors)).query(np.stack([self.X.ravel(), self.Z.ravel()], 1), distance_upper_bound=3.0)[0].reshape(self.X.shape)
         self.door = np.minimum(self.door, 3.0).astype(np.float32)
@@ -1761,6 +2046,14 @@ class Fuera:
         j, i = self.at(x, z)
         k = np.s_[max(j - w, 0):j + w + 1, max(i - w, 0):i + w + 1]
         np.minimum(self.room[k], np.hypot(self.X[k] - x, self.Z[k] - z) - share * r, out=self.room[k])
+
+    def hides(self, x, z) -> bool:
+        """In the way of who looks at a front on a plaza."""
+        for e in self.views:
+            s, d = (x - e.a[0]) * e.t[0] + (z - e.a[1]) * e.t[1], (x - e.a[0]) * e.n[0] + (z - e.a[1]) * e.n[1]
+            if -1.0 < s < e.L + 1.0 and 0 < d < 16:
+                return True
+        return False
 
 
 def verde(F, city, photo, radius, tile) -> list:
@@ -1781,6 +2074,17 @@ def verde(F, city, photo, radius, tile) -> list:
                 kind, size = ("palma_real", 0.50) if k in (0, n - 1) or look * (x - (a + c) / 2) > -1.0 and look else ("flamboyan", 0.30) if (k + (z > (b + d) / 2)) % 2 else ("arbol", 0.33)
                 if F.room[q] > 1.3 and F.house[q] > 1.2 and F.street[q] > 0.4 and F.door[q] > 1.2:
                     plant(kind, x, z, min(size, float(F.room[q]) / radius[kind]))
+    for q in city["plazas_free"]:                               # a row along every side, palms at the corners
+        o = offset(q, [-1.25] * len(q)) or q
+        for k in range(len(o)):
+            e = Lado(o[k], o[(k + 1) % len(o)])
+            m = max(1, int(round(e.L / 3.7)))
+            for i in range(m):
+                x, z = e.xz(e.L * i / m)
+                j = F.at(x, z)
+                kind, size = ("palma_real", 0.50) if i == 0 else ("arbol", 0.36) if (i + k) % 2 else ("flamboyan", 0.32)
+                if F.room[j] > 0.9 and F.house[j] > 1.2 and F.street[j] > 0.4 and F.door[j] > 1.2 and not F.hides(x, z):
+                    plant(kind, x, z, min(size, float(F.room[j]) / radius[kind]))
     green = photo["green"](F.X, F.Z)
     for group, most, least in zip(GROW, MOST, (0.20, 0.12, 0.10)):
         small = min(lo * radius[k] for k, lo, _, _ in group)
@@ -1857,6 +2161,18 @@ def faroles(M, F, P_, city, tile) -> int:
                     street, F.street[q] = F.street[q], 0.3
                     lamp(x, z, n)
                     F.street[q] = street
+    for p in city["plazas_free"]:
+        o = offset(p, [-0.55] * len(p)) or p
+        for k in range(len(o)):
+            e = Lado(o[k], o[(k + 1) % len(o)])
+            m = max(1, int(round(e.L / 7.4)))
+            for i in range(m):
+                x, z = e.xz(e.L * (i + 0.5) / m + 0.4)
+                q = F.at(x, z)
+                if F.house[q] > 0.6 and F.room[q] > 0.3 and F.street[q] > 0.12:
+                    street, F.street[q] = F.street[q], 0.3
+                    lamp(x, z, e.n)
+                    F.street[q] = street
     for kind, pts in sorted(P_.roads, key=lambda r: -CLASS.get(r[0], 2)):
         if CLASS.get(kind, 2) < 2:
             continue
@@ -1879,10 +2195,13 @@ def monumento(M, F, city) -> int:
     """In the middle of a plaza: steps, a pedestal and a standing figure on a globe (Mayaguez's has Columbus there since the 1890s;
     from general knowledge, no source page was read, and the shape is a plain one, no portrait)."""
     n = 0
-    for a, b, c, d in city["plazas_local"]:
-        x, z = (a + c) / 2, (b + d) / 2
+    for what, x, z in [("colon", (a + c) / 2, (b + d) / 2) for a, b, c, d in city["plazas_local"]] + city["middle_local"]:
         q = F.at(x, z)
         if F.house[q] < 2.6 or F.room[q] < 1.6:
+            continue
+        if what == "fuente":
+            fuente(M, F, x, z)
+            n += 1
             continue
         y = 0.0
         for w, h in ((2.7, PLATE + 0.16), (2.2, 0.16), (1.7, 0.16)):
@@ -1899,6 +2218,27 @@ def monumento(M, F, city) -> int:
         F.taken(x, z, 1.9, 1.0)
         n += 1
     return n
+
+
+def fuente(M, F, x, z):
+    """A fountain: a square basin with a wall to sit on, brim-full, a pedestal with a bowl (Plaza de Armas has one with four figures;
+    the shape here is a plain one)."""
+    w, t, h, water = 2.6, 0.26, PLATE + 0.44, PLATE + 0.36
+    for k, n in enumerate(((0.0, 1.0), (1.0, 0.0), (0.0, -1.0), (-1.0, 0.0))):
+        e = _square(x, z, w, n)
+        a, b = (0.0, e.L) if k % 2 == 0 else (t, e.L - t)       # two whole sides, two between them
+        M.box(0, None, e, a, b, 0.0, h, -t, 0.0, "moldura", 0, 0, "FKTLR" if k % 2 == 0 else "FKT", solid=True, part="far")
+    q = _square(x, z, w - 2 * t)
+    p = [q.xz(0, 0), q.xz(q.L, 0), q.xz(q.L, -q.L), q.xz(0, -q.L)]
+    M.quad("far", tuple((a, water, b) for a, b in p), tuple((a / BAY, b / STOREY) for a, b in p), (0.0, 1.0, 0.0), "liso", P["turquesa"], 0, solid=True)
+    y = water
+    for w_, h_, face in ((0.62, 0.20, "FKTLR"), (0.40, 0.62, "FKLR"), (1.10, 0.13, "FKTBLR"), (0.26, 0.44, "FKLR"), (0.56, 0.10, "FKTBLR")):
+        M.box(0, None, _square(x, z, w_), 0.0, w_, y, y + h_, -w_, 0.0, "moldura", 0, 0, face, solid=True, part="far")
+        y += h_
+    torno(M, x, z, y, ((0.0, 0.05), (0.05, 0.13), (0.20, 0.10), (0.34, 0.15), (0.50, 0.02)), "liso", P["p_botella"], 0, 8)
+    M.street.append({"kind": "monument", "q": [[round(x + u * w / 2, 3), round(z + v * w / 2, 3)] for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1))], "y": [0.0, round(y, 2)], "solid": True})
+    M.street.append({"kind": "monument", "q": [[round(x + u * 0.15, 3), round(z + v * 0.15, 3)] for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1))], "y": [round(y, 2), round(y + 0.5, 2)], "solid": False})
+    F.taken(x, z, 1.9, 1.0)
 
 
 # ------------------------------------------------------------------------------------------------ light
@@ -2001,9 +2341,14 @@ def pack(M, origin_out: Path, tile: str) -> dict:
             mine = (sq[:, 0] == i) & (sq[:, 1] == j)
             t = tris[mine[owner] & keep]
             used, idx = np.unique(t, return_inverse=True)
-            raw = p[used].astype("<f4").tobytes() + uv[used].astype("<f4").tobytes() + uv2[used].astype("<f4").tobytes() + idx.reshape(-1).astype("<u4").tobytes()
+            row = np.concatenate([p[used], uv[used], uv2[used]], 1).astype("<f4") + 0.0          # corners alike in everything are one, in the order they came
+            _, first, same = np.unique(np.ascontiguousarray(row).view(np.dtype((np.void, 28))).ravel(), return_index=True, return_inverse=True)
+            rank = np.empty(len(first), np.int64)
+            rank[np.argsort(first)] = np.arange(len(first))
+            row, idx = row[np.sort(first)], rank[same.reshape(-1)][idx.reshape(-1)]
+            raw = row[:, :3].tobytes() + row[:, 3:5].tobytes() + row[:, 5:].tobytes() + idx.astype("<u4").tobytes()
             z = zlib.compress(raw, 6)
-            parts[part][f"{i},{j}"] = [at, len(z), len(raw), int(len(used)), int(idx.size)]
+            parts[part][f"{i},{j}"] = [at, len(z), len(raw), int(len(row)), int(idx.size)]
             blob.append(z)
             at += len(z)
     tri = np.frombuffer(M.solid, np.float64).reshape(-1, 12)
@@ -2127,7 +2472,11 @@ def bake(data: Path, out: Path, tile: str, naip: Path | None = None, only=None, 
     city = dict(CITY[tile])
     c0 = city["centre"] or (ox, oz)
     city["centre_local"] = (c0[0] - ox, c0[1] - oz)
-    city["plazas_local"] = [(x0 - ox, z0 - oz, x1 - ox, z1 - oz) for x0, z0, x1, z1 in city["plazas"]]
+    city["origin"] = (ox, oz)
+    flat = [q for q in city["plazas"] if not isinstance(q[0], tuple)]                              # along the axes: x0, z0, x1, z1; the others by their corners
+    city["plazas_local"] = [(x0 - ox, z0 - oz, x1 - ox, z1 - oz) for x0, z0, x1, z1 in flat]
+    city["plazas_free"] = [tidy([(x - ox, z - oz) for x, z in q]) for q in city["plazas"] if isinstance(q[0], tuple)]
+    city["middle_local"] = [(k, x - ox, z - oz) for k, x, z in city.get("middle", ())]
     polys = [tidy([(x * S, z * S) for x, z in b["poly"]]) for b in scan["buildings"]]
     plate = leer_placa(a)
     roads = [(r["kind"], [(x * S, z * S) for x, z in r["pts"]]) for r in scan["roads"]]
@@ -2142,7 +2491,8 @@ def bake(data: Path, out: Path, tile: str, naip: Path | None = None, only=None, 
     _, near = cKDTree(xy).query(xy, k=min(9, len(xy)))
     done = set()
     for c in casas:
-        elegir(c, tile, city, photo["roof"](c), [casas[j] for j in near[c.b - 1][1:] if j in done])
+        by = np.flatnonzero((P_.lo < P_.hi[c.b - 1] + 0.4).all(1) & (P_.hi > P_.lo[c.b - 1] - 0.4).all(1))
+        elegir(c, tile, city, photo["roof"](c), [casas[j] for j in near[c.b - 1][1:] if j in done], [casas[j] for j in by if j in done])
         done.add(c.b - 1)
     M = Malla()
     O = Obra(M, P_)
@@ -2165,8 +2515,12 @@ def bake(data: Path, out: Path, tile: str, naip: Path | None = None, only=None, 
     counts = dict(buildings=len(here), kinds=dict(Counter(c.kind for c in here).most_common()), roofs=dict(Counter(c.roof for c in here).most_common()),
                   doors=sum(bool(c.doors) for c in here), signs=sum(len(c.signs) for c in here), porches=sum(c.porch > 0 for c in here), terraces=sum(c.terrace > 0 for c in here),
                   balconies=sum(bool(c.balcony) for c in here), plants=dict(Counter(q[0] for q in plants).most_common()), lamps=lamps, monuments=monuments, look_alikes=same, vertices_triangles=packed["count"],
-                  storeys=dict(sorted(Counter(c.floors for c in here).items())), raised_to_a_storey=sum(c.fixed and c.h > c.scan_h + 0.01 for c in here),
+                  storeys=dict(sorted(Counter(c.floors for c in here).items())), raised_to_a_storey=sum(c.fixed and not c.levels and c.h > c.scan_h + 0.05 for c in here),
                   height_rule="placeholders 6.2 / 9.3 / 12.4 take their storeys from the kind of building" + ("; only buildings 878 and after here" if tile == "vsj" else "") if tile in ("mayaguez", "ponce", "vsj") else "every height is the scan's")
+    if tile in COUNTED:
+        counts["by_level_count"] = sum(c.levels > 0 and c.h > c.scan_h + 0.01 for c in here)
+        counts["height_rule"] = f"buildings 1 to {COUNTED[tile]} are level counts x {LEVEL} m in the scan: here a level is a storey a person can stand in (0.5 + 2.65 m x levels, to four levels; " \
+            "never lower than the scan's height); heights that are no such multiple are kept; placeholders after them take their storeys from the kind of building"
     meta = {"format": "edon-island-casas/1", "tile": tile, "version": VERSION, "origin": [ox, a["tile_origin_y"], oz], "plate_y": PLATE, "scale": S, "chunk": SIDE,
             "paint": [list(v) for v in PAINT.values()], "paint_names": list(PAINT), "parts": packed["parts"], "near_m": NEAR_M,
             "doors": [{k: v for k, v in c.doors[0].items() if k not in ("s", "main")} for c in here if c.doors], "signs": [s for c in here for s in c.signs], "plants": plants,
@@ -2175,7 +2529,7 @@ def bake(data: Path, out: Path, tile: str, naip: Path | None = None, only=None, 
             "files": {f"isla_casas_{tile}.bin": packed["sha"], ground["file"]: ground["sha256"], ground["light"]["file"]: ground["light"]["sha256"]},
             "credits": ["Footprints, names, streets: (c) OpenStreetMap contributors, ODbL", "Ground cover and roof colours read from USGS NAIP imagery (public domain)", "Facades: original (island_casas_tiles.py)"]}
     plan = {"format": "edon-island-casas-plan/1", "tile": tile,
-            "buildings": [{"b": c.b, "name": c.name, "type": c.kind, "floors": c.floors, "h": round(c.h, 3), "scan_h": round(c.scan_h, 4), "roof": c.roof, "wall": c.wall, "accent": c.acc, "window": c.window,
+            "buildings": [{"b": c.b, "name": c.name, "type": c.kind, "floors": c.floors, "h": round(c.h, 3), "storeys": [round(v, 3) for v in c.storeys], "scan_h": round(c.scan_h, 4), "roof": c.roof, "wall": c.wall, "accent": c.acc, "window": c.window,
                            "front": c.front if c.doors else -1, "porch": c.porch, "terrace": c.terrace, "poly": [[round(x, 3), round(z, 3)] for x, z in c.poly]} for c in here],
             "relief": M.relief, "street": M.street}
     text = json.dumps(plan, ensure_ascii=False, separators=(",", ":"))
