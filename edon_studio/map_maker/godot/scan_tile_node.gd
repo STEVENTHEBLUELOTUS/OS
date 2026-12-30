@@ -107,7 +107,7 @@ func _ready() -> void:
 		var t1 := Time.get_ticks_msec()
 		trim_to_plate()                # no slicer: runs to the end in this call
 		trim["ms"] = Time.get_ticks_msec() - t1
-	if exterior == "v2":
+	if exterior in ["v2", "v3"]:
 		var t2 := Time.get_ticks_msec()
 		exterior_pass()                # no slicer: runs to the end in this call
 		ext["ms"] = Time.get_ticks_msec() - t2
@@ -166,7 +166,7 @@ func build() -> void:
 		slicer.phase = "trim"
 		await trim_to_plate()
 		trim["ms"] = int(round((slicer.work_us() - w2) / 1000.0))
-	if exterior == "v2":
+	if exterior in ["v2", "v3"]:
 		if _over(): await slicer.next()
 		var w3: int = slicer.work_us()
 		slicer.phase = "exterior"
@@ -175,8 +175,12 @@ func build() -> void:
 
 
 func exterior_pass() -> void:
-	# V9.10.2: exterior_v2.gd over the built (and trimmed) tile
-	var e = load("res://scripts/exterior_v2.gd").new()
+	# V9.10.2: exterior_v2.gd over the built (and trimmed) tile; V9.14: the island's baked city (isla/casas.gd) where the
+	# tile has one and "v3" is asked for
+	var script := "res://scripts/exterior_v2.gd"
+	if exterior == "v3" and FileAccess.file_exists("res://isla/ter/isla_casas_" + tile_name + ".json"):
+		script = "res://isla/casas.gd"
+	var e = load(script).new()
 	await e.run(self)
 	ext = e.report
 

@@ -367,9 +367,11 @@ func _step_up(motion: Vector3, into: Vector3) -> bool:
 		return false
 	var xf := global_transform
 	var up := Vector3(0, STEP_H + 0.01, 0)
-	# the way up is tried from a little back: a body resting against the kerb can overlap its top edge by a millimetre,
-	# and that edge read as a ceiling (V9.13: the Mayaguez jam). What is over the head still stops the step.
-	if test_move(xf.translated(-into * STEP_BACK), up):
+	# the way up is tried from where the body stands and from a little back, and one of the two is enough: a body resting
+	# against the kerb can overlap its top edge by a millimetre, which read as a ceiling (V9.13: the Mayaguez jam), and
+	# where a road's shoulder rises right behind the hero the place a little back is inside that shoulder. What is over
+	# the head stops both.
+	if test_move(xf, up) and test_move(xf.translated(-into * STEP_BACK), up):
 		return false
 	var over := xf.translated(up)
 	var col := KinematicCollision3D.new()

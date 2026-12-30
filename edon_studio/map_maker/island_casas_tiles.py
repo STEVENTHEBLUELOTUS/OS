@@ -80,6 +80,12 @@ class Lienzo:
         f = ((y - y0) % step) / step
         self.a[s] *= (1.06 - (1.06 - dark) * f ** 1.6)[..., None]
 
+    def lay(self, d, c, kind="raw"):
+        """Colour c where d < 0 (d: pixels from its edge), the edge itself blended."""
+        k = np.clip(0.5 - np.asarray(d, np.float32), 0, 1)[..., None]
+        self.a += (np.array(c, np.float32) - self.a) * k
+        self.m += (np.array({"raw": (0, 0), "wall": (1, 0), "acc": (0, 1)}[kind], np.float32) - self.m) * k
+
     def done(self):
         rgba = np.dstack([np.clip(np.rint(self.a), 0, 255), self.o * 255]).astype(np.uint8)
         return rgba, np.clip(np.rint(self.m * 255), 0, 255).astype(np.uint8)
@@ -109,53 +115,61 @@ def persiana(s):                                            # aluminium jalousie
     return t
 
 
-def postigos(s):                                            # a tall window between open wooden shutters
+def postigos(s):                                            # the old houses' window: two leaves of movable louvres that fill it, coloured lights over them
     t = Lienzo(s)
-    t.frame(84, 40, 172, 176, 7)
-    t.glass(91, 47, 165, 169)
-    for x in (126,):
-        t.box(x, 47, x + 4, 169, WHITE)
-    for y in (84, 126):
-        t.box(91, y, 165, y + 3, WHITE)
-    for a, b in ((52, 82), (174, 204)):
-        t.box(a, 42, b, 174, (228, 228, 228), "acc", 0.12)
-        t.louvres(a + 4, 48, b - 4, 104, 7, (222, 222, 222), "acc")
-        t.louvres(a + 4, 112, b - 4, 168, 7, (222, 222, 222), "acc")
-    sill(t, 84, 172, 176)
+    x0, y0, x1, y1 = 78, 40, 178, 176
+    t.frame(x0, y0, x1, y1, 7)
+    t.box(x0 + 7, y0 + 7, x1 - 7, y0 + 26, WHITE)
+    for k, c in enumerate(((190, 92, 66), (206, 166, 70), (62, 120, 128), (190, 92, 66))):
+        t.box(x0 + 9 + k * 21, y0 + 9, x0 + 28 + k * 21, y0 + 24, c, bevel=0.16)
+    for a, b in ((x0 + 7, 127), (129, x1 - 7)):
+        t.box(a, y0 + 28, b, y1 - 7, (226, 226, 226), "acc", 0.12)
+        t.louvres(a + 5, y0 + 34, b - 5, 114, 7, (222, 222, 222), "acc")
+        t.louvres(a + 5, 122, b - 5, y1 - 13, 7, (222, 222, 222), "acc")
+    t.box(127, y0 + 28, 129, y1 - 7, (40, 34, 30))
+    sill(t, x0, x1, y1)
     return t
+
+
+def fan(t, cx, cy, tall, every, w, clip):
+    """A fan light's bars: rays from (cx, cy) every so many degrees, w pixels half-thick, inside clip."""
+    y, x = np.mgrid[0:N, 0:N].astype(np.float32)
+    r, a = np.hypot(x - cx, tall * (cy - y)), np.degrees(np.arctan2(tall * (cy - y), x - cx))
+    off = np.abs((a + every / 2) % every - every / 2)
+    d = np.minimum(r * np.radians(off) - w, r - 9)
+    t.lay(np.maximum(d, clip(x, y)), WHITE)
 
 
 def puerta_alta(s):                                         # the colonial balcony door: two louvred leaves under a fan light
     t = Lienzo(s)
     x0, x1 = 76, 180
-    t.frame(x0 - 9, 26, x1 + 9, N + 9, 9)
-    t.glass(x0, 35, x1, 78, (70, 92, 100))
-    y, x = np.mgrid[35:78, x0:x1]
-    a = np.degrees(np.arctan2(78 - y, x - 127.5))
-    ray = np.abs((a % 30) - 15) > 12.8
-    t.a[35:78, x0:x1][ray] = WHITE
-    t.box(x0, 76, x1, 82, WHITE, bevel=0.1)
+    t.frame(x0 - 9, 20, x1 + 9, N + 9, 9)
+    t.glass(x0, 29, x1, 56, (70, 92, 100))
+    fan(t, 127.5, 56, 1.7, 30, 1.5, lambda x, y: np.maximum(np.maximum(29 - y, y - 56), np.maximum(x0 - x, x - x1)))
+    t.box(x0, 54, x1, 60, WHITE, bevel=0.1)
     for a, b in ((x0, 127), (129, x1)):
-        t.box(a, 82, b, N, (226, 226, 226), "acc", 0.12)
-        t.louvres(a + 7, 92, b - 7, 176, 8, (222, 222, 222), "acc")
-        t.box(a + 7, 188, b - 7, 246, (206, 206, 206), "acc", -0.14)
-    t.box(127, 82, 129, N, (40, 34, 30))
+        t.box(a, 60, b, N, (226, 226, 226), "acc", 0.12)
+        t.louvres(a + 7, 70, b - 7, 166, 8, (222, 222, 222), "acc")
+        t.box(a + 7, 178, b - 7, 246, (206, 206, 206), "acc", -0.14)
+    t.box(127, 60, 129, N, (40, 34, 30))
     return t
 
 
-def rejas(s):                                               # a sash window behind ironwork
+def rejas(s):                                               # jalousies behind ironwork
     t = Lienzo(s)
     t.frame(68, 48, 188, 172, 7)
-    t.glass(75, 55, 181, 165)
-    t.box(75, 108, 181, 112, WHITE)
+    for a, b in ((75, 126), (130, 181)):
+        t.louvres(a, 55, b, 165, 11, (176, 182, 182), "raw", 0.40)
+    t.box(126, 55, 130, 165, (160, 164, 162))
     for x in range(80, 181, 14):
-        t.box(x, 50, x + 3, 170, (232, 232, 230))
+        t.mul(x + 3, 55, x + 5, 165, 0.6)
+        t.box(x, 50, x + 3, 170, (236, 236, 233))
     for y in (62, 108, 156):
-        t.box(70, y, 186, y + 3, (232, 232, 230))
+        t.mul(75, y + 3, 181, y + 5, 0.6)
+        t.box(70, y, 186, y + 3, (236, 236, 233))
     yy, xx = np.mgrid[0:N, 0:N]
     for cx in (101, 128, 155):
-        ring = np.abs(np.hypot(xx - cx, yy - 86) - 10) < 1.6
-        t.a[ring] = (232, 232, 230)
+        t.lay(np.abs(np.hypot(xx - cx, yy - 86) - 10) - 1.6, (236, 236, 233))
     sill(t, 68, 188, 172)
     return t
 
@@ -167,10 +181,8 @@ def celosia(s):                                             # ornamental concret
     yy, xx = np.mgrid[0:N, 0:N]
     u, v = (xx - x0) % k - k / 2 + 0.5, (yy - y0) % k - k / 2 + 0.5
     on = (xx >= x0) & (xx < x0 + 6 * k) & (yy >= y0) & (yy < y0 + 8 * k)
-    hole = on & (np.abs(u) + np.abs(v) < 10.5) & ~((np.abs(u) < 1.6) | (np.abs(v) < 1.6))
     t.a[on & (np.maximum(np.abs(u), np.abs(v)) > 11)] *= 0.82
-    t.a[hole] = (54, 52, 50)
-    t.m[hole] = 0
+    t.lay(np.where(on, np.maximum((np.abs(u) + np.abs(v) - 10.5) * 0.707, 1.6 - np.minimum(np.abs(u), np.abs(v))), 9), (54, 52, 50))
     return t
 
 
@@ -232,15 +244,15 @@ def corrediza(s):                                           # sliding glass onto
 def puerta(s):                                              # a panelled front door, a light over it
     t = Lienzo(s)
     x0, x1 = 74, 182
-    t.frame(x0 - 10, 38, x1 + 10, N + 10, 10)
-    t.glass(x0, 48, x1, 68, (74, 94, 100))
-    t.box(x0, 68, x1, 73, WHITE)
-    t.box(x0, 73, x1, N, (226, 226, 226), "acc", 0.1)
+    t.frame(x0 - 10, 28, x1 + 10, N + 10, 10)
+    t.glass(x0, 38, x1, 56, (74, 94, 100))
+    t.box(x0, 56, x1, 61, WHITE)
+    t.box(x0, 61, x1, N, (226, 226, 226), "acc", 0.1)
     for a, b in ((x0 + 9, 122), (134, x1 - 9)):
-        for u, v in ((82, 128), (138, 184), (194, 244)):
+        for u, v in ((70, 122), (132, 182), (192, 244)):
             t.box(a, u, b, v, (200, 200, 200), "acc", -0.18)
             t.box(a + 6, u + 6, b - 6, v - 6, (228, 228, 228), "acc", 0.14)
-    t.box(127, 73, 129, N, (60, 52, 46), "raw")
+    t.box(127, 61, 129, N, (60, 52, 46), "raw")
     t.box(118, 166, 124, 176, (196, 160, 84))
     return t
 
@@ -274,9 +286,7 @@ def puerta_reja(s):                                         # a house's iron gat
         t.box(x0, y, x1, y + 4, (234, 234, 232))
     yy, xx = np.mgrid[0:N, 0:N]
     for cy in (95, 163):
-        d = np.abs(np.abs(xx - 128) / 1.0 + np.abs(yy - cy) * 1.0 - 24) < 2.4
-        t.a[d] = (234, 234, 232)
-        t.m[d] = 0
+        t.lay((np.abs(np.abs(xx - 128) + np.abs(yy - cy) - 24) - 2.4) * 0.707, (234, 234, 232))
     return t
 
 
@@ -293,29 +303,86 @@ def tablas(s):                                              # painted clapboard
     return t
 
 
-def tablas_ventana(s):                                      # clapboard, a window with solid board shutters
+def tablas_ventana(s):                                      # clapboard, a window of two board leaves, no glass
     t = tablas(s)
-    t.frame(82, 50, 174, 172, 7)
-    t.glass(89, 57, 167, 165)
-    t.box(89, 109, 167, 113, WHITE)
-    t.box(126, 57, 130, 165, WHITE)
-    for a, b in ((50, 81), (175, 206)):
-        t.box(a, 52, b, 170, (224, 224, 224), "acc", 0.12)
-        for x in range(a + 7, b - 3, 8):
-            t.box(x, 54, x + 1, 168, (150, 150, 150), "acc")
-        for y in (70, 146):
-            t.box(a + 2, y, b - 2, y + 8, (236, 236, 236), "acc", 0.12)
-    sill(t, 82, 174, 172)
+    x0, y0, x1, y1 = 78, 50, 178, 172
+    t.frame(x0, y0, x1, y1, 8)
+    for a, b in ((x0 + 8, 127), (129, x1 - 8)):
+        t.box(a, y0 + 8, b, y1 - 8, (226, 226, 226), "acc", 0.12)
+        t.louvres(a + 5, y0 + 15, b - 5, 98, 8, (222, 222, 222), "acc", 0.60)
+        for x in range(a + 9, b - 3, 9):
+            t.box(x, 104, x + 1, y1 - 10, (146, 146, 146), "acc")
+        for y in (112, y1 - 24):
+            t.box(a + 2, y, b - 2, y + 8, (240, 240, 240), "acc", 0.12)
+    t.box(127, y0 + 8, 129, y1 - 8, (44, 38, 34))
+    sill(t, x0, x1, y1)
     return t
 
 
-def azotea(s):                                              # a flat roof: sealed white once, grey at the puddles since
-    t = Lienzo(s, (188, 184, 174), 0, 0, 0.05)
-    n = t.noise(18, 90)
-    t.a *= (1 - 0.13 * np.clip(n, 0, 2))[..., None]
-    t.a += (np.array((112, 110, 100), np.float32) - t.a) * (0.5 * np.clip(t.noise(9, 40) - 1.1, 0, 1))[..., None]
+def tablas_puerta(s):                                       # clapboard, a door of boards with a small light over it
+    t = tablas(s)
+    x0, x1 = 78, 178
+    t.frame(x0 - 8, 30, x1 + 8, N + 8, 8)
+    t.glass(x0, 38, x1, 56, (74, 94, 100))
+    t.box(x0, 56, x1, 61, WHITE)
+    t.box(x0, 61, x1, N, (224, 224, 224), "acc", 0.1)
+    for x in range(x0 + 12, x1 - 4, 13):
+        t.box(x, 63, x + 1, N, (150, 150, 150), "acc")
+    for y in (82, 150, 220):
+        t.box(x0 + 3, y, x1 - 3, y + 9, (238, 238, 238), "acc", 0.14)
+    t.box(x1 - 16, 160, x1 - 10, 170, (90, 84, 78))
+    return t
+
+
+# 5 x 7 letters, drawn for this file; a dash over a letter is an acute accent
+LETRAS = {"A": "0E 11 11 1F 11 11 11", "B": "1E 11 11 1E 11 11 1E", "C": "0E 11 10 10 10 11 0E", "D": "1E 11 11 11 11 11 1E", "E": "1F 10 10 1E 10 10 1F",
+          "F": "1F 10 10 1E 10 10 10", "I": "0E 04 04 04 04 04 0E", "L": "10 10 10 10 10 10 1F", "M": "11 1B 15 15 11 11 11", "N": "11 19 15 13 11 11 11",
+          "O": "0E 11 11 11 11 11 0E", "P": "1E 11 11 1E 10 10 10", "R": "1E 11 11 1E 14 12 11", "S": "0F 10 10 0E 01 01 1E", "T": "1F 04 04 04 04 04 04"}
+ROTULOS = ("COLMADO", "FARMACIA", "BARBERI'A", "PANADERI'A", "CAFETI'N", "FERRETERI'A", "LIBRERI'A", "FLORISTERI'A")
+
+
+def rotulos(s):                                             # trade words painted on a board, one a row: nobody's name
+    t = Lienzo(s, (226, 226, 226), 0, 1, 0.03)
+    for k, word in enumerate(ROTULOS):
+        letters = [c for c in word if c != "'"]
+        x = (N - len(letters) * 18 + 3) // 2
+        y = k * 32 + 7
+        t.box(3, k * 32 + 2, N - 3, k * 32 + 3, (244, 240, 226))
+        t.box(3, k * 32 + 29, N - 3, k * 32 + 30, (244, 240, 226))
+        for c in word:
+            if c == "'":
+                t.box(x - 10, y - 3, x - 5, y, (244, 240, 226))
+                continue
+            for r, bits in enumerate(LETRAS[c].split()):
+                for b in range(5):
+                    if int(bits, 16) >> (4 - b) & 1:
+                        t.box(x + b * 3, y + r * 3, x + b * 3 + 3, y + r * 3 + 3, (244, 240, 226))
+            x += 18
+    return t
+
+
+def bandera(s):                                             # the flag, painted on a plastered wall and weathered
+    t = Lienzo(s)
+    x0, y0, x1, y1 = 44, 78, 212, 188
+    for k in range(5):
+        t.box(x0, y0 + k * 22, x1, y0 + (k + 1) * 22, (196, 52, 54) if k % 2 == 0 else (232, 230, 224))
+    y, x = np.mgrid[0:N, 0:N]
+    t.lay(np.maximum(((x - x0) / 95.0 + np.abs(y - (y0 + y1) / 2 + 0.5) / 55.0 - 1) * 47, np.maximum(x0 - x, np.maximum(y0 - y, y - y1 + 1))), (52, 98, 172))
+    a = np.arctan2(x - (x0 + 32), (y0 + y1) / 2 - y)
+    r = np.hypot(x - (x0 + 32), y - (y0 + y1) / 2)
+    k = np.abs((a / (2 * np.pi / 5) + 0.5) % 1 - 0.5) * 2 * np.pi / 5              # angle from the nearest point of the star
+    t.lay(r * np.cos(2 * np.pi / 5 - k) - 21 * np.cos(2 * np.pi / 5), (240, 238, 232))      # inside the line from that point to the next but one
+    worn = np.clip(t.noise(2, 10) - 1.7, 0, 1) * (x >= x0) * (x < x1) * (y >= y0) * (y < y1)
+    t.a += (np.array((214, 208, 196), np.float32) - t.a) * (0.7 * worn)[..., None]
+    return t
+
+
+def azotea(s):                                              # a flat roof: sealed white once, grey where rain has stood
+    t = Lienzo(s, (228, 226, 220), 1, 0, 0.03)
+    t.a *= (1 - 0.035 * np.clip(t.noise(30, 120), -1, 2))[..., None]
+    t.a += (np.array((158, 154, 144), np.float32) - t.a) * (0.22 * np.clip(t.noise(18, 70) - 1.4, 0, 1))[..., None]
     for x in (0, 128):
-        t.mul(x, 0, x + 2, N, 0.86)
+        t.mul(x, 0, x + 2, N, 0.90)
     return t
 
 
@@ -352,38 +419,38 @@ def lona(s):                                                # an awning's stripe
     return t
 
 
-def _cut(t, on):
-    t.o[:] = on
-    t.m[~on] = 0
+def _cut(t, d):
+    """Cut out: solid where d < 0 (pixels from the edge); the edge is half there, so a railing's outline is smooth."""
+    t.o[:] = np.clip(0.5 - d, 0, 1)
     return t
 
 
 def hierro(s):                                              # a wrought-iron rail: 1 tile = 2.4 m x 1 m
     t = Lienzo(s, (44, 44, 46), 0, 0, 0.05)
-    y, x = np.mgrid[0:N, 0:N]
-    on = (y < 14) | ((y > 226) & (y < 238)) | (x % 32 < 6)
+    y, x = np.mgrid[0:N, 0:N].astype(np.float32)
+    d = np.minimum(np.minimum(y - 14, np.abs(y - 232) - 6), np.minimum(np.abs((x + 13) % 32 - 16) - 3, np.abs(y - 120) - 4))
     for cx in range(16, N, 64):
         for cy in (70, 176):
-            on |= np.abs(np.hypot((x - cx - 3), (y - cy) * 0.5) - 12) < 3.4
-    on |= (y > 116) & (y < 124)
-    return _cut(t, on)
+            d = np.minimum(d, np.abs(np.hypot((x - cx - 3), (y - cy) * 0.5) - 12) - 3.4)
+    return _cut(t, d)
 
 
 def balaustres(s):                                          # turned concrete balusters
     t = Lienzo(s, (230, 226, 216), 0, 0, 0.03)
-    y, x = np.mgrid[0:N, 0:N]
+    y, x = np.mgrid[0:N, 0:N].astype(np.float32)
     u = np.abs(x % 32 - 15.5)
     v = np.clip((y - 34) / 180.0, 0, 1)
     w = 5.5 + 5.5 * np.exp(-((v - 0.66) / 0.17) ** 2) + 3.0 * (v < 0.07) + 3.0 * (v > 0.93)
     t.a *= (1.05 - 0.45 * np.clip((x % 32 - 15.5) / 12, 0, 1))[..., None]
-    return _cut(t, (y < 34) | (y > 214) | (u < w))
+    return _cut(t, np.minimum(np.minimum(y - 34, 214 - y), u - w))
 
 
 def bloque(s):                                              # a rail of pierced blocks
     t = Lienzo(s, (230, 226, 216), 1, 0, 0.03)
-    y, x = np.mgrid[0:N, 0:N]
+    y, x = np.mgrid[0:N, 0:N].astype(np.float32)
     u, v = np.abs(x % 64 - 31.5), np.abs((y - 24) % 104 - 52)
-    return _cut(t, (y < 24) | (y > 232) | ~((u / 24 + v / 40) < 1) | (u < 4) | (v < 7))
+    hole = np.maximum((u / 24 + v / 40 - 1) * 20, np.maximum(4 - u, 7 - v))
+    return _cut(t, np.minimum(np.minimum(y - 24, 232 - y), -hole))
 
 
 def moldura(s):                                             # cornices, sills, slabs, posts: painted trim
@@ -412,10 +479,57 @@ def garaje(s):                                              # the car port's fol
     return t
 
 
+def arco(s):                                                # a door under an arch: louvred leaves, a fan light, a band round it
+    t = Lienzo(s)
+    y, x = np.mgrid[0:N, 0:N]
+    cx, sy = 127.5, 64                                      # the arch springs 2.02 m over the floor
+
+    for w, h, c, k in ((60, 48, WHITE, 1.0), (58, 46, WHITE, 0.94), (50, 38, (58, 78, 88), 1.0)):      # half-width, crown over the spring
+        d = np.where(y >= sy, np.abs(x - cx) - w, (np.hypot((x - cx) / w, (sy - y) / h) - 1) * (w + h) / 2)
+        t.lay(d, np.array(c, np.float32) * k)
+    fan(t, cx, sy, 1.32, 36, 1.5, lambda x, y: np.maximum((np.hypot((x - cx) / 50, (sy - y) / 38) - 1) * 42, y - sy))
+    t.box(cx - 8, 10, cx + 9, 26, WHITE, bevel=0.14)        # keystone
+    for sg in (-1, 1):                                      # imposts
+        t.box(cx + sg * 56 - 9, sy - 3, cx + sg * 56 + 10, sy + 6, WHITE, bevel=0.14)
+    x0, x1 = 78, 178
+    t.box(x0, sy, x1, sy + 6, WHITE, bevel=0.1)
+    for a, b in ((x0, 127), (129, x1)):
+        t.box(a, sy + 6, b, N, (226, 226, 226), "acc", 0.12)
+        t.louvres(a + 7, sy + 15, b - 7, 168, 8, (222, 222, 222), "acc")
+        t.box(a + 7, 180, b - 7, 247, (206, 206, 206), "acc", -0.14)
+    t.box(127, sy + 6, 129, N, (40, 34, 30))
+    return t
+
+
+def torneado(s):                                            # turned wooden balusters, painted: the balconies of Viejo San Juan
+    t = Lienzo(s, (228, 228, 228), 0, 1, 0.03)
+    y, x = np.mgrid[0:N, 0:N].astype(np.float32)
+    k = 256 / 14
+    u = np.abs(x % k - k / 2 + 0.5)
+    v = np.clip((y - 26) / 200.0, 0, 1)
+    w = 2.2 + 2.6 * np.exp(-((v - 0.22) / 0.06) ** 2) + 2.6 * np.exp(-((v - 0.78) / 0.06) ** 2) + 1.5 * np.exp(-((v - 0.5) / 0.05) ** 2) + 2.4 * ((v < 0.05) | (v > 0.95))
+    t.a *= (1.04 - 0.35 * np.clip((x % k - k / 2 + 0.5) / 5, 0, 1))[..., None]
+    t.mul(0, 22, N, 26, 0.7)
+    return _cut(t, np.minimum(np.minimum(y - 26, np.abs(y - 235) - 9), np.maximum(u - w, y - 240)))
+
+
+def losa(s):                                                # a porch's floor of patterned cement tiles, 30 cm each
+    t = Lienzo(s, (222, 214, 196), 0, 0, 0.03)
+    y, x = np.mgrid[0:N, 0:N]
+    u, v = x % 32 - 15.5, y % 32 - 15.5
+    r = np.hypot(np.abs(u) - 16, np.abs(v) - 16)            # quarter rounds in the corners, a star between them
+    t.lay(np.minimum(np.maximum(np.minimum(np.abs(u), np.abs(v)) - 1.6, np.maximum(np.abs(u), np.abs(v)) - 12), r - 4), (120, 84, 70))
+    t.lay(np.minimum(np.abs(r - 11) - 2.6, (np.abs(u) + np.abs(v) - 6) * 0.707), (226, 226, 226), "acc")
+    t.a[(x % 32 == 0) | (y % 32 == 0)] *= 0.80
+    t.a *= (1 + 0.05 * t.noise(12, 60))[..., None]
+    return t
+
+
 LAYERS = [liso, persiana, postigos, puerta_alta, rejas, celosia, vitrina, cortina, corrida, corrediza, puerta, puerta_vidrio,
-          puerta_reja, garaje, tablas, tablas_ventana, azotea, zinc, teja, lona, hierro, balaustres, bloque, moldura, pintura, placa]
+          puerta_reja, garaje, tablas, tablas_ventana, tablas_puerta, rotulos, bandera, azotea, zinc, teja, lona, hierro, balaustres,
+          bloque, moldura, pintura, placa, arco, torneado, losa]
 NAMES = [f.__name__ for f in LAYERS]
-CUT = ("hierro", "balaustres", "bloque")
+CUT = ("hierro", "balaustres", "bloque", "torneado")
 
 
 def make(seed=SEED):
@@ -444,7 +558,7 @@ def main(argv=None) -> int:
     if a.sheet:
         from PIL import Image
         t = make()
-        im = Image.new("RGB", (9 * 200, 3 * 200), (150, 170, 190))
+        im = Image.new("RGB", (9 * 200, 4 * 200), (150, 170, 190))
         for k, (c, m) in enumerate(t):
             f, g = m[..., :1] / 255.0, m[..., 1:] / 255.0
             p = c[..., :3] * (1 - f - g + f * np.array((0.94, 0.80, 0.55)) + g * np.array((0.20, 0.46, 0.42)))

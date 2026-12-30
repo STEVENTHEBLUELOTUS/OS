@@ -12,6 +12,7 @@ const WATER_Y := 3.5
 const SPAWN := Vector2(-1040.0, 1370.0)
 const SEA_EDGE := 60.0                 # the hero turns back this far inside the terrain's edge (open sea)
 const FALL_BELOW := 2.5                # further than this under the drawn ground: put back on top (and counted)
+const SETTLE_MS := 60000              # the longest settle_at waits for the cities round a place
 
 var data: Dictionary
 var anchors: Dictionary
@@ -239,9 +240,8 @@ func settle_at(x: float, z: float) -> void:
 	player.set_physics_process(false)
 	player.velocity = Vector3.ZERO
 	player.global_position = Vector3(x, 500.0, z)
-	for k in 6000:
-		if streamer.building == "" and near_shown():
-			break
+	var until := Time.get_ticks_msec() + SETTLE_MS             # by the clock: with nothing to draw 6,000 frames can pass in a second
+	while not (streamer.building == "" and near_shown()) and Time.get_ticks_msec() < until:
 		await get_tree().process_frame
 	ground.sync()
 	await get_tree().physics_frame

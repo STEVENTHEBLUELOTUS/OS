@@ -5,6 +5,7 @@
 extends "res://play/island_play.gd"
 
 const DIR := "res://isla/ter"
+const CASAS := preload("res://isla/casas.gd")
 const FOG := Color(0.70, 0.82, 0.92)
 const FOG_DENSITY := 0.00020
 
@@ -59,8 +60,13 @@ func _make_world() -> void:
 	add_child(streamer)
 	streamer.setup(anchors, island, player)
 	streamer.slice_ms = 4.0
-	streamer.exterior = "v2"
+	# V9.14: the cities at a person's scale where they are baked (casas.gd); EDON_EXTERIOR=v2 is the old one
+	streamer.exterior = "v2" if OS.get_environment("EDON_EXTERIOR") == "v2" or not CASAS.prepare(ground, roads, DIR, plants) else "v3"
 	streamer.dist_mode = "plate"
+
+
+func _exit_tree() -> void:
+	CASAS.drop()
 
 
 func _sky() -> void:

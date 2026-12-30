@@ -50,6 +50,7 @@ const AERIALS := [
 	["63_viejo_san_juan_aire", Vector3(2120.0, 42.0, -1700.0), Vector3(2165.0, 9.0, -1765.0)],
 	["64_santurce_calle", Vector3(2501.8, 7.2, -1204.1), Vector3(2511.3, 7.6, -1200.8)],
 	["65_santurce_aire", Vector3(2455.0, 38.0, -1150.0), Vector3(2500.0, 6.0, -1205.0)],
+	["66_maya_plaza", Vector3(-4327.6, 12.5, 145.6), Vector3(-4311.0, 12.9, 143.4)],
 ]
 
 
@@ -62,6 +63,16 @@ static func pick(name: String, only: PackedStringArray) -> bool:
 	return false
 
 
+static func more() -> Array:
+	# cameras from a file, [[name, [eye], [what it looks at]], ...]: EDON_CAMERAS=/a/file.json
+	var out := []
+	var f := OS.get_environment("EDON_CAMERAS")
+	if f != "":
+		for q in JSON.parse_string(FileAccess.get_file_as_string(f)):
+			out.append([q[0], Vector3(q[1][0], q[1][1], q[1][2]), Vector3(q[2][0], q[2][1], q[2][2])])
+	return out
+
+
 func run(m: Node3D, dir: String) -> void:
 	RenderingServer.render_loop_enabled = false            # software rendering: only the frames saved are drawn
 	if dir != "":
@@ -72,7 +83,7 @@ func run(m: Node3D, dir: String) -> void:
 	i = a.find("--shard")
 	var kn: PackedStringArray = a[i + 1].split("/") if i >= 0 else PackedStringArray(["0", "1"])
 	var todo := []
-	for p in PLACES + AERIALS:
+	for p in PLACES + AERIALS + more():
 		if pick(p[0], only):
 			todo.append(p)
 	var air := Camera3D.new()

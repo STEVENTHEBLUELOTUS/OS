@@ -3,6 +3,7 @@
 #   drawn  the eye's surroundings in chunks of 16 x 16 cells: trees as models to NEAR and as pictures to FAR, shrubs and
 #          stones to SHRUB, one MultiMesh a kind; grass tufts are placed by their shader (tufts.gdshader)
 #   solid  trunks (cylinders) and stones (their own points) in the chunks round whatever solid_round() is told of
+# V9.14: a city brings its own trees while it is shown (city_plants(), island_casas.py), drawn and solid like the rest.
 extends Node3D
 
 const CH := 16
@@ -23,6 +24,7 @@ var grown := {}                        # Vector2i chunk -> {kind: 12 floats a pl
 var solid := {}                        # Vector2i chunk -> body RID
 var cyl := {}                          # radius in cm -> shape
 var hull := {}                         # kind -> shape
+var city := {}                         # tile -> {Vector2i chunk: [[kind, place, turn, size], ...]}
 var near_mm := {}
 var far_mm := {}
 var mats: Array = []
@@ -82,8 +84,57 @@ func stand(i: int, j: int) -> Array:
 	return [Vector3(x, ground.height(x, z), z), (h >> 16 & 255) / 255.0 * TAU, 0.78 + 0.5 * (h >> 24 & 255) / 255.0]
 
 
+func city_plants(tile: String, list: Array) -> int:
+	# a city's own trees and bushes, [kind's name, place, turn, size] each, from now on; an empty list: they are gone
+	var touched := {}
+	for c in city.get(tile, {}):
+		touched[c] = true
+	city.erase(tile)
+	var by := {}
+	var n := 0
+	for q in list:
+		for k in kinds.size():
+			if kinds[k].name == q[0]:
+				var c := chunk_of(q[1])
+				if not by.has(c):
+					by[c] = []
+				by[c].append([k, q[1], float(q[2]), float(q[3])])
+				touched[c] = true
+				n += 1
+				break
+	if n > 0:
+		city[tile] = by
+	for c in touched:                                             # grown and hardened again when next looked at
+		grown.erase(c)
+		if solid.has(c):
+			PhysicsServer3D.free_rid(solid[c])
+			solid.erase(c)
+	if not touched.is_empty():
+		filled = false
+		eye_chunk = Vector2i(1 << 30, 0)
+		solid_chunk = Vector2i(1 << 30, 0)
+	return n
+
+
+func _own(c: Vector2i) -> Array:
+	var out := []
+	for t in city:
+		out.append_array(city[t].get(c, []))
+	return out
+
+
+static func _row(out: Dictionary, k: int, p: Vector3, turn: float, s: float) -> void:
+	var a := cos(turn) * s
+	var b := sin(turn) * s
+	if not out.has(k):
+		out[k] = PackedFloat32Array()
+	out[k].append_array([a, 0.0, b, p.x, 0.0, s, 0.0, p.y, -b, 0.0, a, p.z])
+
+
 func _grow(c: Vector2i) -> Dictionary:
 	var out := {}
+	for q in _own(c):
+		_row(out, q[0], q[1], q[2], q[3])
 	var nx: int = ground.nx
 	for j in range(maxi(0, c.y * CH), mini(ground.nz - 1, (c.y + 1) * CH)):
 		for i in range(maxi(0, c.x * CH), mini(nx - 1, (c.x + 1) * CH)):
@@ -91,12 +142,7 @@ func _grow(c: Vector2i) -> Dictionary:
 			if k == 0:
 				continue
 			var s := stand(i, j)
-			var p: Vector3 = s[0]
-			var a := cos(s[1]) * float(s[2])
-			var b := sin(s[1]) * float(s[2])
-			if not out.has(k - 1):
-				out[k - 1] = PackedFloat32Array()
-			out[k - 1].append_array([a, 0.0, b, p.x, 0.0, s[2], 0.0, p.y, -b, 0.0, a, p.z])
+			_row(out, k - 1, s[0], s[1], s[2])
 	return out
 
 
@@ -152,6 +198,9 @@ func _harden(c: Vector2i) -> RID:
 	ps.body_set_collision_layer(b, PLANT_BIT)
 	ps.body_set_collision_mask(b, 0)
 	var o := Vector3(ground.x0 + c.x * size_m, 0, ground.z0 + c.y * size_m)
+	for q in _own(c):
+		if float(kinds[q[0]].trunk) > 0.0:
+			ps.body_add_shape(b, trunk_shape(q[0], q[3]), Transform3D(Basis(), q[1] - o + Vector3(0, TRUNK_H * 0.5 - 0.6, 0)))
 	var nx: int = ground.nx
 	for j in range(maxi(0, c.y * CH), mini(ground.nz - 1, (c.y + 1) * CH)):
 		for i in range(maxi(0, c.x * CH), mini(nx - 1, (c.x + 1) * CH)):
