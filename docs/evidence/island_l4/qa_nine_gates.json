@@ -1,0 +1,924 @@
+{
+ "format": "edon-island-qa/1",
+ "gates": {
+  "solids_as_drawn": {
+   "ok": true,
+   "value": {
+    "agree": 11338,
+    "max_off": 0.005,
+    "off": 0,
+    "off_the_ground": 0,
+    "rays": 11776,
+    "tested": 1500
+   }
+  },
+  "roads_as_laid": {
+   "ok": true,
+   "value": {
+    "covered": 0,
+    "max_off": 0.0,
+    "missing": 0,
+    "off": 0,
+    "rays": 578270,
+    "roads": 2682,
+    "slipped": 38,
+    "stations": 92713
+   }
+  },
+  "ground_everywhere": {
+   "ok": true,
+   "value": {
+    "max_off": 0.0,
+    "missing": 0,
+    "off": 0,
+    "rays": 4516108
+   }
+  },
+  "ground_round_cities": {
+   "ok": true,
+   "value": {
+    "max_off": 0.0,
+    "missing": 0,
+    "off": 0,
+    "rays": 177000
+   }
+  },
+  "walk_no_falls": {
+   "ok": true,
+   "value": {
+    "fell": 0,
+    "no_floor": 0,
+    "swam_on_land": 0
+   }
+  },
+  "walk_no_stuck": {
+   "ok": true,
+   "value": {
+    "stuck": 0,
+    "samples": 480
+   }
+  },
+  "edges_crossed": {
+   "value": {
+    "in": {
+     "ok": 449,
+     "blocked": 8,
+     "fell": 0,
+     "stuck": 0
+    },
+    "out": {
+     "ok": 451,
+     "blocked": 0,
+     "fell": 0,
+     "stuck": 0
+    },
+    "skipped": 22,
+    "at_sea": 0,
+    "not_shown": []
+   },
+   "ok": true
+  },
+  "swim_and_back": {
+   "ok": true,
+   "value": {
+    "points": 76,
+    "ok": 68,
+    "waded": 8,
+    "no_swim": 0,
+    "not_back": 0,
+    "fell": 0,
+    "skipped": 3,
+    "shore_crossings": 80,
+    "awash": 1
+   }
+  },
+  "no_rescues": {
+   "ok": true,
+   "value": 0
+  }
+ },
+ "parts": {
+  "edges0": {
+   "passed": true,
+   "failed_gates": [],
+   "seconds": 25.353,
+   "exit_code": 0,
+   "script_errors": 0
+  },
+  "edges1": {
+   "passed": true,
+   "failed_gates": [],
+   "seconds": 20.897,
+   "exit_code": 0,
+   "script_errors": 0
+  },
+  "edges2": {
+   "passed": true,
+   "failed_gates": [],
+   "seconds": 19.841,
+   "exit_code": 0,
+   "script_errors": 0
+  },
+  "edges3": {
+   "passed": true,
+   "failed_gates": [],
+   "seconds": 19.643,
+   "exit_code": 0,
+   "script_errors": 0
+  },
+  "walk0": {
+   "passed": true,
+   "failed_gates": [],
+   "seconds": 42.229,
+   "exit_code": 0,
+   "script_errors": 0
+  },
+  "walk1": {
+   "passed": true,
+   "failed_gates": [],
+   "seconds": 37.043,
+   "exit_code": 0,
+   "script_errors": 0
+  },
+  "walk2": {
+   "passed": true,
+   "failed_gates": [],
+   "seconds": 40.583,
+   "exit_code": 0,
+   "script_errors": 0
+  },
+  "walk3": {
+   "passed": true,
+   "failed_gates": [],
+   "seconds": 47.137,
+   "exit_code": 0,
+   "script_errors": 0
+  },
+  "swim0": {
+   "passed": true,
+   "failed_gates": [],
+   "seconds": 24.61,
+   "exit_code": 0,
+   "script_errors": 0
+  },
+  "swim1": {
+   "passed": true,
+   "failed_gates": [],
+   "seconds": 20.33,
+   "exit_code": 0,
+   "script_errors": 0
+  },
+  "solids0": {
+   "passed": true,
+   "failed_gates": [],
+   "seconds": 3.597,
+   "exit_code": 0,
+   "script_errors": 0
+  },
+  "solids1": {
+   "passed": true,
+   "failed_gates": [],
+   "seconds": 3.017,
+   "exit_code": 0,
+   "script_errors": 0
+  },
+  "roads0": {
+   "passed": true,
+   "failed_gates": [],
+   "seconds": 24.863,
+   "exit_code": 0,
+   "script_errors": 0
+  },
+  "roads1": {
+   "passed": true,
+   "failed_gates": [],
+   "seconds": 34.175,
+   "exit_code": 0,
+   "script_errors": 0
+  },
+  "roads2": {
+   "passed": true,
+   "failed_gates": [],
+   "seconds": 17.301,
+   "exit_code": 0,
+   "script_errors": 0
+  },
+  "roads3": {
+   "passed": true,
+   "failed_gates": [],
+   "seconds": 31.791,
+   "exit_code": 0,
+   "script_errors": 0
+  },
+  "ground0": {
+   "passed": true,
+   "failed_gates": [],
+   "seconds": 11.098,
+   "exit_code": 0,
+   "script_errors": 0
+  },
+  "ground1": {
+   "passed": true,
+   "failed_gates": [],
+   "seconds": 10.175,
+   "exit_code": 0,
+   "script_errors": 0
+  },
+  "ground2": {
+   "passed": true,
+   "failed_gates": [],
+   "seconds": 7.439,
+   "exit_code": 0,
+   "script_errors": 0
+  },
+  "ground3": {
+   "passed": true,
+   "failed_gates": [],
+   "seconds": 6.927,
+   "exit_code": 0,
+   "script_errors": 0
+  }
+ },
+ "rescues": [],
+ "godot": "4.4.1-stable (official)",
+ "solids": {
+  "chunks": 1026,
+  "draw_ms": 0,
+  "points": 4207169,
+  "solid_ms": 62
+ },
+ "solids_check": {
+  "agree": 11338,
+  "defects": [],
+  "hidden_by_others": 438,
+  "kinds": {
+   "arbol": 173,
+   "arbol_seco": 40,
+   "arbolito": 723,
+   "bambu": 23,
+   "cactus": 12,
+   "ceiba": 25,
+   "flamboyan": 39,
+   "helecho_arboreo": 39,
+   "mangle": 9,
+   "mango": 131,
+   "palma": 7,
+   "palma_real": 63,
+   "pena": 12,
+   "piedra": 44,
+   "platano": 93,
+   "yagrumo": 67
+  },
+  "max_off": 0.00515418052673344,
+  "off": 0,
+  "off_the_ground": 0,
+  "rays": 11776,
+  "solids": 1324992,
+  "tested": 1500
+ },
+ "roads": {
+  "covered": 0,
+  "max_off": 0.0,
+  "missing": 0,
+  "off": 0,
+  "rays": 578270,
+  "roads": 2682,
+  "slipped": 38,
+  "stations": 92713,
+  "where": []
+ },
+ "ground": {
+  "island": {
+   "max_off": 0.0,
+   "missing": 0,
+   "off": 0,
+   "rays": 4516108,
+   "where": []
+  },
+  "round_cities": {
+   "max_off": 0.0,
+   "missing": 0,
+   "off": 0,
+   "rays": 177000,
+   "where": []
+  }
+ },
+ "walk": {
+  "samples": 480,
+  "ok": 463,
+  "blocked": 7,
+  "steep": 0,
+  "covered": 0,
+  "fell": 0,
+  "swam_on_land": 0,
+  "stuck": 0,
+  "no_floor": 0,
+  "swam_in_water": 10,
+  "land_cells": 77708,
+  "defects": []
+ },
+ "edges": {
+  "total": {
+   "in": {
+    "ok": 449,
+    "blocked": 8,
+    "fell": 0,
+    "stuck": 0
+   },
+   "out": {
+    "ok": 451,
+    "blocked": 0,
+    "fell": 0,
+    "stuck": 0
+   },
+   "skipped": 22,
+   "at_sea": 0,
+   "not_shown": [],
+   "defects": [],
+   "blocked_by": [
+    [
+     "vsj",
+     "in",
+     "(2262.9, 8.5, -1834.0)",
+     [
+      [
+       "touches",
+       "<Object#null>",
+       "(2262.64, 10.12, -1834.08)",
+       "(0.91, 0.0, 0.42)"
+      ],
+      [
+       "ahead",
+       0.05,
+       0.24,
+       "<Object#null>",
+       "(1.0, 0.0, -0.02)"
+      ],
+      [
+       "ahead",
+       0.2,
+       0.24,
+       "<Object#null>",
+       "(1.0, 0.0, -0.02)"
+      ],
+      [
+       "ahead",
+       0.3,
+       0.24,
+       "<Object#null>",
+       "(1.0, 0.0, -0.02)"
+      ],
+      [
+       "ahead",
+       0.4,
+       0.24,
+       "<Object#null>",
+       "(1.0, 0.0, -0.02)"
+      ],
+      [
+       "ahead",
+       0.6,
+       0.24,
+       "<Object#null>",
+       "(1.0, 0.0, -0.02)"
+      ],
+      [
+       "ahead",
+       1.0,
+       0.24,
+       "<Object#null>",
+       "(1.0, 0.0, -0.02)"
+      ],
+      [
+       "ahead",
+       1.7,
+       0.24,
+       "<Object#null>",
+       "(1.0, 0.0, -0.02)"
+      ]
+     ]
+    ],
+    [
+     "vsj",
+     "in",
+     "(2270.2, 8.5, -1827.6)",
+     [
+      [
+       "touches",
+       "<Object#null>",
+       "(2270.13, 10.12, -1827.36)",
+       "(0.35, 0.0, -0.94)"
+      ],
+      [
+       "ahead",
+       0.05,
+       0.24,
+       "<Object#null>",
+       "(0.65, 0.0, -0.76)"
+      ],
+      [
+       "ahead",
+       0.2,
+       0.24,
+       "<Object#null>",
+       "(0.65, 0.0, -0.76)"
+      ],
+      [
+       "ahead",
+       0.3,
+       0.24,
+       "<Object#null>",
+       "(0.65, 0.0, -0.76)"
+      ],
+      [
+       "ahead",
+       0.4,
+       0.24,
+       "<Object#null>",
+       "(0.65, 0.0, -0.76)"
+      ],
+      [
+       "ahead",
+       0.6,
+       0.24,
+       "<Object#null>",
+       "(0.65, 0.0, -0.76)"
+      ],
+      [
+       "ahead",
+       1.0,
+       0.24,
+       "<Object#null>",
+       "(0.65, 0.0, -0.76)"
+      ],
+      [
+       "ahead",
+       1.7,
+       0.24,
+       "<Object#null>",
+       "(0.65, 0.0, -0.76)"
+      ]
+     ]
+    ],
+    [
+     "vsj",
+     "in",
+     "(2317.5, 8.5, -1772.8)",
+     [
+      [
+       "touches",
+       "<Object#null>",
+       "(2317.25, 10.12, -1772.89)",
+       "(0.97, 0.0, 0.26)"
+      ],
+      [
+       "ahead",
+       0.05,
+       0.24,
+       "<Object#null>",
+       "(0.75, 0.0, 0.66)"
+      ],
+      [
+       "ahead",
+       0.2,
+       0.24,
+       "<Object#null>",
+       "(0.75, 0.0, 0.66)"
+      ],
+      [
+       "ahead",
+       0.3,
+       0.24,
+       "<Object#null>",
+       "(0.75, 0.0, 0.66)"
+      ],
+      [
+       "ahead",
+       0.4,
+       0.24,
+       "<Object#null>",
+       "(0.75, 0.0, 0.66)"
+      ],
+      [
+       "ahead",
+       0.6,
+       0.24,
+       "<Object#null>",
+       "(0.75, 0.0, 0.66)"
+      ],
+      [
+       "ahead",
+       1.0,
+       0.24,
+       "<Object#null>",
+       "(0.75, 0.0, 0.66)"
+      ],
+      [
+       "ahead",
+       1.7,
+       0.24,
+       "<Object#null>",
+       "(0.75, 0.0, 0.66)"
+      ]
+     ]
+    ],
+    [
+     "vsj",
+     "in",
+     "(1993.8, 8.400001, -1762.3)",
+     [
+      [
+       "touches",
+       "<Object#null>",
+       "(1993.92, 9.98, -1762.46)",
+       "(-0.62, 0.0, 0.78)"
+      ],
+      [
+       "ahead",
+       0.05,
+       0.23,
+       "<Object#null>",
+       "(-0.68, 0.0, 0.73)"
+      ],
+      [
+       "ahead",
+       0.2,
+       0.23,
+       "<Object#null>",
+       "(-0.68, 0.0, 0.73)"
+      ],
+      [
+       "ahead",
+       0.3,
+       0.23,
+       "<Object#null>",
+       "(-0.68, 0.0, 0.73)"
+      ],
+      [
+       "ahead",
+       0.4,
+       0.23,
+       "<Object#null>",
+       "(-0.68, 0.0, 0.73)"
+      ],
+      [
+       "ahead",
+       0.6,
+       0.23,
+       "<Object#null>",
+       "(-0.68, 0.0, 0.73)"
+      ],
+      [
+       "ahead",
+       1.0,
+       0.23,
+       "<Object#null>",
+       "(-0.68, 0.0, 0.73)"
+      ],
+      [
+       "ahead",
+       1.7,
+       0.23,
+       "<Object#null>",
+       "(-0.68, 0.0, 0.73)"
+      ]
+     ]
+    ],
+    [
+     "vsj",
+     "in",
+     "(2302.5, 8.400001, -1736.6)",
+     [
+      [
+       "touches",
+       "<Object#null>",
+       "(2302.47, 9.98, -1736.83)",
+       "(-0.01, 0.0, 1.0)"
+      ],
+      [
+       "ahead",
+       0.05,
+       0.23,
+       "<Object#null>",
+       "(0.02, 0.0, 1.0)"
+      ],
+      [
+       "ahead",
+       0.2,
+       0.23,
+       "<Object#null>",
+       "(0.02, 0.0, 1.0)"
+      ],
+      [
+       "ahead",
+       0.3,
+       0.23,
+       "<Object#null>",
+       "(0.02, 0.0, 1.0)"
+      ],
+      [
+       "ahead",
+       0.4,
+       0.23,
+       "<Object#null>",
+       "(0.02, 0.0, 1.0)"
+      ],
+      [
+       "ahead",
+       0.6,
+       0.23,
+       "<Object#null>",
+       "(0.02, 0.0, 1.0)"
+      ],
+      [
+       "ahead",
+       1.0,
+       0.23,
+       "<Object#null>",
+       "(0.02, 0.0, 1.0)"
+      ],
+      [
+       "ahead",
+       1.7,
+       0.23,
+       "<Object#null>",
+       "(0.02, 0.0, 1.0)"
+      ]
+     ]
+    ],
+    [
+     "santurce",
+     "in",
+     "(2655.4, 5.4, -1323.8)",
+     [
+      [
+       "touches",
+       "<Object#null>",
+       "(2655.38, 6.98, -1323.62)",
+       "(0.21, 0.0, -0.98)"
+      ],
+      [
+       "ahead",
+       0.05,
+       0.23,
+       "<Object#null>",
+       "(0.29, 0.0, -0.96)"
+      ],
+      [
+       "ahead",
+       0.2,
+       0.23,
+       "<Object#null>",
+       "(0.29, 0.0, -0.96)"
+      ],
+      [
+       "ahead",
+       0.3,
+       0.23,
+       "<Object#null>",
+       "(0.29, 0.0, -0.96)"
+      ],
+      [
+       "ahead",
+       0.4,
+       0.23,
+       "<Object#null>",
+       "(0.29, 0.0, -0.96)"
+      ],
+      [
+       "ahead",
+       0.6,
+       0.23,
+       "<Object#null>",
+       "(0.29, 0.0, -0.96)"
+      ],
+      [
+       "ahead",
+       1.0,
+       0.23,
+       "<Object#null>",
+       "(0.29, 0.0, -0.96)"
+      ],
+      [
+       "ahead",
+       1.7,
+       0.23,
+       "<Object#null>",
+       "(0.29, 0.0, -0.96)"
+      ]
+     ]
+    ],
+    [
+     "ponce",
+     "in",
+     "(-1083.6, 8.1, 1236.5)",
+     [
+      [
+       "touches",
+       "<Object#null>",
+       "(-1083.51, 9.73, 1236.67)",
+       "(-0.44, 0.0, -0.9)"
+      ],
+      [
+       "ahead",
+       0.05,
+       0.25,
+       "<Object#null>",
+       "(-0.92, 0.0, -0.39)"
+      ],
+      [
+       "ahead",
+       0.2,
+       0.25,
+       "<Object#null>",
+       "(-0.92, 0.0, -0.39)"
+      ],
+      [
+       "ahead",
+       0.3,
+       0.25,
+       "<Object#null>",
+       "(-0.92, 0.0, -0.39)"
+      ],
+      [
+       "ahead",
+       0.4,
+       0.25,
+       "<Object#null>",
+       "(-0.92, 0.0, -0.39)"
+      ],
+      [
+       "ahead",
+       0.6,
+       0.25,
+       "<Object#null>",
+       "(-0.92, 0.0, -0.39)"
+      ],
+      [
+       "ahead",
+       1.0,
+       0.25,
+       "<Object#null>",
+       "(-0.92, 0.0, -0.39)"
+      ],
+      [
+       "ahead",
+       1.7,
+       0.25,
+       "<Object#null>",
+       "(-0.92, 0.0, -0.39)"
+      ]
+     ]
+    ],
+    [
+     "ponce",
+     "in",
+     "(-885.2, 8.1, 1267.8)",
+     [
+      [
+       "touches",
+       "<Object#null>",
+       "(-885.38, 9.73, 1267.68)",
+       "(0.9, 0.0, 0.43)"
+      ],
+      [
+       "ahead",
+       0.05,
+       0.23,
+       "<Object#null>",
+       "(0.81, 0.0, 0.59)"
+      ],
+      [
+       "ahead",
+       0.2,
+       0.23,
+       "<Object#null>",
+       "(0.81, 0.0, 0.59)"
+      ],
+      [
+       "ahead",
+       0.3,
+       0.23,
+       "<Object#null>",
+       "(0.81, 0.0, 0.59)"
+      ],
+      [
+       "ahead",
+       0.4,
+       0.23,
+       "<Object#null>",
+       "(0.81, 0.0, 0.59)"
+      ],
+      [
+       "ahead",
+       0.6,
+       0.23,
+       "<Object#null>",
+       "(0.81, 0.0, 0.59)"
+      ],
+      [
+       "ahead",
+       1.0,
+       0.23,
+       "<Object#null>",
+       "(0.81, 0.0, 0.59)"
+      ],
+      [
+       "ahead",
+       1.7,
+       0.23,
+       "<Object#null>",
+       "(0.81, 0.0, 0.59)"
+      ]
+     ]
+    ]
+   ]
+  },
+  "per_city": {
+   "vsj": {
+    "at_sea": 0,
+    "crossings": 282,
+    "in": {
+     "blocked": 5,
+     "fell": 0,
+     "ok": 133,
+     "stuck": 0
+    },
+    "out": {
+     "blocked": 0,
+     "fell": 0,
+     "ok": 136,
+     "stuck": 0
+    },
+    "skipped": 8
+   },
+   "santurce": {
+    "at_sea": 0,
+    "crossings": 212,
+    "in": {
+     "blocked": 1,
+     "fell": 0,
+     "ok": 103,
+     "stuck": 0
+    },
+    "out": {
+     "blocked": 0,
+     "fell": 0,
+     "ok": 104,
+     "stuck": 0
+    },
+    "skipped": 4
+   },
+   "ponce": {
+    "at_sea": 0,
+    "crossings": 210,
+    "in": {
+     "blocked": 2,
+     "fell": 0,
+     "ok": 102,
+     "stuck": 0
+    },
+    "out": {
+     "blocked": 0,
+     "fell": 0,
+     "ok": 98,
+     "stuck": 0
+    },
+    "skipped": 8
+   },
+   "mayaguez": {
+    "at_sea": 0,
+    "crossings": 226,
+    "in": {
+     "blocked": 0,
+     "fell": 0,
+     "ok": 111,
+     "stuck": 0
+    },
+    "out": {
+     "blocked": 0,
+     "fell": 0,
+     "ok": 113,
+     "stuck": 0
+    },
+    "skipped": 2
+   }
+  }
+ },
+ "swim": {
+  "points": 76,
+  "ok": 68,
+  "waded": 8,
+  "no_swim": 0,
+  "not_back": 0,
+  "fell": 0,
+  "skipped": 3,
+  "shore_crossings": 80,
+  "awash": 1,
+  "defects": []
+ },
+ "failed_gates": [],
+ "script_errors": 0,
+ "seconds": 47.137,
+ "passed": true
+}

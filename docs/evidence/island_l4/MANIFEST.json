@@ -1,0 +1,1303 @@
+{
+ "format": "edon-island-manifest/1",
+ "code": {
+  "commit": "9f1a5c0febf2e11201832b8e9ac78a679935e064",
+  "map_maker_changed_since": false
+ },
+ "tools": {
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "PIL": "13.0.0",
+  "godot": "4.4.1.stable.official.49a5bc7b6",
+  "godot_sha256": "54215149d52efb1d653a3dec39d0993587bdf5daa2c56e787b5ee88417fb1339"
+ },
+ "inputs": {
+  "hero": {
+   "bytes": 4102228,
+   "sha256": "b16822f959c560be5a1fc3e07945a877b1dd209ac92a24311ea862b5b584f820"
+  },
+  "anchors": {
+   "bytes": 2472665,
+   "sha256": "50f74ab2503f668fd15b8ad069d8b1ce6262007cebe9f38b037935330f2d1715"
+  },
+  "island": {
+   "bytes": 6357101,
+   "sha256": "2e10c4b05ace8d3beae3c718a2d6d4fc04a6897ae13c334a61bfdc320b2237f0"
+  },
+  "roads": {
+   "bytes": 2291859,
+   "sha256": "3f0fdb0f336b7772556c770e53a16e826ceaab2401ec258e191923a65cc7d905"
+  },
+  "world": {
+   "files": 203,
+   "bytes": 109775299,
+   "sha256": "279703291ebd06d027cb98863fed78ab67c3b5627de3905f483c77372b2a2843"
+  }
+ },
+ "not_in_the_repository": {
+  "project": "the game as built, 265 files; made by the commands in README.md, section 9; packed in boriken_island_l4_build.zip",
+  "terrain": "the terrain and road arrays, 48 files; made by the same commands; packed in boriken_island_l4_build.zip",
+  "hero": "a character of Steven's; in the build zip as project/slice/assets/hero.glb",
+  "world": "Sigma's assembled world project; packed in boriken_island_l4_inputs.zip",
+  "maps": "public downloads (USGS 3DEP, ESA WorldCover, Overture Maps); SHA-256 in MAPS_SHA256.txt; packed in the inputs zip",
+  "anchors and island": "made by boriken_anchors.py and island_seat.py in loops 1 and 3; packed in the inputs zip",
+  "not compared": "Godot's import cache (.godot), its random ids (*.uid) and PROVENANCE.json (paths of the machine)"
+ },
+ "project": {
+  "data/anchors.json": [
+   2472665,
+   "50f74ab2503f668fd15b8ad069d8b1ce6262007cebe9f38b037935330f2d1715"
+  ],
+  "data/anchors_isla.json": [
+   1425902,
+   "b8dbb6f32ae5fa02a93673db1791331f4c2e79e13cec1aade7fd829ac6c92eca"
+  ],
+  "data/mayaguez_scan.json": [
+   323975,
+   "80277e680a92e969c6e8c6d3a5e92fa48f12d4ecd8d2068543516662169fc2ac"
+  ],
+  "data/ponce_scan.json": [
+   331274,
+   "3a0acf5deb94ebbc60b039debbe03438c0c68ca450a4c2a7c9875ded69826c47"
+  ],
+  "data/santurce_scan.json": [
+   393075,
+   "2c913a383fb1d81894e82c38100b7baeb1e04e4ad53643834272b61b108674ce"
+  ],
+  "data/vsj_scan.json": [
+   269536,
+   "8d3513a32adef254c661eaf8e43a1baf4711f02881f3b3bd4111cbbbe662ccdf"
+  ],
+  "isla/casas.gd": [
+   11608,
+   "fee8b7e4f81767b5908b4f9afe3f78440b467e179bf2ddc6e5d9055400d7c3c4"
+  ],
+  "isla/casas.gdshader": [
+   544,
+   "e3a048cfc39dedc6e10c441df6b3c1a4ce15602d3c1315b269b2278f34b5e410"
+  ],
+  "isla/casas.gdshaderinc": [
+   1265,
+   "8144409a4dd5f70f5135d86a2e8adc429bdda32a2dbe889a8c43ca2a96af6aee"
+  ],
+  "isla/casas_corte.gdshader": [
+   924,
+   "0baf50442e8a32fea50da691ace56f9cb84ff00ff7134500e7bb9cdf7bca0dc8"
+  ],
+  "isla/ground.gdshaderinc": [
+   1238,
+   "659cab9860408a1c08514f1c134240fa69f83e7940430465ea49d1432be9c3a1"
+  ],
+  "isla/isla.gd": [
+   4570,
+   "180d6116668bafaca7d689758e6d783528628806c2422f4eda7bc516e9652c66"
+  ],
+  "isla/isla.tscn": [
+   156,
+   "ce2c36569edd63b5eb97b4687591e9477d4d8734fdaf56f29c0e1f0f313c6114"
+  ],
+  "isla/luz.gdshaderinc": [
+   1814,
+   "092ec02564c75b715795ad9258640a29bfbaa756e2437bac609136454977b00f"
+  ],
+  "isla/places.json": [
+   7447,
+   "4a25ae75a7bb71922c4284dd11108fa90dec80a6946834e4b21c147c81741b6b"
+  ],
+  "isla/plants.gd": [
+   15616,
+   "96712feb5c647c5566b9850f113ffaa40d6a74c4346567de563ba8758d4c5c5a"
+  ],
+  "isla/plants.gdshader": [
+   2982,
+   "aa24d70bdb3a3b92d83b8e13e9d46d49825e01cd2b32d6f59e355d253e1803fc"
+  ],
+  "isla/qa.gd": [
+   13202,
+   "e400fd3ef66be2dc04d8261c45e858ca03c2870905937b7307bca87d30b8dde1"
+  ],
+  "isla/qa_casas.gd": [
+   10553,
+   "1686abb1ff9693f41f69dcea7f18348072073ab9fa6ac4f0232d43c1ec018d49"
+  ],
+  "isla/qa_kerb.gd": [
+   7807,
+   "66d25bf759a812b4bfda6207446fa47c02dd34f5d026427cbbf6611a04a0761b"
+  ],
+  "isla/road.gdshader": [
+   4164,
+   "5e1fef306b67ff55d43a26037c187ab032c40b12368de98fd0ebcf466b0e5e27"
+  ],
+  "isla/roads.gd": [
+   11452,
+   "fe65d5130ccbd4572f9aa8e3cd92061cee6762ef9db70c7363e69047efb23b38"
+  ],
+  "isla/shots.gd": [
+   10355,
+   "1ea651436bf2b9ca1e6a90133cf09bb47c5b36d0fabe092edb6cae465ef14380"
+  ],
+  "isla/sky.gdshader": [
+   1533,
+   "60a3c2cb18c0d8a9b8e453f2204b6dde94e14db7fd38436e1df33b8680ddc463"
+  ],
+  "isla/suelo.gdshader": [
+   4965,
+   "d58aadfdd374b4679a5dddd8362126a3b1b4441d4b9d200ca54b3d6b111ed5ac"
+  ],
+  "isla/ter/bounds.f32": [
+   131328,
+   "9f89d7a65633db44d2420526077a374422ec423e6497cb99dd712539313f1739"
+  ],
+  "isla/ter/dry.u8": [
+   4207169,
+   "8302e78ce5ffcd1695e9cd57728c6c0887e88f73c858e04144f2f3cf06c2c0f2"
+  ],
+  "isla/ter/height.f32": [
+   16828676,
+   "4cdef3e88d725d3e75af88cac4b8a4b23cd7e078bc8f525fdd003f60ae9e9c55"
+  ],
+  "isla/ter/isla_casas_mask.rg8": [
+   4194304,
+   "6861b3e826a7944344e53109c65b48db91064ab6d76f3773d7bcd484c160eade"
+  ],
+  "isla/ter/isla_casas_mayaguez.bin": [
+   6035875,
+   "ce956f3a0dafe0b67e94f33d245e22d85fb2d0732021dedb41522166ad0ab562"
+  ],
+  "isla/ter/isla_casas_mayaguez.json": [
+   266464,
+   "b24824b8a54a5741a693bcc9933724b40a55b9926ed9d2cc13ff930174ea56d1"
+  ],
+  "isla/ter/isla_casas_mayaguez_plan.json": [
+   5028116,
+   "9afe8b2c75a9faf30261eb0bd71e43830b397cd5ed4f7e617542a51b585fb61f"
+  ],
+  "isla/ter/isla_casas_ponce.bin": [
+   6634147,
+   "54e945ef278e18fd63f11c2b0dde90c4b9461269c327ace688bb84d4b596df6f"
+  ],
+  "isla/ter/isla_casas_ponce.json": [
+   292988,
+   "04c982f111a9fe5d0752b63288d59597ce2097afd77270b62d3121cb24f78a9c"
+  ],
+  "isla/ter/isla_casas_ponce_plan.json": [
+   5514359,
+   "4d88082d87361a3419b5755f6dda2c3e5db14fba5ec8dc46bdd85047d1c0233b"
+  ],
+  "isla/ter/isla_casas_santurce.bin": [
+   5298238,
+   "6fbfc70cc10666a8840da68d795ab38d7d8b2eb3b02552be66022c382863731c"
+  ],
+  "isla/ter/isla_casas_santurce.json": [
+   232320,
+   "ddc44a85c5dfef6c1a41022fccac8d473568c3e9966175fcaf52150260576118"
+  ],
+  "isla/ter/isla_casas_santurce_plan.json": [
+   4026543,
+   "30463907171a636c064051dd0514a75169030ded964deda5593720972eb3dc8c"
+  ],
+  "isla/ter/isla_casas_tiles.json": [
+   682,
+   "2f5ba858fc5220a78769b64a24c69dc4daa43701743627b7a0433b3fe60128c9"
+  ],
+  "isla/ter/isla_casas_tiles.rgba8": [
+   8388608,
+   "7745ff9ac5bda60344f2410694bdb8273a0888ce13800be1a80d7df7f55a490d"
+  ],
+  "isla/ter/isla_casas_vsj.bin": [
+   4418911,
+   "35af1ce3f2594089357b3b44b627010ba4d0d1487c81563b557defc42ae3d946"
+  ],
+  "isla/ter/isla_casas_vsj.json": [
+   171177,
+   "03a39ab9ca9df37bda6620bded7c2af6691a24b30632d5b1ae0f0355a28fe6a5"
+  ],
+  "isla/ter/isla_casas_vsj_plan.json": [
+   4083183,
+   "13a279966d6743cdc5c1aa677481704aed68dc34b19eaa221a79717021ef120c"
+  ],
+  "isla/ter/isla_luz_mayaguez.rgh": [
+   3967824,
+   "3cfce76150580a8fbdf4b477ae50192e7beb35a795fc6a5bd887895fad8e107f"
+  ],
+  "isla/ter/isla_luz_ponce.rgh": [
+   3640040,
+   "ab255a671e4fca0fc152e14d845b1c84b2d28257c9b45dc355dc74fd8c32456d"
+  ],
+  "isla/ter/isla_luz_santurce.rgh": [
+   3563280,
+   "ab3b2d13d875ed2f7167daa23c1299a359698e90a52f767ba80a88daf1d55e36"
+  ],
+  "isla/ter/isla_luz_vsj.rgh": [
+   4097344,
+   "5a886bb9440f875b694472db2db8bd40040e6cec2622e85a7d4332aa7b1b1158"
+  ],
+  "isla/ter/isla_plants.bin": [
+   134716,
+   "f822f8b672e3fc791ea26b0127266066148806aa6d4094bc819da2cb2cda057d"
+  ],
+  "isla/ter/isla_plants.json": [
+   5012,
+   "42ee669f64be2e9eaea614169415fc1a70bdac2e1926a2f89ab8163729b3b742"
+  ],
+  "isla/ter/isla_plants.rgba8": [
+   2796204,
+   "b6893c73b37ee71b0fe373626c1de4774deb239842949b03150bf6190d82dff0"
+  ],
+  "isla/ter/isla_plants.u8": [
+   4207169,
+   "2aa37d7e5aac04b44c79f15352a366fbc5efe2814ac71080aaaad5f223e792dc"
+  ],
+  "isla/ter/isla_road.u8": [
+   4207169,
+   "d29c0a29fdc4c1b32a81a4b46172b160bedec7f5db79705a55296c7fc6b25d74"
+  ],
+  "isla/ter/isla_road_tiles.json": [
+   759,
+   "ea46d1c51b83a6e6bcd9fe2c360f48fd74af894c212e1bf8e00cb3e46df27c9f"
+  ],
+  "isla/ter/isla_road_tiles.rgb8": [
+   1572864,
+   "2972b50cf54f70cd1980f2e882635e8e2f29d0f57448426c451a550bca5db86f"
+  ],
+  "isla/ter/isla_roadnet.bin": [
+   1112556,
+   "db999d85df010b56af85ee200cd024a09ef55448775badcea068637e5d6a38d4"
+  ],
+  "isla/ter/isla_roadnet.json": [
+   211930,
+   "734ecd32485d95fa1239a15e8a6814dede20b973f7c9899a37f0d3ff4a025438"
+  ],
+  "isla/ter/isla_roads.bin": [
+   19410238,
+   "874dadce09a781ac147f639dba1e8372dd3525aaeaf8fef90ee44d3ee21bdd67"
+  ],
+  "isla/ter/isla_roads.json": [
+   113082,
+   "ac739b19de20c95699d9b672ef3d5b47513a7ffb8abedc26a2e6822a35f38185"
+  ],
+  "isla/ter/isla_shade.u8": [
+   4207169,
+   "442e6cf95b777e50b84b25fb520aad644151e6053ceb1a909c7719a3b71eab73"
+  ],
+  "isla/ter/isla_suelo_mayaguez.rgba8": [
+   6909156,
+   "df1ffd443183717404b02925e4b99cb6a4e8d8fbf7b03d137c2cd5b6dc73b748"
+  ],
+  "isla/ter/isla_suelo_ponce.rgba8": [
+   6339168,
+   "005c1ab6c1a6109b1971893b19c50721dcfa83e9ccf042e9599322919ba635b4"
+  ],
+  "isla/ter/isla_suelo_santurce.rgba8": [
+   6205768,
+   "b1b9b0626f44e5b2457ac8cbf7d3b641560b8de1c65ede722e87f53455a4ca41"
+  ],
+  "isla/ter/isla_suelo_vsj.rgba8": [
+   7134832,
+   "a7e51704f3f66bf24414440e02753f35fc2b714e3c3c04823a7ea09ba8367a9a"
+  ],
+  "isla/ter/normal.rg8": [
+   8414338,
+   "f6d773926faed40d0df3d550b0b97bf57b73270834ac70a80a05e7929b34c1d2"
+  ],
+  "isla/ter/surface.u8": [
+   4207169,
+   "cf6414ac6a0bb4002729a19cba47059bd96fd3d8d1a803a1abd9e485260f9bde"
+  ],
+  "isla/ter/terrain.json": [
+   11908,
+   "e60564718ae8815d01d3f4fbdc472354529a0f14c62c66c1fdb3b9c7cbec347e"
+  ],
+  "isla/ter/tiles.json": [
+   1472,
+   "981b628fd3bd474abfb40f98c298a86eef244cec25da1d0f05f303acaf7919ff"
+  ],
+  "isla/ter/tiles.rgb8": [
+   2555904,
+   "9f8333cabeabd4f962705bde464b2d4c5c8c135b9fb00b8448ea6f7727e8d7db"
+  ],
+  "isla/ter/tint.rgb8": [
+   12621507,
+   "0bfef8d1722f9445026c824fe0f05f7a1780bb2575406c2442af73ecf2181f6e"
+  ],
+  "isla/ter/water.json": [
+   692763,
+   "77e5e284afee74bca9252a456feb795d64e38d28b45d395dfe18bd0cab67c559"
+  ],
+  "isla/ter/waves.u8": [
+   263825,
+   "0d0ad458a5bc8d078b68e2a57b21b078decef662fe26c4863ef4f48c51c6633c"
+  ],
+  "isla/terrain.gd": [
+   13220,
+   "453a1ae47d76ccca7d2dd3b5ac94baf4dc99999b70c49666370fafece92ef346"
+  ],
+  "isla/terrain.gdshader": [
+   5972,
+   "4983dac3a9172d9d7f06e163bf6f79406e6b5e22437c8cb6abc9b14b0acba137"
+  ],
+  "isla/tufts.gdshader": [
+   2672,
+   "39967e366b9e3fac6f0d36acfa138abfdd8249d32b558c6fdecd75190e391f9d"
+  ],
+  "isla/water.gd": [
+   5252,
+   "e09b7c0bd8197732b3cf8dd792a435780a87ffab2870077ae755aebeec6a3fae"
+  ],
+  "isla/water.gdshader": [
+   3458,
+   "f009ea33dc98f227db2638e13d2ed7a1055a5f38ac5814df61e14f2c30cdddbc"
+  ],
+  "island/boriken_island.gd": [
+   22624,
+   "b8f67c40100cbe99ca038156143ff8f77ddd19fb6f2a7fd1ee397216eb447555"
+  ],
+  "island/data/boriken_real.json": [
+   6357101,
+   "2e10c4b05ace8d3beae3c718a2d6d4fc04a6897ae13c334a61bfdc320b2237f0"
+  ],
+  "island/textures/awning.png": [
+   144035,
+   "25c6f61d7b7c65c1ba5d507643f784be857b3ca753b78b04922abd1dae3b954f"
+  ],
+  "island/textures/awning.png.import": [
+   741,
+   "43f33bbdf0cfdfbffbc64ecb31484419e0374f6048fcdcbc115c671004310dbb"
+  ],
+  "island/textures/bark.png": [
+   21788,
+   "5bca08e4af9354fcecd52ed361f1b796bc3ddbdf6fffc23bb1c37a207cd33ac5"
+  ],
+  "island/textures/bark.png.import": [
+   735,
+   "d48a1edd7933574b07c63af384035dbda823782dadacb74f2e8135e37ec5316d"
+  ],
+  "island/textures/beach_water.png": [
+   1993113,
+   "d3e16b028cda5d10fa58a733345961a456562511491ac8967152d811ffba9b43"
+  ],
+  "island/textures/beach_water.png.import": [
+   756,
+   "e2cdf23751917b4065621c7f2fb33a335060ee55a067e03518b56740aba25308"
+  ],
+  "island/textures/colmado_poster.png": [
+   88421,
+   "2f1c943b1e49f0c6a1aecfa2d0c1c3062f6d46ff324e111ce7d45b2013e953d9"
+  ],
+  "island/textures/colmado_poster.png.import": [
+   765,
+   "a55879c82a4ffa0c6678ab7839748b1358000651c7b8ab47974c42a5c3eb14f4"
+  ],
+  "island/textures/facade_win_v0.png": [
+   418992,
+   "617194e81261ff36ccada065c26332e170b3b408335fe12c03e425ce620fdab4"
+  ],
+  "island/textures/facade_win_v0.png.import": [
+   762,
+   "d06def809dc50979e3362e15d73dada5b1cc4fbeff0ed88a528fea5d4b9ecaee"
+  ],
+  "island/textures/facade_win_v1.png": [
+   382752,
+   "5fdb78ae6aa9fd352a6d98cad19a9ffd9fdb8cee94fe6939eb6fffb66f93ca7e"
+  ],
+  "island/textures/facade_win_v1.png.import": [
+   762,
+   "b9eef0c0b5470525ddab2511e1a96e2b688b1fd9157e72c6b34f1847237af785"
+  ],
+  "island/textures/facade_win_v2.png": [
+   418924,
+   "05a2e350364da6e76514651ae0f65d86d666ed79a688f88df7fbd9737af7af5d"
+  ],
+  "island/textures/facade_win_v2.png.import": [
+   762,
+   "3034ef1d2e2b20768b7459e787e2055ba0d2f01702705c5bbe2adc4fff830818"
+  ],
+  "island/textures/facade_win_v3.png": [
+   391998,
+   "bbbe371ce66a4a852a114fbbcc5f421eb0dfa39936f5489c9ff91d83817c8b54"
+  ],
+  "island/textures/facade_win_v3.png.import": [
+   762,
+   "c8fbffab616d0fd3fed3b5be72d279cabab89fe70ece0e2b46f41f26ce78afea"
+  ],
+  "island/textures/facade_win_v4.png": [
+   542162,
+   "8ea02f298a654e4629756b190d69a4ce97a1ab0c36dacba501b2dd4b0d8b77f7"
+  ],
+  "island/textures/facade_win_v4.png.import": [
+   762,
+   "9557b3ee3dbbc9052e55e225eeb104a8d9499329a4dba84d5273b461e34bd4d4"
+  ],
+  "island/textures/facade_win_v5.png": [
+   492340,
+   "307c20aa634be9020ca1f1e4f82bf2e15de8fd689243b6af456bad16ce4536e5"
+  ],
+  "island/textures/facade_win_v5.png.import": [
+   762,
+   "0f30752d1ba5d7ffd7889b0d61cedd9a87fc6ea45c05e99e34c6d46c51240887"
+  ],
+  "island/textures/facade_win_v6.png": [
+   537409,
+   "f3ab2e3043111a832f235890dc3aa76c66aceece042729edf341b94b345aa256"
+  ],
+  "island/textures/facade_win_v6.png.import": [
+   762,
+   "b56aa33950f714d4163f51f2ba370648e47fb074d19b726facd488bfaf7b8f88"
+  ],
+  "island/textures/facade_win_v7.png": [
+   508017,
+   "bcf1aff03bd24c405e5f9bea073b3bb29a0d4aa4819a0057aa548da5caa665da"
+  ],
+  "island/textures/facade_win_v7.png.import": [
+   762,
+   "cf0ecdbad92f18b55ffa0c5299a5ed10a92e60894dad0107518525ebab738129"
+  ],
+  "island/textures/leaf_canopy.png": [
+   645698,
+   "bba04f517a5ce9746131782795d018a0f252d18f30f99332eea73580d824c97b"
+  ],
+  "island/textures/leaf_canopy.png.import": [
+   756,
+   "fa1a890242c14f232ac65940bf6ce0e131aeee879a355d08816af889e8210b38"
+  ],
+  "island/textures/lifeguard_sign.png": [
+   95809,
+   "5124ec746eef17bcf7c3c16600109fbaa637936a72de782e7627b866d2d51d39"
+  ],
+  "island/textures/lifeguard_sign.png.import": [
+   765,
+   "831ba8f46875310804c755fc06279418c618bdf1d86d7cb18bdd1b9334bcee48"
+  ],
+  "island/textures/naip_island.png": [
+   2416431,
+   "a33e52484106c40fac4df543c035bb1f84bdc7b447b358a76832261a1ec32415"
+  ],
+  "island/textures/naip_island.png.import": [
+   756,
+   "3ef0d2a3d5989dfa5e5350ba757bc5d16283792792d3072034ceee8f2610a8ea"
+  ],
+  "island/textures/r9_menu_cafe.png": [
+   23814,
+   "923fd8a51cb8863a93e41e7153fccc2113f80692054ece97e5ab8eed39788f5c"
+  ],
+  "island/textures/r9_menu_cafe.png.import": [
+   759,
+   "658a7f08d0afef088900e5830c0af8e350affb22c13eb0f29c884d046a572d6d"
+  ],
+  "island/textures/r9_sign_barberia.png": [
+   6281,
+   "2e007cb068b37e7ce4d9aab8cdc2a256c6d335685a8715dcfe9339161461b94a"
+  ],
+  "island/textures/r9_sign_barberia.png.import": [
+   771,
+   "ccfbf55f42094352dfdc60e9897537a4f06bdecf634dd51f6d2a42fdf8105201"
+  ],
+  "island/textures/r9_sign_cafeteria.png": [
+   6423,
+   "62232217167d191980739c3a5ac2ea04002951855f0cd2c4ff856cbaf53dc83c"
+  ],
+  "island/textures/r9_sign_cafeteria.png.import": [
+   774,
+   "f1ceadd237882b4bc6dbf7ec3e79254a56223f56dddde92298bd5122d1731205"
+  ],
+  "island/textures/r9_sign_colmado.png": [
+   9478,
+   "de5a2b5438d8b5911e287c73365cb5252eca0d16d398e6b0c6046735149ae6e8"
+  ],
+  "island/textures/r9_sign_colmado.png.import": [
+   768,
+   "c8ff06ce4a2f1e01ad6ebad9eeace87d5a61087ad87091a73e10936fe9bd405b"
+  ],
+  "island/textures/r9_sign_farmacia.png": [
+   7562,
+   "13271e506bda2d52934fce1209f88dc350760d8c03de2787c517d6ad90ce912d"
+  ],
+  "island/textures/r9_sign_farmacia.png.import": [
+   771,
+   "446392a3e62efaee51f9305879b8375b6e4d175f53d5fc8f142f18125c156b35"
+  ],
+  "island/textures/roof_tile.png": [
+   543178,
+   "cda605312d682c11882ebec406651c397052c6cf3dd74dbb4f51c1e55bd0c00d"
+  ],
+  "island/textures/roof_tile.png.import": [
+   750,
+   "62d6130659fd85eba68342c25950392ed7adc2d95c93c5011f1574d2887ced17"
+  ],
+  "island/textures/sand.png": [
+   2109951,
+   "306416f482f4c3cd817ca5e3f9002934c9c3b564c3ff0456fc4a2e2f7848d25a"
+  ],
+  "island/textures/sand.png.import": [
+   735,
+   "6b7a787eb73ebefd85a987c1c9ca7601d281dfc50e93cb1a1e67b044f1f26eca"
+  ],
+  "island/textures/satellite_viejo_san_juan.png": [
+   7107302,
+   "bc11c89bed95b47cbbe2616303c40f2a56fc84c31dbbdfa37a9b817ad4a985ab"
+  ],
+  "island/textures/satellite_viejo_san_juan.png.import": [
+   795,
+   "e5d24367c2008a318a07be9fe17bed48bf426718dc69b5ca4c0247cb84c1223c"
+  ],
+  "island/textures/wood.png": [
+   522486,
+   "35e2c261a0a11c3f873827092928886c773e8fce7f216feff89b63a0334f9ec1"
+  ],
+  "island/textures/wood.png.import": [
+   735,
+   "cdc046981264ab778d898caaf9760e8462c42121d889b009db34dde249836a25"
+  ],
+  "play/ground.gd": [
+   18589,
+   "3c7e0d0074ced9943ee70a48c3fea80e1148ed5052baaf23000e4625c8657ac5"
+  ],
+  "play/island_play.gd": [
+   15185,
+   "268ff94c17acff5718bc45249c19c43b0e22ea1c0969b8960b917eaeae8794e3"
+  ],
+  "play/island_play.tscn": [
+   165,
+   "b460091507bfd1237cbc9640c7fcd3391754198b463b729048916d05ad5f486e"
+  ],
+  "play/qa_bot.gd": [
+   25431,
+   "65d75e74f24f5e0741694416647188c911775b1f0d57e483ee3eb2dbe7e1591c"
+  ],
+  "play/shots.gd": [
+   2597,
+   "efe4e1123a2c780564e09ab4b26738dce10f4e3f90bc9e1464820445b5df0bf1"
+  ],
+  "project.godot": [
+   624,
+   "fa920b083da590447aae6866ab75bac5d5b6606d81ea06eaa9e26a192edbb098"
+  ],
+  "scenes/world.tscn": [
+   161,
+   "78f8ea3dac7b17c61e48e4fa416d4d2dd949a0c0ec8dbbc7b7f671e31ab97fef"
+  ],
+  "scripts/exterior_v2.gd": [
+   24411,
+   "fb5784fd15fae9963b7a5b36265d72fed433ce99e30588c9179eef86b4ac6d1b"
+  ],
+  "scripts/interior_cell.gd": [
+   15530,
+   "3eac86429b7f6b4d2f5085d90e90ac8664e757197d76608e7efdf3287c003eeb"
+  ],
+  "scripts/interior_test.gd": [
+   15249,
+   "66d3263ce081ae80f711bfecc7bf06006a427b3f8b7dd7722cde09ce7bd8ae23"
+  ],
+  "scripts/main.gd": [
+   32668,
+   "f6678250667bfebc9aad9aadb96f6119f8dc6264f8cc25372e2deb1ec81ebc99"
+  ],
+  "scripts/scan_tile_node.gd": [
+   33704,
+   "a669b0798ebe40fe695e29f0478168332795e4e62203a410df2b1645e7b1989b"
+  ],
+  "scripts/tile_streamer.gd": [
+   33377,
+   "4150785e3781f196fba6ccc2698000faa7171288bdce8c3c4d2a19b1807dcd92"
+  ],
+  "scripts/world.gd": [
+   30445,
+   "65f950e58b6981b2f4ce1c3a49a87ec277dafcdd43f97afabbdcd2ddac901070"
+  ],
+  "slice/assets/hero.glb": [
+   4102228,
+   "b16822f959c560be5a1fc3e07945a877b1dd209ac92a24311ea862b5b584f820"
+  ],
+  "slice/assets/hero.glb.import": [
+   880,
+   "c1a25a1c8335772a14f4fe6d397a54db2732a77b7d5a2887524a6a5c2efcfa86"
+  ],
+  "slice/assets/hero_0.png": [
+   1036777,
+   "de9ea580ea31e8e25f05f84c2b7bdf4c40aeef530b28309ccafbc32d6be54e6f"
+  ],
+  "slice/assets/hero_0.png.import": [
+   805,
+   "6e3f9a8f98b28cc6908920cc2ca30889179f32348d62dc1d0384362fce1a8a76"
+  ],
+  "slice/foot_lock.gd": [
+   13211,
+   "39f6a1ee34bbeb9aa58b6b0d1b46e5d7427793aff86b02ce46f96e0565054b7d"
+  ],
+  "slice/mom_player.gd": [
+   17030,
+   "a61fc2e071400d5cef75153c99dec6e298901c045dc37015fb5dfb9f8110b31e"
+  ],
+  "slice/mom_touch.gd": [
+   4742,
+   "34cb85e6a278a74b72c7b7d7fb573133423e28a04fa09d4469ecae67c5826a68"
+  ],
+  "textures/adoquin.png": [
+   1101659,
+   "84f2250bf1aa1f11a11a93c3e1e49450fa9a4c4c2560642511917f6a78005053"
+  ],
+  "textures/adoquin.png.import": [
+   737,
+   "3c8db19eae600d50aadd071c4fa2c968f039cace2263d2007830ea0a16dd823c"
+  ],
+  "textures/adoquin_normal.png": [
+   2103274,
+   "8b8de2d655d3ef4cb2b6219542ade6a352ff5b312c032d5aa6efce433e145ac3"
+  ],
+  "textures/adoquin_normal.png.import": [
+   758,
+   "9ea09eff27d41b780393874f3c29ca8988420aa94d69db9e0e09cc7c6eeb3b8c"
+  ],
+  "textures/asphalt.png": [
+   1321261,
+   "27eb065780aed1769242abfde84cfe64752c3077253fcfacc874931a1544461b"
+  ],
+  "textures/asphalt.png.import": [
+   737,
+   "7face6aed98f9a059b0b9266590417365f0f91881db1dd3726ea90f242b9286e"
+  ],
+  "textures/asphalt_normal.png": [
+   1835832,
+   "87f41206baea86a2ce9971f866c0ce125ccb6c259d10a17108b580ce44a11241"
+  ],
+  "textures/asphalt_normal.png.import": [
+   758,
+   "5c8c6b87f447825cd398d0f1a9a4e68e84187829c7547c5f57f5020cbf16f058"
+  ],
+  "textures/awning_0.png": [
+   270207,
+   "4bb8dcac4799151d8cd910f45fc3a8bc9f1b93a6b6fb755ad26f720814c42b89"
+  ],
+  "textures/awning_0.png.import": [
+   740,
+   "033f9ae118ad8025b97ebdaa00ecdceb8ae0764f06bcb9141d59d2893a43966a"
+  ],
+  "textures/awning_1.png": [
+   271167,
+   "5b9f84e79543fd107476ef998ef5735c540a22ca85d0082e400f087153c4f46b"
+  ],
+  "textures/awning_1.png.import": [
+   740,
+   "7ef15b1c1f223ef2d8961f711322140ab91f551735847aa8bb05f8576a0346f9"
+  ],
+  "textures/awning_2.png": [
+   248412,
+   "3e1797a5435b96aeb1473760614a2b3662660c8d40c32469169090ea26dabc13"
+  ],
+  "textures/awning_2.png.import": [
+   740,
+   "4c2c94103ff796b9bb2a5cacffeea2eebd99a57ffbbaec505f87a59bc25ddcbc"
+  ],
+  "textures/awning_3.png": [
+   274436,
+   "48fec289c4b9d1879caf03f4b43f54d6c2c909eb0b3881be79110c60e046f781"
+  ],
+  "textures/awning_3.png.import": [
+   740,
+   "de46f343afb023f42aeae6901d6aea2c575aa587a4c3fe886466e3b516197aaa"
+  ],
+  "textures/concrete.png": [
+   1319459,
+   "a15d018ed06e58b35c24c871d7d0ad854e3ed292e8f01d13275b00f576f43aa9"
+  ],
+  "textures/concrete.png.import": [
+   740,
+   "5ad57c3a1e47f8f6b472b2047d8d93db14dc219d410685bdc9255348ce8f6dbb"
+  ],
+  "textures/concrete_normal.png": [
+   1870580,
+   "f509d1ee4fe4476caaa726683903fdabc91bbdf24f5e14bbff8cb3239fddbf15"
+  ],
+  "textures/concrete_normal.png.import": [
+   761,
+   "33188bce122e0b00fbc7cee4a8238ef7261e0fcc00278a21ccec0b9e8bba2327"
+  ],
+  "textures/decal_graffiti.png": [
+   2555,
+   "abf5ffac3a6f24d0a46a94fc36844fc5288c375df79d2ef166d15eef14078f0c"
+  ],
+  "textures/decal_graffiti.png.import": [
+   758,
+   "8b73ae8964acc96fc572ab911cd5524b498061c00bce433dcb030c8df84ba4b7"
+  ],
+  "textures/decal_manhole.png": [
+   4352,
+   "d2fcdef24be149d6138a45ef5fd38d57345913305120b2f3d88c5f72b3185a0e"
+  ],
+  "textures/decal_manhole.png.import": [
+   755,
+   "99b5a9d5e026af255a0758fd26e9209e4506b5f2db1e2b8f2560e1ecf554bb41"
+  ],
+  "textures/decal_poster.png": [
+   2937,
+   "fa985d35842bcfebc407d02453fc5ff9c32241ccb5078086eb9205189d61f90a"
+  ],
+  "textures/decal_poster.png.import": [
+   752,
+   "f14e4c2d53f0b3ec1248754a43c2a65ce7573127f37ced5e8f28172a545c12df"
+  ],
+  "textures/facade_0.png": [
+   309512,
+   "4cbfe8043c1ac4b153f1f08ee63847d92a492842700d16fcea38cd2967e29404"
+  ],
+  "textures/facade_0.png.import": [
+   740,
+   "6699e4dce88ea7bd396aba71abc4692b89af6b42390a6487357ae12adbeec173"
+  ],
+  "textures/facade_0_normal.png": [
+   356336,
+   "67249f095e66f8629df5275bc2c88ca3f529c7ccb777dc62346faf3b539dca65"
+  ],
+  "textures/facade_0_normal.png.import": [
+   761,
+   "264efe0cd8a31d8eb9f94959e858c8ac89610607501de509c10a37f1274874db"
+  ],
+  "textures/facade_1.png": [
+   296515,
+   "b6bfba15ac9f1ff94dcebede858d3221de0f69d1bfd6e620eade3964a75b689a"
+  ],
+  "textures/facade_1.png.import": [
+   740,
+   "96e873bdb65d21f2e6d35e96108fab886a6e794efc8db1a63ceb7042db4ce209"
+  ],
+  "textures/facade_1_normal.png": [
+   362941,
+   "83663944e41dcd22d6c1681c9f8f4f892210f7c9047858184f7ad2ec9d59213e"
+  ],
+  "textures/facade_1_normal.png.import": [
+   761,
+   "54b75feba030ac09b94ae529ce588d45f73890c41ba2bc71d6dabf7f80905f9c"
+  ],
+  "textures/facade_2.png": [
+   329774,
+   "23a03a022af06beb319b38135ff575ea64dd1d54a8b93f9501ab15319e2bfd7b"
+  ],
+  "textures/facade_2.png.import": [
+   740,
+   "916234d65dc380bad7ce5b893cdc64eb0a2f66f8910b02e8f2cfa25a273a5b46"
+  ],
+  "textures/facade_2_normal.png": [
+   355077,
+   "22063f48e016011e6a9b8710def920e920f4cd7f3c80889a2ca0cd689b0bb932"
+  ],
+  "textures/facade_2_normal.png.import": [
+   761,
+   "8906f704433f875bb56c787bad945bc4f5ff1e40fa433d054fe8f6d5bf351cd0"
+  ],
+  "textures/facade_3.png": [
+   309154,
+   "db0f207a2062ca4a1bf5d333ec266b6991410a83b120afbf9727bda089984443"
+  ],
+  "textures/facade_3.png.import": [
+   740,
+   "acdc06fc71023d56ec44849293d89597c3f13a70623e31ba629532d74d4e8dc9"
+  ],
+  "textures/facade_3_normal.png": [
+   362250,
+   "bb2e5974244cf8dfa1f3314959fb7e7401bb35b99b0d05e3dcdb9c37678b0714"
+  ],
+  "textures/facade_3_normal.png.import": [
+   761,
+   "36a096822f1c298364f0a78b86d34235875a639da414d437178681a67fd4509f"
+  ],
+  "textures/facade_4.png": [
+   311302,
+   "211b7719ffb21488ccee57a5ce29e9ea0fa879e75575e4428e05ce016dacfab2"
+  ],
+  "textures/facade_4.png.import": [
+   740,
+   "ef77ab40eddde0acec5328efd15fa2393cb7103c43cb412a8218158354122f96"
+  ],
+  "textures/facade_4_normal.png": [
+   359449,
+   "1551165dd754c306fb97390ded86cba60f58c444d01515440e96fad96fdfeda6"
+  ],
+  "textures/facade_4_normal.png.import": [
+   761,
+   "c3e28a2770f88c6bf394f7daf38d5fbd7558581bcc8672f2cb11a556ef9c957d"
+  ],
+  "textures/facade_5.png": [
+   305910,
+   "bfb3e82b8c10e9cdc769c3b8ccaa5d31f49582cf1b4b4b8580ab583adcc7d117"
+  ],
+  "textures/facade_5.png.import": [
+   740,
+   "e741fcbd407933cdf075e1581148861a6adfe1917621ab39d68b3b8280f218b7"
+  ],
+  "textures/facade_5_normal.png": [
+   358821,
+   "56c8d18b75b9d928138625c19b4330fcf794709bf449b85aed56c17ec951977b"
+  ],
+  "textures/facade_5_normal.png.import": [
+   761,
+   "91272b52eae7058516218869fa42c1b8d617823e21a13f2598d0d81824af1d71"
+  ],
+  "textures/facade_6.png": [
+   324954,
+   "d47f90366e18f619fffe25ab7df7272c2da8d89edd69c2bfe0fd4d4fa7ec6483"
+  ],
+  "textures/facade_6.png.import": [
+   740,
+   "023bcbc9a79a37d28d191c19a8e47262280eb25c40f7490f1dc6ce7fbaf76fc1"
+  ],
+  "textures/facade_6_normal.png": [
+   403517,
+   "b299beda87f2b9e9818ca6c541ff9a8a4913d8244b522039d6d42d5146440236"
+  ],
+  "textures/facade_6_normal.png.import": [
+   761,
+   "c83ae4958ba725ba7928a9641dc984825c423c9e1732faac9723f2f571e9434e"
+  ],
+  "textures/facade_7.png": [
+   331159,
+   "d84cc8a32bcc815dd40fa3ab60cdc467aa58715a0451336495de99c486001507"
+  ],
+  "textures/facade_7.png.import": [
+   740,
+   "4d46aef69dfe57ab62bd0e148e8d76a5dd7d140d69e5738d000edeb95ebaebbe"
+  ],
+  "textures/facade_7_normal.png": [
+   408160,
+   "8362d4defc24631619fa4a053dd63ef79769b70517884b67b53b8a64ea63fa89"
+  ],
+  "textures/facade_7_normal.png.import": [
+   761,
+   "c1b41f179c2314cc654dc9f71ba5aec86d229ff7c76230a315688b106d4e1d00"
+  ],
+  "textures/facade_8.png": [
+   335299,
+   "33a083bd4492a8126b85ab4af8d09341edf60e6cdfa9f1900538e59b453003fc"
+  ],
+  "textures/facade_8.png.import": [
+   740,
+   "9e1fe0cde1ddb5795db2ae154cfda64e51c35b81e5dbd79ef9809778a9531587"
+  ],
+  "textures/facade_8_normal.png": [
+   412603,
+   "4ec9a70b564a00750c0ad690a3a0b3db5f1e39cb5276bee4a9c7661e6c49e793"
+  ],
+  "textures/facade_8_normal.png.import": [
+   761,
+   "cdf15df32108cc9b653111fae62c3d0bac06e1ac16956b39fa332ab480cffec4"
+  ],
+  "textures/facade_9.png": [
+   320551,
+   "ef602e3f1a0a9a5996f9fb36579ea8aa799cc38222f71d4514ea22973567d09d"
+  ],
+  "textures/facade_9.png.import": [
+   740,
+   "0178f1ce9f104f7fd805fcf2607b230edb4456c6ce093d96d15521b2254a2942"
+  ],
+  "textures/facade_9_normal.png": [
+   399472,
+   "f34a9035570013a318d0609dcc652f296f5fb2a732830a5504b98f43e918f64d"
+  ],
+  "textures/facade_9_normal.png.import": [
+   761,
+   "452f031130dfaa4a0e21cb24c1f66bcd94b3acbcf1bb7ddc0e2fc6ae1ef89bb9"
+  ],
+  "textures/facade_atlas.png": [
+   1722325,
+   "a84164edd4955ac3c4c6b639e834c557e9a6e49bb78068699b5c623ab10824dc"
+  ],
+  "textures/facade_atlas.png.import": [
+   752,
+   "a5d4a57fd01897fbb0b174b0baf1b4ebf0ec4eb4496a34ba1295fc35b508672a"
+  ],
+  "textures/facade_atlas_normal.png": [
+   1569068,
+   "9bc64a5e8029434bc01fc7ca69ecf1050695b1e57daeb1565cf2e8b54216b8e6"
+  ],
+  "textures/facade_atlas_normal.png.import": [
+   773,
+   "4dcf8badca4682416c44af9fb24299b0f95ccc12d35a6ec3a297e2a3698c08a1"
+  ],
+  "textures/grass.png": [
+   1595843,
+   "00e255fd9772803a3475e4c6b794222777fedda3648006bb5b7e42a3ae633498"
+  ],
+  "textures/grass.png.import": [
+   731,
+   "7e81189757b4c4b070c9b7deaa90ce9c65882dc79187c5f43e47d61b663d57ae"
+  ],
+  "textures/grass_normal.png": [
+   2189191,
+   "aaafee1c77b1933901c216b773e0b379fc22865c2ed1bad7a02bea07793b0ee0"
+  ],
+  "textures/grass_normal.png.import": [
+   752,
+   "bdd321bde7e8e4ff359b70c696d9d7943ae07d2c444e3ea93b6cf0c9cd9cbfcf"
+  ],
+  "textures/leaf_canopy.png": [
+   52775,
+   "3c844ff16ee59546d0bdbf3c851fa51fd4614b98aa2732e8dfb1e8cbbacea9eb"
+  ],
+  "textures/leaf_canopy.png.import": [
+   749,
+   "bd49f0a52890f301f1157e25db40fc7c1cbebf70b166152fa8f23cdba8296585"
+  ],
+  "textures/mural.png": [
+   18515,
+   "6bdcdc6084f892662b8416b00745d6a093f531d8c73a9ff9b028581ffbc6574b"
+  ],
+  "textures/mural.png.import": [
+   731,
+   "b2bb5f9b6c6f29b1accae420b94c618d093301ccef1e2b9ca2171e5a1a7685e9"
+  ],
+  "textures/naip_mayaguez.png": [
+   4196148,
+   "09f52107c94f85ac89d7fd0eee8d7b54c92a0821116628b68a1d63a392e1723e"
+  ],
+  "textures/naip_mayaguez.png.import": [
+   755,
+   "5bc3af1a28ebe4f3b7fc56a32959bc12f30f0d16404f12f891ba64217d093093"
+  ],
+  "textures/naip_ponce.png": [
+   4120624,
+   "deb7594b72b12c45c467bcf55b513b5eb749147880551fcbd3e67f54cdcfbb6a"
+  ],
+  "textures/naip_ponce.png.import": [
+   746,
+   "39f7e6c2e2487f51bda69df44eceaf10726522873a50186177ab35a27062f721"
+  ],
+  "textures/naip_santurce.png": [
+   4237878,
+   "e4d5240ba9536e9553f91ce5089da283d8baccb1b2190c2467db7c0315cc7577"
+  ],
+  "textures/naip_santurce.png.import": [
+   755,
+   "170cd3b796d0535356569893e186c4056a831271d15be6a269250526c4eba05c"
+  ],
+  "textures/naip_vsj.png": [
+   5895494,
+   "99b1e2a51ec790e6f2081f371db9387920a81449ff94131108b1499447efd725"
+  ],
+  "textures/naip_vsj.png.import": [
+   740,
+   "819de7414013f37dc678b565b72c946814fdf85ae9d0fb585ede51c2a6283e1f"
+  ],
+  "textures/palm_frond.png": [
+   10820,
+   "4e8dea9758ff19bbaea223c78925c2b9017bacf00163e9c2131cede895aa8788"
+  ],
+  "textures/palm_frond.png.import": [
+   746,
+   "f48b3048a772c30ec36b12c2333b8fd013680850ba71d35663d5d17b3c4d47fd"
+  ],
+  "textures/roof_tile.png": [
+   273254,
+   "c0b05a035cf193afad5872ab036c84e139c9f16b306dec30dfd4f375d58d5d2f"
+  ],
+  "textures/roof_tile.png.import": [
+   743,
+   "df16661213d4cad10618e6be81ba1b1866ef11be50c2b254f16d11fa9edec1f7"
+  ],
+  "textures/sand.png": [
+   1297050,
+   "19b6f47c148043d3c1ffd6e1138d9caf4f1083d3bad974a5fc85a07b0521d1b7"
+  ],
+  "textures/sand.png.import": [
+   728,
+   "8203601fd15a1e9beb96f26e68251cc47c51daebee770da63ce9b1af6a0c201f"
+  ],
+  "textures/sand_normal.png": [
+   1866505,
+   "c08201f1ec52f7027419e1e882a56ffe5bfe18a9f3f0d90fd005d8070360767d"
+  ],
+  "textures/sand_normal.png.import": [
+   749,
+   "c523028f43003a0aec1b22fdfa1f449ae4c4181772159f36c6deb644cbffc4a6"
+  ],
+  "textures/sidewalk.png": [
+   1255188,
+   "46a3a2842ecaccdf3bc42dde6e0d878a52e3e2811809b7c4ea72c1bbfdfcc425"
+  ],
+  "textures/sidewalk.png.import": [
+   740,
+   "d732a17fb8a140b0279765e2f2ccc917b4c78417d262a703b6ba3beffb5fd5c7"
+  ],
+  "textures/sidewalk_normal.png": [
+   1919243,
+   "a3370517042ce80ba9372c524910a0449a90c023557cc71e6f5fafe4bdf672af"
+  ],
+  "textures/sidewalk_normal.png.import": [
+   761,
+   "62276229e0dbd53a57a2950d2982188e63fd0f4de888b0f5362884b2fba5aa48"
+  ],
+  "textures/sign_0.png": [
+   12647,
+   "2baccf25ff235622c3002d6653d45fdb717219a4f334bce19edfece55f49d67c"
+  ],
+  "textures/sign_0.png.import": [
+   734,
+   "492a085b30dba7f84e48c9f311050e48aa2157de31939be223d8d75658e34946"
+  ],
+  "textures/sign_1.png": [
+   11310,
+   "bedd3969f1760ad25e2f0781af8b2cc6cf2fa3705a48188ac4ba44bd6c743720"
+  ],
+  "textures/sign_1.png.import": [
+   734,
+   "e7a99a1548a4977d09f9d36665d1969589b9522baac151af1ca5cd321f55a4a5"
+  ],
+  "textures/sign_2.png": [
+   6870,
+   "35084d5eb6337ce60f473db6f942d715e1fdf3cf66fd7b9a059af642f5a9e513"
+  ],
+  "textures/sign_2.png.import": [
+   734,
+   "ce678878f21e784fbb737df12de27f58c9467b7eba1bd246a9c30576941be105"
+  ],
+  "textures/sign_3.png": [
+   8291,
+   "b151887db0eaf0a75eac9b4482a1a27534a679750244f5ee9cf663726b66492e"
+  ],
+  "textures/sign_3.png.import": [
+   734,
+   "3a2331a00deb173a97813bced94ed1a5026ee9ab563a6f1be5e7f9029eaf6970"
+  ],
+  "textures/sign_4.png": [
+   8166,
+   "aeb1aff116c60cb3cbe16b9ac419886dc6f571214b051c334e82859dcefc0aad"
+  ],
+  "textures/sign_4.png.import": [
+   734,
+   "043f2c8856d980d53eb9382ff06782c5006f0d3c3e58e095135038c1c8ebbe3f"
+  ],
+  "textures/sign_5.png": [
+   10517,
+   "8ea66ba96fc318819b58209a8ab94e6d516b21875df6bfc4901d0cd6b38a1824"
+  ],
+  "textures/sign_5.png.import": [
+   734,
+   "b4ca3cd6d9757a5d3266cc6f1fe234ce0fc0632888830138325bb889557e8965"
+  ],
+  "textures/sign_6.png": [
+   8961,
+   "c7198852a4c5893577fa50268096dab3fcce199762d36b3c91efafa80f63e5ff"
+  ],
+  "textures/sign_6.png.import": [
+   734,
+   "dd0e23ad205fa32a57c33a389dbcaa433574b5e1f383f250a0cf45245276103c"
+  ],
+  "textures/sign_7.png": [
+   6448,
+   "a744231379ebcc7196a74389fa52ce0c054eaae54826452ce65fb983f8e43e13"
+  ],
+  "textures/sign_7.png.import": [
+   734,
+   "669f1053a6a38b8cc54bd905483c0a696ffdfdc63fe8f3b62b58e899fac4e5b4"
+  ],
+  "textures/water.png": [
+   45326,
+   "2ad001ca949593efd2eeafdc5bedbb0dfeeedd32904dd153465d8e614517654e"
+  ],
+  "textures/water.png.import": [
+   731,
+   "e011633c9ba74ec1c9e9af359c06fdb7b842e4f32d2aae46f787aba682d566fd"
+  ],
+  "textures/water_normal.png": [
+   116326,
+   "4cf88ccece453a8333d2e2e53f3ac5acf1eb0d658c807fcdf436cac23bef1caf"
+  ],
+  "textures/water_normal.png.import": [
+   752,
+   "7aef59553a86693f4cec14810ccc2d03082c3908f0304cca49922dc4c2a1db17"
+  ]
+ },
+ "terrain": {
+  "bounds.f32": [
+   131328,
+   "9f89d7a65633db44d2420526077a374422ec423e6497cb99dd712539313f1739"
+  ],
+  "dry.u8": [
+   4207169,
+   "8302e78ce5ffcd1695e9cd57728c6c0887e88f73c858e04144f2f3cf06c2c0f2"
+  ],
+  "height.f32": [
+   16828676,
+   "4cdef3e88d725d3e75af88cac4b8a4b23cd7e078bc8f525fdd003f60ae9e9c55"
+  ],
+  "isla_casas_mask.rg8": [
+   4194304,
+   "6861b3e826a7944344e53109c65b48db91064ab6d76f3773d7bcd484c160eade"
+  ],
+  "isla_casas_mayaguez.bin": [
+   6035875,
+   "ce956f3a0dafe0b67e94f33d245e22d85fb2d0732021dedb41522166ad0ab562"
+  ],
+  "isla_casas_mayaguez.json": [
+   266464,
+   "b24824b8a54a5741a693bcc9933724b40a55b9926ed9d2cc13ff930174ea56d1"
+  ],
+  "isla_casas_mayaguez_plan.json": [
+   5028116,
+   "9afe8b2c75a9faf30261eb0bd71e43830b397cd5ed4f7e617542a51b585fb61f"
+  ],
+  "isla_casas_ponce.bin": [
+   6634147,
+   "54e945ef278e18fd63f11c2b0dde90c4b9461269c327ace688bb84d4b596df6f"
+  ],
+  "isla_casas_ponce.json": [
+   292988,
+   "04c982f111a9fe5d0752b63288d59597ce2097afd77270b62d3121cb24f78a9c"
+  ],
+  "isla_casas_ponce_plan.json": [
+   5514359,
+   "4d88082d87361a3419b5755f6dda2c3e5db14fba5ec8dc46bdd85047d1c0233b"
+  ],
+  "isla_casas_santurce.bin": [
+   5298238,
+   "6fbfc70cc10666a8840da68d795ab38d7d8b2eb3b02552be66022c382863731c"
+  ],
+  "isla_casas_santurce.json": [
+   232320,
+   "ddc44a85c5dfef6c1a41022fccac8d473568c3e9966175fcaf52150260576118"
+  ],
+  "isla_casas_santurce_plan.json": [
+   4026543,
+   "30463907171a636c064051dd0514a75169030ded964deda5593720972eb3dc8c"
+  ],
+  "isla_casas_tiles.json": [
+   682,
+   "2f5ba858fc5220a78769b64a24c69dc4daa43701743627b7a0433b3fe60128c9"
+  ],
+  "isla_casas_tiles.rgba8": [
+   8388608,
+   "7745ff9ac5bda60344f2410694bdb8273a0888ce13800be1a80d7df7f55a490d"
+  ],
+  "isla_casas_vsj.bin": [
+   4418911,
+   "35af1ce3f2594089357b3b44b627010ba4d0d1487c81563b557defc42ae3d946"
+  ],
+  "isla_casas_vsj.json": [
+   171177,
+   "03a39ab9ca9df37bda6620bded7c2af6691a24b30632d5b1ae0f0355a28fe6a5"
+  ],
+  "isla_casas_vsj_plan.json": [
+   4083183,
+   "13a279966d6743cdc5c1aa677481704aed68dc34b19eaa221a79717021ef120c"
+  ],
+  "isla_luz_mayaguez.rgh": [
+   3967824,
+   "3cfce76150580a8fbdf4b477ae50192e7beb35a795fc6a5bd887895fad8e107f"
+  ],
+  "isla_luz_ponce.rgh": [
+   3640040,
+   "ab255a671e4fca0fc152e14d845b1c84b2d28257c9b45dc355dc74fd8c32456d"
+  ],
+  "isla_luz_santurce.rgh": [
+   3563280,
+   "ab3b2d13d875ed2f7167daa23c1299a359698e90a52f767ba80a88daf1d55e36"
+  ],
+  "isla_luz_vsj.rgh": [
+   4097344,
+   "5a886bb9440f875b694472db2db8bd40040e6cec2622e85a7d4332aa7b1b1158"
+  ],
+  "isla_plants.bin": [
+   134716,
+   "f822f8b672e3fc791ea26b0127266066148806aa6d4094bc819da2cb2cda057d"
+  ],
+  "isla_plants.json": [
+   5012,
+   "42ee669f64be2e9eaea614169415fc1a70bdac2e1926a2f89ab8163729b3b742"
+  ],
+  "isla_plants.rgba8": [
+   2796204,
+   "b6893c73b37ee71b0fe373626c1de4774deb239842949b03150bf6190d82dff0"
+  ],
+  "isla_plants.u8": [
+   4207169,
+   "2aa37d7e5aac04b44c79f15352a366fbc5efe2814ac71080aaaad5f223e792dc"
+  ],
+  "isla_road.u8": [
+   4207169,
+   "d29c0a29fdc4c1b32a81a4b46172b160bedec7f5db79705a55296c7fc6b25d74"
+  ],
+  "isla_road_tiles.json": [
+   759,
+   "ea46d1c51b83a6e6bcd9fe2c360f48fd74af894c212e1bf8e00cb3e46df27c9f"
+  ],
+  "isla_road_tiles.rgb8": [
+   1572864,
+   "2972b50cf54f70cd1980f2e882635e8e2f29d0f57448426c451a550bca5db86f"
+  ],
+  "isla_roadnet.bin": [
+   1112556,
+   "db999d85df010b56af85ee200cd024a09ef55448775badcea068637e5d6a38d4"
+  ],
+  "isla_roadnet.json": [
+   211930,
+   "734ecd32485d95fa1239a15e8a6814dede20b973f7c9899a37f0d3ff4a025438"
+  ],
+  "isla_roads.bin": [
+   19410238,
+   "874dadce09a781ac147f639dba1e8372dd3525aaeaf8fef90ee44d3ee21bdd67"
+  ],
+  "isla_roads.json": [
+   113082,
+   "ac739b19de20c95699d9b672ef3d5b47513a7ffb8abedc26a2e6822a35f38185"
+  ],
+  "isla_shade.u8": [
+   4207169,
+   "442e6cf95b777e50b84b25fb520aad644151e6053ceb1a909c7719a3b71eab73"
+  ],
+  "isla_suelo_mayaguez.rgba8": [
+   6909156,
+   "df1ffd443183717404b02925e4b99cb6a4e8d8fbf7b03d137c2cd5b6dc73b748"
+  ],
+  "isla_suelo_ponce.rgba8": [
+   6339168,
+   "005c1ab6c1a6109b1971893b19c50721dcfa83e9ccf042e9599322919ba635b4"
+  ],
+  "isla_suelo_santurce.rgba8": [
+   6205768,
+   "b1b9b0626f44e5b2457ac8cbf7d3b641560b8de1c65ede722e87f53455a4ca41"
+  ],
+  "isla_suelo_vsj.rgba8": [
+   7134832,
+   "a7e51704f3f66bf24414440e02753f35fc2b714e3c3c04823a7ea09ba8367a9a"
+  ],
+  "keep.u8": [
+   4207169,
+   "f4a7bb33394c7f98bcbfb1421f04cd7a862b568387b38a054adc4bcb0044db5e"
+  ],
+  "normal.rg8": [
+   8414338,
+   "f6d773926faed40d0df3d550b0b97bf57b73270834ac70a80a05e7929b34c1d2"
+  ],
+  "roadside.u8": [
+   4207169,
+   "bd3376e0c655af7b21e955416ec44a2106c6ea0aedc1a7e87d89140f14de765c"
+  ],
+  "surface.u8": [
+   4207169,
+   "cf6414ac6a0bb4002729a19cba47059bd96fd3d8d1a803a1abd9e485260f9bde"
+  ],
+  "terrain.json": [
+   11908,
+   "e60564718ae8815d01d3f4fbdc472354529a0f14c62c66c1fdb3b9c7cbec347e"
+  ],
+  "tiles.json": [
+   1472,
+   "981b628fd3bd474abfb40f98c298a86eef244cec25da1d0f05f303acaf7919ff"
+  ],
+  "tiles.rgb8": [
+   2555904,
+   "9f8333cabeabd4f962705bde464b2d4c5c8c135b9fb00b8448ea6f7727e8d7db"
+  ],
+  "tint.rgb8": [
+   12621507,
+   "0bfef8d1722f9445026c824fe0f05f7a1780bb2575406c2442af73ecf2181f6e"
+  ],
+  "water.json": [
+   692763,
+   "77e5e284afee74bca9252a456feb795d64e38d28b45d395dfe18bd0cab67c559"
+  ],
+  "waves.u8": [
+   263825,
+   "0d0ad458a5bc8d078b68e2a57b21b078decef662fe26c4863ef4f48c51c6633c"
+  ]
+ }
+}

@@ -1,8 +1,10 @@
 # Edon 3-D Labs & Studios — notes for Claude Code (and Ezra / Mifrenzi)
 
 Start with `docs/island/ISLAND_LOOP.md` (Steven's 12-23 directive, until January 6, 2027: one seamless, playable
-island; the plan, the scoreboard, the log and the next step), then `docs/evidence/island_l3/README.md` (V9.13, local commits, not
-pushed: loop 3 in progress, the roads; 8 of 9 gates, no car yet), then `docs/evidence/island_l2/README.md` (V9.12, local
+island; the plan, the scoreboard, the log and the next step), then `docs/evidence/island_l4/README.md` (V9.14: the four
+cities rebuilt at a person's scale, 9 of 9 gates; how to replay the whole build), then `docs/evidence/island_l3/README.md`
+(V9.13: loop 3 in progress, the roads; no car yet). Everything up to V9.13 (`26191fd`) was pushed on 12-28; where a line below
+says "not pushed" of an earlier version, it was written before that. Then `docs/evidence/island_l2/README.md` (V9.12, local
 commits, not pushed: loop 2, Puerto Rico's real ground, water and plants, 8 of 8 gates), then
 `docs/evidence/island_l1/README.md` (V9.11.1, local commits, not pushed: loop 1, the whole island on foot). Then `docs/evidence/v9105_round3/README.md` (V9.10.5,
 local commit, not pushed: Round 3 closed as a checkpoint: El Roble's base body `acceptance/body_hull.py`, the outfits
@@ -236,6 +238,16 @@ node tools/node/fbx_probe.mjs out.fbx # three.js FBXLoader: meshes/triangles/bon
   leave its hill climb more), `island_road_mesh.py`, `godot/isla/roads.gd`, the `roads` gate. Godot 4.4.1 Compatibility: a
   custom vertex array reaches the shader with only its first component (pack whole numbers under 2^24 in UV2); shader
   colours are display values; a ray can slip exactly between two triangles of a concave shape (cast a second one beside it).
+- V9.14 (12-30, island loop 4): `map_maker/island_casas.py bake|rim` (the four cities' 7,490 buildings from their footprints:
+  12 typologies, 11 roof forms, doors and storeys for a hero of 1.80 m; walls, relief, railings and solids in squares, zlib in
+  `isla/ter/isla_casas_<tile>.bin`; `rim` turns the bare pad round a city green), `island_casas_tiles.py` (32 original facade
+  tiles), `godot/isla/casas.gd` + `casas*.gdshader`, `suelo.gdshader`, `luz.gdshaderinc` (sliced loading; the sun's shadow
+  baked as a height), `island_casas_check.py` (the independent checker: ten checks), the gates `kerb` and `casas` (run only when
+  named), `island_casas_glb.py` (a block as a GLB), `island_manifest.py write|check` (a replay is the same or it says where
+  not). `EDON_EXTERIOR=v2` gives the old city back. Lessons: beyond 4,096 m from the world's middle a float32 keeps 1/2048 m:
+  put solid corners on that grid or the hero is thrown sideways; a value kept from another world (`skirt_bottom_local`) stood
+  as a wall round Old San Juan for two loops; a fix proved at one place (6ca413b) made new jams at others: test the kind of
+  place, not the place.
 - `edon_studio/edon_region_alloc.py` + `acceptance/blender_region_decimate.py` — Fix #11 (Sigma's design): regions
   (face core / hair / body), weld, density normalization, planner (face priority, 35% body floor, waterfill,
   honest INFEASIBLE), per-region collapse with locked seams and small islands, floor re-plan, then the gates:

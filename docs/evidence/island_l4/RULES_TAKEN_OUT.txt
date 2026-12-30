@@ -1,0 +1,78 @@
+One rule taken out or loosened at a time, and the tests that then fail (first two named). A rule no test missed would be MISSED.
+
+The generator's rules (tests/test_island_casas_v914.py, test_island_ciudades_v914.py): 26 of 26 caught
+caught  corner_measured_to_the_line | test_a_dropped_corner_stays_within_five_centimetres_of_the_wall ; 1 failed, 41 passed, 2 deselected in 35.45s
+caught  dropped_corners_add_up | test_a_dropped_corner_stays_within_five_centimetres_of_the_wall ; 1 failed, 41 passed, 2 deselected in 31.00s
+caught  crack_beside_a_narrow_rest | test_a_wall_has_no_crack_beside_its_windows[cortina] ; test_a_wall_has_no_crack_beside_its_windows[vitrina] ; 2 failed, 40 passed, 2 deselected in 36.35s
+caught  crack_before_a_narrow_rest | test_a_wall_has_no_crack_beside_its_windows[cortina] ; test_a_wall_has_no_crack_beside_its_windows[vitrina] ; 2 failed, 40 passed, 2 deselected in 26.73s
+caught  roofs_of_one_height | test_roofs_side_by_side_are_never_at_one_height ; 1 failed, 41 passed, 2 deselected in 26.61s
+caught  needles_banded | test_no_band_goes_round_a_needle ; 1 failed, 41 passed, 2 deselected in 26.97s
+caught  terrace_between_wings | test_a_terrace_stands_over_the_street_not_between_two_wings ; 1 failed, 41 passed, 2 deselected in 26.47s
+caught  a_level_is_170_cm | test_the_independent_checker_finds_nothing_wrong[ponce] ; test_the_independent_checker_finds_nothing_wrong[vsj] ; test_the_independent_checker_finds_nothing_wrong[santurce]
+caught  window_into_a_neighbour | test_the_independent_checker_finds_nothing_wrong[santurce] ; test_no_window_looks_into_another_house ; 2 failed, 40 passed, 2 deselected in 31.60s
+caught  corners_kept_twice | test_corners_alike_in_everything_are_kept_once ; 1 failed, 41 passed, 2 deselected in 33.11s
+caught  rail_in_the_neighbour | test_no_rail_of_a_terrace_stands_in_the_wall_beside_it ; 1 failed, 41 passed, 2 deselected in 31.79s
+caught  rail_in_a_sill_s_plane | test_the_independent_checker_finds_nothing_wrong[ponce] ; 1 failed, 41 passed, 2 deselected in 32.77s
+caught  towers_deeper_than_their_wall | test_the_independent_checker_finds_nothing_wrong[ponce] ; 1 failed, 41 passed, 2 deselected in 26.30s
+caught  nave_over_the_side_street | test_the_independent_checker_finds_nothing_wrong[vsj] ; 1 failed, 41 passed, 2 deselected in 30.85s
+caught  church_name_behind_its_cornice | test_the_independent_checker_finds_nothing_wrong[vsj] ; 1 failed, 41 passed, 2 deselected in 34.97s
+caught  trade_sign_on_a_frame | test_the_independent_checker_finds_nothing_wrong[vsj] ; 1 failed, 41 passed, 2 deselected in 36.72s
+caught  brow_on_a_frame | test_the_independent_checker_finds_nothing_wrong[vsj] ; test_the_independent_checker_finds_nothing_wrong[santurce] ; 2 failed, 40 passed, 2 deselected in 39.44s
+caught  brow_within_reach | test_the_independent_checker_finds_nothing_wrong[santurce] ; 1 failed, 41 passed, 2 deselected in 36.30s
+caught  names_wherever | test_the_independent_checker_finds_nothing_wrong[santurce] ; 1 failed, 41 passed, 2 deselected in 31.32s
+caught  eaves_at_head_height | test_the_independent_checker_finds_nothing_wrong[santurce] ; 1 failed, 41 passed, 2 deselected in 30.19s
+caught  base_in_the_neighbour | test_the_independent_checker_finds_nothing_wrong[santurce] ; 1 failed, 41 passed, 2 deselected in 30.79s
+caught  band_in_the_neighbour | test_the_independent_checker_finds_nothing_wrong[santurce] ; 1 failed, 41 passed, 2 deselected in 30.08s
+caught  roll_up_doors_in_the_lowest_shops | test_the_independent_checker_finds_nothing_wrong[santurce] ; 1 failed, 41 passed, 2 deselected in 29.48s
+caught  balustrade_in_the_neighbour | test_the_independent_checker_finds_nothing_wrong[santurce] ; 1 failed, 41 passed, 2 deselected in 31.34s
+caught  storeys_not_listed | test_the_independent_checker_finds_nothing_wrong[santurce] ; test_a_level_of_old_san_juan_is_a_storey_to_stand_in ; 2 failed, 40 passed, 2 deselected in 27.57s
+caught  nothing_marked_round_a_canopy | test_the_independent_checker_finds_nothing_wrong[vsj] ; 1 failed, 41 passed, 2 deselected in 26.55s
+
+The first twelve, on Mayaguez's rules: 12 of 12 caught
+caught  corners_as_they_come | test_every_corner_of_the_solids_lies_on_the_grid ; 1 failed, 13 deselected in 13.06s
+caught  way_of_92_cm | test_a_narrow_way_counts_wherever_the_plan_s_cells_fall ; 1 failed, 13 deselected in 0.67s
+caught  kerb_in_6_cm_steps | test_the_kerb_is_where_the_street_ends_to_the_centimetre ; 1 failed, 13 deselected in 14.21s
+caught  tiles_never_squeezed | test_the_independent_checker_finds_nothing_wrong[santurce] ; 1 failed, 1 passed, 12 deselected in 15.28s
+caught  balcony_over_a_low_floor | test_the_independent_checker_finds_nothing_wrong[santurce] ; 1 failed, 1 passed, 12 deselected in 16.80s
+caught  porch_under_a_low_floor | test_the_independent_checker_finds_nothing_wrong[santurce] ; 1 failed, 1 passed, 12 deselected in 14.40s
+caught  real_heights_raised_to_275 | test_the_independent_checker_finds_nothing_wrong[santurce] ; 1 failed, 1 passed, 12 deselected in 13.84s
+caught  half_added_to_the_word | test_the_graphics_card_reads_the_packed_numbers ; 1 failed, 13 deselected in 2.50s
+caught  trees_stay_when_the_city_goes | E             comparison failed ; test_a_city_s_trees_are_solid_while_it_is_shown ; 1 failed, 13 deselected in 5.07s
+caught  rim_plants_over_what_grows | test_the_rim_round_a_city_turns_green_once_and_only_there ; 1 failed, 13 deselected in 13.30s
+caught  shadow_the_other_way | E             comparison failed ; test_the_shadow_is_as_high_as_the_sun_leaves_it ; 1 failed, 13 deselected in 0.74s
+caught  trees_at_the_wall | test_trees_and_lamps_keep_clear[mayaguez] ; test_trees_and_lamps_keep_clear[santurce] ; 2 failed, 12 deselected in 9.08s
+
+The independent checker's rules that were changed after its author handed it over (tests/test_island_casas_check_v914.py); before each run a copy with nothing changed passes all tests: 33 of 33 caught
+caught     low_storey_is_the_average | 1 | test_storeys_of_two_heights_are_measured_as_listed[porch]
+caught     top_storey_is_the_average | 1 | test_storeys_of_two_heights_are_measured_as_listed[terrace]
+caught     levels_in_every_city | 1 | test_a_level_of_old_san_juan_may_be_a_storey_to_stand_in
+caught     levels_past_the_last_one | 1 | test_a_level_of_old_san_juan_may_be_a_storey_to_stand_in
+caught     levels_beyond_four | 1 | test_a_level_of_old_san_juan_may_be_a_storey_to_stand_in
+caught     levels_lower_than_the_scan | 1 | test_a_level_of_old_san_juan_may_be_a_storey_to_stand_in
+caught     raised_to_anything | 1 | test_real_heights_are_kept_and_the_lowest_raised
+caught     raised_though_a_person_fits | 1 | test_real_heights_are_kept_and_the_lowest_raised
+caught     towers_by_their_middle | 2 | test_each_defect_is_caught_by_its_check[a-wall-with-one-end-over-a-notch] ; test_a_tower_over_the_house_next_door_is_seen
+caught     towers_over_any_house | 2 | test_each_defect_is_caught_by_its_check[a-wall-with-one-end-over-a-notch] ; test_a_tower_over_the_house_next_door_is_seen
+caught     overlaps_in_the_scan_not_allowed_for | 1 | test_a_strip_of_roof_on_the_line_between_two_houses_may_be_either_s
+caught     any_number_of_storeys | 1 | test_each_defect_is_caught_by_its_check[fewer-storeys-listed-than-there-are]
+caught     storeys_need_not_add_up | 1 | test_each_defect_is_caught_by_its_check[storeys-that-do-not-add-up]
+caught     low_storeys_on_the_list | 1 | test_each_defect_is_caught_by_its_check[a-storey-of-2.1-m-on-the-list]
+caught     list_not_held_against_the_drawing | 1 | test_each_defect_is_caught_by_its_check[storeys-listed-where-they-are-not-drawn]
+caught     rooms_on_the_roof_are_storeys | 1 | test_what_stands_on_a_step_or_on_the_roof_is_no_storey
+caught     steps_are_storeys | 1 | test_what_stands_on_a_step_or_on_the_roof_is_no_storey
+caught     porch_opens_at_any_height | 1 | test_each_defect_is_caught_by_its_check[a-porch-that-opens-a-metre-up]
+caught     porch_not_over_a_neighbour | 1 | test_a_porch_open_over_a_lower_neighbour_is_no_hole
+caught     porch_as_high_as_the_house | 1 | test_each_defect_is_caught_by_its_check[a-gap-over-a-porch]
+caught     porch_side_as_high_as_it_likes | 1 | test_each_defect_is_caught_by_its_check[a-slit-along-the-side-of-a-porch]
+caught     porch_side_open_in_part | 1 | test_each_defect_is_caught_by_its_check[a-slot-in-the-side-of-a-porch]
+caught     terrace_not_to_the_top | 1 | test_each_defect_is_caught_by_its_check[a-hole-in-the-side-of-a-terrace]
+caught     terrace_from_any_height | 1 | test_each_defect_is_caught_by_its_check[no-wall-under-a-terrace]
+caught     any_piece_is_the_wall_behind | 6 | test_a_sound_street_passes_every_check ; test_a_porch_open_over_a_lower_neighbour_is_no_hole
+caught     looked_for_outside_the_house | 1 | test_a_wall_set_back_is_looked_for_only_inside_its_house
+caught     looked_for_from_the_front_s_line | 8 | test_a_sound_street_passes_every_check ; test_a_neighbour_on_the_front_s_line_is_not_the_terrace_s_wall
+caught     indices_of_four_bytes | 2 | test_small_pieces_have_indices_of_two_bytes[all small] ; test_small_pieces_have_indices_of_two_bytes[some large]
+caught     indices_of_two_bytes_for_all | 1 | test_small_pieces_have_indices_of_two_bytes[some large]
+caught     letters_by_the_whole_name | 1 | test_a_long_name_on_two_lines_is_read_by_its_longest_line
+caught     lines_that_say_something_else | 1 | test_each_defect_is_caught_by_its_check[a-sign-with-two-lines-of-something-else]
+caught     signs_not_from_a_lane | 1 | test_a_sign_is_read_from_across_a_lane
+caught     signs_from_under_them | 1 | test_each_defect_is_caught_by_its_check[a-sign-read-only-from-under-it]

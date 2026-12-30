@@ -1,10 +1,10 @@
 # Island loop 3, checkpoint 3: the roads' false crossings and deep cuts (2026-12-28)
 
-Code commit `0d48639` on `claude/edon-runner-packager-setup-u9923k`. **Local only, not pushed.** The one push ever
-authorized was `85bd058` + `ac81796` (12-16); nothing since then has been approved, and origin is still at `ac81796`.
+Code commit `0d48639` on `claude/edon-runner-packager-setup-u9923k`. Pushed on 12-28, with this report (`ac81796..26191fd`),
+after Steven said so. (Corrected on 12-30: it said "local only" here, which was true when it was written.)
 
 **Result.** The false crossings are gone, the 38 m cut is gone, and the walks into the cities no longer jam. Suite: 740
-passed, 0 failed, 3 skipped. **Not all gates pass yet:** one walk out of Mayaguez jams on a kerb in 2 of 5 runs, so no
+passed, 0 failed, 3 skipped. **Not all gates pass yet** (they do since loop 4: `../island_l4/README.md`): one walk out of Mayaguez jams on a kerb in 2 of 5 runs, so no
 single run has passed all 9 gates. The car has not been started.
 
 ## 1. False crossings: 7,451 -> 3

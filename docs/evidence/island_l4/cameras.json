@@ -1,0 +1,310 @@
+{
+ "budget": {
+  "street": [
+   160,
+   400000
+  ],
+  "air": [
+   200,
+   500000
+  ]
+ },
+ "over_budget": [],
+ "views": {
+  "01_ponce_calle": {
+   "where": "street",
+   "before": {
+    "draws": 87,
+    "triangles": 217728,
+    "texture_mb": 138.0,
+    "buffer_mb": 22.8
+   },
+   "after": {
+    "draws": 72,
+    "triangles": 274783,
+    "texture_mb": 146.0,
+    "buffer_mb": 35.7
+   }
+  },
+  "22_ponce_desde_el_aire": {
+   "where": "air",
+   "before": {
+    "draws": 71,
+    "triangles": 182837,
+    "texture_mb": 138.0,
+    "buffer_mb": 22.3
+   },
+   "after": {
+    "draws": 72,
+    "triangles": 236283,
+    "texture_mb": 146.0,
+    "buffer_mb": 35.1
+   }
+  },
+  "44_borde_de_mayaguez": {
+   "where": "street",
+   "before": {
+    "draws": 66,
+    "triangles": 248464,
+    "texture_mb": 137.4,
+    "buffer_mb": 22.5
+   },
+   "after": {
+    "draws": 63,
+    "triangles": 301725,
+    "texture_mb": 146.4,
+    "buffer_mb": 33.9
+   }
+  },
+  "50_maya_calle_hotel": {
+   "where": "street",
+   "before": {
+    "draws": 89,
+    "triangles": 275915,
+    "texture_mb": 137.4,
+    "buffer_mb": 22.5
+   },
+   "after": {
+    "draws": 79,
+    "triangles": 343701,
+    "texture_mb": 146.4,
+    "buffer_mb": 34.3
+   }
+  },
+  "51_maya_catedral": {
+   "where": "street",
+   "before": {
+    "draws": 91,
+    "triangles": 268105,
+    "texture_mb": 137.4,
+    "buffer_mb": 22.6
+   },
+   "after": {
+    "draws": 79,
+    "triangles": 322087,
+    "texture_mb": 146.4,
+    "buffer_mb": 34.3
+   }
+  },
+  "52_maya_calle_farmacia": {
+   "where": "street",
+   "before": {
+    "draws": 89,
+    "triangles": 278055,
+    "texture_mb": 137.4,
+    "buffer_mb": 22.6
+   },
+   "after": {
+    "draws": 79,
+    "triangles": 321150,
+    "texture_mb": 146.4,
+    "buffer_mb": 34.0
+   }
+  },
+  "53_maya_calle_casita": {
+   "where": "street",
+   "before": {
+    "draws": 81,
+    "triangles": 267673,
+    "texture_mb": 137.4,
+    "buffer_mb": 22.5
+   },
+   "after": {
+    "draws": 74,
+    "triangles": 374779,
+    "texture_mb": 146.4,
+    "buffer_mb": 34.1
+   }
+  },
+  "54_maya_calle_plaza": {
+   "where": "street",
+   "before": {
+    "draws": 73,
+    "triangles": 255935,
+    "texture_mb": 137.4,
+    "buffer_mb": 22.6
+   },
+   "after": {
+    "draws": 68,
+    "triangles": 347769,
+    "texture_mb": 146.4,
+    "buffer_mb": 34.3
+   }
+  },
+  "55_maya_barrio_calle": {
+   "where": "street",
+   "before": {
+    "draws": 73,
+    "triangles": 294067,
+    "texture_mb": 137.4,
+    "buffer_mb": 22.6
+   },
+   "after": {
+    "draws": 73,
+    "triangles": 376904,
+    "texture_mb": 146.4,
+    "buffer_mb": 34.4
+   }
+  },
+  "56_maya_manzana_aire": {
+   "where": "air",
+   "before": {
+    "draws": 93,
+    "triangles": 282465,
+    "texture_mb": 137.4,
+    "buffer_mb": 22.5
+   },
+   "after": {
+    "draws": 74,
+    "triangles": 358070,
+    "texture_mb": 146.4,
+    "buffer_mb": 34.0
+   }
+  },
+  "57_maya_plaza_aire": {
+   "where": "air",
+   "before": {
+    "draws": 96,
+    "triangles": 243959,
+    "texture_mb": 137.4,
+    "buffer_mb": 22.6
+   },
+   "after": {
+    "draws": 74,
+    "triangles": 290213,
+    "texture_mb": 146.4,
+    "buffer_mb": 34.0
+   }
+  },
+  "58_maya_barrio_aire": {
+   "where": "air",
+   "before": {
+    "draws": 86,
+    "triangles": 301926,
+    "texture_mb": 137.4,
+    "buffer_mb": 22.6
+   },
+   "after": {
+    "draws": 75,
+    "triangles": 326767,
+    "texture_mb": 146.4,
+    "buffer_mb": 34.4
+   }
+  },
+  "59_maya_ciudad_aire": {
+   "where": "air",
+   "before": {
+    "draws": 75,
+    "triangles": 366497,
+    "texture_mb": 137.4,
+    "buffer_mb": 22.6
+   },
+   "after": {
+    "draws": 76,
+    "triangles": 423797,
+    "texture_mb": 146.4,
+    "buffer_mb": 34.3
+   }
+  },
+  "60_ponce_calle_libre": {
+   "where": "street",
+   "before": {
+    "draws": 103,
+    "triangles": 227749,
+    "texture_mb": 137.4,
+    "buffer_mb": 23.0
+   },
+   "after": {
+    "draws": 95,
+    "triangles": 260859,
+    "texture_mb": 145.3,
+    "buffer_mb": 35.9
+   }
+  },
+  "61_ponce_aire": {
+   "where": "air",
+   "before": {
+    "draws": 96,
+    "triangles": 240240,
+    "texture_mb": 137.4,
+    "buffer_mb": 23.0
+   },
+   "after": {
+    "draws": 89,
+    "triangles": 325121,
+    "texture_mb": 145.3,
+    "buffer_mb": 35.8
+   }
+  },
+  "62_viejo_san_juan_calle": {
+   "where": "street",
+   "before": {
+    "draws": 93,
+    "triangles": 163484,
+    "texture_mb": 157.4,
+    "buffer_mb": 34.8
+   },
+   "after": {
+    "draws": 81,
+    "triangles": 233656,
+    "texture_mb": 179.3,
+    "buffer_mb": 51.0
+   }
+  },
+  "63_viejo_san_juan_aire": {
+   "where": "air",
+   "before": {
+    "draws": 97,
+    "triangles": 153029,
+    "texture_mb": 157.4,
+    "buffer_mb": 34.8
+   },
+   "after": {
+    "draws": 67,
+    "triangles": 258110,
+    "texture_mb": 179.3,
+    "buffer_mb": 51.1
+   }
+  },
+  "64_santurce_calle": {
+   "where": "street",
+   "before": {
+    "draws": 116,
+    "triangles": 261798,
+    "texture_mb": 157.4,
+    "buffer_mb": 35.3
+   },
+   "after": {
+    "draws": 99,
+    "triangles": 229965,
+    "texture_mb": 179.3,
+    "buffer_mb": 51.2
+   }
+  },
+  "65_santurce_aire": {
+   "where": "air",
+   "before": {
+    "draws": 76,
+    "triangles": 232415,
+    "texture_mb": 157.4,
+    "buffer_mb": 35.4
+   },
+   "after": {
+    "draws": 74,
+    "triangles": 275191,
+    "texture_mb": 179.3,
+    "buffer_mb": 51.2
+   }
+  },
+  "66_maya_plaza": {
+   "where": "street",
+   "before": null,
+   "after": {
+    "draws": 83,
+    "triangles": 324520,
+    "texture_mb": 146.4,
+    "buffer_mb": 34.3
+   }
+  }
+ }
+}

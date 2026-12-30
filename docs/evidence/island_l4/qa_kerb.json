@@ -1,0 +1,153 @@
+{
+ "format": "edon-island-qa/1",
+ "gates": {
+  "kerb_crossed": {
+   "ok": true,
+   "value": {
+    "crossed": 756,
+    "fell": 0,
+    "few": [],
+    "high": {
+     "crossed": 192,
+     "starts": 192
+    },
+    "jammed": 0,
+    "known": {
+     "crossed": 300,
+     "starts": 300
+    },
+    "no_floor": 0,
+    "not_shown": [],
+    "rests": {
+     "crossed": 48,
+     "starts": 48
+    },
+    "starts": 756,
+    "tight": {
+     "crossed": 216,
+     "starts": 216
+    }
+   }
+  },
+  "no_rescues": {
+   "ok": true,
+   "value": 0
+  }
+ },
+ "parts": {
+  "kerb": {
+   "passed": true,
+   "failed_gates": [],
+   "seconds": 27.981,
+   "exit_code": 0,
+   "script_errors": 0
+  }
+ },
+ "rescues": [],
+ "godot": "4.4.1-stable (official)",
+ "solids": {
+  "chunks": 1026,
+  "draw_ms": 0,
+  "points": 4207169,
+  "solid_ms": 68
+ },
+ "kerb": {
+  "cities": {
+   "mayaguez": {
+    "high": [
+     0.2,
+     0.2,
+     0.2,
+     0.2
+    ],
+    "kerbs": 1468,
+    "tight": [
+     0.2,
+     0.2,
+     0.2,
+     0.2
+    ],
+    "tight_kerbs": 4
+   },
+   "ponce": {
+    "high": [
+     0.253,
+     0.208,
+     0.2,
+     0.2
+    ],
+    "kerbs": 1247,
+    "tight": [
+     0.2,
+     0.2,
+     0.173,
+     0.176
+    ],
+    "tight_kerbs": 4
+   },
+   "santurce": {
+    "high": [
+     0.271,
+     0.2,
+     0.2,
+     0.2
+    ],
+    "kerbs": 1374,
+    "tight": [
+     0.2,
+     0.2,
+     0.14,
+     0.132
+    ],
+    "tight_kerbs": 5
+   },
+   "vsj": {
+    "high": [
+     0.2,
+     0.2,
+     0.2,
+     0.2
+    ],
+    "kerbs": 1855,
+    "tight": [
+     0.194,
+     0.185,
+     0.2,
+     0.189,
+     0.199,
+     0.14
+    ],
+    "tight_kerbs": 12
+   }
+  },
+  "crossed": 756,
+  "defects": [],
+  "fell": 0,
+  "few": [],
+  "high": {
+   "crossed": 192,
+   "starts": 192
+  },
+  "jammed": 0,
+  "known": {
+   "crossed": 300,
+   "starts": 300
+  },
+  "max_kerb": 0.271,
+  "no_floor": 0,
+  "not_shown": [],
+  "rests": {
+   "crossed": 48,
+   "starts": 48
+  },
+  "starts": 756,
+  "tight": {
+   "crossed": 216,
+   "starts": 216
+  }
+ },
+ "failed_gates": [],
+ "script_errors": 0,
+ "seconds": 27.981,
+ "passed": true
+}

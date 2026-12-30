@@ -1,0 +1,610 @@
+{
+ "format": "edon-island-casas-check/1",
+ "tile": "ponce",
+ "block": null,
+ "checks": {
+  "format": {
+   "ok": true,
+   "numbers": {
+    "bytes": 6634147,
+    "blocks": 124,
+    "vertices": 771116,
+    "triangles": 392328,
+    "solid_triangles": 56387,
+    "paints": 55,
+    "vertices_no_triangle_uses": 0,
+    "doors": 2174,
+    "signs": 17,
+    "relief": 37180,
+    "street": 170,
+    "max_metres_a_triangle_lies_outside_its_square": 1.8833,
+    "light": [
+     70,
+     117.4274,
+     127
+    ]
+   },
+   "bad": {}
+  },
+  "triangles": {
+   "ok": true,
+   "numbers": {
+    "checked": 392328,
+    "smallest_area": 0.0003,
+    "drawn_on_both_sides": 716,
+    "flicker": {
+     "pairs_in_one_plane": 461238,
+     "overlapping": 832,
+     "hidden_in_a_building": 184,
+     "from_the_scan": 0,
+     "the_same_to_the_eye": 648,
+     "seen": 0,
+     "seen_by_kind": {}
+    },
+    "edges_with_one_face": {
+     "all": 194844,
+     "closed_by_what_they_touch": 190891,
+     "open": 3953,
+     "by_kind": {
+      "frame, from below": {
+       "open": 858,
+       "looked_at": 286,
+       "seen_from_the_street": 0,
+       "seen_by_a_camera_above": 0
+      },
+      "lamp, from the side": {
+       "open": 848,
+       "looked_at": 283,
+       "seen_from_the_street": 0,
+       "seen_by_a_camera_above": 0
+      },
+      "pediment, from below": {
+       "open": 1,
+       "looked_at": 1,
+       "seen_from_the_street": 0,
+       "seen_by_a_camera_above": 0
+      },
+      "pediment, from the side": {
+       "open": 2,
+       "looked_at": 2,
+       "seen_from_the_street": 0,
+       "seen_by_a_camera_above": 0
+      },
+      "post, from above": {
+       "open": 1482,
+       "looked_at": 371,
+       "seen_from_the_street": 0,
+       "seen_by_a_camera_above": 0
+      },
+      "wall, from above": {
+       "open": 757,
+       "looked_at": 379,
+       "seen_from_the_street": 0,
+       "seen_by_a_camera_above": 0
+      },
+      "wall, from below": {
+       "open": 1,
+       "looked_at": 1,
+       "seen_from_the_street": 0,
+       "seen_by_a_camera_above": 0
+      },
+      "wall, from the side": {
+       "open": 4,
+       "looked_at": 4,
+       "seen_from_the_street": 0,
+       "seen_by_a_camera_above": 0
+      }
+     }
+    },
+    "pieces_looked_into": 30966
+   },
+   "bad": {}
+  },
+  "plan": {
+   "ok": true,
+   "numbers": {
+    "buildings": 2352,
+    "corners": 11263,
+    "corners_in_the_scan": 11413,
+    "max_off": 0.0431,
+    "footprints_that_overlap_in_the_scan": {},
+    "heights": {
+     "real_in_the_scan": 2,
+     "kept": 1,
+     "raised_to_a_storey": 1,
+     "a_storey_for_each_level": 0,
+     "placeholder": 2350,
+     "set_by_type": 2341,
+     "scan": [
+      1.705,
+      5.115,
+      10.23
+     ],
+     "bake": [
+      2.67,
+      3.24,
+      11.32
+     ]
+    },
+    "fronts": {
+     "with": 2174,
+     "without": 178
+    },
+    "towers_over_h": {
+     "2": 3.0
+    },
+    "wall_lines": {
+     "seen": 113517,
+     "hidden_by_a_neighbour": 1648,
+     "at_h": 26802,
+     "over_h": 85061,
+     "under_h": 0,
+     "max_over_h": 3.0
+    },
+    "roof_at_the_walls_over_h": [
+     0.0,
+     0.469,
+     3.08
+    ],
+    "roofs": {
+     "points_looked_at_from_above": 40205,
+     "open": 0,
+     "pitched": 323
+    }
+   },
+   "bad": {}
+  },
+  "neighbours": {
+   "ok": true,
+   "numbers": {
+    "triangles_in_another_footprint": 0,
+    "from_the_scan": {
+     "triangles_in_another_footprint": 0,
+     "pieces_through_another": 0
+    },
+    "low_over_the_street": {
+     "triangles": 13662,
+     "steps": 13662,
+     "solid": 0,
+     "max_out": 0.05
+    },
+    "relief": {
+     "listed": 37350,
+     "triangles_not_listed": 0,
+     "by_kind": {
+      "ac": 595,
+      "awning": 288,
+      "balcony": 1653,
+      "brow": 54,
+      "canopy": 272,
+      "cornice": 2450,
+      "eave": 2836,
+      "fin": 82,
+      "frame": 16109,
+      "heater": 117,
+      "lamp": 170,
+      "pediment": 406,
+      "pilaster": 362,
+      "pipe": 268,
+      "post": 1337,
+      "rail": 3507,
+      "room": 145,
+      "sign": 76,
+      "sill": 3635,
+      "step": 1710,
+      "tank": 1278
+     },
+     "max_out_of_its_footprint": 0.9205
+    }
+   },
+   "bad": {}
+  },
+  "scale": {
+   "ok": true,
+   "numbers": {
+    "storeys": {
+     "floors": {
+      "1": 1352,
+      "2": 894,
+      "3": 88,
+      "4": 18
+     },
+     "h_a_floor": [
+      2.558,
+      2.92,
+      5.6
+     ],
+     "drawn_m": [
+      2.647,
+      2.91,
+      3.051
+     ],
+     "bay_drawn_m": [
+      0.962,
+      2.4,
+      2.688
+     ]
+    },
+    "doors_drawn": {
+     "triangles": 22262,
+     "wide_m": [
+      0.851,
+      0.975,
+      2.352
+     ],
+     "high_m": [
+      2.162,
+      2.41,
+      2.705
+     ]
+    },
+    "doors": {
+     "listed": 2174,
+     "buildings_without": 178,
+     "wide_m": [
+      0.861,
+      0.975,
+      1.031
+     ],
+     "high_m": [
+      2.162,
+      2.386,
+      2.705
+     ],
+     "step_m": [
+      0.08,
+      0.12,
+      0.14
+     ],
+     "with_step": 1946,
+     "kinds": {
+      "arco": 4,
+      "puerta": 435,
+      "puerta_alta": 441,
+      "puerta_reja": 525,
+      "puerta_vidrio": 471,
+      "tablas_puerta": 298
+     },
+     "drawn_and_listed_agree": 2174,
+     "steps_over_8_cm": 1463,
+     "narrowed_at_one_side": 0,
+     "reached_from_the_street": 2174,
+     "another_wall_within_3_m": {
+      "all": 593,
+      "named": [
+       [
+        35,
+        1.9
+       ],
+       [
+        133,
+        1.73
+       ],
+       [
+        276,
+        2.31
+       ],
+       [
+        487,
+        1.82
+       ]
+      ]
+     },
+     "none_though_a_wall_is_over_1.5_m": 130
+    }
+   },
+   "bad": {}
+  },
+  "ground": {
+   "ok": true,
+   "numbers": {
+    "wall_lines": {
+     "looked_at": 115165,
+     "hidden_by_a_neighbour": 1648,
+     "open_porch": 3240,
+     "open_beside_it": 1268,
+     "set_back": 1654,
+     "lowest_m": 0.0
+    },
+    "pieces": {
+     "all": 30261,
+     "relief": 25114,
+     "loose": {}
+    }
+   },
+   "bad": {}
+  },
+  "solid": {
+   "ok": true,
+   "numbers": {
+    "triangles": 56387,
+    "solid_points": {
+     "looked_at": 906642,
+     "not_on_what_is_drawn": 0,
+     "of_those_inside_a_building": 0
+    },
+    "drawn_points_in_reach": {
+     "looked_at": 1017933,
+     "not_solid": 0
+    },
+    "wall_lines": {
+     "looked_at": 115165,
+     "closed": 112060,
+     "open_porch": 3105,
+     "open": 0
+    },
+    "rays_at_walls": {
+     "0.4": {
+      "rays": 108196,
+      "through": 0
+     },
+     "1.4": {
+      "rays": 108196,
+      "through": 0
+     }
+    },
+    "buildings_the_street_gets_into": 0,
+    "roofs_solid": [
+     2311,
+     2311
+    ]
+   },
+   "bad": {}
+  },
+  "budget": {
+   "ok": true,
+   "numbers": {
+    "far": {
+     "squares": 16,
+     "triangles": 151871,
+     "most_in_a_square": 31648,
+     "raw_mb": 9.04,
+     "file_mb": 2.3,
+     "most_raw_mb_in_a_square": 1.89
+    },
+    "near": {
+     "squares": 36,
+     "triangles": 233793,
+     "most_in_a_square": 13658,
+     "raw_mb": 15.61,
+     "file_mb": 3.49,
+     "most_raw_mb_in_a_square": 0.91
+    },
+    "cut": {
+     "squares": 36,
+     "triangles": 6664,
+     "most_in_a_square": 478,
+     "raw_mb": 0.43,
+     "file_mb": 0.12,
+     "most_raw_mb_in_a_square": 0.03
+    },
+    "solid": {
+     "squares": 36,
+     "triangles": 56387,
+     "most_in_a_square": 4115,
+     "raw_mb": 1.94,
+     "file_mb": 0.42,
+     "most_raw_mb_in_a_square": 0.14
+    },
+    "buffers_mb": 22.8359,
+    "pictures": {
+     "tiles_and_mask_mb": 16.0,
+     "streets_mb": 7.78,
+     "all_mb": 23.78,
+     "exterior_v2_s_own_mb": 26.67
+    },
+    "v2_draws_and_triangles_always_drawn": {
+     "triangles": 105659,
+     "draws": 15
+    },
+    "cameras": {
+     "60_ponce_calle_libre": {
+      "where": "calle",
+      "far": [
+       5,
+       61654
+      ],
+      "near": [
+       5,
+       56069
+      ],
+      "cut": [
+       5,
+       1314
+      ],
+      "signs": 6,
+      "draws": 27,
+      "triangles": 119037,
+      "with_the_rest_about": [
+       115,
+       241127
+      ]
+     },
+     "61_ponce_aire": {
+      "where": "aire",
+      "far": [
+       9,
+       128744
+      ],
+      "near": [
+       7,
+       73444
+      ],
+      "cut": [
+       7,
+       1888
+      ],
+      "signs": 5,
+      "draws": 33,
+      "triangles": 204076,
+      "with_the_rest_about": [
+       114,
+       338657
+      ]
+     }
+    }
+   },
+   "bad": {}
+  },
+  "variety": {
+   "ok": true,
+   "numbers": {
+    "type": {
+     "casa": 934,
+     "criollo": 456,
+     "comercio": 371,
+     "madera": 328,
+     "apartamentos": 151,
+     "deco": 72,
+     "nave": 36,
+     "civico": 4
+    },
+    "roof": {
+     "parapeto": 690,
+     "alero": 661,
+     "cornisa": 276,
+     "dos_aguas": 209,
+     "escalonado": 190,
+     "balaustrada": 176,
+     "cuatro_aguas": 91,
+     "curvo": 34,
+     "teja": 23,
+     "bombas": 1,
+     "catedral": 1
+    },
+    "window": {
+     "persiana": 820,
+     "tablas_ventana": 328,
+     "rejas": 314,
+     "puerta_alta": 243,
+     "postigos": 201,
+     "corrediza": 151,
+     "corrida": 149,
+     "arco": 110,
+     "celosia": 36
+    },
+    "wall": {
+     "0": 195,
+     "5": 185,
+     "22": 167,
+     "3": 166,
+     "1": 165,
+     "15": 162,
+     "2": 162,
+     "8": 158,
+     "20": 147,
+     "18": 136,
+     "14": 129,
+     "21": 129,
+     "23": 125,
+     "11": 72,
+     "6": 59,
+     "13": 51,
+     "16": 48,
+     "12": 26,
+     "7": 26,
+     "10": 24,
+     "4": 19,
+     "30": 1
+    },
+    "accent": {
+     "26": 302,
+     "28": 259,
+     "31": 253,
+     "32": 248,
+     "29": 196,
+     "38": 196,
+     "37": 187,
+     "42": 175,
+     "34": 159,
+     "27": 134,
+     "30": 96,
+     "33": 60,
+     "36": 50,
+     "35": 35,
+     "19": 1,
+     "41": 1
+    },
+    "largest_type_share": 0.3971,
+    "like_the_nearest_neighbour": {
+     "by_the_list": {
+      "buildings": 0,
+      "share": 0.0
+     },
+     "most": 0.05,
+     "as_drawn": {
+      "buildings": 0,
+      "share": 0.0
+     }
+    },
+    "buildings_with_no_window": 321,
+    "listed_window_not_among_those_drawn": {
+     "buildings": 352,
+     "first": [
+      9,
+      12,
+      19,
+      25,
+      29,
+      32,
+      43,
+      50,
+      53,
+      58,
+      62,
+      64,
+      74,
+      75,
+      82,
+      88,
+      106,
+      110,
+      113,
+      117
+     ]
+    },
+    "paints_on_walls": 22
+   },
+   "bad": {}
+  },
+  "names": {
+   "ok": true,
+   "numbers": {
+    "named": 17,
+    "signs": 17,
+    "width_m": [
+     1.235,
+     2.785,
+     6.755
+    ],
+    "metres_a_letter": [
+     0.061,
+     0.121,
+     0.137
+    ],
+    "height_m": [
+     2.505,
+     2.968,
+     3.478
+    ],
+    "readable": 17
+   },
+   "bad": {}
+  }
+ },
+ "failed": [],
+ "passed": true,
+ "seconds": 40.3,
+ "seconds_each": {
+  "format": 4.88,
+  "triangles": 6.14,
+  "plan": 0.84,
+  "neighbours": 3.29,
+  "scale": 1.48,
+  "ground": 6.14,
+  "solid": 17.08,
+  "budget": 0.07,
+  "variety": 0.16,
+  "names": 0.27
+ }
+}

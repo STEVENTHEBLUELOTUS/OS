@@ -20,7 +20,7 @@ with the numbers it measured, not with claims.
 ## Resume here (a fresh session, or after a usage limit)
 
 1. Read this file's last log entry ("Next").
-2. State: the repo (local commits; never pushed since 12-16) + bundles in the scratchpad `backup/`. If the container was
+2. State: the repo (pushed up to `26191fd` on 12-28; later commits are local until Steven says so) + bundles in the scratchpad `backup/`. If the container was
    recycled, unpushed work is only in a bundle if one was kept elsewhere: say so before rebuilding anything.
 3. Inputs: Sigma's projects (round 2 island, round 5 scan tiles, the Mom map) and the hero GLB live in the scratchpad
    (`maps/`, `mom_slice/`), not in the repo; Godot 4.4.1 in `godot/`.
@@ -38,6 +38,8 @@ with the numbers it measured, not with claims.
      `island_plants.py scatter TER`;
    - `python3 map_maker/island_world.py build WORLD HERO OUT --terrain TER --island seated.json --anchors anchors.json`, then
      `run OUT --qa all --samples 480 --jobs 4` (97 s) and `shots OUT --tag NAME`; `refresh OUT --terrain TER` after a change.
+   With roads and the rebuilt cities (loops 3 and 4) the whole chain, 3.5 minutes here, is in
+   `docs/evidence/island_l4/README.md`, section 9; `island_manifest.py check` says whether a build is the one that was tested.
    QA needs a screen (xvfb): Godot's `--headless` keeps no instance data, so nothing would be solid.
 
 ## Plan (loops in order; each may split)
@@ -58,6 +60,8 @@ with the numbers it measured, not with claims.
 | baseline (12-23) | | no collision on the terrain: not playable | 31.1 / 78.0 | 50 of 77 | 6.6% | 99.1% / 98.5% | 608 passed, 5 skipped | V9.10.5 |
 | L1 | 12-23 | 43,510 ground rays 0 missing; 480 walks 0 fell 0 stuck; city edges 786 crossed, 0 fell; swim 74 of 74 | 31.1 / 78.0 (L3) | 50 of 77 (L3) | 6.6% | 98.0% / 98.5% | 655 passed, 3 skipped | 40ce22d + close-out |
 | L2 | 12-23 | 4,508,452 ground rays (every triangle) 0 missing 0 off; 480 walks 0 fell 0 stuck; city edges 1,255 crossed, 0 stuck; swim 74 + 5 waded of 79 | none yet (L3) | none yet (L3) | plants everywhere; buildings only in 4 cities (L4) | 100% / 97.99% on foot, 100% with swimming | 688 passed, 3 skipped | 044e756 + close-out |
+| L3 (checkpoint 3; open: the car) | | 4,516,108 ground rays 0 off; 480 walks 0 fell 0 stuck; city edges 916 of 917 crossed, 1 stuck in 2 of 5 runs; swim 68 + 8 waded | 0 / 0 (578,270 rays) | not recounted | as L2 | as L2, not recounted | 740 passed, 3 skipped | 0d48639, pushed 12-28 |
+| L4 (first milestone: architecture) | 12-30 | the same rays and walks, 0 off, 0 fell, 0 stuck; city edges 900 crossed, 8 blocked by trees, 0 stuck; 6,773 of 6,773 house doors reached; swim 68 + 8 waded | 0 / 0 (578,270 rays) | not recounted | as L2; the 7,490 houses of the four cities rebuilt | as L2, not recounted | 923 passed, 3 skipped | 9f1a5c0 + close-out, local |
 
 Baseline from `map_maker/island_audit.py` on Sigma's round-2 island data (30.99 km² of land at 0.06 scale, heights
 x3.2, a 230 x 96 terrain grid of ~50 m cells): the drawn island has no collision; the 116 km of highways are drawn under
@@ -104,3 +108,23 @@ highway; many trees and buildings float or sink. The four scan-tile cities cover
   cut over 10 m, 842 at checkpoint 2). 740 tests pass. 8 of 9 gates: one walk out of Mayaguez jams on a 14 cm kerb in 2 of
   5 runs, at (-4392.6, 277.4).
 - Next: that jam (the hero's step-up does not fire; `MAYAGUEZ_JAM.txt`), then the car, road signs, the map and fast travel.
+  (The jam is gone since loop 4; the rest is still open.)
+
+### L4, first milestone (12-30): the kerb jam, then the four cities' buildings
+Steven's assignment of 12-30 (through Lumen): fix the jam failing-first, then one architecture pass: a representative block of
+Mayaguez in detail, then the same rules over the cities where every check holds. Criteria frozen before any code
+(`docs/evidence/island_l4/CRITERIA.md`), three helpers with files of their own, reviewed before their work was taken in.
+- The jam: resting against a kerb, the hero took the kerb itself for a ceiling. The first fix cured that kerb and made new jams
+  where something stands close behind; the second one holds at every start tried (`KERB_FIX.txt`).
+- The scale: the old facades had doors 0.35 x 0.55 m and storeys of 1.5 m beside a hero of 1.80 m. Every house is generated
+  again from its own footprint: 12 kinds of building, 11 kinds of roof, doors of a person's size (they do not open yet), porches, balconies,
+  awnings, yards, trees and lamps; the bare pads round the cities are green.
+- Found on the way: solid corners must lie on the grid a float32 keeps far from the world's middle (the hero was thrown
+  sideways, up to 0.70 m in one tick); Old San Juan had stood inside a ring of walls 16.5 m high since loop 2.
+- An independent reviewer read the work and found twelve things, all real, none in a building; most were in what was written
+  about the checker. Corrected in `9f1a5c0`; the list is at the end of `CRITERIA.md`.
+- Closed 12-30: 9 of 9 gates, 6,773 of 6,773 doors, 756 of 756 kerbs, ten edge runs in a row; built again from its sources, the
+  same files came out (`docs/evidence/island_l4/README.md`). Not met: parked cars (criterion A6). 1 of 120 random street views is
+  0.7% over the triangle budget; the 20 fixed ones are inside it.
+- Next: parked cars at the new scale and the car to drive (Task L3); the frame rate on a real phone or PC (never measured: this
+  machine draws in software); PR-10's 23 m cut above Ponce; the city hall of Mayaguez, missing from the scan; the blank walls.

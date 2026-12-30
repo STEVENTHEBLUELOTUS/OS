@@ -1,0 +1,242 @@
+{
+ "mayaguez": {
+  "v2": [
+   {
+    "work_ms": 593,
+    "slices": 412,
+    "longest_ms": 7.91,
+    "longest_step": [
+     "preload",
+     "scan_tile"
+    ]
+   },
+   {
+    "work_ms": 595,
+    "slices": 426,
+    "longest_ms": 8.25,
+    "longest_step": [
+     "preload",
+     "scan_tile"
+    ]
+   },
+   {
+    "work_ms": 604,
+    "slices": 410,
+    "longest_ms": 10.59,
+    "longest_step": [
+     "preload",
+     "scan_tile"
+    ]
+   }
+  ],
+  "v3": [
+   {
+    "work_ms": 526,
+    "slices": 1253,
+    "longest_ms": 8.57,
+    "longest_step": [
+     "preload",
+     "scan_tile"
+    ]
+   },
+   {
+    "work_ms": 655,
+    "slices": 1115,
+    "longest_ms": 11.86,
+    "longest_step": [
+     "preload",
+     "scan_tile"
+    ]
+   },
+   {
+    "work_ms": 438,
+    "slices": 1311,
+    "longest_ms": 8.71,
+    "longest_step": [
+     "preload",
+     "scan_tile"
+    ]
+   }
+  ]
+ },
+ "ponce": {
+  "v2": [
+   {
+    "work_ms": 781,
+    "slices": 418,
+    "longest_ms": 8.4,
+    "longest_step": [
+     "preload",
+     "scan_tile"
+    ]
+   },
+   {
+    "work_ms": 681,
+    "slices": 405,
+    "longest_ms": 8.06,
+    "longest_step": [
+     "preload",
+     "scan_tile"
+    ]
+   },
+   {
+    "work_ms": 682,
+    "slices": 420,
+    "longest_ms": 7.48,
+    "longest_step": [
+     "preload",
+     "scan_tile"
+    ]
+   }
+  ],
+  "v3": [
+   {
+    "work_ms": 512,
+    "slices": 1181,
+    "longest_ms": 8.98,
+    "longest_step": [
+     "preload",
+     "scan_tile"
+    ]
+   },
+   {
+    "work_ms": 512,
+    "slices": 1280,
+    "longest_ms": 8.77,
+    "longest_step": [
+     "preload",
+     "scan_tile"
+    ]
+   },
+   {
+    "work_ms": 522,
+    "slices": 1120,
+    "longest_ms": 9.21,
+    "longest_step": [
+     "preload",
+     "scan_tile"
+    ]
+   }
+  ]
+ },
+ "santurce": {
+  "v2": [
+   {
+    "work_ms": 657,
+    "slices": 565,
+    "longest_ms": 8.38,
+    "longest_step": [
+     "preload",
+     "scan_tile"
+    ]
+   },
+   {
+    "work_ms": 663,
+    "slices": 552,
+    "longest_ms": 8.44,
+    "longest_step": [
+     "scan_tile",
+     "scan_tile"
+    ]
+   },
+   {
+    "work_ms": 668,
+    "slices": 658,
+    "longest_ms": 8.44,
+    "longest_step": [
+     "scan_tile",
+     "scan_tile"
+    ]
+   }
+  ],
+  "v3": [
+   {
+    "work_ms": 469,
+    "slices": 1612,
+    "longest_ms": 9.18,
+    "longest_step": [
+     "scan_tile",
+     "scan_tile"
+    ]
+   },
+   {
+    "work_ms": 472,
+    "slices": 1809,
+    "longest_ms": 10.28,
+    "longest_step": [
+     "scan_tile",
+     "scan_tile"
+    ]
+   },
+   {
+    "work_ms": 466,
+    "slices": 1691,
+    "longest_ms": 8.96,
+    "longest_step": [
+     "scan_tile",
+     "scan_tile"
+    ]
+   }
+  ]
+ },
+ "vsj": {
+  "v2": [
+   {
+    "work_ms": 524,
+    "slices": 1269,
+    "longest_ms": 6.54,
+    "longest_step": [
+     "preload",
+     "scan_tile"
+    ]
+   },
+   {
+    "work_ms": 533,
+    "slices": 1194,
+    "longest_ms": 9.58,
+    "longest_step": [
+     "preload",
+     "scan_tile"
+    ]
+   },
+   {
+    "work_ms": 653,
+    "slices": 1166,
+    "longest_ms": 6.83,
+    "longest_step": [
+     "ext_parse",
+     "ext_buildings"
+    ]
+   }
+  ],
+  "v3": [
+   {
+    "work_ms": 399,
+    "slices": 1863,
+    "longest_ms": 7.19,
+    "longest_step": [
+     "casas_solid",
+     "casas_solid"
+    ]
+   },
+   {
+    "work_ms": 406,
+    "slices": 1894,
+    "longest_ms": 6.45,
+    "longest_step": [
+     "casas_plate",
+     "casas_signs"
+    ]
+   },
+   {
+    "work_ms": 399,
+    "slices": 1656,
+    "longest_ms": 7.15,
+    "longest_step": [
+     "casas_solid",
+     "casas_solid"
+    ]
+   }
+  ]
+ }
+}

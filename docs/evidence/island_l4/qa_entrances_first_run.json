@@ -1,0 +1,610 @@
+{
+ "format": "edon-island-qa/1",
+ "gates": {
+  "casas_along": {
+   "ok": false,
+   "value": {
+    "in_the_way": 536,
+    "jammed": 1,
+    "on": 13009,
+    "walks": 13546
+   }
+  },
+  "casas_doors": {
+   "ok": true,
+   "value": {
+    "doors": 6773,
+    "fell": 0,
+    "held": 0,
+    "inside": 0,
+    "left": 6773,
+    "no_floor": 0,
+    "reached": 6773,
+    "short": 0,
+    "thrown": 0,
+    "tight": 0
+   }
+  },
+  "casas_trees": {
+   "ok": true,
+   "value": {
+    "agree": 8688,
+    "hidden": 0,
+    "off": 0,
+    "off_the_ground": 0,
+    "rays": 8688,
+    "trees": 1086
+   }
+  },
+  "casas_walls": {
+   "ok": true,
+   "value": {
+    "agree": 20319,
+    "max_off": 0.00118496894836428,
+    "off": 0,
+    "rays": 20319
+   }
+  },
+  "no_rescues": {
+   "ok": true,
+   "value": 0
+  }
+ },
+ "parts": {
+  "casas0": {
+   "passed": false,
+   "failed_gates": [
+    "casas_along"
+   ],
+   "seconds": 85.572,
+   "exit_code": 1,
+   "script_errors": 0
+  },
+  "casas1": {
+   "passed": true,
+   "failed_gates": [],
+   "seconds": 89.036,
+   "exit_code": 0,
+   "script_errors": 0
+  },
+  "casas2": {
+   "passed": true,
+   "failed_gates": [],
+   "seconds": 90.781,
+   "exit_code": 0,
+   "script_errors": 0
+  },
+  "casas3": {
+   "passed": true,
+   "failed_gates": [],
+   "seconds": 88.235,
+   "exit_code": 0,
+   "script_errors": 0
+  }
+ },
+ "rescues": [],
+ "godot": "4.4.1-stable (official)",
+ "solids": {
+  "chunks": 1026,
+  "draw_ms": 0,
+  "points": 4207169,
+  "solid_ms": 64
+ },
+ "casas": {
+  "along": {
+   "in_the_way": 536,
+   "jammed": 1,
+   "on": 13009,
+   "walks": 13546
+  },
+  "cities": {
+   "mayaguez_0": {
+    "build": [
+     521,
+     0,
+     986,
+     986,
+     13.85,
+     [
+      [
+       13.85,
+       "casas_solid",
+       "casas_solid"
+      ],
+      [
+       11.86,
+       "preload",
+       "scan_tile"
+      ],
+      [
+       9.4,
+       "casas_solid",
+       "casas_solid"
+      ]
+     ]
+    ],
+    "doors": 1951,
+    "tested": 488
+   },
+   "ponce_0": {
+    "build": [
+     544,
+     0,
+     1668,
+     1668,
+     10.12,
+     [
+      [
+       10.12,
+       "preload",
+       "scan_tile"
+      ],
+      [
+       7.85,
+       "scan_tile",
+       "scan_tile"
+      ],
+      [
+       7.53,
+       "scan_tile",
+       "scan_tile"
+      ]
+     ]
+    ],
+    "doors": 2174,
+    "tested": 544
+   },
+   "santurce_0": {
+    "build": [
+     714,
+     0,
+     1875,
+     1875,
+     16.84,
+     [
+      [
+       16.84,
+       "scan_tile",
+       "scan_tile"
+      ],
+      [
+       15.22,
+       "preload",
+       "scan_tile"
+      ],
+      [
+       8.64,
+       "casas_solid",
+       "casas_solid"
+      ]
+     ]
+    ],
+    "doors": 1560,
+    "tested": 390
+   },
+   "vsj_0": {
+    "build": [
+     475,
+     0,
+     2306,
+     2306,
+     9.07,
+     [
+      [
+       9.07,
+       "casas_solid",
+       "casas_solid"
+      ],
+      [
+       7.28,
+       "scan_tile",
+       "scan_tile"
+      ],
+      [
+       6.74,
+       "preload",
+       "scan_tile"
+      ]
+     ]
+    ],
+    "doors": 1088,
+    "tested": 272
+   },
+   "mayaguez_1": {
+    "build": [
+     563,
+     0,
+     1070,
+     1070,
+     11.79,
+     [
+      [
+       11.79,
+       "preload",
+       "scan_tile"
+      ],
+      [
+       7.99,
+       "scan_tile",
+       "scan_tile"
+      ],
+      [
+       7.68,
+       "casas_solid",
+       "casas_solid"
+      ]
+     ]
+    ],
+    "doors": 1951,
+    "tested": 488
+   },
+   "ponce_1": {
+    "build": [
+     644,
+     0,
+     804,
+     804,
+     21.37,
+     [
+      [
+       21.37,
+       "preload",
+       "scan_tile"
+      ],
+      [
+       13.27,
+       "scan_tile",
+       "scan_tile"
+      ],
+      [
+       12.03,
+       "casas_read",
+       "casas_ground"
+      ]
+     ]
+    ],
+    "doors": 2174,
+    "tested": 544
+   },
+   "santurce_1": {
+    "build": [
+     551,
+     0,
+     2011,
+     2011,
+     14.52,
+     [
+      [
+       14.52,
+       "preload",
+       "scan_tile"
+      ],
+      [
+       11.97,
+       "casas_solid",
+       "casas_solid"
+      ],
+      [
+       9.54,
+       "casas_solid",
+       "casas_solid"
+      ]
+     ]
+    ],
+    "doors": 1560,
+    "tested": 390
+   },
+   "vsj_1": {
+    "build": [
+     421,
+     0,
+     5473,
+     5473,
+     7.09,
+     [
+      [
+       7.09,
+       "casas_solid",
+       "casas_solid"
+      ],
+      [
+       7.06,
+       "preload",
+       "scan_tile"
+      ],
+      [
+       6.24,
+       "casas_plate",
+       "casas_signs"
+      ]
+     ]
+    ],
+    "doors": 1088,
+    "tested": 272
+   },
+   "mayaguez_2": {
+    "build": [
+     530,
+     0,
+     577,
+     577,
+     12.21,
+     [
+      [
+       12.21,
+       "preload",
+       "scan_tile"
+      ],
+      [
+       7.56,
+       "scan_tile",
+       "scan_tile"
+      ],
+      [
+       7.52,
+       "casas_solid",
+       "casas_solid"
+      ]
+     ]
+    ],
+    "doors": 1951,
+    "tested": 488
+   },
+   "ponce_2": {
+    "build": [
+     571,
+     0,
+     1440,
+     1440,
+     11.59,
+     [
+      [
+       11.59,
+       "preload",
+       "scan_tile"
+      ],
+      [
+       11.57,
+       "trim_buildings",
+       "trim_buildings"
+      ],
+      [
+       10.47,
+       "scan_tile",
+       "scan_tile"
+      ]
+     ]
+    ],
+    "doors": 2174,
+    "tested": 543
+   },
+   "santurce_2": {
+    "build": [
+     526,
+     0,
+     3396,
+     3396,
+     9.79,
+     [
+      [
+       9.79,
+       "preload",
+       "scan_tile"
+      ],
+      [
+       8.52,
+       "scan_tile",
+       "scan_tile"
+      ],
+      [
+       5.79,
+       "casas_solid",
+       "casas_solid"
+      ]
+     ]
+    ],
+    "doors": 1560,
+    "tested": 390
+   },
+   "vsj_2": {
+    "build": [
+     600,
+     0,
+     2519,
+     2519,
+     11.51,
+     [
+      [
+       11.51,
+       "trim_street",
+       "trim_street"
+      ],
+      [
+       8.68,
+       "trim_street",
+       "trim_street"
+      ],
+      [
+       8.64,
+       "trim_street",
+       "trim_street"
+      ]
+     ]
+    ],
+    "doors": 1088,
+    "tested": 272
+   },
+   "mayaguez_3": {
+    "build": [
+     522,
+     0,
+     747,
+     747,
+     24.08,
+     [
+      [
+       24.08,
+       "preload",
+       "scan_tile"
+      ],
+      [
+       6.91,
+       "casas_plate",
+       "casas_plate"
+      ],
+      [
+       6.21,
+       "casas_solid",
+       "casas_solid"
+      ]
+     ]
+    ],
+    "doors": 1951,
+    "tested": 487
+   },
+   "ponce_3": {
+    "build": [
+     712,
+     0,
+     1154,
+     1154,
+     12.29,
+     [
+      [
+       12.29,
+       "scan_tile",
+       "scan_tile"
+      ],
+      [
+       12.25,
+       "scan_tile",
+       "scan_tile"
+      ],
+      [
+       11.88,
+       "scan_tile",
+       "scan_tile"
+      ]
+     ]
+    ],
+    "doors": 2174,
+    "tested": 543
+   },
+   "santurce_3": {
+    "build": [
+     470,
+     0,
+     3512,
+     3512,
+     9.22,
+     [
+      [
+       9.22,
+       "scan_tile",
+       "scan_tile"
+      ],
+      [
+       8.04,
+       "preload",
+       "scan_tile"
+      ],
+      [
+       7.23,
+       "scan_tile",
+       "scan_tile"
+      ]
+     ]
+    ],
+    "doors": 1560,
+    "tested": 390
+   },
+   "vsj_3": {
+    "build": [
+     523,
+     0,
+     2102,
+     2102,
+     10.47,
+     [
+      [
+       10.47,
+       "casas_plate",
+       "casas_signs"
+      ],
+      [
+       8.29,
+       "casas_ground",
+       "casas_ground"
+      ],
+      [
+       8.12,
+       "casas_solid",
+       "casas_solid"
+      ]
+     ]
+    ],
+    "doors": 1088,
+    "tested": 272
+   }
+  },
+  "defects": [
+   [
+    "along",
+    "santurce",
+    254,
+    "(2578.85, 5.54, -1227.68)",
+    [
+     0.82,
+     1.0,
+     [
+      [
+       "touches",
+       "collision_v3",
+       "(2578.65, 7.12, -1227.79)",
+       "(0.89, 0.0, 0.46)"
+      ],
+      [
+       "ahead",
+       0.05,
+       0.19,
+       "collision_v3",
+       "(0.92, 0.0, 0.39)"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "doors": 6773,
+  "fell": 0,
+  "held": 0,
+  "inside": 0,
+  "left": 6773,
+  "max_aside_in_a_tick": 0.044,
+  "no_floor": 0,
+  "not_shown": [],
+  "reached": 6773,
+  "short": 0,
+  "thrown": 0,
+  "tight": 0,
+  "trees": {
+   "agree": 8688,
+   "hidden": 0,
+   "off": 0,
+   "off_the_ground": 0,
+   "rays": 8688,
+   "trees": 1086
+  },
+  "walls": {
+   "agree": 20319,
+   "max_off": 0.00118496894836428,
+   "off": 0,
+   "rays": 20319
+  }
+ },
+ "failed_gates": [
+  "casas_along"
+ ],
+ "script_errors": 0,
+ "seconds": 90.781,
+ "passed": false
+}

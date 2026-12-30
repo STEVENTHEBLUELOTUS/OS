@@ -95,7 +95,8 @@ of counts, `max_*` and lists: shards are added up by island_play._sum), `_land(a
 
 ## Corrections, 2026-12-30, after the work
 
-Nothing above this line was changed. What turned out wrong or was decided otherwise:
+Nothing above this line was changed. It was written before the code, but it first entered git together with it (`76bfa53`), so
+the history cannot prove the order. What turned out wrong or was decided otherwise:
 
 **The criteria**
 
@@ -107,12 +108,15 @@ Nothing above this line was changed. What turned out wrong or was decided otherw
 - **A4 in Viejo San Juan.** 865 of its first 877 heights are a number of levels times 3.1 m, not metres. At exterior v2's
   0.55 a level is 1.7 m, less than a person. There a level is a storey one can stand in: 0.5 m + 2.65 m a level (four at
   most count so). 852 buildings stand higher than the scan times 0.55 for that reason. In Santurce the heights are mixed
-  with real metres, so they are kept, and only what was lower than one storey was raised (374 of 1,805, to 2.2 m).
+  with real metres, so they are kept, and only what was lower than 2.2 m was raised to one storey (374 of 1,805, to 2.75 m;
+  2.73 to 2.78 m as baked). Of the 1,431 kept, 142 stand 1.6 cm higher or lower than the scan (one of them 3.2 cm): two roofs
+  side by side in one plane flicker.
 - **A4 and A5, landmarks.** The Catedral of Mayagüez has towers over its wall height, and the two other churches likewise: the
   checker lets named landmarks stand higher than `h`.
 - **A6 is not met as written.** "Sigma's trees, cars and lamps stay": they do not. Their scale was the old city's: a
-  parked car 1.16 m long and 0.20 m high, a street lamp 1.55 m high, beside a hero of 1.80 m. Trees and lamps are replaced by the island's own plants (solid trunks) and new lamps;
-  the parked cars are not replaced and are missing from the new cities. Exterior v2 still shows all three.
+  parked car 1.16 m long and 0.20 m high, a street lamp 1.55 m high, beside a hero of 1.80 m. Trees and lamps are replaced
+  by the island's own plants (solid trunks) and new lamps; the parked cars are not replaced and are missing from the new
+  cities. Exterior v2 still shows all three.
 - **A9** is measured with one or two cities loaded, as the camera has it: Viejo San Juan and Santurce are near each other and
   load together.
 
@@ -130,17 +134,38 @@ Nothing above this line was changed. What turned out wrong or was decided otherw
   sideways (25 throws, up to 0.70 m in one tick, in Mayagüez).
 
 **The checker** (`island_casas_check.py`) was written by the mesh worker, who did not see the generator's code. The generator's
-author changed it afterwards in these places, and each has a test that plants the fault it is there for:
+author changed it afterwards, and **without those changes three of the four cities would not pass**. The checker as it was when
+Mayagüez was finished (`76bfa53`), run on the final cities:
 
-1. An open side of a porch may begin 2 cm over what the hero can step up.
-2. A4's rule for Viejo San Juan's levels, as above.
-3. The wall behind a terrace is looked for only where the house's own footprint is, among the walls (not a window's brow), and
-   from 5 cm inside the front's line: a neighbour's wall can stand in that very line.
-4. New: the storeys listed must be as many as the building's floors, add up to its height and be 2.2 m or more each.
-5. The budget counts what the game keeps: 28 bytes a corner, indices of 2 bytes for pieces under 65,536 corners.
-6. Names on two lines are measured by the longer line; two lines that are not the name are a fault; a sign is also looked
-   at from 1.1 m, for lanes.
-7. Stricter: a far piece is measured near each of its corners, not only at its middle. A church tower could hang 30 cm over
-   its side street unseen.
+| city | what it finds | the rule below that answers it |
+|---|---|---|
+| Mayagüez | nothing | |
+| Ponce | 1 wall behind a terrace not found; 25.08 MB of buffers, 24 allowed | 3, 5 |
+| Old San Juan | 668 heights changed; 10 holes in the walls of house 209; 7 walls behind terraces not found or elsewhere; 7 names too small or not to be read | 2, 4, 3, 6 |
+| Santurce | 4 walls behind terraces not found; 1 name too small | 3, 6 |
+
+The rules as they are now. Each was taken out or loosened, 33 ways in all, and each time a test fails (`RULES_TAKEN_OUT.txt`):
+
+1. **Porches.** The opening begins at most 2 cm over what the hero can step up, or where the roof of a lower neighbour ends that
+   hides the wall below; it ends no higher than the lowest storey. Beside the front it must be as high as the front's opening and
+   go over the whole depth of the porch: else it is a hole in the wall.
+2. **Heights.** Old San Juan's levels as above: its first 877 buildings only, four levels at most, never lower than the scan. A
+   real height under 2.2 m may become 2.75 m, give or take 6 cm, and nothing else.
+3. **The wall behind a porch or a terrace** is looked for only inside the house's own footprint, among the walls (not a window's
+   brow), and from 5 cm inside the front's line: a neighbour's wall can stand in that very line.
+4. **Storeys.** Those listed must be as many as the building's floors, add up to its height, be 2.2 m or more each, and be drawn
+   where they are listed. Porches and terraces are measured by them, no longer by the average storey (house 209 has one of
+   3.15 m and three of 2.65).
+5. **The budget** counts what the game keeps: 28 bytes a corner, indices of 2 bytes for pieces under 65,536 corners.
+6. **Names** on two lines are measured by the longer line; two lines that are not the name are a fault; a sign is also looked at
+   from 1.1 m, for lanes.
+7. **Stricter:** a wall or roof must stand whole over one house's footprint, not only with its middle. A church tower could hang
+   30 cm over its side street unseen.
+
+**The first version of this list (`d6431d3`) was wrong in five places**; the independent reviewer found them on 12-30. It said rule
+1 was those 2 cm (they were the worker's own; my change let a hole of any shape pass where a lower roof ends). It did not say that
+porches and terraces are measured by the list. It did not say that the older checker fails three cities. It said every rule had a
+test: the reviewer named three that had none, and taking the rules out in turn showed six more. And it said Santurce's low
+houses became 2.2 m high. The rules were then tightened and tested. **The cities were not touched, and all four pass.**
 
 Its limit: it looks at a wall every 30 cm, so a narrower crack shows only by luck. The generator's own tests look for cracks.
