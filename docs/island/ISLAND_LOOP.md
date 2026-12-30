@@ -61,7 +61,7 @@ with the numbers it measured, not with claims.
 | L1 | 12-23 | 43,510 ground rays 0 missing; 480 walks 0 fell 0 stuck; city edges 786 crossed, 0 fell; swim 74 of 74 | 31.1 / 78.0 (L3) | 50 of 77 (L3) | 6.6% | 98.0% / 98.5% | 655 passed, 3 skipped | 40ce22d + close-out |
 | L2 | 12-23 | 4,508,452 ground rays (every triangle) 0 missing 0 off; 480 walks 0 fell 0 stuck; city edges 1,255 crossed, 0 stuck; swim 74 + 5 waded of 79 | none yet (L3) | none yet (L3) | plants everywhere; buildings only in 4 cities (L4) | 100% / 97.99% on foot, 100% with swimming | 688 passed, 3 skipped | 044e756 + close-out |
 | L3 (checkpoint 3; open: the car) | | 4,516,108 ground rays 0 off; 480 walks 0 fell 0 stuck; city edges 916 of 917 crossed, 1 stuck in 2 of 5 runs; swim 68 + 8 waded | 0 / 0 (578,270 rays) | not recounted | as L2 | as L2, not recounted | 740 passed, 3 skipped | 0d48639, pushed 12-28 |
-| L4 (first milestone: architecture) | 12-30 | the same rays and walks, 0 off, 0 fell, 0 stuck; city edges 900 crossed, 8 blocked by trees, 0 stuck; 6,773 of 6,773 house doors reached; swim 68 + 8 waded | 0 / 0 (578,270 rays) | not recounted | as L2; the 7,490 houses of the four cities rebuilt | as L2, not recounted | 923 passed, 3 skipped | 9f1a5c0 + close-out, local |
+| L4 (first milestone: architecture) | 12-30 | the same rays and walks, 0 off, 0 fell, 0 stuck; city edges 900 crossed, 8 blocked by trees, 0 stuck; 6,773 of 6,773 house doors reached; swim 68 + 8 waded | 0 / 0 (578,270 rays) | not recounted | as L2; the 7,490 houses of the four cities rebuilt | as L2, not recounted | 929 passed, 3 skipped | 9f1a5c0, 2513d88 + reports, local |
 
 Baseline from `map_maker/island_audit.py` on Sigma's round-2 island data (30.99 km² of land at 0.06 scale, heights
 x3.2, a 230 x 96 terrain grid of ~50 m cells): the drawn island has no collision; the 116 km of highways are drawn under
@@ -126,5 +126,7 @@ Mayaguez in detail, then the same rules over the cities where every check holds.
 - Closed 12-30: 9 of 9 gates, 6,773 of 6,773 doors, 756 of 756 kerbs, ten edge runs in a row; built again from its sources, the
   same files came out (`docs/evidence/island_l4/README.md`). Not met: parked cars (criterion A6). 1 of 120 random street views is
   0.7% over the triangle budget; the 20 fixed ones are inside it.
+- Two zips for the Council, tried out from empty folders: that found a missing file in the first one and a fault in the test
+  runner with relative folders (fixed). From the zips the island is built again without a difference.
 - Next: parked cars at the new scale and the car to drive (Task L3); the frame rate on a real phone or PC (never measured: this
   machine draws in software); PR-10's 23 m cut above Ponce; the city hall of Mayaguez, missing from the scan; the blank walls.

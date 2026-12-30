@@ -1,12 +1,12 @@
 # Island loop 4, first milestone: four cities at a person's scale (V9.14, 2026-12-30)
 
-Code commits `6ca413b`, `76bfa53`, `d6431d3` and `9f1a5c0` (the last one holds it all) on
-`claude/edon-runner-packager-setup-u9923k`. **On this machine only, not pushed**; the last push is `26191fd` (12-28). Rollback:
-tag `baseline-l3c-26191fd`; or `EDON_EXTERIOR=v2`, which gives the old buildings, trees and cars back.
+Code commits `6ca413b`, `76bfa53`, `d6431d3` and `9f1a5c0`, which made the build and its manifest; `2513d88` then repaired the test
+runner only, no file of the game. Branch `claude/edon-runner-packager-setup-u9923k`. **On this machine only, not pushed**; the last
+push is `26191fd` (12-28). Rollback: tag `baseline-l3c-26191fd`; or `EDON_EXTERIOR=v2`, which gives the old buildings, trees and cars back.
 
 **Result.** The kerb jam at Mayagüez is fixed. Mayagüez first, then Ponce, Old San Juan and Santurce are rebuilt: 7,490 houses,
 each from its own footprint, with doors and storeys made for a hero of 1.80 m. All 9 gates of the island pass, the bot
-reaches all 6,773 house doors, and the full suite is at 923 passed, 0 failed, 3 skipped of 926.
+reaches all 6,773 house doors, and the full suite is at 929 passed, 0 failed, 3 skipped of 932.
 
 **Not measured:** the frame rate. This machine draws in software, so only counts are given. **Tablet: NOT RUN. Perfect: 0** until Steven grades.
 **Not done:** the parked cars are missing from the new cities (criterion A6), the doors do not open, and there is no car to drive yet.
@@ -94,8 +94,9 @@ fall (`tests/test_island_entradas_v914.py`: 5 failed before, 5 pass now). The nu
 
 ## 5. The criteria, one by one
 
-They are in `CRITERIA.md`, written before the code; but the file first entered git together with the code (`76bfa53`), so the
-history cannot prove the order. What I had to correct is listed at its end.
+They are in `CRITERIA.md`, written before the code. Git cannot prove that order: the file first entered it together with the code
+(`76bfa53`, 16:43). What there is: the copies the two workers were given carry the time 10:57 and are byte for byte that file. What
+I had to correct is listed at its end.
 
 | | | |
 |---|---|---|
@@ -110,7 +111,7 @@ history cannot prove the order. What I had to correct is listed at its end.
 | A9 budgets | met at the 20 fixed cameras | but 1 of 120 random street views is 0.7% over in triangles (section 6) |
 | A10 streaming | met, barely | longest build slice 11.86 ms of 12 allowed, in Sigma's part of the build; mine take 8.24 ms at most |
 | A11 rollback | met | `EDON_EXTERIOR=v2` runs the old script, unchanged since `26191fd` |
-| A12 no regressions | met | 923 passed, 0 failed, 3 skipped of 926; loop 1's world: stream test 141, slice check 10, interior test 13 checks, all pass |
+| A12 no regressions | met | 929 passed, 0 failed, 3 skipped of 932; loop 1's world: stream test 141, slice check 10, interior test 13 checks, all pass |
 
 ## 6. Draw calls, triangles, memory
 
@@ -204,6 +205,21 @@ python3 island_casas_check.py TER mayaguez --scan OUT/project/data/mayaguez_scan
 
 `check` ends with SAME, with the list of what differs, or with what it was not shown. Run it after the first `run`: Godot writes
 three files when it imports the hero.
+
+**Two zips for the Council**, not in the repository:
+
+| zip | holds | MB | SHA-256 |
+|---|---|---|---|
+| `boriken_island_l4_build.zip` | the game, its terrain arrays, the manifest | 253 | `3fb8de6f43cc4578edfc3ae0cceb554a2da7550a9d9eabec5140db0769a33bc3` |
+| `boriken_island_l4_inputs.zip` | WORLD, GEO, the anchors, the seated island | 222 | `57e55caaac982824252a8458554e7304b8251c92288f7478f949c5cf1bf1fc9e` |
+
+I unpacked both into empty folders and used them as their READ_ME says. That found two faults of mine:
+
+- The first inputs zip lacked WORLD's `PROVENANCE.json`, and the build stopped at its fourth step. It is in now; from the second
+  zip and the hero in the first the island was built again in 3 minutes: 318 things looked at, inputs included, 0 differ.
+- Given a relative folder (`run .`), the gates ran, but Godot wrote their report inside the game and the runner said "no report".
+  Fixed (`tests/test_island_runner_v914.py`: 6 failed before, 6 pass now). The game from the
+  first zip passes the kerb gate (756 of 756), and nothing in it differs from the manifest after that run.
 
 In an Android export the raw files in `isla/ter/` must be named in the export filter, or the island is empty.
 
