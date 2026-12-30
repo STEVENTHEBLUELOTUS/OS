@@ -269,7 +269,7 @@ def _script_errors(log: Path) -> int:
 
 def run(out: Path, godot: str, qa: str = "all", samples: int = 400, tag: str = "qa", timeout: int = 7200,
         jobs: int = 0, split: tuple = ()) -> dict:
-    out = Path(out)
+    out = Path(out).resolve()                          # Godot would take a relative folder from the project
     todo = parts(qa, jobs or min(4, os.cpu_count() or 1), split)
     _import(out, godot)
     check_scripts(out, godot)
@@ -303,7 +303,7 @@ def run(out: Path, godot: str, qa: str = "all", samples: int = 400, tag: str = "
 
 
 def shots(out: Path, godot: str, resolution: str = "1280x720", tag: str = "shots", timeout: int = 1800) -> Path:
-    out = Path(out)
+    out = Path(out).resolve()                          # Godot would take a relative folder from the project
     _import(out, godot)
     check_scripts(out, godot)
     rd = out / "runs" / tag

@@ -152,7 +152,7 @@ def refresh(out: Path, terrain: Path | None = None, anchors: Path | None = None)
 def shots(out: Path, godot: str, only: str = "", resolution: str = "1280x720", tag: str = "shots", jobs: int = 2,
           timeout: int = 900) -> Path:
     """The views of isla/shots.gd, dealt out to `jobs` processes (software drawing uses every core already)."""
-    out = Path(out)
+    out = Path(out).resolve()                          # Godot would take a relative folder from the project
     island_play._import(out, godot)
     island_play.check_scripts(out, godot)
     rd = out / "runs" / tag
