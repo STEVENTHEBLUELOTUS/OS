@@ -1,0 +1,31 @@
+The Mayaguez kerb jam: cause, failing first, repeated runs (2026-12-30, Godot 4.4.1, this container)
+
+Where: the south rim of Mayaguez's plate, the way in from (-4392.2, 10.7, 277.5). Before: 3 of 9 edge runs on this ground failed there
+(edges11_3, all11, base_edges_4); the hero stood against a 0.05-0.26 m kerb and did not step up.
+Cause: _step_up() first asks whether the body can rise 0.37 m. Resting against the kerb the capsule overlaps the plate's top edge by about
+a millimetre, so the kerb itself answered as a ceiling, every tick. Fix (mom/mom_player.gd): the way up is tried from STEP_BACK = 0.03 m
+further back; whatever is over the head still stops the step.
+
+Failing first: 300 starts on a 1 cm grid at that kerb (scratch kerb.gd): old code 298 cross, 2 jam; new code 300 cross.
+
+Ten edge runs in a row with the fix (python3 map_maker/island_world.py run OUT --qa edges --jobs 2 --tag fix_edges_N):
+PASS  edges_crossed          {"in": {"ok": 458, "blocked": 0, "fell": 0, "stuck": 0}, "out": {"ok": 459, "blocked": 0, "fell": 0, "stuck": 0}, "skipped": 13, "at_sea": 0, "not_shown": []}
+ISLAND_PLAY PASS gates=2 failed=[] script_errors=0
+PASS  edges_crossed          {"in": {"ok": 458, "blocked": 0, "fell": 0, "stuck": 0}, "out": {"ok": 459, "blocked": 0, "fell": 0, "stuck": 0}, "skipped": 13, "at_sea": 0, "not_shown": []}
+ISLAND_PLAY PASS gates=2 failed=[] script_errors=0
+PASS  edges_crossed          {"in": {"ok": 458, "blocked": 0, "fell": 0, "stuck": 0}, "out": {"ok": 459, "blocked": 0, "fell": 0, "stuck": 0}, "skipped": 13, "at_sea": 0, "not_shown": []}
+ISLAND_PLAY PASS gates=2 failed=[] script_errors=0
+PASS  edges_crossed          {"in": {"ok": 458, "blocked": 0, "fell": 0, "stuck": 0}, "out": {"ok": 459, "blocked": 0, "fell": 0, "stuck": 0}, "skipped": 13, "at_sea": 0, "not_shown": []}
+ISLAND_PLAY PASS gates=2 failed=[] script_errors=0
+PASS  edges_crossed          {"in": {"ok": 458, "blocked": 0, "fell": 0, "stuck": 0}, "out": {"ok": 459, "blocked": 0, "fell": 0, "stuck": 0}, "skipped": 13, "at_sea": 0, "not_shown": []}
+ISLAND_PLAY PASS gates=2 failed=[] script_errors=0
+PASS  edges_crossed          {"in": {"ok": 458, "blocked": 0, "fell": 0, "stuck": 0}, "out": {"ok": 459, "blocked": 0, "fell": 0, "stuck": 0}, "skipped": 13, "at_sea": 0, "not_shown": []}
+ISLAND_PLAY PASS gates=2 failed=[] script_errors=0
+PASS  edges_crossed          {"in": {"ok": 458, "blocked": 0, "fell": 0, "stuck": 0}, "out": {"ok": 459, "blocked": 0, "fell": 0, "stuck": 0}, "skipped": 13, "at_sea": 0, "not_shown": []}
+ISLAND_PLAY PASS gates=2 failed=[] script_errors=0
+PASS  edges_crossed          {"in": {"ok": 458, "blocked": 0, "fell": 0, "stuck": 0}, "out": {"ok": 459, "blocked": 0, "fell": 0, "stuck": 0}, "skipped": 13, "at_sea": 0, "not_shown": []}
+ISLAND_PLAY PASS gates=2 failed=[] script_errors=0
+PASS  edges_crossed          {"in": {"ok": 458, "blocked": 0, "fell": 0, "stuck": 0}, "out": {"ok": 459, "blocked": 0, "fell": 0, "stuck": 0}, "skipped": 13, "at_sea": 0, "not_shown": []}
+ISLAND_PLAY PASS gates=2 failed=[] script_errors=0
+PASS  edges_crossed          {"in": {"ok": 458, "blocked": 0, "fell": 0, "stuck": 0}, "out": {"ok": 459, "blocked": 0, "fell": 0, "stuck": 0}, "skipped": 13, "at_sea": 0, "not_shown": []}
+ISLAND_PLAY PASS gates=2 failed=[] script_errors=0

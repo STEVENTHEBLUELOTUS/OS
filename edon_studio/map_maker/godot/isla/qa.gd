@@ -16,6 +16,16 @@ const ROAD_TOL := 0.08                 # metres between a road as laid and what 
 const ROAD_LEAN := 0.1                 # ... and as many more for each metre it climbs a metre along the line asked about
 
 
+func _extra(modes: PackedStringArray) -> void:
+	# gates in files of their own: each a RefCounted with run(bot), using the bot's _gate, _land, _drive, rep, part, parts
+	for e in [["kerb", "res://isla/qa_kerb.gd"], ["casas", "res://isla/qa_casas.gd"]]:
+		if e[0] in modes:
+			if ResourceLoader.exists(e[1]):
+				await load(e[1]).new().run(self)
+			else:
+				_gate(e[0] + "_ran", false, "no " + e[1])
+
+
 func _ground() -> void:
 	var g: Node = m.ground
 	var out := {"rays": 0, "missing": 0, "off": 0, "max_off": 0.0, "where": []}

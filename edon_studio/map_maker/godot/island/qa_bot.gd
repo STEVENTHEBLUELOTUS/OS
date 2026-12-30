@@ -55,6 +55,8 @@ func run(main: Node3D, modes: PackedStringArray, samples: int, dir: String, shar
 			await _edges()
 		if "swim" in modes or "all" in modes:
 			await _swim()
+		if has_method("_extra"):
+			await call("_extra", modes)
 	rep["rescues"] = m.rescues
 	_gate("no_rescues", m.rescues.is_empty(), m.rescues.size())
 	rep["seconds"] = (Time.get_ticks_msec() - t0) / 1000.0

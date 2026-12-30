@@ -11,6 +11,7 @@ extends CharacterBody3D
 const GRAVITY := 9.8
 const JUMP_V := 4.2
 const STEP_H := 0.36
+const STEP_BACK := 0.03            # how far back from the edge the way up is tried
 const STEP_REACH := 0.36           # how far ahead a step's top is looked for
 const STEP_FACING := 0.30          # the share of the way that must go at the edge; less and the body slides along it
 const CAP_R := 0.215
@@ -366,7 +367,9 @@ func _step_up(motion: Vector3, into: Vector3) -> bool:
 		return false
 	var xf := global_transform
 	var up := Vector3(0, STEP_H + 0.01, 0)
-	if test_move(xf, up):
+	# the way up is tried from a little back: a body resting against the kerb can overlap its top edge by a millimetre,
+	# and that edge read as a ceiling (V9.13: the Mayaguez jam). What is over the head still stops the step.
+	if test_move(xf.translated(-into * STEP_BACK), up):
 		return false
 	var over := xf.translated(up)
 	var col := KinematicCollision3D.new()

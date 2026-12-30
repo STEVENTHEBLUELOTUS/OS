@@ -33,6 +33,23 @@ const AERIALS := [
 	["42_corte_mas_hondo_pr10", Vector3(-1010, 135, 1190), Vector3(-1136, 30, 1069)],
 	["43_antes_38_m_adjuntas", Vector3(-1380, 250, 600), Vector3(-1486, 140, 457)],
 	["44_borde_de_mayaguez", Vector3(-4440, 60, 330), Vector3(-4392, 11, 277)],
+	# the architecture pass (loop 4): a person's eye in the street, then from the air; the plate is at 10.63 there
+	["50_maya_calle_hotel", Vector3(-4287.9, 12.3, 170.0), Vector3(-4288.7, 12.6, 158.0)],
+	["51_maya_catedral", Vector3(-4315.0, 12.3, 145.0), Vector3(-4302.0, 13.4, 143.8)],
+	["52_maya_calle_farmacia", Vector3(-4303.6, 12.3, 148.9), Vector3(-4294.0, 12.6, 150.6)],
+	["53_maya_calle_casita", Vector3(-4286.0, 12.3, 166.3), Vector3(-4297.0, 12.4, 164.9)],
+	["54_maya_calle_plaza", Vector3(-4306.1, 12.3, 157.0), Vector3(-4316.0, 12.7, 157.0)],
+	["55_maya_barrio_calle", Vector3(-4294.2, 12.3, 235.2), Vector3(-4304.0, 12.3, 232.4)],
+	["56_maya_manzana_aire", Vector3(-4274.0, 27.0, 178.0), Vector3(-4297.0, 11.0, 156.0)],
+	["57_maya_plaza_aire", Vector3(-4338.0, 42.0, 190.0), Vector3(-4308.0, 11.0, 146.0)],
+	["58_maya_barrio_aire", Vector3(-4312.0, 30.0, 272.0), Vector3(-4288.0, 11.0, 236.0)],
+	["59_maya_ciudad_aire", Vector3(-4180.0, 90.0, 290.0), Vector3(-4330.0, 11.0, 130.0)],
+	["60_ponce_calle_libre", Vector3(-1027.4, 9.8, 1412.0), Vector3(-1017.6, 10.1, 1409.9)],
+	["61_ponce_aire", Vector3(-985.0, 40.0, 1450.0), Vector3(-1030.0, 8.0, 1395.0)],
+	["62_viejo_san_juan_calle", Vector3(2157.1, 10.2, -1766.3), Vector3(2166.8, 10.5, -1768.5)],
+	["63_viejo_san_juan_aire", Vector3(2120.0, 42.0, -1700.0), Vector3(2165.0, 9.0, -1765.0)],
+	["64_santurce_calle", Vector3(2501.8, 7.2, -1204.1), Vector3(2511.3, 7.6, -1200.8)],
+	["65_santurce_aire", Vector3(2455.0, 38.0, -1150.0), Vector3(2500.0, 6.0, -1205.0)],
 ]
 
 
@@ -73,6 +90,11 @@ func run(m: Node3D, dir: String) -> void:
 		var t1 := Time.get_ticks_msec()
 		await draw(m)
 		m.get_viewport().get_texture().get_image().save_png(dir.path_join(p[0] + ".png"))
+		var ri := [RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME, RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME,
+			RenderingServer.RENDERING_INFO_TOTAL_OBJECTS_IN_FRAME, RenderingServer.RENDERING_INFO_TEXTURE_MEM_USED,
+			RenderingServer.RENDERING_INFO_BUFFER_MEM_USED].map(func(q): return RenderingServer.get_rendering_info(q))
+		print("ISLA_DRAWN %s draws %d triangles %d objects %d texture_mb %.1f buffer_mb %.1f" % [p[0], ri[0], ri[1], ri[2],
+			ri[3] / 1048576.0, ri[4] / 1048576.0])
 		print("ISLA_SHOT %s at %s %s, set up %d ms, drawn %d ms, %d ground patches" % [p[0],
 			m.player.global_position.snapped(Vector3(0.1, 0.1, 0.1)), m.player.mode, t1 - t0, Time.get_ticks_msec() - t1, m.ground.count])
 		m.player.move_input = Vector3.ZERO
@@ -184,6 +206,7 @@ func _air(m: Node3D, air: Camera3D, a: Array) -> void:
 	m.hud.visible = false
 	m.hint.visible = false
 	await m.settle_at(a[2].x, a[2].z)
+	air.near = 0.1 if a[1].y - a[2].y < 5.0 else 1.0         # a person's eye in a street, or a map's
 	air.global_position = a[1]
 	air.look_at(a[2])
 	air.make_current()
